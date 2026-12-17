@@ -14,37 +14,13 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         using Deferral = winrt::Windows::Foundation::Deferral;
         using Complete = std::function<void(Stream const&)>;
 
-        explicit MediaTransportControlsThumbnailRequestedEventArgs(Complete deliver) :
-            request(std::make_shared<Request>(std::move(deliver))) {}
+        explicit MediaTransportControlsThumbnailRequestedEventArgs(Complete deliver);
 
-        void SetThumbnailImage(Stream const& source)
-        {
-            if (!source) throw hresult_invalid_argument();
-            std::scoped_lock lock(request->mutex);
-            if (!request->deliver) throw hresult_illegal_method_call();
-            request->stream = source;
-        }
+        void SetThumbnailImage(Stream const& source);
 
-        Deferral GetDeferral()
-        {
-            std::scoped_lock lock(request->mutex);
-            if (!deferral)
-            {
-                if (!request->deliver) throw hresult_illegal_method_call();
-                // Capture only the request, never the args or the control.
-                deferral = Deferral([pending = request] { pending->finish(); });
-            }
-            return deferral;
-        }
+        Deferral GetDeferral();
 
-        void finish_dispatch()
-        {
-            {
-                std::scoped_lock lock(request->mutex);
-                if (deferral) return;
-            }
-            request->finish();
-        }
+        void finish_dispatch();
 
     private:
         struct Request

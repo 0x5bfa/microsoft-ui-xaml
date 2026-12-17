@@ -9,13 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct FlipViewItemDataAutomationPeer : generated::FlipViewItemDataAutomationPeerT<FlipViewItemDataAutomationPeer>
     {
-        FlipViewItemDataAutomationPeer(Object const& item, Peers::FlipViewAutomationPeer const& parent)
-        {
-            initialize_item(item, parent);
-        }
-        hstring GetClassNameCore() override { return L"FlipViewItem"; }
-        Type GetAutomationControlTypeCore() override { return Type::ListItem; }
-        void ScrollIntoView() { Select(); }
-        void Realize() override { ScrollIntoView(); }
+        FlipViewItemDataAutomationPeer(Object const& item, Peers::FlipViewAutomationPeer const& parent);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
+        void ScrollIntoView();
+        void Realize() override;
     };
 }

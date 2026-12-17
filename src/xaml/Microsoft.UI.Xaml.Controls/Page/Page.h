@@ -12,15 +12,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         Page();
         using CacheMode = Navigation::NavigationCacheMode;
-        CacheMode NavigationCacheMode() { tracking.check_thread(); return cacheMode; }
+        CacheMode NavigationCacheMode();
         void NavigationCacheMode(CacheMode value);
         void prepare_navigation(Controls::Frame const& frame, std::function<void()> evict);
 
         // The public composable base implementations only check affinity.
         // The frame invokes IPageOverrides on the outer page for each callback.
-        void OnNavigatingFrom(Navigation::NavigatingCancelEventArgs const&) { tracking.check_thread(); }
-        void OnNavigatedFrom(Navigation::NavigationEventArgs const&) { tracking.check_thread(); }
-        void OnNavigatedTo(Navigation::NavigationEventArgs const&) { tracking.check_thread(); }
+        void OnNavigatingFrom(Navigation::NavigatingCancelEventArgs const&);
+        void OnNavigatedFrom(Navigation::NavigationEventArgs const&);
+        void OnNavigatedTo(Navigation::NavigationEventArgs const&);
 
         Object initial(Property const&) override;
         void replacing(Property const&, Object const&, Object const&) override;

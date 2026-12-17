@@ -9,12 +9,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct ScrollControllerAddScrollVelocityRequestedEventArgs : ScrollControllerAddScrollVelocityRequestedEventArgsT<ScrollControllerAddScrollVelocityRequestedEventArgs>
     {
-        ScrollControllerAddScrollVelocityRequestedEventArgs(float value, winrt::Windows::Foundation::IReference<float> const& settings) :
-            offset(value), options(settings) {}
-        float OffsetVelocity() { return offset; }
-        winrt::Windows::Foundation::IReference<float> InertiaDecayRate() { return options; }
-        int32_t CorrelationId() { return id; }
-        void CorrelationId(int32_t value) { id = value; }
+        ScrollControllerAddScrollVelocityRequestedEventArgs(float value, winrt::Windows::Foundation::IReference<float> const& settings);
+        float OffsetVelocity();
+        winrt::Windows::Foundation::IReference<float> InertiaDecayRate();
+        int32_t CorrelationId();
+        void CorrelationId(int32_t value);
 
     private:
         float offset;

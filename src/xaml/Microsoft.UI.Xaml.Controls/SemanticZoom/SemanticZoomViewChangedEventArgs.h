@@ -11,12 +11,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         SemanticZoomViewChangedEventArgsT<SemanticZoomViewChangedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         using Location = Controls::SemanticZoomLocation;
-        bool IsSourceZoomedInView() { return zoomedIn; }
-        void IsSourceZoomedInView(bool value) { zoomedIn = value; }
-        Location SourceItem() { return source.get(); }
-        void SourceItem(Location const& value) { source.set(value); }
-        Location DestinationItem() { return destination.get(); }
-        void DestinationItem(Location const& value) { destination.set(value); }
+        bool IsSourceZoomedInView();
+        void IsSourceZoomedInView(bool value);
+        Location SourceItem();
+        void SourceItem(Location const& value);
+        Location DestinationItem();
+        void DestinationItem(Location const& value);
 
     private:
         bool zoomedIn{};

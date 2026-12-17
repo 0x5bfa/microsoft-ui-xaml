@@ -11,15 +11,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     {
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
-        bool AreHorizontalSnapPointsRegular() { return true; }
-        bool AreVerticalSnapPointsRegular() { return true; }
+        bool AreHorizontalSnapPointsRegular();
+        bool AreVerticalSnapPointsRegular();
         winrt::Windows::Foundation::Collections::IVectorView<float> GetIrregularSnapPoints(
-            Controls::Orientation, Primitives::SnapPointsAlignment) { throw hresult_error(E_FAIL); }
-        float GetRegularSnapPoints(Controls::Orientation, Primitives::SnapPointsAlignment, float& offset)
-        {
-            offset = interval * 0.5f;
-            return interval;
-        }
+            Controls::Orientation, Primitives::SnapPointsAlignment);
+        float GetRegularSnapPoints(Controls::Orientation, Primitives::SnapPointsAlignment, float& offset);
         float interval{};
     };
 }

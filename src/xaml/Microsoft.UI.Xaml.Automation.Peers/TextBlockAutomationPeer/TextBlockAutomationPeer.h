@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct TextBlockAutomationPeer : TextDocumentPeer<generated::TextBlockAutomationPeerT<TextBlockAutomationPeer>>
     {
-        explicit TextBlockAutomationPeer(Controls::TextBlock const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::Text; }
+        explicit TextBlockAutomationPeer(Controls::TextBlock const& value);
+        Type GetAutomationControlTypeCore() override;
         hstring GetNameCore() override;
     };
 }

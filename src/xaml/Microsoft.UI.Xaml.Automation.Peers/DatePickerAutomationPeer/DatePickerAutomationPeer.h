@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct DatePickerAutomationPeer : generated::DatePickerAutomationPeerT<DatePickerAutomationPeer>
     {
-        explicit DatePickerAutomationPeer(Controls::DatePicker const& value) { owner = value; }
-        hstring GetClassNameCore() override { return L"DatePicker"; }
-        Type GetAutomationControlTypeCore() override { return Type::Group; }
+        explicit DatePickerAutomationPeer(Controls::DatePicker const& value);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
         hstring GetNameCore() override;
     };
 }

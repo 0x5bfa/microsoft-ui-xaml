@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
 {
     struct Bold : generated::BoldT<Bold>
     {
-        Bold() { initialize(FontWeightDescriptor, box_value(winrt::Windows::UI::Text::FontWeight{ 700 })); }
+        Bold();
     };
 }

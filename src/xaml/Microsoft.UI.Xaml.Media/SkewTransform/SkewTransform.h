@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct SkewTransform : generated::SkewTransformT<SkewTransform>
     {
-        Affine matrix() override { return Affine::Skew(float(AngleX()), float(AngleY()), { float(CenterX()), float(CenterY()) }); }
+        Affine matrix() override;
     };
 }

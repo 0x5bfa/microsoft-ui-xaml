@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct PointHelper : PointHelperT<PointHelper>
     {
-        static winrt::Windows::Foundation::Point FromCoordinates(float x, float y) { return { x, y }; }
+        static winrt::Windows::Foundation::Point FromCoordinates(float x, float y);
     };
 }

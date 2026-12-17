@@ -72,4 +72,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         }
         root->close();
     }
+
+    void XamlIsland::SystemBackdrop(SystemBrush const& brush) { ContentIsland().SystemBackdrop(brush); }
 }

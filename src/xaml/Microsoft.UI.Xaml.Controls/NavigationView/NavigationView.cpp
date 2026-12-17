@@ -2,6 +2,243 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_TOPNAVIGATION)
+    void NavigationView::connect_top_navigation()
+    {
+        if (topActive || PaneDisplayMode() != NavigationViewPaneDisplayMode::Top) return;
+        auto primary = GetTemplateChild(L"TopNavMenuItemsHost").try_as<Controls::ItemsRepeater>();
+        auto button = GetTemplateChild(L"TopNavOverflowButton").try_as<Controls::Button>();
+        auto overflow = GetTemplateChild(L"TopNavMenuItemsOverflowHost").try_as<Controls::ItemsRepeater>();
+        if (!primary || !button || !overflow) return;
+
+        topActive = true;
+        primaryHost = primary;
+        overflowHost = overflow;
+        overflowButton = button;
+        for (auto const& item : MenuItems())
+            if (auto child = item.try_as<Controls::NavigationViewItemBase>(); child && node(child).visual_parent() == self())
+                orphan(child);
+        if (auto flyout = button.Flyout()) flyout.OverlayInputPassThroughElement(button);
+        auto weak = get_weak();
+        overflowPointer = overflow.PointerReleased(auto_revoke, [weak](auto const&, auto const& args)
+        {
+            if (auto owner = weak.get()) owner->OnPointerReleased(args);
+        });
+        overflowKey = overflow.KeyDown(auto_revoke, [weak](auto const&, auto const& args)
+        {
+            if (auto owner = weak.get()) owner->OnKeyDown(args);
+        });
+        watch_menu_source();
+    }
+
+    void NavigationView::disconnect_top_navigation()
+    {
+        if (!std::exchange(topActive, false)) return;
+        overflowPointer.revoke();
+        overflowKey.revoke();
+        topSourceChanged.revoke();
+        topSource.set(nullptr);
+        if (auto part = primaryHost.get()) part.ItemsSource(nullptr);
+        if (auto part = overflowHost.get()) part.ItemsSource(nullptr);
+        if (auto button = overflowButton.get())
+            if (auto flyout = button.Flyout()) flyout.Hide();
+        for (auto const& entry : topItems)
+            if (auto item = entry->container.get().try_as<Controls::NavigationViewItem>())
+            {
+                auto impl = get_self<NavigationViewItem>(item);
+                impl->topOwner = {};
+                impl->inTopOverflow = false;
+            }
+        topItems.clear();
+        topPrimary.clear();
+        primaryHost = {};
+        overflowHost = {};
+        overflowButton = {};
+        for (auto const& item : MenuItems())
+            if (auto child = item.try_as<Controls::NavigationViewItemBase>())
+            {
+                validate_child(child);
+                adopt(child);
+                if (auto nav = child.try_as<Controls::NavigationViewItem>()) get_self<NavigationViewItem>(nav)->update_state(false);
+            }
+        auto settings = get_self<NavigationViewTemplateSettings>(TemplateSettings());
+        settings->update(settings->OverflowButtonVisibilityDescriptor, Source::Inherited, box_value(Xaml::Visibility::Collapsed));
+    }
+
+    void NavigationView::watch_menu_source()
+    {
+        if (!topActive) return;
+        topSourceChanged.revoke();
+        auto source = MenuItemsSource();
+        Controls::ItemsSourceView view{ nullptr };
+        if (source)
+        {
+            view = source.try_as<Controls::ItemsSourceView>();
+            if (!view) view = Controls::ItemsSourceView(source);
+            topSourceChanged = view.CollectionChanged(auto_revoke, [weak = get_weak()](auto const&, auto const&)
+            {
+                if (auto owner = weak.get()) owner->invalidate_top_menu();
+            });
+        }
+        topSource.set(view);
+        invalidate_top_menu();
+    }
+
+    void NavigationView::invalidate_top_menu()
+    {
+        topItemsDirty = true;
+        InvalidateMeasure();
+    }
+
+    NavigationView::Object NavigationView::model_from_top_container(Controls::NavigationViewItemBase const& container)
+    {
+        if (topActive && container)
+            for (auto const& entry : topItems)
+                if (entry->container.get() == container) return entry->model.get();
+        return container;
+    }
+
+    void NavigationView::measure_top_navigation(Size const& available)
+    {
+        if (!topActive) return;
+        auto primary = primaryHost.get();
+        auto overflow = overflowHost.get();
+        auto button = overflowButton.get();
+        if (!primary || !overflow || !button) return;
+        const auto unbounded = Size{ std::numeric_limits<float>::infinity(), available.Height };
+        auto measure = [&](Visual const& element)
+        {
+            element.Measure(unbounded);
+            return element.DesiredSize().Width;
+        };
+
+        if (std::exchange(topItemsDirty, false))
+        {
+            primary.ItemsSource(nullptr);
+            overflow.ItemsSource(nullptr);
+            for (auto const& entry : topItems)
+                if (auto item = entry->container.get().try_as<Controls::NavigationViewItem>())
+                    get_self<NavigationViewItem>(item)->topOwner = {};
+            topItems.clear();
+            topPrimary.clear();
+            auto append = [&](Object const& model)
+            {
+                auto container = model.try_as<Controls::NavigationViewItemBase>();
+                if (!container)
+                {
+                    Controls::NavigationViewItem item;
+                    item.Content(model);
+                    item.ContentTemplate(MenuItemTemplate());
+                    item.ContentTemplateSelector(MenuItemTemplateSelector());
+                    container = item;
+                }
+                auto entry = std::make_unique<TopEntry>(tracking);
+                entry->model.set(model);
+                entry->container.set(container);
+                container.IsSelected(model == SelectedItem());
+                if (auto item = container.try_as<Controls::NavigationViewItem>())
+                {
+                    auto impl = get_self<NavigationViewItem>(item);
+                    impl->topOwner = make_weak(self().as<Controls::NavigationView>());
+                    impl->inTopOverflow = false;
+                    impl->update_state(false);
+                }
+                topItems.push_back(std::move(entry));
+            };
+            if (auto source = topSource.get())
+                for (int32_t index = 0; index < source.Count(); ++index) append(source.GetAt(index));
+            else
+                for (auto const& item : MenuItems()) append(item);
+        }
+
+        // Measure the template's fixed controls separately. The primary repeater
+        // only knows about its current partition and cannot tell us how much fits.
+        float chrome{};
+        if (auto grid = GetTemplateChild(L"TopNavGrid").try_as<Controls::Grid>())
+        {
+            auto columns = grid.ColumnDefinitions();
+            std::vector<float> widths(columns.Size());
+            auto skip = GetTemplateChild(L"TopNavPrimaryScrollHost");
+            for (uint32_t i = 0; i < columns.Size(); ++i)
+            {
+                auto column = columns.GetAt(i);
+                auto width = column.Width();
+                widths[i] = float(width.GridUnitType == Xaml::GridUnitType::Pixel ? width.Value : column.MinWidth());
+            }
+            for (auto const& child : grid.Children())
+            {
+                if (child == skip || child == primary || child == button) continue;
+                auto element = child.try_as<Element>();
+                if (!element) continue;
+                auto column = Controls::Grid::GetColumn(element);
+                if (column < 0 || size_t(column) >= widths.size()) continue;
+                if (element.Name() == L"TopPaneAutoSuggestArea" && !AutoSuggestBox()) continue;
+                widths[column] = std::max(widths[column], measure(child));
+            }
+            auto margin = grid.Margin();
+            chrome = float(margin.Left + margin.Right) + std::accumulate(widths.begin(), widths.end(), 0.f);
+        }
+
+        std::vector<float> widths;
+        float total{};
+        size_t selected = topItems.size();
+        auto current = SelectedItem();
+        for (auto const& entry : topItems)
+        {
+            if (current && entry->model.get() == current) selected = widths.size();
+            auto width = measure(entry->container.get());
+            total += width;
+            widths.push_back(width);
+        }
+        auto state = get_self<NavigationViewTemplateSettings>(TemplateSettings());
+        auto set_more = [&](bool visible)
+        {
+            auto value = visible ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed;
+            state->update(state->OverflowButtonVisibilityDescriptor, Source::Inherited, box_value(value));
+        };
+        std::vector<bool> next(widths.size(), true);
+        bool needsMore = widths.size() > 1 && total > available.Width - chrome;
+        set_more(needsMore);
+        if (needsMore)
+        {
+            auto space = available.Width - chrome - measure(button);
+            std::fill(next.begin(), next.end(), false);
+            auto keep = selected < widths.size() ? selected : size_t{};
+            next[keep] = true;
+            space -= widths[keep];
+            for (size_t i = 0; i < widths.size(); ++i)
+            {
+                if (i == keep) continue;
+                if (widths[i] > space) break;
+                next[i] = true;
+                space -= widths[i];
+            }
+        }
+        if (next == topPrimary) return;
+        topPrimary = next;
+
+        // Release elements from both repeaters before assigning the new groups.
+        primary.ItemsSource(nullptr);
+        overflow.ItemsSource(nullptr);
+        std::vector<Object> main, more;
+        for (size_t i = 0; i < topItems.size(); ++i)
+        {
+            auto container = topItems[i]->container.get();
+            if (auto item = container.try_as<Controls::NavigationViewItem>())
+            {
+                auto impl = get_self<NavigationViewItem>(item);
+                impl->inTopOverflow = !next[i];
+                impl->update_state(false);
+            }
+            (next[i] ? main : more).push_back(container);
+        }
+        primary.ItemsSource(single_threaded_vector(std::move(main)));
+        overflow.ItemsSource(single_threaded_vector(std::move(more)));
+        if (!needsMore)
+            if (auto flyout = button.Flyout()) flyout.Hide();
+    }
+#else
 #include "xaml/Microsoft.UI.Xaml/Resources/Strings.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/ItemsControl/ItemValues.h"
 #include "xaml/Microsoft.UI.Private.Controls/MUXControlsTestHooks/ControlTrace.h"
@@ -40,11 +277,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         initialize(DefaultStyleResourceUriDescriptor, bar_style_uri());
     }
 
-    NavigationViewItem::NavigationViewItem()
-    {
-        initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::NavigationViewItem>())));
-        initialize(DefaultStyleResourceUriDescriptor, bar_style_uri());
-    }
+#define WINUI_XAML_NAVIGATIONVIEW_1
+#include "xaml/Microsoft.UI.Xaml.Controls/NavigationView/NavigationViewItem.cpp"
+#undef WINUI_XAML_NAVIGATIONVIEW_1
 
     NavigationView::Peer NavigationView::OnCreateAutomationPeer()
     {
@@ -137,51 +372,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
     }
 
-    Controls::NavigationView NavigationViewItem::navigation_view()
-    {
-        if (auto owner = topOwner.get()) return owner;
-        for (auto parent = visual_parent(); parent; parent = node(parent).visual_parent())
-            if (auto view = parent.try_as<Controls::NavigationView>()) return view;
-        if (auto owner = flyout_parent()) return get_self<NavigationViewItem>(owner)->navigation_view();
-        return nullptr;
-    }
-
-    Controls::NavigationViewItem NavigationViewItem::flyout_parent()
-    {
-        auto owner = host();
-        if (!owner || owner->overlays.empty()) return nullptr;
-        auto root = self();
-        while (auto parent = node(root).visual_parent()) root = parent;
-        for (auto const& layer : owner->overlays)
-        {
-            if (layer.presenter != root) continue;
-            for (auto target = layer.flyout.Target().try_as<Visual>(); target; target = node(target).visual_parent())
-                if (auto item = target.try_as<Controls::NavigationViewItem>(); item &&
-                    get_self<NavigationViewItem>(item)->childFlyout.get() == layer.flyout)
-                    return item;
-        }
-        return nullptr;
-    }
-
-    bool NavigationViewItem::uses_top_child_flyout()
-    {
-        auto owner = topOwner.get();
-        return owner && !inTopOverflow && owner.PaneDisplayMode() == NavigationViewPaneDisplayMode::Top;
-    }
-
-    bool NavigationViewItem::has_children(Controls::NavigationViewItem const& item)
-    {
-        if (!item) return false;
-        if (item.HasUnrealizedChildren() || item.MenuItems().Size()) return true;
-        if (auto view = get_self<NavigationViewItem>(item)->childItems.get()) return view.Count() != 0;
-        if (auto source = item.MenuItemsSource())
-        {
-            if (auto items = source.try_as<Items>()) return items.Size() != 0;
-            if (auto view = source.try_as<Controls::ItemsSourceView>()) return view.Count() != 0;
-            return Controls::ItemsSourceView(source).Count() != 0;
-        }
-        return false;
-    }
+#define WINUI_XAML_NAVIGATIONVIEW_2
+#include "xaml/Microsoft.UI.Xaml.Controls/NavigationView/NavigationViewItem.cpp"
+#undef WINUI_XAML_NAVIGATIONVIEW_2
 
     void NavigationView::Expand(Controls::NavigationViewItem const& item)
     {
@@ -193,186 +386,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (NavigationViewItem::has_children(item)) item.IsExpanded(false);
     }
 
-    void NavigationViewItem::update_state(bool transitions)
-    {
-        auto owner = navigation_view();
-        auto top = owner && owner.PaneDisplayMode() == NavigationViewPaneDisplayMode::Top && !flyout_parent();
-        Xaml::VisualStateManager::GoToState(self().as<Controls::Control>(),
-            top ? (inTopOverflow ? L"OnTopNavigationOverflow" : L"OnTopNavigationPrimary") : L"OnLeftNavigation", transitions);
-        if (IsExpanded() || childFlyout.get()) update_children(false);
-    }
-
-    Object NavigationViewItem::initial(Property const& key)
-    {
-        if (&key != &MenuItemsDescriptor) return NavigationViewItemBase::initial(key);
-        if (!menu.get())
-        {
-            auto items = make_self<Menu>();
-            items->changed = [weak = get_weak()](auto const& previous, auto const&)
-            {
-                if (auto item = weak.get(); item && !item->MenuItemsSource())
-                {
-                    clear_removed_selection(*item, previous);
-                    item->update_children(true);
-                }
-            };
-            menu.set(items.as<Items>());
-        }
-        return menu.get();
-    }
-
-    void NavigationViewItem::OnApplyTemplate()
-    {
-        // The template defers the child repeater until this item can have children.
-        if (MenuItemsSource() || HasUnrealizedChildren() || (menu.get() && menu.get().Size()))
-            update_children(false);
-    }
-
-    void NavigationViewItem::watch_children(Object const& source)
-    {
-        auto view = source.try_as<Controls::ItemsSourceView>();
-        if (source && !view) view = Controls::ItemsSourceView(source);
-        Controls::ItemsSourceView::CollectionChanged_revoker changed;
-        if (view)
-            changed = view.CollectionChanged(auto_revoke, [weak = get_weak()](auto const& sender, auto const&)
-            {
-                auto item = weak.get();
-                if (!item || item->childItems.get() != sender) return;
-                if (auto owner = item->selectedDescendantOwner.get(); owner &&
-                    get_self<NavigationView>(owner)->selectionGeneration == item->descendantSelectionGeneration)
-                    clear_missing_selection(owner);
-                if (item->childItems.get() == sender) item->update_children(false);
-            });
-        if (MenuItemsSource() != source) return;
-        childItems.set(view);
-        childItemsChanged = std::move(changed);
-    }
-
-    void NavigationViewItem::update_children(bool sourceChanged)
-    {
-        if (!applied || !Template()) return;
-        auto expanded = IsExpanded();
-        if (auto presenter = GetTemplateChild(L"NavigationViewItemPresenter").try_as<Controls::Control>())
-        {
-            auto state = !has_children(self().as<Controls::NavigationViewItem>()) ? L"ChevronHidden" :
-                expanded ? L"ChevronVisibleOpen" : L"ChevronVisibleClosed";
-            Xaml::VisualStateManager::GoToState(presenter, state, !sourceChanged);
-        }
-        if (auto host = GetTemplateChild(L"NavigationViewItemMenuItemsHost").try_as<Controls::ItemsRepeater>())
-        {
-            if (expanded && (sourceChanged || !host.ItemsSource()))
-            {
-                if (auto source = childItems.get()) host.ItemsSource(source);
-                else host.ItemsSource(Controls::ItemsSourceView(MenuItems()));
-            }
-            else if (sourceChanged && !expanded) host.ItemsSource(nullptr);
-            // Expanding handlers can populate the list before the repeater becomes visible.
-            if (!sourceChanged) host.Visibility(IsExpanded() ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
-            update_child_flyout(host);
-        }
-    }
-
-    void NavigationViewItem::update_child_flyout(Controls::ItemsRepeater const& repeater)
-    {
-        auto anchor = GetTemplateChild(L"NVIRootGrid").try_as<Controls::Grid>();
-        if (!anchor) return;
-        auto flyout = Controls::Primitives::FlyoutBase::GetAttachedFlyout(anchor).try_as<Controls::Flyout>();
-        auto content = flyout ? flyout.Content().try_as<Xaml::FrameworkElement>() : nullptr;
-        auto popupGrid = content ? content.FindName(L"FlyoutContentGrid").try_as<Controls::Grid>() : nullptr;
-        if (!popupGrid) return;
-
-        auto useFlyout = uses_top_child_flyout();
-        auto from = useFlyout ? anchor.Children() : popupGrid.Children();
-        auto to = useFlyout ? popupGrid.Children() : anchor.Children();
-        uint32_t index{};
-        if (from.IndexOf(repeater, index))
-        {
-            from.RemoveAt(index);
-            try { to.Append(repeater); }
-            catch (...) { from.InsertAt(index, repeater); throw; }
-        }
-        if (!useFlyout || !IsExpanded() || !has_children(self().as<Controls::NavigationViewItem>()))
-        {
-            if (flyout.IsOpen()) flyout.Hide();
-            return;
-        }
-        if (childFlyout.get() != flyout)
-        {
-            childFlyout = make_weak(flyout.as<Controls::Primitives::FlyoutBase>());
-            auto weak = get_weak();
-            childFlyoutClosed = flyout.Closed(auto_revoke, [weak](auto const& sender, auto const&)
-            {
-                if (auto item = weak.get(); item && item->childFlyout.get() == sender && item->IsExpanded())
-                    item->IsExpanded(false);
-            });
-            childFlyoutPointer = popupGrid.PointerReleased(auto_revoke, [weak](auto const&, auto const& args)
-            {
-                if (auto item = weak.get())
-                    if (auto owner = item->navigation_view()) get_self<NavigationView>(owner)->OnPointerReleased(args);
-            });
-            childFlyoutKey = popupGrid.KeyDown(auto_revoke, [weak](auto const&, auto const& args)
-            {
-                auto key = args.Key();
-                if (key != Key::Enter && key != Key::Space && args.OriginalKey() != Key::GamepadA) return;
-                if (auto item = weak.get())
-                    if (auto owner = item->navigation_view()) get_self<NavigationView>(owner)->OnKeyDown(args);
-            });
-        }
-        if (!flyout.IsOpen())
-            if (auto queue = DispatcherQueue())
-                queue.TryEnqueue([weak = get_weak(), target = make_weak(anchor), popup = make_weak(flyout), generation = expansionGeneration]
-                {
-                    auto item = weak.get();
-                    auto root = target.get();
-                    auto flyout = popup.get();
-                    if (item && root && root.XamlRoot() && flyout && item->childFlyout.get() == flyout &&
-                        item->expansionGeneration == generation && item->IsExpanded() && item->uses_top_child_flyout() &&
-                        has_children(item->self().as<Controls::NavigationViewItem>()) &&
-                        Controls::Primitives::FlyoutBase::GetAttachedFlyout(root) == flyout)
-                        flyout.ShowAt(root);
-                });
-    }
-
-    void NavigationViewItem::replaced(Property const& key, Object const& old, Object const& next)
-    {
-        NavigationViewItemBase::replaced(key, old, next);
-        if (&key == &MenuItemsSourceDescriptor)
-        {
-            watch_children(next);
-            if (MenuItemsSource() == next)
-                clear_removed_selection(*this, menu_snapshot(old ? old : MenuItems()));
-        }
-        if (&key == &MenuItemsSourceDescriptor || &key == &HasUnrealizedChildrenDescriptor) update_children(true);
-        if (&key != &IsExpandedDescriptor) return;
-        auto generation = ++expansionGeneration;
-        auto expanded = IsExpanded();
-        if (auto current = peer.get(); current && Peer::ListenerExists(Automation::Peers::AutomationEvents::PropertyChanged))
-        {
-            using State = Automation::ExpandCollapseState;
-            current.RaisePropertyChangedEvent(Automation::ExpandCollapsePatternIdentifiers::ExpandCollapseStateProperty(),
-                box_value(expanded ? State::Collapsed : State::Expanded),
-                box_value(expanded ? State::Expanded : State::Collapsed));
-        }
-        if (generation != expansionGeneration) return;
-        auto view = navigation_view();
-        auto container = self().as<Controls::NavigationViewItemBase>();
-        if (view && expanded)
-        {
-            using Args = Controls::NavigationViewItemExpandingEventArgs;
-            get_self<NavigationView>(view)->raise<TypedEventHandler<Controls::NavigationView, Args>>(
-                L"Microsoft.UI.Xaml.Controls.NavigationView.Expanding", view,
-                make<NavigationViewItemExpandingEventArgs>(view, container));
-        }
-        if (generation != expansionGeneration) return;
-        update_children(false);
-        if (view && !expanded && generation == expansionGeneration)
-        {
-            using Args = Controls::NavigationViewItemCollapsedEventArgs;
-            get_self<NavigationView>(view)->raise<TypedEventHandler<Controls::NavigationView, Args>>(
-                L"Microsoft.UI.Xaml.Controls.NavigationView.Collapsed", view,
-                make<NavigationViewItemCollapsedEventArgs>(view, container));
-        }
-    }
+#define WINUI_XAML_NAVIGATIONVIEW_3
+#include "xaml/Microsoft.UI.Xaml.Controls/NavigationView/NavigationViewItem.cpp"
+#undef WINUI_XAML_NAVIGATIONVIEW_3
 
     Object NavigationView::initial(Property const& key)
     {
@@ -1049,26 +1065,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
     }
 
-    NavigationViewItem::Peer NavigationViewItem::OnCreateAutomationPeer()
-    {
-        return Automation::Peers::NavigationViewItemAutomationPeer(self().as<Controls::NavigationViewItem>());
-    }
+#define WINUI_XAML_NAVIGATIONVIEW_4
+#include "xaml/Microsoft.UI.Xaml.Controls/NavigationView/NavigationViewItem.cpp"
+#undef WINUI_XAML_NAVIGATIONVIEW_4
+
+    void NavigationView::CoerceToGreaterThanZero(double& value) { value = std::max(value, 0.0); }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
-    NavigationViewItemPresenter::NavigationViewItemPresenter()
-    {
-        initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Primitives::NavigationViewItemPresenter>())));
-        initialize(DefaultStyleResourceUriDescriptor, Controls::implementation::bar_style_uri());
-    }
-
-    NavigationViewItemPresenter::Object NavigationViewItemPresenter::initial(Property const& key)
-    {
-        if (&key != &TemplateSettingsDescriptor) return ContentControl::initial(key);
-        if (!settings.get()) settings.set(make<NavigationViewItemPresenterTemplateSettings>());
-        return settings.get();
-    }
+#define WINUI_XAML_NAVIGATIONVIEW
+#include "xaml/Microsoft.UI.Xaml.Controls.Primitives/NavigationViewItemPresenter/NavigationViewItemPresenter.cpp"
+#undef WINUI_XAML_NAVIGATIONVIEW
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
@@ -1123,47 +1131,13 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         weak_ref<Controls::NavigationViewItem> owner;
     };
 
-    AutomationPeer::Object NavigationViewAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        if (pattern == Pattern::Selection && Owner()) return make<Selection>(Owner().as<Controls::NavigationView>());
-        return nullptr;
-    }
+#define WINUI_XAML_NAVIGATIONVIEW
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/NavigationViewAutomationPeer/NavigationViewAutomationPeer.cpp"
+#undef WINUI_XAML_NAVIGATIONVIEW
 
-    hstring NavigationViewItemAutomationPeer::GetNameCore()
-    {
-        auto name = FrameworkElementAutomationPeer::GetNameCore();
-        if (!name.empty()) return name;
-        if (auto item = Owner().try_as<Controls::NavigationViewItem>())
-            if (auto content = item.Content()) name = mux::runtime::item_text(content);
-        return name.empty() ? mux::runtime::localized_string(L"NavigationViewItemDefaultControlName", L"NavigationViewItem") : name;
-    }
-
-    AutomationPeer::Object NavigationViewItemAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        if (!Owner()) return nullptr;
-        if (pattern == Pattern::SelectionItem)
-            return make<SelectionItem>(Owner().as<Controls::NavigationViewItem>());
-        if (pattern == Pattern::ExpandCollapse && ExpandCollapseState() != Automation::ExpandCollapseState::LeafNode)
-            return get_strong().as<Object>();
-        return nullptr;
-    }
-
-    Automation::ExpandCollapseState NavigationViewItemAutomationPeer::ExpandCollapseState()
-    {
-        auto item = Owner().as<Controls::NavigationViewItem>();
-        if (!Controls::implementation::NavigationViewItem::has_children(item)) return Automation::ExpandCollapseState::LeafNode;
-        return item.IsExpanded() ? Automation::ExpandCollapseState::Expanded : Automation::ExpandCollapseState::Collapsed;
-    }
-
-    void NavigationViewItemAutomationPeer::Expand()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        Owner().as<Controls::NavigationViewItem>().IsExpanded(true);
-    }
-
-    void NavigationViewItemAutomationPeer::Collapse()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        Owner().as<Controls::NavigationViewItem>().IsExpanded(false);
-    }
+#define WINUI_XAML_NAVIGATIONVIEW
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/NavigationViewItemAutomationPeer/NavigationViewItemAutomationPeer.cpp"
+#undef WINUI_XAML_NAVIGATIONVIEW
 }
+
+#endif

@@ -9,12 +9,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct Border : generated::BorderT<Border>
     {
-        Visual Child() { return child.get(); }
+        Visual Child();
         void Child(Visual const&);
-        Visuals children() override { return Child() ? Visuals{ Child() } : Visuals{}; }
+        Visuals children() override;
         Xaml::Thickness inset() override;
-        Xaml::BrushTransition BackgroundTransition() { return backgroundTransition; }
-        void BackgroundTransition(Xaml::BrushTransition const& value) { backgroundTransition = value; }
+        Xaml::BrushTransition BackgroundTransition();
+        void BackgroundTransition(Xaml::BrushTransition const& value);
         Xaml::BrushTransition backgroundTransition{ nullptr };
         void paint(Surface&, Rect const&, double) override;
         mux::runtime::tracker_ref<Visual> child{ tracking };

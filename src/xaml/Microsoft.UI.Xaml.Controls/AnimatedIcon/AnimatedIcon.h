@@ -35,7 +35,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool initialized{};
         mux::runtime::tracker_ref<Controls::IAnimatedVisual> animation{ tracking };
         void replaced(Property const&, Object const&, Object const&) override;
-        Visuals children() override { return fallback.get() ? Visuals{ fallback.get() } : Visuals{}; }
+        Visuals children() override;
         mux::runtime::tracker_ref<Controls::IconElement> fallback{ tracking };
     };
 }

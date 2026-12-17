@@ -9,9 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct ColorDisplayNameHelper
     {
-        static hstring ToDisplayName(winrt::Windows::UI::Color const& color)
-        {
-            return winrt::Windows::UI::ColorHelper::ToDisplayName(color);
-        }
+        static hstring ToDisplayName(winrt::Windows::UI::Color const& color);
     };
 }

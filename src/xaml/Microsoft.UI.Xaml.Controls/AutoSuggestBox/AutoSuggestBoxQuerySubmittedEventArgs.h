@@ -11,9 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct AutoSuggestBoxQuerySubmittedEventArgs : AutoSuggestBoxQuerySubmittedEventArgsT<AutoSuggestBoxQuerySubmittedEventArgs, Xaml::implementation::DependencyObject>
     {
         AutoSuggestBoxQuerySubmittedEventArgs() = default;
-        AutoSuggestBoxQuerySubmittedEventArgs(hstring const& value, Object const& item) : query(value) { chosen.set(item); }
-        hstring QueryText() const { return query; }
-        Object ChosenSuggestion() { return chosen.get(); }
+        AutoSuggestBoxQuerySubmittedEventArgs(hstring const& value, Object const& item);
+        hstring QueryText() const;
+        Object ChosenSuggestion();
     private:
         hstring query;
         mux::runtime::tracker_ref<Object> chosen{ tracking };

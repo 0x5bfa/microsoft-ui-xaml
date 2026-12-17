@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct TranslateTransform : generated::TranslateTransformT<TranslateTransform>
     {
-        Affine matrix() override { return Affine::Translation(float(X()), float(Y())); }
+        Affine matrix() override;
     };
 }

@@ -7,26 +7,7 @@
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
-    UIElement::InteractionVector UIElement::Interactions()
-    {
-        tracking.check_thread();
-        if (!interactions.get()) interactions.set(make<mux::runtime::ObjectVector<Xaml::InteractionBase>>());
-        return interactions.get();
-    }
-
-    UIElement::InteractionList UIElement::interaction_handlers(Xaml::RoutedEvent const& id)
-    {
-        // A supported event is delivered to the whole collection instead of
-        // the regular class and instance handlers. Pin the route for reentry.
-        if (auto list = interactions.get())
-        {
-            auto snapshot = list.GetView();
-            for (auto const& item : snapshot)
-            {
-                uint32_t index{};
-                if (auto events = item.GetSupportedEvents(); events && events.IndexOf(id, index)) return snapshot;
-            }
-        }
-        return nullptr;
-    }
+#define WINUI_XAML_FROM_INTERACTIONS
+#include "xaml/Microsoft.UI.Xaml/UIElement/UIElement.cpp"
+#undef WINUI_XAML_FROM_INTERACTIONS
 }

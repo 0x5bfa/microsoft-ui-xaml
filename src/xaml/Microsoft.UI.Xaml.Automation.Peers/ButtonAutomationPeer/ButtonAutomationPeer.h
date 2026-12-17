@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct ButtonAutomationPeer : generated::ButtonAutomationPeerT<ButtonAutomationPeer>
     {
-        explicit ButtonAutomationPeer(Controls::Button const& value) { owner = value; }
+        explicit ButtonAutomationPeer(Controls::Button const& value);
         Object GetPatternCore(Pattern const&) override;
         void Invoke();
     };

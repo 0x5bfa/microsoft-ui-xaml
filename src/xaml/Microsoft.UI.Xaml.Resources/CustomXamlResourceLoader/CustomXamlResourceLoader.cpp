@@ -37,6 +37,13 @@ namespace winrt::Microsoft::UI::Xaml::Resources::implementation
         if (value) observe_shutdown();
         current = value;
     }
+
+    winrt::Windows::Foundation::IInspectable CustomXamlResourceLoader::GetResource(hstring const&, hstring const&, hstring const&, hstring const&)
+    {
+        tracking.check_thread();
+        // Only an application override supplies resources. The base contract returns E_NOTIMPL.
+        throw hresult_not_implemented();
+    }
 }
 
 namespace mux::runtime::markup

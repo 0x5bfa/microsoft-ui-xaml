@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct LaunchActivatedEventArgs : LaunchActivatedEventArgsT<LaunchActivatedEventArgs>
     {
-        hstring Arguments() { return {}; }
-        winrt::Windows::ApplicationModel::Activation::LaunchActivatedEventArgs UWPLaunchActivatedEventArgs() { return nullptr; }
+        hstring Arguments();
+        winrt::Windows::ApplicationModel::Activation::LaunchActivatedEventArgs UWPLaunchActivatedEventArgs();
     };
 }

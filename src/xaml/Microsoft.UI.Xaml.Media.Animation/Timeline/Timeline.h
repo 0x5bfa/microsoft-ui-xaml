@@ -11,19 +11,14 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
     struct Timeline : generated::TimelineT<Timeline>
     {
         using Span = winrt::Windows::Foundation::TimeSpan;
-        static Span DefaultBeginTime() { return {}; }
-        static double DefaultSpeedRatio() { return 1; }
-        static Animation::RepeatBehavior DefaultRepeatBehavior() { return { 1, {}, RepeatBehaviorType::Count }; }
-        static bool AllowDependentAnimations() { return dependent.load(); }
-        static void AllowDependentAnimations(bool value) { dependent.store(value); }
-        virtual double natural() { return 1; }
-        virtual Object sample(double, double, Object const& base) { return base; }
-        void complete()
-        {
-            raise<winrt::Windows::Foundation::EventHandler<Object>>(
-                L"Microsoft.UI.Xaml.Media.Animation.Timeline.Completed",
-                get_strong().as<Animation::Timeline>(), Object{ nullptr });
-        }
+        static Span DefaultBeginTime();
+        static double DefaultSpeedRatio();
+        static Animation::RepeatBehavior DefaultRepeatBehavior();
+        static bool AllowDependentAnimations();
+        static void AllowDependentAnimations(bool value);
+        virtual double natural();
+        virtual Object sample(double, double, Object const& base);
+        void complete();
         weak_ref<Xaml::DependencyObject> target;
     private:
         inline static std::atomic<bool> dependent{ true };

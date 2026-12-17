@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct ImageAutomationPeer : generated::ImageAutomationPeerT<ImageAutomationPeer>
     {
-        explicit ImageAutomationPeer(Controls::Image const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::Image; }
+        explicit ImageAutomationPeer(Controls::Image const& value);
+        Type GetAutomationControlTypeCore() override;
     };
 }

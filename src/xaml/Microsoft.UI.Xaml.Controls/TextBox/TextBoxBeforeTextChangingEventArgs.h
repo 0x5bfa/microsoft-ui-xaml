@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct TextBoxBeforeTextChangingEventArgs : TextBoxBeforeTextChangingEventArgsT<TextBoxBeforeTextChangingEventArgs>
     {
-        explicit TextBoxBeforeTextChangingEventArgs(hstring const& text) : text(text) {}
-        hstring NewText() const { return text; }
-        bool Cancel() const { return flag; }
-        void Cancel(bool value) { flag = value; }
+        explicit TextBoxBeforeTextChangingEventArgs(hstring const& text);
+        hstring NewText() const;
+        bool Cancel() const;
+        void Cancel(bool value);
     private:
         hstring const text;
         bool flag{};

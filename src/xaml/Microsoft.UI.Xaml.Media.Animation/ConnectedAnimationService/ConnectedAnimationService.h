@@ -16,15 +16,10 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         using Span = winrt::Windows::Foundation::TimeSpan;
         using Easing = UI::Composition::CompositionEasingFunction;
         static Service GetForCurrentView();
-        Span DefaultDuration() { tracking.check_thread(); return duration; }
-        void DefaultDuration(Span const& value)
-        {
-            tracking.check_thread();
-            if (value.count() < 0) throw hresult_invalid_argument();
-            duration = value;
-        }
+        Span DefaultDuration();
+        void DefaultDuration(Span const& value);
         Easing DefaultEasingFunction();
-        void DefaultEasingFunction(Easing const& value) { tracking.check_thread(); easing = value; }
+        void DefaultEasingFunction(Easing const& value);
         Effect PrepareToAnimate(hstring const&, Element const&);
         Effect GetAnimation(hstring const&);
         void discard(Effect const&);

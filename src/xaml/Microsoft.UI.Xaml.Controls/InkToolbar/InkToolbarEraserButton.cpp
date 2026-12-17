@@ -408,4 +408,50 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             OnPropertyChanged(make<Xaml::implementation::DependencyPropertyChangedEventArgs>(
                 ::mux::runtime::property(key), old, value));
     }
+
+    bool InkToolbarEraserButton::DefaultIsClearAllVisible() { return true; }
+
+    InkToolbarEraserButton::InkToolbarEraserButton()
+    {
+        SetToolKind(Controls::InkToolbarTool::Eraser);
+        initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::InkToolbarEraserButton>())));
+    }
+
+    winrt::hstring InkToolbarEraserButton::GetLocalizedToolName()
+    {
+        return ink::String(L"InkToolbarEraserButtonName");
+    }
+
+    winrt::hstring InkToolbarEraserButton::GetFlyoutName()
+    {
+        return ink::String(L"InkToolbarEraserFlyoutName");
+    }
+
+    InkToolbarEraserButton::EraserKind InkToolbarEraserButton::SelectedEraser() const noexcept { return m_selectedEraser; }
+
+    void InkToolbarEraserButton::SelectedEraser(EraserKind value)
+    {
+        if (m_selectedEraser == value) { return; }
+        auto oldValue = m_selectedEraser;
+        m_selectedEraser = value;
+        OnSelectedEraserChanged(oldValue, value);
+    }
+
+    bool InkToolbarEraserButton::IsStrokeEraserVisible() const noexcept { return m_isStrokeEraserVisible; }
+
+    void InkToolbarEraserButton::IsStrokeEraserVisible(bool value)
+    {
+        if (m_isStrokeEraserVisible == value) { return; }
+        m_isStrokeEraserVisible = value;
+        OnL3ItemsVisibilitiesChanged();
+    }
+
+    bool InkToolbarEraserButton::ArePrecisionErasersVisible() const noexcept { return m_arePrecisionErasersVisible; }
+
+    void InkToolbarEraserButton::ArePrecisionErasersVisible(bool value)
+    {
+        if (m_arePrecisionErasersVisible == value) { return; }
+        m_arePrecisionErasersVisible = value;
+        OnL3ItemsVisibilitiesChanged();
+    }
 }

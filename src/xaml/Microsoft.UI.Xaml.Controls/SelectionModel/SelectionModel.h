@@ -15,8 +15,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         SelectionModel();
         using Changed = winrt::Windows::Foundation::TypedEventHandler<Controls::SelectionModel, Controls::SelectionModelSelectionChangedEventArgs>;
         using Requested = winrt::Windows::Foundation::TypedEventHandler<Controls::SelectionModel, Controls::SelectionModelChildrenRequestedEventArgs>;
-        event_token SelectionChanged(Changed const& handler) { return changed.add(handler); }
-        void SelectionChanged(event_token token) noexcept { changed.remove(token); }
+        event_token SelectionChanged(Changed const& handler);
+        void SelectionChanged(event_token token) noexcept;
         event_token ChildrenRequested(Requested const& handler);
         void ChildrenRequested(event_token token) noexcept;
 
@@ -76,15 +76,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         void OnPropertyChanged(winrt::hstring const& propertyName);
 
-        bool SelectionInvalidatedDueToCollectionChange() const
-        {
-            return m_selectionInvalidatedDueToCollectionChange;
-        }
+        bool SelectionInvalidatedDueToCollectionChange() const;
 
         bool IsSelectedItem(const winrt::Windows::Foundation::IInspectable& item);
         winrt::Windows::Foundation::IInspectable ResolvePath(const winrt::Windows::Foundation::IInspectable& data, const Controls::IndexPath& dataIndexPath);
         void OnSelectionInvalidatedDueToCollectionChange();
-        std::shared_ptr<SelectionNode> SharedLeafNode() { return m_leafNode; }
+        std::shared_ptr<SelectionNode> SharedLeafNode();
         void ClearSelection(bool resetAnchor, bool raiseSelectionChanged);
 
     private:

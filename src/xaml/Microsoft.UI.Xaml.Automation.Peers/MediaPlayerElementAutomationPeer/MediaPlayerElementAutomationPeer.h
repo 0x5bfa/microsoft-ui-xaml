@@ -10,12 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct MediaPlayerElementAutomationPeer : generated::MediaPlayerElementAutomationPeerT<MediaPlayerElementAutomationPeer>
     {
-        explicit MediaPlayerElementAutomationPeer(Controls::MediaPlayerElement const& value)
-        {
-            if (!value) throw hresult_invalid_argument();
-            owner = value;
-        }
-        hstring GetClassNameCore() override { return L"MediaPlayerElementAutomationPeer"; }
-        hstring GetLocalizedControlTypeCore() override { return mux::runtime::media::resource(5338, L"media player"); }
+        explicit MediaPlayerElementAutomationPeer(Controls::MediaPlayerElement const& value);
+        hstring GetClassNameCore() override;
+        hstring GetLocalizedControlTypeCore() override;
     };
 }

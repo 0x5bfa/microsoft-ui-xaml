@@ -185,4 +185,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         return size;
     }
+
+    Page::CacheMode Page::NavigationCacheMode() { tracking.check_thread(); return cacheMode; }
+
+    void Page::OnNavigatingFrom(Navigation::NavigatingCancelEventArgs const&) { tracking.check_thread(); }
+
+    void Page::OnNavigatedFrom(Navigation::NavigationEventArgs const&) { tracking.check_thread(); }
+
+    void Page::OnNavigatedTo(Navigation::NavigationEventArgs const&) { tracking.check_thread(); }
 }

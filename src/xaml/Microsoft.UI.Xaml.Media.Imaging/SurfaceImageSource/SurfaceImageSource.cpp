@@ -359,4 +359,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         if (state->texture) throw hresult_error(E_FAIL);
         current = { uint32_t(width), uint32_t(height), nullptr };
     }
+
+    bool SurfaceImageSource::on_ui_thread() const { return thread == GetCurrentThreadId(); }
 }

@@ -10,15 +10,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct ListBox : generated::ListBoxT<ListBox>
     {
         using Vector = winrt::Windows::Foundation::Collections::IVector<Object>;
-        static bool DefaultSingleSelectionFollowsFocus() { return true; }
-        Vector SelectedItems() { return selected_items().as<Vector>(); }
+        static bool DefaultSingleSelectionFollowsFocus();
+        Vector SelectedItems();
         void SelectAll();
         void ScrollIntoView(Object const&);
-        bool multiple() override { return SelectionMode() != Controls::SelectionMode::Single; }
+        bool multiple() override;
         Visual default_content() override;
         Peer OnCreateAutomationPeer() override;
-        bool IsItemItsOwnContainerOverride(Object const& item) override { return !!item.try_as<Controls::ListBoxItem>(); }
-        Container GetContainerForItemOverride() override { return Controls::ListBoxItem{}; }
+        bool IsItemItsOwnContainerOverride(Object const& item) override;
+        Container GetContainerForItemOverride() override;
         void replaced(Property const&, Object const&, Object const&) override;
         void update_state(bool) override;
         void selection_changed(int32_t, int32_t) override;

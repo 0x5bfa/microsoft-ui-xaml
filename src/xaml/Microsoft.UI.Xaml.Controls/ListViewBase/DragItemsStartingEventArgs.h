@@ -12,10 +12,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using List = winrt::Windows::Foundation::Collections::IVector<IInspectable>;
         using Package = winrt::Windows::ApplicationModel::DataTransfer::DataPackage;
-        bool Cancel() const { return canceled; }
-        void Cancel(bool value) { canceled = value; }
-        List Items() { return items.get(); }
-        Package Data() { return data.get(); }
+        bool Cancel() const;
+        void Cancel(bool value);
+        List Items();
+        Package Data();
 
         mux::runtime::tracker_ref<List> items{ tracking };
         mux::runtime::tracker_ref<Package> data{ tracking };

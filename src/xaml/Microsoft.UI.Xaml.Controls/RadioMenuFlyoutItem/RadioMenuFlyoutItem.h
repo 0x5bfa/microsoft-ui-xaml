@@ -12,7 +12,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         RadioMenuFlyoutItem();
         void invoke() override;
         void replaced(Property const&, Object const&, Object const&) override;
-        std::optional<bool> check_state() override { return IsChecked(); }
+        std::optional<bool> check_state() override;
     private:
         void changing_root(bool) override;
         void select();

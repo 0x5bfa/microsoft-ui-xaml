@@ -2,6 +2,178 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_POPUPLAYOUT)
+    Popup::Rect Popup::place(Size available, Size extent)
+    {
+        auto mode = DesiredPlacement();
+        auto target = PlacementTarget();
+        auto matrix = world_transform();
+        auto origin = matrix.TransformPoint({ 0, 0 });
+        auto area = placement_area(*this, available);
+        float x = origin.x, y = origin.y;
+        bool rtl = FlowDirection() == Xaml::FlowDirection::RightToLeft;
+        if (rtl) x -= extent.Width;
+        if (target && target.XamlRoot() == XamlRoot() && mode != Mode::Auto)
+        {
+            auto anchor = node(target).absolute();
+            // Work in coordinates relative to the selected monitor's available
+            // area. Its origin can lie outside the window on either axis.
+            anchor.X -= area.X;
+            anchor.Y -= area.Y;
+            auto entry = std::find_if(std::begin(placements), std::end(placements),
+                [mode](auto const& item) { return item.mode == mode; });
+            if (entry == std::end(placements)) throw hresult_invalid_argument();
+            bool vertical = entry->vertical;
+            bool after = entry->after != (rtl && !vertical);
+            int align = rtl && vertical ? -entry->align : entry->align;
+            float start = vertical ? anchor.Y : anchor.X;
+            float end = start + (vertical ? anchor.Height : anchor.Width);
+            float length = vertical ? extent.Height : extent.Width;
+            float limit = vertical ? area.Height : area.Width;
+            float cross = vertical ? anchor.X : anchor.Y;
+            float span = vertical ? anchor.Width : anchor.Height;
+            float width = vertical ? extent.Width : extent.Height;
+            float bound = vertical ? area.Width : area.Height;
+            if (overflow(after ? start - length : end, length, limit) <
+                overflow(after ? end : start - length, length, limit)) after = !after;
+            if (overflow(aligned(cross, span, width, -align), width, bound) <
+                overflow(aligned(cross, span, width, align), width, bound)) align = -align;
+            (vertical ? y : x) = after ? end : start - length;
+            (vertical ? x : y) = aligned(cross, span, width, align);
+            x += area.X;
+            y += area.Y;
+            for (auto const& option : placements)
+                if (option.vertical == vertical && option.after == (after != (rtl && !vertical)) &&
+                    option.align == (rtl && vertical ? -align : align)) mode = option.mode;
+        }
+        x += float(HorizontalOffset()) * (rtl ? -1.f : 1.f);
+        y += float(VerticalOffset());
+        if ((target && mode != Mode::Auto) || (!IsConstrainedToRootBounds() && !modal()))
+        {
+            x = std::clamp(x, area.X, area.X + std::max(0.f, area.Width - extent.Width));
+            y = std::clamp(y, area.Y, area.Y + std::max(0.f, area.Height - extent.Height));
+        }
+        if (actual != mode)
+        {
+            actual = mode;
+            raise<winrt::Windows::Foundation::EventHandler<Object>>(
+                L"Microsoft.UI.Xaml.Controls.Primitives.Popup.ActualPlacementChanged", self(), Object{ nullptr });
+        }
+        if (matrix.Invert())
+        {
+            auto local = matrix.TransformPoint({ x, y });
+            x = local.x;
+            y = local.y;
+        }
+        return { x, y, extent.Width, extent.Height };
+    }
+
+    void Popup::present(Surface& frame, Size size)
+    {
+        auto child = attached.get();
+        auto root = XamlRoot();
+        if (!child || !root || Visibility() != Xaml::Visibility::Visible) return;
+        auto current = [&] { return IsOpen() && XamlRoot() == root && attached.get() == child; };
+        auto area = placement_area(*this, size);
+        child.Measure({ area.Width, area.Height });
+        if (!current()) return;
+        auto slot = place(size, modal() ? size : child.DesiredSize());
+        if (!current()) return;
+        child.Arrange(slot);
+        if (!current()) return;
+        if (drawSmoke || (IsLightDismissEnabled() && LightDismissOverlayMode() == Controls::LightDismissOverlayMode::On))
+        {
+            Media::Brush brush{ nullptr };
+            if (auto value = resource(modal() ? L"ContentDialogSmokeFill" : L"PopupLightDismissOverlayBackground"))
+                brush = value->try_as<Media::Brush>();
+            if (!brush) brush = Media::SolidColorBrush(winrt::Windows::UI::Color{ 82, 0, 0, 0 });
+            frame.fill({ 0, 0, size.Width, size.Height }, brush, 1);
+        }
+        auto original = frame.container;
+        auto parent = original;
+        if (parent && !IsConstrainedToRootBounds())
+        {
+            parent = window_parent(node(child).absolute());
+            if (!parent || !current()) return;
+        }
+        if (parent)
+        {
+            if (!layer) layer = parent.Compositor().CreateContainerVisual();
+            if (auto old = layer.Parent()) old.Children().Remove(layer);
+            layer.Children().RemoveAll();
+            layer.Size({ size.Width, size.Height });
+            auto matrix = world_transform();
+            layer.TransformMatrix({ matrix._11, matrix._12, 0, 0, matrix._21, matrix._22, 0, 0,
+                0, 0, 1, 0, matrix._31, matrix._32, 0, 1 });
+            layer.Opacity(float(Opacity()));
+            place_backdrop(layer, node(child).bounds);
+            if (!current()) return;
+            parent.Children().InsertAtTop(layer);
+            frame.container = layer;
+        }
+        struct Restore { Surface& frame; Container parent; ~Restore() { frame.container = parent; } } restore{ frame, original };
+        node(child).draw(frame, Opacity());
+    }
+#elif defined(WINUI_XAML_FROM_POPUPWINDOW)
+    bool Popup::IsConstrainedToRootBounds()
+    {
+        return ShouldConstrainToRootBounds() || !host() || !host()->composition || !XamlRoot().ContentIsland();
+    }
+
+    Container Popup::window_parent(Rect bounds)
+    {
+        auto root = XamlRoot();
+        auto site = window;
+        if (!site)
+        {
+            site = std::make_shared<PopupWindow>();
+            site->connect(root, host()->composition.Compositor());
+            if (!openPopup || XamlRoot() != root) return nullptr;
+            window = site;
+        }
+        if (bounds.Width <= 0 || bounds.Height <= 0)
+        {
+            site->bridge.Hide();
+            return nullptr;
+        }
+        auto converter = root.CoordinateConverter();
+        auto screen = converter.ConvertLocalToScreen(bounds);
+        screen.Width = std::max(1, screen.Width);
+        screen.Height = std::max(1, screen.Height);
+        auto position = converter.ConvertScreenToLocal(winrt::Windows::Graphics::PointInt32{ screen.X, screen.Y });
+        *site->offset = position;
+        site->content.Offset({ -position.X, -position.Y, 0 });
+        site->content.Size({ bounds.Width, bounds.Height });
+        site->bridge.MoveAndResize(screen);
+        if (window == site && !site->bridge.IsVisible()) site->bridge.Show();
+        return site->content;
+    }
+#elif defined(WINUI_XAML_FROM_POPUPAUTOMATIONPEER)
+    Popup::Peer Popup::OnCreateAutomationPeer()
+    {
+        auto result = make_self<Automation::Peers::implementation::PopupAutomationPeer>(self().as<Primitives::Popup>()).as<Peer>();
+        if (IsOpen()) result.SetParent(root_peer(*this));
+        return result;
+    }
+
+    void Popup::announce(bool opened)
+    {
+        using Event = Automation::Peers::AutomationEvents;
+        using Change = Automation::Peers::AutomationStructureChangeType;
+        auto event = opened ? Event::WindowOpened : Event::WindowClosed;
+        bool notify = (modal() || IsLightDismissEnabled()) && Peer::ListenerExists(event);
+        bool structure = Peer::ListenerExists(Event::StructureChanged);
+        auto current = peer.get();
+        if (!current && !notify && !structure) return;
+        if (!current) current = FactoryPeer::CreatePeerForElement(self());
+        auto parent = root_peer(*this);
+        if (opened && parent) current.SetParent(parent);
+        if (notify) current.RaiseAutomationEvent(event);
+        if (structure && parent) parent.RaiseStructureChangedEvent(opened ? Change::ChildAdded : Change::ChildRemoved, current);
+        if (!opened && !visual_parent()) current.SetParent(nullptr);
+    }
+#else
 #include "xaml/Microsoft.UI.Xaml.Controls.Primitives/Popup/Popup.h"
 #include "xaml/Microsoft.UI.Xaml.Input/FocusManager/FocusNavigation.h"
 #include "xaml/Microsoft.UI.Xaml/XamlRoot/XamlRoot.h"
@@ -279,4 +451,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         visual.Offset({ bounds.X, bounds.Y, 0 });
         container.Children().InsertAtBottom(visual);
     }
+
+    bool Popup::DefaultShouldConstrainToRootBounds() { return true; }
+
+    Popup::Mode Popup::ActualPlacement() { tracking.check_thread(); return actual; }
+
+    Popup::Size Popup::ArrangeOverride(Size const&) { return {}; }
+
+    bool Popup::modal() const { return !!dialog.get(); }
 }
+#endif

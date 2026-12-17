@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct NavigationViewItemAutomationPeer : generated::NavigationViewItemAutomationPeerT<NavigationViewItemAutomationPeer>
     {
-        explicit NavigationViewItemAutomationPeer(Controls::NavigationViewItem const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::ListItem; }
+        explicit NavigationViewItemAutomationPeer(Controls::NavigationViewItem const& value);
+        Type GetAutomationControlTypeCore() override;
         hstring GetNameCore() override;
         Object GetPatternCore(Pattern const&) override;
         Automation::ExpandCollapseState ExpandCollapseState();

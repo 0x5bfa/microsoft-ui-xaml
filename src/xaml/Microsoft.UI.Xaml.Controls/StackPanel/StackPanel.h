@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct StackPanel : generated::StackPanelT<StackPanel>
     {
-        static Controls::Orientation DefaultOrientation() { return Controls::Orientation::Vertical; }
+        static Controls::Orientation DefaultOrientation();
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
         Xaml::Thickness inset() override;
@@ -20,13 +20,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         float GetRegularSnapPoints(Controls::Orientation, Alignment, float& offset);
         void GetInsertionIndexes(winrt::Windows::Foundation::Point const&, int32_t& first, int32_t& second);
         void changed(Property const&) override;
-        Controls::BackgroundSizing sizing() override { return BackgroundSizing(); }
-        Media::Brush BorderBrushProtected() override { return BorderBrush(); }
-        void BorderBrushProtected(Media::Brush const& value) override { BorderBrush(value); }
-        Xaml::Thickness BorderThicknessProtected() override { return BorderThickness(); }
-        void BorderThicknessProtected(Xaml::Thickness const& value) override { BorderThickness(value); }
-        Xaml::CornerRadius CornerRadiusProtected() override { return CornerRadius(); }
-        void CornerRadiusProtected(Xaml::CornerRadius const& value) override { CornerRadius(value); }
+        Controls::BackgroundSizing sizing() override;
+        Media::Brush BorderBrushProtected() override;
+        void BorderBrushProtected(Media::Brush const& value) override;
+        Xaml::Thickness BorderThicknessProtected() override;
+        void BorderThicknessProtected(Xaml::Thickness const& value) override;
+        Xaml::CornerRadius CornerRadiusProtected() override;
+        void CornerRadiusProtected(Xaml::CornerRadius const& value) override;
     private:
         struct SnapPoints
         {

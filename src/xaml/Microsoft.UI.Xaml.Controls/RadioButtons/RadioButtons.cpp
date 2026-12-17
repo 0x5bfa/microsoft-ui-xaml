@@ -540,40 +540,26 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             (direction < 0 ? Direction::Previous : Direction::Next);
         e.Handled(Input::FocusManager::TryMoveFocus(next, outside));
     }
+
+    RadioButtons::Metrics RadioButtons::metrics() const { return m_metrics; }
+
+    int32_t RadioButtons::DefaultMaxColumns() { return 1; }
+
+    int32_t RadioButtons::DefaultSelectedIndex() { return -1; }
 }
 
 namespace winrt::Microsoft::UI::Private::Controls::implementation
 {
     using RadioGroup = Xaml::Controls::implementation::RadioButtons;
 
-    void RadioButtonsTestHooks::SetTestHooksEnabled(Group const& group, bool enabled)
-    {
-        if (group) get_self<RadioGroup>(group)->enable_test_hooks(enabled);
-    }
-
-    int32_t RadioButtonsTestHooks::GetRows(Group const& group)
-    {
-        return group ? get_self<RadioGroup>(group)->metrics().rows : -1;
-    }
-
-    int32_t RadioButtonsTestHooks::GetColumns(Group const& group)
-    {
-        return group ? get_self<RadioGroup>(group)->metrics().columns : -1;
-    }
-
-    int32_t RadioButtonsTestHooks::GetLargerColumns(Group const& group)
-    {
-        return group ? get_self<RadioGroup>(group)->metrics().larger : -1;
-    }
+#define WINUI_XAML_RADIOBUTTONS
+#include "xaml/Microsoft.UI.Private.Controls/RadioButtonsTestHooks/RadioButtonsTestHooks.cpp"
+#undef WINUI_XAML_RADIOBUTTONS
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    hstring RadioButtonsAutomationPeer::GetNameCore()
-    {
-        auto name = FrameworkElementAutomationPeer::GetNameCore();
-        if (auto group = Owner().try_as<Controls::RadioButtons>(); name.empty() && group)
-            name = mux::runtime::item_text(group.Header());
-        return name;
-    }
+#define WINUI_XAML_RADIOBUTTONS
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/RadioButtonsAutomationPeer/RadioButtonsAutomationPeer.cpp"
+#undef WINUI_XAML_RADIOBUTTONS
 }

@@ -10,15 +10,15 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct FrameworkElementEx : generated::FrameworkElementExT<FrameworkElementEx>
     {
-        static double DefaultWidth() { return NAN; }
-        static double DefaultHeight() { return NAN; }
-        static double DefaultMaxWidth() { return INFINITY; }
-        static double DefaultMaxHeight() { return INFINITY; }
-        static Xaml::HorizontalAlignment DefaultHorizontalAlignment() { return Xaml::HorizontalAlignment::Stretch; }
-        static Xaml::VerticalAlignment DefaultVerticalAlignment() { return Xaml::VerticalAlignment::Stretch; }
+        static double DefaultWidth();
+        static double DefaultHeight();
+        static double DefaultMaxWidth();
+        static double DefaultMaxHeight();
+        static Xaml::HorizontalAlignment DefaultHorizontalAlignment();
+        static Xaml::VerticalAlignment DefaultVerticalAlignment();
 
-        Controls::UIElementCollection Children() { return Controls::implementation::panel_children(*this, collection); }
-        Visuals children() override { return Controls::implementation::panel_snapshot(collection); }
+        Controls::UIElementCollection Children();
+        Visuals children() override;
         Object initial(Property const& key) override;
         Size measure_core(Size size) override;
         void arrange_core(Rect const& rect) override;

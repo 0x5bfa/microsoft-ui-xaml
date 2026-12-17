@@ -110,16 +110,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         }
         return panel;
     }
+
+    void PickerFlyoutBase::OnConfirmed() { Hide(); }
+
+    bool PickerFlyoutBase::ShouldShowConfirmationButtons() { return true; }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    void PickerFlyout::OnConfirmed()
-    {
-        complete(box_value(true));
-        using Args = Controls::PickerConfirmedEventArgs;
-        raise<winrt::Windows::Foundation::TypedEventHandler<Controls::PickerFlyout, Args>>(
-            L"Microsoft.UI.Xaml.Controls.PickerFlyout.Confirmed", get_strong().as<Controls::PickerFlyout>(), Args{});
-        Hide();
-    }
+#define WINUI_XAML_PICKERFLYOUTBASE
+#include "xaml/Microsoft.UI.Xaml.Controls/PickerFlyout/PickerFlyout.cpp"
+#undef WINUI_XAML_PICKERFLYOUTBASE
 }

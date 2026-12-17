@@ -10,4 +10,8 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
         m_message(message), m_verbose(verbose)
     {
     }
+
+    hstring MUXControlsTestHooksLoggingMessageEventArgs::Message() const { return m_message; }
+
+    bool MUXControlsTestHooksLoggingMessageEventArgs::IsVerboseLevel() const { return m_verbose; }
 }

@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct QuarticEase : generated::QuarticEaseT<QuarticEase>
     {
-        double curve(double t) override { return t * t * t * t; }
+        double curve(double t) override;
     };
 }

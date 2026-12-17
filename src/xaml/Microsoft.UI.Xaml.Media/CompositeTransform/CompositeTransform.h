@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct CompositeTransform : generated::CompositeTransformT<CompositeTransform>
     {
-        static double DefaultScaleX() { return 1; }
-        static double DefaultScaleY() { return 1; }
+        static double DefaultScaleX();
+        static double DefaultScaleY();
         Affine matrix() override;
     };
 }

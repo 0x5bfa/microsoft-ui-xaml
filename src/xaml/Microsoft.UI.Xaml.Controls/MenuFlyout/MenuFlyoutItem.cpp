@@ -159,81 +159,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return Automation::Peers::MenuFlyoutItemAutomationPeer(self().as<Controls::MenuFlyoutItem>());
     }
 
-    ToggleMenuFlyoutItem::Peer ToggleMenuFlyoutItem::OnCreateAutomationPeer()
-    {
-        return Automation::Peers::ToggleMenuFlyoutItemAutomationPeer(self().as<Controls::ToggleMenuFlyoutItem>());
-    }
-
-    void ToggleMenuFlyoutItem::invoke()
-    {
-        if (!enabled()) return;
-        IsChecked(!IsChecked());
-        MenuFlyoutItem::invoke();
-    }
-
-    void ToggleMenuFlyoutItem::replaced(Property const& key, Object const& old, Object const& next)
-    {
-        MenuFlyoutItem::replaced(key, old, next);
-        if (&key == &IsCheckedDescriptor)
-        {
-            update_state(true);
-            if (Peer::ListenerExists(Automation::Peers::AutomationEvents::PropertyChanged))
-                if (auto current = Automation::Peers::FrameworkElementAutomationPeer::CreatePeerForElement(self()))
-                    current.RaisePropertyChangedEvent(Automation::TogglePatternIdentifiers::ToggleStateProperty(),
-                        box_value(int32_t(unbox_value<bool>(old))), box_value(int32_t(unbox_value<bool>(next))));
-        }
-    }
+#define WINUI_XAML_MENUFLYOUTITEM
+#include "xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/ToggleMenuFlyoutItem.cpp"
+#undef WINUI_XAML_MENUFLYOUTITEM
 
     thread_local std::map<hstring, weak_ref<Controls::RadioMenuFlyoutItem>> RadioMenuFlyoutItem::selections;
 
-    RadioMenuFlyoutItem::RadioMenuFlyoutItem()
-    {
-        initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::RadioMenuFlyoutItem>())));
-        initialize(DefaultStyleResourceUriDescriptor, bar_style_uri());
-    }
+#define WINUI_XAML_MENUFLYOUTITEM
+#include "xaml/Microsoft.UI.Xaml.Controls/RadioMenuFlyoutItem/RadioMenuFlyoutItem.cpp"
+#undef WINUI_XAML_MENUFLYOUTITEM
 
-    void RadioMenuFlyoutItem::forget(hstring const& name)
-    {
-        auto it = selections.find(name);
-        if (it != selections.end() && it->second.get() == self()) selections.erase(it);
-    }
-
-    void RadioMenuFlyoutItem::select()
-    {
-        if (!IsChecked()) return;
-        auto& selection = selections[GroupName()];
-        auto previous = selection.get();
-        auto item = self().as<Controls::RadioMenuFlyoutItem>();
-        selection = item;
-        // Publish before unchecking. Reentrant property callbacks may select another item.
-        if (previous && previous != item) previous.IsChecked(false);
-    }
-
-    void RadioMenuFlyoutItem::changing_root(bool live)
-    {
-        MenuFlyoutItem::changing_root(live);
-        // A composition host can skip Loaded when the item has no listeners.
-        // Restore the group even when a flyout reuses an already checked item.
-        if (live) select();
-        else forget(GroupName());
-    }
-
-    void RadioMenuFlyoutItem::invoke()
-    {
-        if (!enabled()) return;
-        IsChecked(true);
-        MenuFlyoutItem::invoke();
-    }
-
-    void RadioMenuFlyoutItem::replaced(Property const& key, Object const& old, Object const& next)
-    {
-        MenuFlyoutItem::replaced(key, old, next);
-        if (&key == &GroupNameDescriptor) forget(unbox_value<hstring>(old));
-        if (&key == &GroupNameDescriptor || &key == &IsCheckedDescriptor)
-        {
-            if (IsChecked()) select();
-            else forget(GroupName());
-            update_state(true);
-        }
-    }
+    bool MenuFlyoutItem::has_icon() { return !!Icon(); }
 }

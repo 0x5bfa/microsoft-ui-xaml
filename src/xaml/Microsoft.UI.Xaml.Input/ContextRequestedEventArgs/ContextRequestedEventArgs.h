@@ -10,11 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {
     struct ContextRequestedEventArgs : GestureArgs<ContextRequestedEventArgsT<ContextRequestedEventArgs, Xaml::implementation::RoutedEventArgs>>
     {
-        bool TryGetPosition(Xaml::UIElement const& relativeTo, winrt::Windows::Foundation::Point& result)
-        {
-            result = positioned ? GetPosition(relativeTo) : winrt::Windows::Foundation::Point{};
-            return positioned;
-        }
+        bool TryGetPosition(Xaml::UIElement const& relativeTo, winrt::Windows::Foundation::Point& result);
         bool positioned{};
     };
 }

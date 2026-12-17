@@ -14,7 +14,7 @@ namespace winrt::Microsoft::UI::Private::Media::implementation
         using Animation = UI::Composition::ExpressionAnimation;
         using Properties = UI::Composition::CompositionPropertySet;
         static constexpr auto id = L"Microsoft.UI.Xaml.Media.RevealHoverLight";
-        hstring GetId() override { return id; }
+        hstring GetId() override;
         void OnConnected(Element const&) override;
         void OnDisconnected(Element const&) override;
         static void state_changed(Element const&);

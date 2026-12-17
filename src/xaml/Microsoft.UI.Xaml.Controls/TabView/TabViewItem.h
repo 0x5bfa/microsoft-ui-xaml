@@ -15,7 +15,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Button = Controls::Button;
         using CloseArgs = Controls::TabViewTabCloseRequestedEventArgs;
         TabViewItem();
-        static bool DefaultIsClosable() { return true; }
+        static bool DefaultIsClosable();
         Visual default_content() override;
         void paint(Surface&, Rect const&, double) override;
         void OnApplyTemplate() override;

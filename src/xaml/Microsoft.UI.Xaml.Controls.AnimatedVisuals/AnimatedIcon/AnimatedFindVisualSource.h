@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::AnimatedVisuals::implementation
 {
     struct AnimatedFindVisualSource : mux::animated::Source<AnimatedFindVisualSourceT<AnimatedFindVisualSource>>
     {
-        AnimatedFindVisualSource() : Source({ 0xFF, 0x00, 0x00, 0x00 }) {}
+        AnimatedFindVisualSource();
         mux::animated::Animated TryCreateAnimatedVisual(mux::animated::Compositor const&,
             winrt::Windows::Foundation::IInspectable&);
         mux::animated::Markers Markers();

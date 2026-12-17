@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct PointerDownThemeAnimation : generated::PointerDownThemeAnimationT<PointerDownThemeAnimation>
     {
-        double natural() override { return 0.083; }
+        double natural() override;
     };
 }

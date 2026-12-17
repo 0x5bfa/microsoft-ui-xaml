@@ -9,12 +9,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ScrollingZoomStartingEventArgs : ScrollingZoomStartingEventArgsT<ScrollingZoomStartingEventArgs>
     {
-        ScrollingZoomStartingEventArgs(int32_t correlation, double horizontal, double vertical, float zoom) :
-            id(correlation), x(horizontal), y(vertical), factor(zoom) {}
-        int32_t CorrelationId() { return id; }
-        double HorizontalOffset() { return x; }
-        double VerticalOffset() { return y; }
-        float ZoomFactor() { return factor; }
+        ScrollingZoomStartingEventArgs(int32_t correlation, double horizontal, double vertical, float zoom);
+        int32_t CorrelationId();
+        double HorizontalOffset();
+        double VerticalOffset();
+        float ZoomFactor();
 
     private:
         int32_t id;

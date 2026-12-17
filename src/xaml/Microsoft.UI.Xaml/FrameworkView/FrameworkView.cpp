@@ -133,4 +133,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         // An embedding host may own the queue and other live islands.
         if (auto owned = std::exchange(controller, nullptr)) owned.ShutdownQueue();
     }
+
+    FrameworkView::FrameworkView(std::shared_ptr<ViewApplication> value) : application(std::move(value)) {}
 }

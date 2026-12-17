@@ -10,11 +10,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct DragCompletedEventArgs : DragCompletedEventArgsT<DragCompletedEventArgs, Xaml::implementation::RoutedEventArgs>
     {
-        DragCompletedEventArgs(double x, double y, bool canceled) :
-            m_x(x), m_y(y), m_canceled(canceled) {}
-        double HorizontalChange() const { return m_x; }
-        double VerticalChange() const { return m_y; }
-        bool Canceled() const { return m_canceled; }
+        DragCompletedEventArgs(double x, double y, bool canceled);
+        double HorizontalChange() const;
+        double VerticalChange() const;
+        bool Canceled() const;
 
     private:
         double m_x, m_y;

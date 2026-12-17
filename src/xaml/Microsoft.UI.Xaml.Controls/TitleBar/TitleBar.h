@@ -13,7 +13,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         TitleBar();
         ~TitleBar();
-        static bool DefaultIsBackButtonEnabled() { return true; }
+        static bool DefaultIsBackButtonEnabled();
         Peer OnCreateAutomationPeer() override;
         Visual default_content() override;
         void OnApplyTemplate() override;

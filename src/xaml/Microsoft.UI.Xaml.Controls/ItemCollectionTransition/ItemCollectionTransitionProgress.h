@@ -10,13 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ItemCollectionTransitionProgress : ItemCollectionTransitionProgressT<ItemCollectionTransitionProgress>
     {
-        explicit ItemCollectionTransitionProgress(Controls::ItemCollectionTransition const& value) : transition(value) {}
-        Controls::ItemCollectionTransition Transition() { return transition.get(); }
-        Xaml::UIElement Element()
-        {
-            auto value = Transition();
-            return value ? get_self<ItemCollectionTransition>(value)->Element() : nullptr;
-        }
+        explicit ItemCollectionTransitionProgress(Controls::ItemCollectionTransition const& value);
+        Controls::ItemCollectionTransition Transition();
+        Xaml::UIElement Element();
         void Complete();
     private:
         weak_ref<Controls::ItemCollectionTransition> transition;

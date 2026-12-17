@@ -9,12 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct SelectorBarItemAutomationPeer : generated::SelectorBarItemAutomationPeerT<SelectorBarItemAutomationPeer>
     {
-        explicit SelectorBarItemAutomationPeer(Controls::SelectorBarItem const& value)
-        {
-            if (!value) throw hresult_invalid_argument();
-            owner = value;
-        }
-        hstring GetClassNameCore() override { return L"Microsoft.UI.Xaml.Controls.SelectorBarItem"; }
+        explicit SelectorBarItemAutomationPeer(Controls::SelectorBarItem const& value);
+        hstring GetClassNameCore() override;
         hstring GetLocalizedControlTypeCore() override;
         hstring GetNameCore() override;
     };

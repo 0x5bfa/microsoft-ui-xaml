@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct RepositionThemeTransition : generated::RepositionThemeTransitionT<RepositionThemeTransition>
     {
-        static bool DefaultIsStaggeringEnabled() { return true; }
+        static bool DefaultIsStaggeringEnabled();
     };
 }

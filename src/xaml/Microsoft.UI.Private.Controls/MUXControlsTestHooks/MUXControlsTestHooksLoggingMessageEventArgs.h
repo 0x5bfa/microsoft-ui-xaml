@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
     struct MUXControlsTestHooksLoggingMessageEventArgs : MUXControlsTestHooksLoggingMessageEventArgsT<MUXControlsTestHooksLoggingMessageEventArgs>
     {
         MUXControlsTestHooksLoggingMessageEventArgs(hstring const& message, bool verbose);
-        hstring Message() const { return m_message; }
-        bool IsVerboseLevel() const { return m_verbose; }
+        hstring Message() const;
+        bool IsVerboseLevel() const;
 
     private:
         hstring m_message;

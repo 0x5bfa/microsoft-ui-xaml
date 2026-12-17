@@ -9,36 +9,36 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ScrollContentPresenter : generated::ScrollContentPresenterT<ScrollContentPresenter>
     {
-        Object ScrollOwner() { return owner.get(); }
-        void ScrollOwner(Object const& value) { owner = value.try_as<Controls::ScrollViewer>(); }
+        Object ScrollOwner();
+        void ScrollOwner(Object const& value);
         weak_ref<Controls::ScrollViewer> owner;
         bool horizontal{}, vertical{};
-        bool CanHorizontallyScroll() { return horizontal; }
-        void CanHorizontallyScroll(bool value) { horizontal = value; InvalidateMeasure(); }
-        bool CanVerticallyScroll() { return vertical; }
-        void CanVerticallyScroll(bool value) { vertical = value; InvalidateMeasure(); }
+        bool CanHorizontallyScroll();
+        void CanHorizontallyScroll(bool value);
+        bool CanVerticallyScroll();
+        void CanVerticallyScroll(bool value);
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
-        double ExtentWidth() { auto view = owner.get(); return view ? view.ExtentWidth() : 0.; }
-        double ExtentHeight() { auto view = owner.get(); return view ? view.ExtentHeight() : 0.; }
-        double ViewportWidth() { auto view = owner.get(); return view ? view.ViewportWidth() : 0.; }
-        double ViewportHeight() { auto view = owner.get(); return view ? view.ViewportHeight() : 0.; }
-        double HorizontalOffset() { auto view = owner.get(); return view ? view.HorizontalOffset() : 0.; }
-        double VerticalOffset() { auto view = owner.get(); return view ? view.VerticalOffset() : 0.; }
-        void SetVerticalOffset(double y) { if (auto view = owner.get()) view.ScrollToVerticalOffset(y); }
-        void SetHorizontalOffset(double x) { if (auto view = owner.get()) view.ScrollToHorizontalOffset(x); }
-        void LineUp() { SetVerticalOffset(VerticalOffset() - 16); }
-        void LineDown() { SetVerticalOffset(VerticalOffset() + 16); }
-        void LineLeft() { SetHorizontalOffset(HorizontalOffset() - 16); }
-        void LineRight() { SetHorizontalOffset(HorizontalOffset() + 16); }
-        void PageUp() { SetVerticalOffset(VerticalOffset() - ViewportHeight()); }
-        void PageDown() { SetVerticalOffset(VerticalOffset() + ViewportHeight()); }
-        void PageLeft() { SetHorizontalOffset(HorizontalOffset() - ViewportWidth()); }
-        void PageRight() { SetHorizontalOffset(HorizontalOffset() + ViewportWidth()); }
-        void MouseWheelUp() { SetVerticalOffset(VerticalOffset() - 48); }
-        void MouseWheelDown() { SetVerticalOffset(VerticalOffset() + 48); }
-        void MouseWheelLeft() { SetHorizontalOffset(HorizontalOffset() - 48); }
-        void MouseWheelRight() { SetHorizontalOffset(HorizontalOffset() + 48); }
+        double ExtentWidth();
+        double ExtentHeight();
+        double ViewportWidth();
+        double ViewportHeight();
+        double HorizontalOffset();
+        double VerticalOffset();
+        void SetVerticalOffset(double y);
+        void SetHorizontalOffset(double x);
+        void LineUp();
+        void LineDown();
+        void LineLeft();
+        void LineRight();
+        void PageUp();
+        void PageDown();
+        void PageLeft();
+        void PageRight();
+        void MouseWheelUp();
+        void MouseWheelDown();
+        void MouseWheelLeft();
+        void MouseWheelRight();
         Rect MakeVisible(Visual const&, Rect const&);
     };
 }

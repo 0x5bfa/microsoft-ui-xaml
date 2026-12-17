@@ -494,4 +494,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         else pointer.SetRegionRects(kind, rects);
         previous = std::move(next);
     }
+
+    bool TitleBar::DefaultIsBackButtonEnabled() { return true; }
 }

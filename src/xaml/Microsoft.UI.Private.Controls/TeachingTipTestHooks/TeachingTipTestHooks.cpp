@@ -151,4 +151,32 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
     {
         return control ? get_self<TipImpl>(control)->m_popup.get() : nullptr;
     }
+
+    event_token TeachingTipTestHooks::OpenedStatusChanged(Handler const& value) { return onOpenedStatus.add(value); }
+
+    void TeachingTipTestHooks::OpenedStatusChanged(event_token const& token) noexcept { onOpenedStatus.remove(token); }
+
+    event_token TeachingTipTestHooks::IdleStatusChanged(Handler const& value) { return onIdleStatus.add(value); }
+
+    void TeachingTipTestHooks::IdleStatusChanged(event_token const& token) noexcept { onIdleStatus.remove(token); }
+
+    event_token TeachingTipTestHooks::OffsetChanged(Handler const& value) { return onOffset.add(value); }
+
+    void TeachingTipTestHooks::OffsetChanged(event_token const& token) noexcept { onOffset.remove(token); }
+
+    event_token TeachingTipTestHooks::EffectivePlacementChanged(Handler const& value) { return onEffectivePlacement.add(value); }
+
+    void TeachingTipTestHooks::EffectivePlacementChanged(event_token const& token) noexcept { onEffectivePlacement.remove(token); }
+
+    event_token TeachingTipTestHooks::EffectiveHeroContentPlacementChanged(Handler const& value) { return onEffectiveHeroContentPlacement.add(value); }
+
+    void TeachingTipTestHooks::EffectiveHeroContentPlacementChanged(event_token const& token) noexcept { onEffectiveHeroContentPlacement.remove(token); }
+
+    event_token TeachingTipTestHooks::TitleVisibilityChanged(Handler const& value) { return onTitleVisibility.add(value); }
+
+    void TeachingTipTestHooks::TitleVisibilityChanged(event_token const& token) noexcept { onTitleVisibility.remove(token); }
+
+    event_token TeachingTipTestHooks::SubtitleVisibilityChanged(Handler const& value) { return onSubtitleVisibility.add(value); }
+
+    void TeachingTipTestHooks::SubtitleVisibilityChanged(event_token const& token) noexcept { onSubtitleVisibility.remove(token); }
 }

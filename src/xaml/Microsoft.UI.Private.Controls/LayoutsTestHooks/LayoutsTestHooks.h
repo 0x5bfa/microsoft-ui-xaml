@@ -21,16 +21,16 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
         inline static event<LinedFlowLayoutInvalidatedHandler> onLinedFlowLayoutInvalidated;
         using LinedFlowLayoutItemLockedHandler = winrt::Windows::Foundation::TypedEventHandler<Object, Controls::LayoutsTestHooksLinedFlowLayoutItemLockedEventArgs>;
         inline static event<LinedFlowLayoutItemLockedHandler> onLinedFlowLayoutItemLocked;
-        static event_token LayoutAnchorIndexChanged(LayoutAnchorIndexChangedHandler const& value) { return onLayoutAnchorIndexChanged.add(value); }
-        static void LayoutAnchorIndexChanged(event_token const& token) noexcept { onLayoutAnchorIndexChanged.remove(token); }
-        static event_token LayoutAnchorOffsetChanged(LayoutAnchorOffsetChangedHandler const& value) { return onLayoutAnchorOffsetChanged.add(value); }
-        static void LayoutAnchorOffsetChanged(event_token const& token) noexcept { onLayoutAnchorOffsetChanged.remove(token); }
-        static event_token LinedFlowLayoutSnappedAverageItemsPerLineChanged(LinedFlowLayoutSnappedAverageItemsPerLineChangedHandler const& value) { return onLinedFlowLayoutSnappedAverageItemsPerLineChanged.add(value); }
-        static void LinedFlowLayoutSnappedAverageItemsPerLineChanged(event_token const& token) noexcept { onLinedFlowLayoutSnappedAverageItemsPerLineChanged.remove(token); }
-        static event_token LinedFlowLayoutInvalidated(LinedFlowLayoutInvalidatedHandler const& value) { return onLinedFlowLayoutInvalidated.add(value); }
-        static void LinedFlowLayoutInvalidated(event_token const& token) noexcept { onLinedFlowLayoutInvalidated.remove(token); }
-        static event_token LinedFlowLayoutItemLocked(LinedFlowLayoutItemLockedHandler const& value) { return onLinedFlowLayoutItemLocked.add(value); }
-        static void LinedFlowLayoutItemLocked(event_token const& token) noexcept { onLinedFlowLayoutItemLocked.remove(token); }
+        static event_token LayoutAnchorIndexChanged(LayoutAnchorIndexChangedHandler const& value);
+        static void LayoutAnchorIndexChanged(event_token const& token) noexcept;
+        static event_token LayoutAnchorOffsetChanged(LayoutAnchorOffsetChangedHandler const& value);
+        static void LayoutAnchorOffsetChanged(event_token const& token) noexcept;
+        static event_token LinedFlowLayoutSnappedAverageItemsPerLineChanged(LinedFlowLayoutSnappedAverageItemsPerLineChangedHandler const& value);
+        static void LinedFlowLayoutSnappedAverageItemsPerLineChanged(event_token const& token) noexcept;
+        static event_token LinedFlowLayoutInvalidated(LinedFlowLayoutInvalidatedHandler const& value);
+        static void LinedFlowLayoutInvalidated(event_token const& token) noexcept;
+        static event_token LinedFlowLayoutItemLocked(LinedFlowLayoutItemLockedHandler const& value);
+        static void LinedFlowLayoutItemLocked(event_token const& token) noexcept;
         static Order GetLayoutForcedIndexBasedLayoutOrientation(Object const& layout);
         static void SetLayoutForcedIndexBasedLayoutOrientation(Object const& layout, Order const& forcedIndexBasedLayoutOrientation);
         static void ResetLayoutForcedIndexBasedLayoutOrientation(Object const& layout);
@@ -59,9 +59,6 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
         static void UnlockLinedFlowLayoutItems(Object const& linedFlowLayout);
         static void NotifyLinedFlowLayoutItemLocked(Object const& sender, int32_t item, int32_t line);
         static void NotifyLinedFlowLayoutInvalidated(Object const& sender, Controls::LinedFlowLayoutInvalidationTrigger trigger);
-        static void NotifyLinedFlowLayoutSnappedAverageItemsPerLineChanged(Object const& sender)
-        {
-            onLinedFlowLayoutSnappedAverageItemsPerLineChanged(sender, nullptr);
-        }
+        static void NotifyLinedFlowLayoutSnappedAverageItemsPerLineChanged(Object const& sender);
     };
 }

@@ -10,16 +10,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ContentDialogButtonClickEventArgs : ContentDialogButtonClickEventArgsT<ContentDialogButtonClickEventArgs>
     {
-        explicit ContentDialogButtonClickEventArgs(std::function<void(bool)> callback)
-            : state(std::make_shared<DialogEventState>(std::move(callback))) {}
+        explicit ContentDialogButtonClickEventArgs(std::function<void(bool)> callback);
 
-        bool Cancel() const { return state->cancel; }
-        void Cancel(bool value) { state->cancel = value; }
-        Controls::ContentDialogButtonClickDeferral GetDeferral()
-        {
-            return DialogEventState::defer<ContentDialogButtonClickDeferral>(state);
-        }
-        void finish_dispatch() { state->finish_dispatch(); }
+        bool Cancel() const;
+        void Cancel(bool value);
+        Controls::ContentDialogButtonClickDeferral GetDeferral();
+        void finish_dispatch();
 
     private:
         std::shared_ptr<DialogEventState> state;

@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {
     struct FocusMovementResult : mux::runtime::Tracked<FocusMovementResult, FocusMovementResultT<FocusMovementResult, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        explicit FocusMovementResult(bool success) : moved(success) {}
-        bool Succeeded() { return moved; }
+        explicit FocusMovementResult(bool success);
+        bool Succeeded();
         bool moved;
     };
 }

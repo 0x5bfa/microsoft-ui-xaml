@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct PopupThemeTransition : generated::PopupThemeTransitionT<PopupThemeTransition>
     {
-        static double DefaultFromVerticalOffset() { return 40; }
+        static double DefaultFromVerticalOffset();
     };
 }

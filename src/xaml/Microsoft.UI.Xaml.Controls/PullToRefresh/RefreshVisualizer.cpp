@@ -274,4 +274,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             target.Properties().InsertVector3(L"Translation", { vertical ? 0.f : distance, vertical ? distance : 0.f, 0 });
         }
     }
+
+    RefreshVisualizer::Provider RefreshVisualizer::InfoProvider() { return GetValue(InfoProviderProperty()).try_as<Provider>(); }
+
+    void RefreshVisualizer::InfoProvider(Provider const& value) { update(InfoProviderDescriptor, Source::Local, value); }
 }

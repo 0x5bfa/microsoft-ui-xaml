@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct RotateTransform : generated::RotateTransformT<RotateTransform>
     {
-        Affine matrix() override { return Affine::Rotation(float(Angle()), { float(CenterX()), float(CenterY()) }); }
+        Affine matrix() override;
     };
 }

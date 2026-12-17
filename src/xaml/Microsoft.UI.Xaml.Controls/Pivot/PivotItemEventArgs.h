@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct PivotItemEventArgs : mux::runtime::Tracked<PivotItemEventArgs, PivotItemEventArgsT<PivotItemEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        Controls::PivotItem Item() { return item.get(); }
-        void Item(Controls::PivotItem const& value) { item.set(value); }
+        Controls::PivotItem Item();
+        void Item(Controls::PivotItem const& value);
     private:
         mux::runtime::tracker_ref<Controls::PivotItem> item{ tracking };
     };

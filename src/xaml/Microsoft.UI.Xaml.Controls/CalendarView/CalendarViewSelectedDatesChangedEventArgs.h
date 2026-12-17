@@ -12,12 +12,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using Date = winrt::Windows::Foundation::DateTime;
         using View = winrt::Windows::Foundation::Collections::IVectorView<Date>;
-        CalendarViewSelectedDatesChangedEventArgs(std::vector<Date> inserted, std::vector<Date> erased) :
-            added(single_threaded_vector<Date>(std::move(inserted)).GetView()),
-            removed(single_threaded_vector<Date>(std::move(erased)).GetView()) {}
+        CalendarViewSelectedDatesChangedEventArgs(std::vector<Date> inserted, std::vector<Date> erased);
 
-        View AddedDates() const { return added; }
-        View RemovedDates() const { return removed; }
+        View AddedDates() const;
+        View RemovedDates() const;
 
     private:
         View const added, removed;

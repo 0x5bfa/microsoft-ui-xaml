@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct BindingFailedEventArgs : mux::runtime::Tracked<BindingFailedEventArgs, BindingFailedEventArgsT<BindingFailedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        explicit BindingFailedEventArgs(hstring const& message) : m_message(message) {}
-        hstring Message() const { return m_message; }
+        explicit BindingFailedEventArgs(hstring const& message);
+        hstring Message() const;
     private:
         hstring m_message;
     };

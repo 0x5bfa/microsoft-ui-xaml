@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct SwipeBackThemeAnimation : generated::SwipeBackThemeAnimationT<SwipeBackThemeAnimation>
     {
-        double natural() override { return 0.25; }
+        double natural() override;
     };
 }

@@ -266,4 +266,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             OnPropertyChanged(make<Xaml::implementation::DependencyPropertyChangedEventArgs>(
                 ::mux::runtime::property(key), old, value));
     }
+
+    bool InkToolbarPenButton::SupportsDynamicStrokeWidthChange() { return true; }
 }

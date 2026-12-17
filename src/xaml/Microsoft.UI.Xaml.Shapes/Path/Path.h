@@ -9,9 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Shapes::implementation
 {
     struct Path : generated::PathT<Path>
     {
-        Outline outline(Size, Subscriptions& changes) override
-        {
-            return mux::runtime::geometry::snapshot(Data(), changes);
-        }
+        Outline outline(Size, Subscriptions& changes) override;
     };
 }

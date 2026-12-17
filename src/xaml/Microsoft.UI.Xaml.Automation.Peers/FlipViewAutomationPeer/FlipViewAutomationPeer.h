@@ -10,27 +10,10 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct FlipViewAutomationPeer : generated::FlipViewAutomationPeerT<FlipViewAutomationPeer>
     {
-        explicit FlipViewAutomationPeer(Controls::FlipView const& value) { owner = value; }
-        hstring GetClassNameCore() override { return L"FlipView"; }
-        Type GetAutomationControlTypeCore() override { return Type::FlipView; }
-        collections::IVector<Peer> GetChildrenCore() override
-        {
-            // Restrict Narrator navigation to the visible page and its navigation buttons.
-            auto result = single_threaded_vector<Peer>();
-            auto view = Owner().try_as<Controls::FlipView>();
-            if (view && view.SelectedItem())
-            {
-                auto source = get_self<Controls::implementation::FlipView>(view);
-                for (bool next : { false, true })
-                    if (auto button = source->navigation_button(next))
-                        if (auto child = CreatePeerForElement(button)) result.Append(child);
-                if (auto selected = CreateItemAutomationPeer(view.SelectedItem())) result.Append(selected);
-            }
-            return result;
-        }
-        Peers::ItemAutomationPeer OnCreateItemAutomationPeer(Object const& item) override
-        {
-            return Peers::FlipViewItemDataAutomationPeer(item, get_strong().as<Peers::FlipViewAutomationPeer>());
-        }
+        explicit FlipViewAutomationPeer(Controls::FlipView const& value);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
+        collections::IVector<Peer> GetChildrenCore() override;
+        Peers::ItemAutomationPeer OnCreateItemAutomationPeer(Object const& item) override;
     };
 }

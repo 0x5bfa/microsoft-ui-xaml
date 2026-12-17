@@ -69,4 +69,10 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     {
         if (auto value = Owner().try_as<Controls::Expander>()) value.IsExpanded(false);
     }
+
+    ExpanderAutomationPeer::ExpanderAutomationPeer(Controls::Expander const& value) { owner = value; }
+
+    ExpanderAutomationPeer::Type ExpanderAutomationPeer::GetAutomationControlTypeCore() { return Type::Button; }
+
+    hstring ExpanderAutomationPeer::GetClassNameCore() { return hstring(name_of<Controls::Expander>()); }
 }

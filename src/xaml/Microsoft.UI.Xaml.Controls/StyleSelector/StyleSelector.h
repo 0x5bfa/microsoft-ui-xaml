@@ -9,10 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct StyleSelector : mux::runtime::Tracked<StyleSelector, StyleSelectorT<StyleSelector, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        Xaml::Style SelectStyle(IInspectable const& item, Xaml::DependencyObject const& container)
-        {
-            return get_strong().as<Controls::IStyleSelectorOverrides>().SelectStyleCore(item, container);
-        }
-        Xaml::Style SelectStyleCore(IInspectable const&, Xaml::DependencyObject const&) { return nullptr; }
+        Xaml::Style SelectStyle(IInspectable const& item, Xaml::DependencyObject const& container);
+        Xaml::Style SelectStyleCore(IInspectable const&, Xaml::DependencyObject const&);
     };
 }

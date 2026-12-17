@@ -19,7 +19,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void hover(bool) override;
         void collapse();
         bool expanded() override;
-        bool has_icon() override { return !!Icon(); }
+        bool has_icon() override;
         std::optional<bool> check_state() override;
         void update_state(bool) override;
     private:

@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct XamlResourceReferenceFailedEventArgs : mux::runtime::Tracked<XamlResourceReferenceFailedEventArgs, XamlResourceReferenceFailedEventArgsT<XamlResourceReferenceFailedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        explicit XamlResourceReferenceFailedEventArgs(hstring const& message) : m_message(message) {}
-        hstring Message() const { return m_message; }
+        explicit XamlResourceReferenceFailedEventArgs(hstring const& message);
+        hstring Message() const;
     private:
         hstring m_message;
     };

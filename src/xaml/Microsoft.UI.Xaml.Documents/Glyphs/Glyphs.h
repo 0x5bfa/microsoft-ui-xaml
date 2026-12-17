@@ -11,13 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
     struct Glyphs : generated::GlyphsT<Glyphs>
     {
         using Uri = winrt::Windows::Foundation::Uri;
-        static bool DefaultIsColorFontEnabled() { return true; }
+        static bool DefaultIsColorFontEnabled();
         using generated::GlyphsT<Glyphs>::FontUri;
-        void FontUri(Uri const& uri)
-        {
-            if (!uri) throw hresult_invalid_argument();
-            SetValue(FontUriProperty(), uri);
-        }
+        void FontUri(Uri const& uri);
         void local_write(Property const&, bool) override;
         void replaced(Property const&, Object const&, Object const&) override;
         Size MeasureOverride(Size const&) override;

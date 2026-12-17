@@ -11,19 +11,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         ContainerContentChangingEventArgsT<ContainerContentChangingEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         using Callback = winrt::Windows::Foundation::TypedEventHandler<Controls::ListViewBase, Controls::ContainerContentChangingEventArgs>;
-        Primitives::SelectorItem ItemContainer() { return container.get(); }
-        bool InRecycleQueue() const { return recycling; }
-        int32_t ItemIndex() const { return index; }
-        IInspectable Item() { return item.get(); }
-        uint32_t Phase() const { return phase; }
-        bool Handled() const { return handled; }
-        void Handled(bool value) { handled = value; }
-        void RegisterUpdateCallback(Callback const& value) { RegisterUpdateCallback(phase + 1, value); }
-        void RegisterUpdateCallback(uint32_t next, Callback const& value)
-        {
-            phase = next;
-            callback.set(value);
-        }
+        Primitives::SelectorItem ItemContainer();
+        bool InRecycleQueue() const;
+        int32_t ItemIndex() const;
+        IInspectable Item();
+        uint32_t Phase() const;
+        bool Handled() const;
+        void Handled(bool value);
+        void RegisterUpdateCallback(Callback const& value);
+        void RegisterUpdateCallback(uint32_t next, Callback const& value);
 
         weak_ref<Primitives::SelectorItem> container;
         mux::runtime::tracker_ref<IInspectable> item{ tracking };

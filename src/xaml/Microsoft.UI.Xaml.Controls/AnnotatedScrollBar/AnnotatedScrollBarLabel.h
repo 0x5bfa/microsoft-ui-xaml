@@ -10,9 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct AnnotatedScrollBarLabel : mux::runtime::Tracked<AnnotatedScrollBarLabel,
         AnnotatedScrollBarLabelT<AnnotatedScrollBarLabel, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        AnnotatedScrollBarLabel(IInspectable const& value, double offset) : position(offset) { content.set(value); }
-        IInspectable Content() { return content.get(); }
-        double ScrollOffset() { return position; }
+        AnnotatedScrollBarLabel(IInspectable const& value, double offset);
+        IInspectable Content();
+        double ScrollOffset();
 
     private:
         mux::runtime::tracker_ref<IInspectable> content{ tracking };

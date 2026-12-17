@@ -16,7 +16,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         void OnPointerPressed(Input::PointerRoutedEventArgs const&) override;
         void OnPointerReleased(Input::PointerRoutedEventArgs const&) override;
         void OnPointerCaptureLost(Input::PointerRoutedEventArgs const&) override;
-        void OnPointerCanceled(Input::PointerRoutedEventArgs const& e) override { OnPointerCaptureLost(e); }
+        void OnPointerCanceled(Input::PointerRoutedEventArgs const& e) override;
         Visual default_content() override;
         void paint(Surface&, Rect const&, double) override;
         void update_state(bool) override;

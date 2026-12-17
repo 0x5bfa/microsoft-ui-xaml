@@ -17,7 +17,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         using Root = Xaml::FrameworkElement;
         ~Storyboard();
         Animation::TimelineCollection Children();
-        void Begin() { begin(nullptr); }
+        void Begin();
         void begin(Root const&);
         struct TargetProperty
         {
@@ -32,26 +32,19 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         void begin_visual_transition(Root const&, Animation::Storyboard const& destination, ThemeExpansions&);
         std::vector<TargetProperty> animation_targets(Root const&, bool destination, ThemeExpansions&);
         std::vector<TargetProperty> active_targets(bool readCurrent = false);
-        void set_xaml_name(std::wstring_view name) noexcept
-        {
-            mux::runtime::name_profiled_storyboard(this, name);
-        }
+        void set_xaml_name(std::wstring_view name) noexcept;
         void Stop();
         void Pause();
         void Resume();
         void Seek(Span const&);
-        void SeekAlignedToLastTick(Span const& offset) { Seek(offset); }
+        void SeekAlignedToLastTick(Span const& offset);
         void SkipToFill();
         Animation::ClockState GetCurrentState();
         Span GetCurrentTime();
-        static void SetTarget(Item const& item, Target const& target) { timeline(item).target = target; }
+        static void SetTarget(Item const& item, Target const& target);
     private:
         void trace(mux::runtime::StoryboardOperation) noexcept;
-        static Timeline& timeline(Item const& item)
-        {
-            if (!item) throw hresult_invalid_argument();
-            return *get_self<Timeline>(item);
-        }
+        static Timeline& timeline(Item const& item);
         struct Playback;
         enum class ThemeMode { Standalone, Transition, SteadyState };
         void begin(Root const&, std::span<TargetProperty const>, ThemeMode, Animation::Storyboard const& destination, ThemeExpansions*);

@@ -13,12 +13,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Formatter = winrt::Windows::Globalization::NumberFormatting::INumberFormatter2;
         using Button = Primitives::ButtonBase;
         using Placement = Controls::NumberBoxSpinButtonPlacementMode;
-        static double DefaultMinimum() { return -std::numeric_limits<double>::max(); }
-        static double DefaultMaximum() { return std::numeric_limits<double>::max(); }
-        static double DefaultValue() { return std::numeric_limits<double>::quiet_NaN(); }
-        static double DefaultSmallChange() { return 1; }
-        static double DefaultLargeChange() { return 10; }
-        static auto DefaultTextAlignment() { return Xaml::TextAlignment::Left; }
+        static double DefaultMinimum();
+        static double DefaultMaximum();
+        static double DefaultValue();
+        static double DefaultSmallChange();
+        static double DefaultLargeChange();
+        static Xaml::TextAlignment DefaultTextAlignment();
         static void ValidateNumberFormatter(Formatter const&);
         Object initial(Property const&) override;
         Peer OnCreateAutomationPeer() override;

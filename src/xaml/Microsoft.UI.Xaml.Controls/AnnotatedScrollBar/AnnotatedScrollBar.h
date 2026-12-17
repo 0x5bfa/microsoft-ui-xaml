@@ -20,23 +20,23 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using PointerArgs = Input::PointerRoutedEventArgs;
 
         AnnotatedScrollBar();
-        weak_ref<AnnotatedScrollBar> get_weak() { return public_weak<AnnotatedScrollBar>(); }
-        hstring GetRuntimeClassName() const override { return L"Microsoft.UI.Xaml.Controls.AnnotatedScrollBar"; }
-        Controller ScrollController() { return get_strong().as<Controller>(); }
-        bool controller_enabled() { return IsEnabled(); }
+        weak_ref<AnnotatedScrollBar> get_weak();
+        hstring GetRuntimeClassName() const override;
+        Controller ScrollController();
+        bool controller_enabled();
         void refresh_position();
-        Panning PanningInfo() { return get_strong().as<Panning>(); }
-        bool IsRailEnabled() { return true; }
-        Controls::Orientation PanOrientation() { return Controls::Orientation::Vertical; }
-        Visual PanningElementAncestor() { return track.get(); }
+        Panning PanningInfo();
+        bool IsRailEnabled();
+        Controls::Orientation PanOrientation();
+        Visual PanningElementAncestor();
         void SetPanningElementExpressionAnimationSources(UI::Composition::CompositionPropertySet const&,
             hstring const&, hstring const&, hstring const&, hstring const&);
         using ChangedHandler = winrt::Windows::Foundation::TypedEventHandler<Panning, Object>;
         using PanHandler = winrt::Windows::Foundation::TypedEventHandler<Panning, PanArgs>;
-        event_token Changed(ChangedHandler const& handler) { return changedEvent.add(handler); }
-        void Changed(event_token const& token) noexcept { changedEvent.remove(token); }
-        event_token PanRequested(PanHandler const& handler) { return panEvent.add(handler); }
-        void PanRequested(event_token const& token) noexcept { panEvent.remove(token); }
+        event_token Changed(ChangedHandler const& handler);
+        void Changed(event_token const& token) noexcept;
+        event_token PanRequested(PanHandler const& handler);
+        void PanRequested(event_token const& token) noexcept;
 
         Visual default_content() override;
         void OnApplyTemplate() override;

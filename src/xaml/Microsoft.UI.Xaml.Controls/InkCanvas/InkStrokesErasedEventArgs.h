@@ -11,10 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     // Snapshot of the InkStroke objects handed to InkPresenter.StrokesErased.
     struct InkStrokesErasedEventArgs : InkStrokesErasedEventArgsT<InkStrokesErasedEventArgs>
     {
-        InkStrokesErasedEventArgs(winrt::Windows::Foundation::Collections::IVectorView<inking::InkStroke> const& strokes)
-            : m_strokes(strokes) {}
+        InkStrokesErasedEventArgs(winrt::Windows::Foundation::Collections::IVectorView<inking::InkStroke> const& strokes);
 
-        winrt::Windows::Foundation::Collections::IVectorView<inking::InkStroke> Strokes() const noexcept { return m_strokes; }
+        winrt::Windows::Foundation::Collections::IVectorView<inking::InkStroke> Strokes() const noexcept;
 
     private:
         winrt::Windows::Foundation::Collections::IVectorView<inking::InkStroke> m_strokes{ nullptr };

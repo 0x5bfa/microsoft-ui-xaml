@@ -202,4 +202,12 @@ namespace winrt::Microsoft::UI::Private::Media::implementation
         if (auto data = pointer.get()) data.Close();
         pointer.set(nullptr);
     }
+
+    hstring RevealBorderLight::id(Theme theme)
+    {
+        return theme == Theme::Light ? L"Microsoft.UI.Xaml.Media.RevealBorderLight_LightTheme" :
+            L"Microsoft.UI.Xaml.Media.RevealBorderLight_DarkTheme";
+    }
+
+    hstring RevealBorderLight::GetId() { return id(theme); }
 }

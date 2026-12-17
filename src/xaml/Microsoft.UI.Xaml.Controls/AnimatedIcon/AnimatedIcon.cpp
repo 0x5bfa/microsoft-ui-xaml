@@ -237,4 +237,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         properties.StartAnimation(L"Progress", curve);
         batch.End();
     }
+
+    AnimatedIcon::Visuals AnimatedIcon::children() { return fallback.get() ? Visuals{ fallback.get() } : Visuals{}; }
 }

@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct InkCanvasAutomationPeer : generated::InkCanvasAutomationPeerT<InkCanvasAutomationPeer>
     {
-        explicit InkCanvasAutomationPeer(Controls::InkCanvas const& value) { owner = value; }
-        hstring GetClassNameCore() override { return hstring(name_of<Controls::InkCanvas>()); }
-        Type GetAutomationControlTypeCore() override { return Type::Pane; }
+        explicit InkCanvasAutomationPeer(Controls::InkCanvas const& value);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
         Rect GetBoundingRectangleCore() override;
         bool IsOffscreenCore() override;
     };

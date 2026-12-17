@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct AnimatedIconSource : generated::AnimatedIconSourceT<AnimatedIconSource>
     {
-        Controls::IconElement CreateIconElementCore() override { return Controls::AnimatedIcon(); }
+        Controls::IconElement CreateIconElementCore() override;
         Identifier GetIconElementPropertyCore(Identifier const&) override;
     };
 }

@@ -9,9 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Markup::implementation
 {
     struct XamlMarkupHelper : XamlMarkupHelperT<XamlMarkupHelper>
     {
-        static void UnloadObject(Xaml::DependencyObject const& element)
-        {
-            Xaml::FrameworkElement::DeferTree(element);
-        }
+        static void UnloadObject(Xaml::DependencyObject const& element);
     };
 }

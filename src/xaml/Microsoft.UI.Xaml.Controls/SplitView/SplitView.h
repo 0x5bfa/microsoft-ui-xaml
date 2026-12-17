@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct SplitView : generated::SplitViewT<SplitView>
     {
-        static double DefaultOpenPaneLength() { return 320; }
-        static double DefaultCompactPaneLength() { return 48; }
+        static double DefaultOpenPaneLength();
+        static double DefaultCompactPaneLength();
         SplitView();
         Object initial(Property const&) override;
         void loaded(bool live, bool deferred) override;

@@ -27,7 +27,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void expand();
         void collapse();
         bool focus_part(bool secondary, Xaml::FocusState);
-        ButtonPart primary_button() { return primary.button.get(); }
+        ButtonPart primary_button();
 
     private:
         struct Part

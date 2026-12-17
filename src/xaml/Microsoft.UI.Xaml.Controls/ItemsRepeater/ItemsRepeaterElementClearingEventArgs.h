@@ -9,11 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ItemsRepeaterElementClearingEventArgs : mux::runtime::Tracked<ItemsRepeaterElementClearingEventArgs, ItemsRepeaterElementClearingEventArgsT<ItemsRepeaterElementClearingEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        ItemsRepeaterElementClearingEventArgs(Xaml::UIElement const& element)
-        {
-            visual.set(element);
-        }
-        Xaml::UIElement Element() { return visual.get(); }
+        ItemsRepeaterElementClearingEventArgs(Xaml::UIElement const& element);
+        Xaml::UIElement Element();
     private:
         mux::runtime::tracker_ref<Xaml::UIElement> visual{ tracking };
     };

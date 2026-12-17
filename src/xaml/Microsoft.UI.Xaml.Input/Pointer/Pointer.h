@@ -10,13 +10,11 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     struct Pointer : PointerT<Pointer>
     {
         using Device = UI::Input::PointerDeviceType;
-        explicit Pointer(UI::Input::PointerPoint const& point) :
-            id(point.PointerId()), device(point.PointerDeviceType()), down(point.IsInContact()),
-            inRange(point.Properties().IsInRange()) {}
-        uint32_t PointerId() { return id; }
-        Device PointerDeviceType() { return device; }
-        bool IsInContact() { return down; }
-        bool IsInRange() { return inRange; }
+        explicit Pointer(UI::Input::PointerPoint const& point);
+        uint32_t PointerId();
+        Device PointerDeviceType();
+        bool IsInContact();
+        bool IsInRange();
         uint32_t id;
         Device device;
         bool down, inRange;

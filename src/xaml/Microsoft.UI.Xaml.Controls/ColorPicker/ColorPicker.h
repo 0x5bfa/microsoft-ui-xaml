@@ -13,26 +13,26 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Rgb = colorpicker::Rgb;
         using Hsv = colorpicker::Hsv;
 
-        static winrt::Windows::UI::Color DefaultColor() { return { 255, 255, 255, 255 }; }
-        static int DefaultMaxHue() { return 359; }
-        static int DefaultMaxSaturation() { return 100; }
-        static int DefaultMaxValue() { return 100; }
-        static Controls::Orientation DefaultOrientation() { return Controls::Orientation::Vertical; }
-        static Controls::ColorSpectrumComponents DefaultColorSpectrumComponents() { return Controls::ColorSpectrumComponents::HueSaturation; }
-        static bool DefaultIsAlphaSliderVisible() { return true; }
-        static bool DefaultIsAlphaTextInputVisible() { return true; }
-        static bool DefaultIsColorChannelTextInputVisible() { return true; }
-        static bool DefaultIsColorPreviewVisible() { return true; }
-        static bool DefaultIsColorSliderVisible() { return true; }
-        static bool DefaultIsColorSpectrumVisible() { return true; }
-        static bool DefaultIsHexInputVisible() { return true; }
+        static winrt::Windows::UI::Color DefaultColor();
+        static int DefaultMaxHue();
+        static int DefaultMaxSaturation();
+        static int DefaultMaxValue();
+        static Controls::Orientation DefaultOrientation();
+        static Controls::ColorSpectrumComponents DefaultColorSpectrumComponents();
+        static bool DefaultIsAlphaSliderVisible();
+        static bool DefaultIsAlphaTextInputVisible();
+        static bool DefaultIsColorChannelTextInputVisible();
+        static bool DefaultIsColorPreviewVisible();
+        static bool DefaultIsColorSliderVisible();
+        static bool DefaultIsColorSpectrumVisible();
+        static bool DefaultIsHexInputVisible();
 
         void OnApplyTemplate() override;
         Visual default_content() override;
         void replaced(Property const&, Object const&, Object const&) override;
         void replacing(Property const&, Object const&, Object const&) override;
         void changing_root(bool live) override;
-        void update_state(bool transitions) override { UpdateVisualState(transitions); }
+        void update_state(bool transitions) override;
 
     private:
         struct Handlers

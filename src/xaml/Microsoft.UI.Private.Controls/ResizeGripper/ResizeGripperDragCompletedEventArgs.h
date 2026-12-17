@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
 {
     struct ResizeGripperDragCompletedEventArgs : ResizeGripperDragCompletedEventArgsT<ResizeGripperDragCompletedEventArgs>
     {
-        ResizeGripperDragCompletedEventArgs(double total, bool canceled) : total(total), canceled(canceled) {}
-        double TotalDelta() { return total; }
-        bool Canceled() { return canceled; }
+        ResizeGripperDragCompletedEventArgs(double total, bool canceled);
+        double TotalDelta();
+        bool Canceled();
         double total;
         bool canceled;
     };

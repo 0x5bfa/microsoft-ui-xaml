@@ -9,16 +9,12 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct SliderAutomationPeer : generated::SliderAutomationPeerT<SliderAutomationPeer>
     {
-        explicit SliderAutomationPeer(Controls::Slider const& value) { owner = value; }
-        hstring GetClassNameCore() override { return L"Slider"; }
-        Type GetAutomationControlTypeCore() override { return Type::Slider; }
+        explicit SliderAutomationPeer(Controls::Slider const& value);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
         collections::IVector<Peer> GetChildrenCore() override;
-        Point GetClickablePointCore() override { return { NAN, NAN }; }
-        Peers::AutomationOrientation GetOrientationCore() override
-        {
-            return Range().as<Controls::Slider>().Orientation() == Controls::Orientation::Horizontal ?
-                Peers::AutomationOrientation::Horizontal : Peers::AutomationOrientation::Vertical;
-        }
+        Point GetClickablePointCore() override;
+        Peers::AutomationOrientation GetOrientationCore() override;
 
     protected:
         SliderAutomationPeer() = default;

@@ -10,16 +10,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct RepeatedZoomSnapPoint : RepeatedZoomSnapPointT<RepeatedZoomSnapPoint, ZoomSnapPointBase>
     {
-        RepeatedZoomSnapPoint(double position, double step, double first, double last) :
-            offset(position), interval(step), start(first), end(last)
-        {
-            validate(offset, interval, start, end);
-        }
+        RepeatedZoomSnapPoint(double position, double step, double first, double last);
 
-        double Offset() { return offset; }
-        double Interval() { return interval; }
-        double Start() { return start; }
-        double End() { return end; }
+        double Offset();
+        double Interval();
+        double Start();
+        double End();
 
     private:
         double offset, interval, start, end;

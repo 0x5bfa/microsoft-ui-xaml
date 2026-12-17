@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::implementation
 {
     struct AutomationProperty : AutomationPropertyT<AutomationProperty>
     {
-        explicit AutomationProperty(int32_t value) : id(value) {}
+        explicit AutomationProperty(int32_t value);
         int32_t const id;
     };
 }

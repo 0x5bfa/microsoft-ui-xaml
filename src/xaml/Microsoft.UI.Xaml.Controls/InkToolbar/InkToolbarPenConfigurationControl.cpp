@@ -1065,4 +1065,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             row.Children().Append(tile);
         }
     }
+
+    InkToolbarPenConfigurationControl::InkToolbarPenConfigurationControl() { initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::InkToolbarPenConfigurationControl>()))); }
 }

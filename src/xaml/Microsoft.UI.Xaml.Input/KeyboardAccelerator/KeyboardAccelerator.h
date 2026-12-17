@@ -14,7 +14,7 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
             Object ActivateInstance() const { return Input::KeyboardAccelerator{}; }
         };
 
-        static bool DefaultIsEnabled() { return true; }
+        static bool DefaultIsEnabled();
         bool invoke(Xaml::UIElement const& owner);
         hstring display_text();
     };

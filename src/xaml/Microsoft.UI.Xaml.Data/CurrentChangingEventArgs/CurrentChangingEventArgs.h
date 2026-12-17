@@ -9,15 +9,11 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
 {
     struct CurrentChangingEventArgs : CurrentChangingEventArgsT<CurrentChangingEventArgs>
     {
-        explicit CurrentChangingEventArgs(bool cancelable = true) : m_cancelable(cancelable) {}
+        explicit CurrentChangingEventArgs(bool cancelable = true);
 
-        bool IsCancelable() const { return m_cancelable; }
-        bool Cancel() const { return m_cancel; }
-        void Cancel(bool value)
-        {
-            if (!m_cancelable) throw hresult_error(E_UNEXPECTED);
-            m_cancel = value;
-        }
+        bool IsCancelable() const;
+        bool Cancel() const;
+        void Cancel(bool value);
 
     private:
         bool m_cancelable;

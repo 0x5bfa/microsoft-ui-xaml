@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct TeachingTipClosedEventArgs : TeachingTipClosedEventArgsT<TeachingTipClosedEventArgs>
     {
-        explicit TeachingTipClosedEventArgs(TeachingTipCloseReason reason) : m_reason(reason) {}
-        TeachingTipCloseReason Reason() const noexcept { return m_reason; }
+        explicit TeachingTipClosedEventArgs(TeachingTipCloseReason reason);
+        TeachingTipCloseReason Reason() const noexcept;
 
     private:
         TeachingTipCloseReason const m_reason;

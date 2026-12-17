@@ -11,10 +11,10 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {
     struct CharacterReceivedRoutedEventArgs : CharacterReceivedRoutedEventArgsT<CharacterReceivedRoutedEventArgs, Xaml::implementation::RoutedEventArgs>
     {
-        char16_t Character() { return character; }
-        winrt::Windows::UI::Core::CorePhysicalKeyStatus KeyStatus() { return status; }
-        bool Handled() { return handled; }
-        void Handled(bool value) { handled = value; }
+        char16_t Character();
+        winrt::Windows::UI::Core::CorePhysicalKeyStatus KeyStatus();
+        bool Handled();
+        void Handled(bool value);
         char16_t character{};
         winrt::Windows::UI::Core::CorePhysicalKeyStatus status{};
         bool handled{};

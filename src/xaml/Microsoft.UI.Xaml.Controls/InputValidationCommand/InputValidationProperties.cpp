@@ -11,28 +11,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     // Error templates bind to ErrorMessage on an item or to
     // ValidationErrors[0].ErrorMessage on the owning control.
-    Data::ICustomProperty InputValidationError::GetCustomProperty(hstring const& property)
-    {
-        if (property == L"ErrorMessage")
-            return make<Data::implementation::views::Member>(property, [](mux::runtime::Object const& item)
-            {
-                return box_value(item.as<Controls::InputValidationError>().ErrorMessage());
-            }, L"String");
-        return nullptr;
-    }
+#define WINUI_XAML_INPUTVALIDATIONPROPERTIES
+#include "xaml/Microsoft.UI.Xaml.Controls/InputValidationError/InputValidationError.cpp"
+#undef WINUI_XAML_INPUTVALIDATIONPROPERTIES
 
-    Data::ICustomProperty InputValidationContext::GetCustomProperty(hstring const& property)
-    {
-        if (property == L"MemberName")
-            return make<Data::implementation::views::Member>(property, [](mux::runtime::Object const& item)
-            {
-                return box_value(item.as<Controls::InputValidationContext>().MemberName());
-            }, L"String");
-        if (property == L"IsInputRequired")
-            return make<Data::implementation::views::Member>(property, [](mux::runtime::Object const& item)
-            {
-                return box_value(item.as<Controls::InputValidationContext>().IsInputRequired());
-            }, L"Boolean");
-        return nullptr;
-    }
+#define WINUI_XAML_INPUTVALIDATIONPROPERTIES
+#include "xaml/Microsoft.UI.Xaml.Controls/InputValidationContext/InputValidationContext.cpp"
+#undef WINUI_XAML_INPUTVALIDATIONPROPERTIES
 }

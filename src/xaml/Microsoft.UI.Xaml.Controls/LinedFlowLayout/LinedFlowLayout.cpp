@@ -6818,4 +6818,138 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         return UsesArrangeWidthInfo() && m_itemsInfoFirstIndex == -1;
     }
+
+    Controls::LinedFlowLayout LinedFlowLayout::sender() { return get_strong().as<Controls::LinedFlowLayout>(); }
+
+    void LinedFlowLayout::SetDesiredAspectRatios(winrt::array_view<double const> const& values)
+    {
+        m_itemsInfoDesiredAspectRatiosForFastPath = { values.begin(), values.end() };
+    }
+
+    void LinedFlowLayout::SetMinWidths(winrt::array_view<double const> const& values)
+    {
+        m_itemsInfoMinWidthsForFastPath = { values.begin(), values.end() };
+    }
+
+    void LinedFlowLayout::SetMaxWidths(winrt::array_view<double const> const& values)
+    {
+        m_itemsInfoMaxWidthsForFastPath = { values.begin(), values.end() };
+    }
+
+    int LinedFlowLayout::FirstRealizedItemIndexDbg() const
+    {
+        if (!m_wasInitializedForContext)
+        {
+            return -1;
+        }
+
+        return m_elementManager.GetFirstRealizedDataIndex();
+    }
+
+    int LinedFlowLayout::LastRealizedItemIndexDbg() const
+    {
+        if (!m_wasInitializedForContext)
+        {
+            return -1;
+        }
+
+        const int realizedElementCount = m_elementManager.GetRealizedElementCount();
+        return realizedElementCount == 0 ? -1 : m_elementManager.GetFirstRealizedDataIndex() + realizedElementCount - 1;
+    }
+
+    int LinedFlowLayout::FirstFrozenItemIndexDbg() const
+    {
+        return m_firstFrozenItemIndex;
+    }
+
+    int LinedFlowLayout::LastFrozenItemIndexDbg() const
+    {
+        return m_lastFrozenItemIndex;
+    }
+
+    double LinedFlowLayout::AverageItemAspectRatioDbg() const
+    {
+        return m_averageItemAspectRatioDbg;
+    }
+
+    double LinedFlowLayout::ForcedAverageItemAspectRatioDbg() const
+    {
+        return m_forcedAverageItemAspectRatioDbg;
+    }
+
+    void LinedFlowLayout::ForcedAverageItemAspectRatioDbg(
+            double forcedAverageItemAspectRatio)
+    {
+        if (m_forcedAverageItemAspectRatioDbg != forcedAverageItemAspectRatio)
+        {
+            m_forcedAverageItemAspectRatioDbg = forcedAverageItemAspectRatio;
+            InvalidateLayout();
+        }
+    }
+
+    double LinedFlowLayout::ForcedAverageItemsPerLineDividerDbg() const
+    {
+        return m_forcedAverageItemsPerLineDividerDbg;
+    }
+
+    void LinedFlowLayout::ForcedAverageItemsPerLineDividerDbg(
+            double forcedAverageItemsPerLineDivider)
+    {
+        if (m_forcedAverageItemsPerLineDividerDbg != forcedAverageItemsPerLineDivider)
+        {
+            m_forcedAverageItemsPerLineDividerDbg = forcedAverageItemsPerLineDivider;
+            InvalidateLayout();
+        }
+    }
+
+    double LinedFlowLayout::ForcedWrapMultiplierDbg() const
+    {
+        return m_forcedWrapMultiplierDbg;
+    }
+
+    void LinedFlowLayout::ForcedWrapMultiplierDbg(
+            double forcedWrapMultiplier)
+    {
+        if (m_forcedWrapMultiplierDbg != forcedWrapMultiplier)
+        {
+            m_forcedWrapMultiplierDbg = forcedWrapMultiplier;
+            InvalidateLayout();
+        }
+    }
+
+    bool LinedFlowLayout::IsFastPathSupportedDbg() const
+    {
+        return m_isFastPathSupportedDbg;
+    }
+
+    void LinedFlowLayout::IsFastPathSupportedDbg(
+            bool isFastPathSupported)
+    {
+        if (m_isFastPathSupportedDbg != isFastPathSupported)
+        {
+            m_isFastPathSupportedDbg = isFastPathSupported;
+
+            if (UsesFastPathLayout())
+            {
+                ResetItemsInfo();
+            }
+
+            InvalidateLayout();
+        }
+    }
+
+    double LinedFlowLayout::RawAverageItemsPerLineDbg() const
+    {
+        return m_averageItemsPerLine.first;
+    }
+
+    double LinedFlowLayout::SnappedAverageItemsPerLineDbg() const
+    {
+        return m_averageItemsPerLine.second;
+    }
+
+    int LinedFlowLayout::GetLineIndexDbg(int itemIndex) const
+    {
+        return GetLineIndex(itemIndex, UsesFastPathLayout());
+    }
 }

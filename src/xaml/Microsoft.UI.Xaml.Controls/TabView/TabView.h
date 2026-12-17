@@ -19,10 +19,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using ScreenPoint = winrt::Windows::Graphics::PointInt32;
         using ScreenRect = winrt::Windows::Graphics::RectInt32;
         using PointerSource = UI::Input::InputNonClientPointerSource;
-        static bool DefaultIsAddTabButtonVisible() { return true; }
-        static bool DefaultCanReorderTabs() { return true; }
-        static bool DefaultAllowDropTabs() { return true; }
-        static int32_t DefaultSelectedIndex() { return 0; }
+        static bool DefaultIsAddTabButtonVisible();
+        static bool DefaultCanReorderTabs();
+        static bool DefaultAllowDropTabs();
+        static int32_t DefaultSelectedIndex();
         TabView();
         ~TabView();
         Container ContainerFromIndex(int32_t);

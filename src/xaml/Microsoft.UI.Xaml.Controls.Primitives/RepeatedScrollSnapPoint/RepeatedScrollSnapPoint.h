@@ -11,17 +11,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     struct RepeatedScrollSnapPoint : RepeatedScrollSnapPointT<RepeatedScrollSnapPoint, ScrollSnapPointBase>
     {
         RepeatedScrollSnapPoint(double position, double step, double first, double last,
-            ScrollSnapPointsAlignment origin) :
-            offset(position), interval(step), start(first), end(last)
-        {
-            validate(offset, interval, start, end);
-            alignment = origin;
-        }
+            ScrollSnapPointsAlignment origin);
 
-        double Offset() { return offset; }
-        double Interval() { return interval; }
-        double Start() { return start; }
-        double End() { return end; }
+        double Offset();
+        double Interval();
+        double Start();
+        double End();
 
     private:
         double offset, interval, start, end;

@@ -13,8 +13,8 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     {
         using CommandRequest::CommandRequest;
 
-        bool CanExecute() { return m_canExecute; }
-        void CanExecute(bool value) { m_canExecute = value; }
+        bool CanExecute();
+        void CanExecute(bool value);
 
     private:
         bool m_canExecute{ true };

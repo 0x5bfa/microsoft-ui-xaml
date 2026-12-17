@@ -158,4 +158,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         first = index - 1;
         second = index < static_cast<int32_t>(items.size()) ? index : -1;
     }
+
+    Controls::Orientation StackPanel::DefaultOrientation() { return Controls::Orientation::Vertical; }
+
+    Controls::BackgroundSizing StackPanel::sizing() { return BackgroundSizing(); }
+
+    Media::Brush StackPanel::BorderBrushProtected() { return BorderBrush(); }
+
+    void StackPanel::BorderBrushProtected(Media::Brush const& value) { BorderBrush(value); }
+
+    Xaml::Thickness StackPanel::BorderThicknessProtected() { return BorderThickness(); }
+
+    void StackPanel::BorderThicknessProtected(Xaml::Thickness const& value) { BorderThickness(value); }
+
+    Xaml::CornerRadius StackPanel::CornerRadiusProtected() { return CornerRadius(); }
+
+    void StackPanel::CornerRadiusProtected(Xaml::CornerRadius const& value) { CornerRadius(value); }
 }

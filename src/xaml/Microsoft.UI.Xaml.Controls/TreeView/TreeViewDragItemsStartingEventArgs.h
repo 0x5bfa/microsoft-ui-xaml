@@ -10,11 +10,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct TreeViewDragItemsStartingEventArgs : mux::runtime::Tracked<TreeViewDragItemsStartingEventArgs,
         TreeViewDragItemsStartingEventArgsT<TreeViewDragItemsStartingEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        explicit TreeViewDragItemsStartingEventArgs(Controls::DragItemsStartingEventArgs const& value) { args.set(value); }
-        bool Cancel() { return args.get().Cancel(); }
-        void Cancel(bool value) { args.get().Cancel(value); }
-        auto Data() { return args.get().Data(); }
-        auto Items() { return args.get().Items(); }
+        explicit TreeViewDragItemsStartingEventArgs(Controls::DragItemsStartingEventArgs const& value);
+        bool Cancel();
+        void Cancel(bool value);
+        winrt::Windows::ApplicationModel::DataTransfer::DataPackage Data();
+        winrt::Windows::Foundation::Collections::IVector<IInspectable> Items();
     private:
         mux::runtime::tracker_ref<Controls::DragItemsStartingEventArgs> args{ tracking };
     };

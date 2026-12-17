@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
 {
     struct Underline : generated::UnderlineT<Underline>
     {
-        Underline() { initialize(TextDecorationsDescriptor, box_value(winrt::Windows::UI::Text::TextDecorations::Underline)); }
+        Underline();
     };
 }

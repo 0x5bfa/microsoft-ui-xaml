@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
 {
     struct DataErrorsChangedEventArgs : DataErrorsChangedEventArgsT<DataErrorsChangedEventArgs>
     {
-        explicit DataErrorsChangedEventArgs(hstring const& value) : name(value) {}
-        hstring PropertyName() const { return name; }
-        void PropertyName(hstring const& value) { name = value; }
+        explicit DataErrorsChangedEventArgs(hstring const& value);
+        hstring PropertyName() const;
+        void PropertyName(hstring const& value);
     private:
         hstring name;
     };

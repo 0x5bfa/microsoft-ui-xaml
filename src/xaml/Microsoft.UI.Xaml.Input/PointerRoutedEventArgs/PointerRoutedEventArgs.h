@@ -12,12 +12,12 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {
     struct PointerRoutedEventArgs : PointerRoutedEventArgsT<PointerRoutedEventArgs, Xaml::implementation::RoutedEventArgs>
     {
-        Input::Pointer Pointer() { return pointer; }
+        Input::Pointer Pointer();
         Input::Pointer pointer{ nullptr };
-        mux::runtime::Modifiers KeyModifiers() { return modifiers; }
-        bool Handled() { return handled; }
-        void Handled(bool value) { handled = value; }
-        bool IsGenerated() { return false; }
+        mux::runtime::Modifiers KeyModifiers();
+        bool Handled();
+        void Handled(bool value);
+        bool IsGenerated();
         UI::Input::PointerPoint GetCurrentPoint(Xaml::UIElement const&);
         winrt::Windows::Foundation::Collections::IVector<UI::Input::PointerPoint> GetIntermediatePoints(Xaml::UIElement const&);
         mux::runtime::Points samples;

@@ -20,9 +20,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnApplyTemplate() override;
         void replaced(Property const&, Object const&, Object const&) override;
         void RequestRefresh();
-        Adapter RefreshInfoProviderAdapter() { return adapter.get(); }
+        Adapter RefreshInfoProviderAdapter();
         void RefreshInfoProviderAdapter(Adapter const&);
-        static Direction DefaultPullDirection() { return Direction::TopToBottom; }
+        static Direction DefaultPullDirection();
 
     private:
         void attach_visualizer();

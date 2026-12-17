@@ -9,10 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Shapes::implementation
 {
     struct Rectangle : generated::RectangleT<Rectangle>
     {
-        bool uses_layout_size() const override { return true; }
-        Outline outline(Size size, Subscriptions&) override
-        {
-            return mux::runtime::geometry::rectangle(outline_rect(size, true), float(RadiusX()), float(RadiusY()));
-        }
+        bool uses_layout_size() const override;
+        Outline outline(Size size, Subscriptions&) override;
     };
 }

@@ -10,12 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
     struct GeometryGroup : generated::GeometryGroupT<GeometryGroup>
     {
         void replacing(Property const&, Object const&, Object const&) override;
-        Object initial(Property const& key) override
-        {
-            if (&key != &ChildrenDescriptor) return Geometry::initial(key);
-            if (!list.get()) list.set(Media::GeometryCollection());
-            return list.get();
-        }
+        Object initial(Property const& key) override;
 
         mux::runtime::tracker_ref<Media::GeometryCollection> list{ tracking };
     };

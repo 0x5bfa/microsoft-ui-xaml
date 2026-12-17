@@ -12,13 +12,13 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
     {
         using Base = generated::CollectionViewSourceT<CollectionViewSource>;
         using Base::Culture;
-        void Culture(hstring const& value) { views::validate_culture(value); Base::Culture(value); }
+        void Culture(hstring const& value);
         views::SortList SortDescriptions();
         views::GroupList GroupDescriptions();
         views::Paths LiveSortingProperties();
         views::Paths LiveFilteringProperties();
         views::Paths LiveGroupingProperties();
-        Data::CollectionViewComparer CustomSort() { return custom.get(); }
+        Data::CollectionViewComparer CustomSort();
         void CustomSort(Data::CollectionViewComparer const&);
         event_token Filter(Data::FilterEventHandler const&);
         void Filter(event_token const&) noexcept;

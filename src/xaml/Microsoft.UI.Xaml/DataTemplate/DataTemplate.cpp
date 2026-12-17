@@ -37,12 +37,17 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     }
 
     void DataTemplate::RecycleElement(Xaml::ElementFactoryRecycleArgs const& args) { recycle(args); }
+
+    DataTemplate::DataTemplate(Xaml::DataTemplateElementFactory const& factory)
+    {
+        if (!factory) throw hresult_invalid_argument();
+        callback.set(factory);
+    }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    void DataTemplateSelector::RecycleElement(Xaml::ElementFactoryRecycleArgs const& args)
-    {
-        Xaml::implementation::DataTemplate::recycle(args);
-    }
+#define WINUI_XAML_DATATEMPLATE
+#include "xaml/Microsoft.UI.Xaml.Controls/DataTemplateSelector/DataTemplateSelector.cpp"
+#undef WINUI_XAML_DATATEMPLATE
 }

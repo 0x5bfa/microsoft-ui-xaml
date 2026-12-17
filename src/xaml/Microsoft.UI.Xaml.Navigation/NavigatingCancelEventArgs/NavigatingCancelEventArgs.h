@@ -12,19 +12,14 @@ namespace winrt::Microsoft::UI::Xaml::Navigation::implementation
     {
         using Transition = Media::Animation::NavigationTransitionInfo;
 
-        NavigatingCancelEventArgs(Navigation::PageStackEntry const& entry, Navigation::NavigationMode mode) :
-            type(entry.SourcePageType()), mode(mode)
-        {
-            parameter.set(entry.Parameter());
-            transition.set(entry.NavigationTransitionInfo());
-        }
+        NavigatingCancelEventArgs(Navigation::PageStackEntry const& entry, Navigation::NavigationMode mode);
 
-        mux::runtime::TypeName SourcePageType() { tracking.check_thread(); return type; }
-        Navigation::NavigationMode NavigationMode() { tracking.check_thread(); return mode; }
-        mux::runtime::Object Parameter() { tracking.check_thread(); return parameter.get(); }
-        Transition NavigationTransitionInfo() { tracking.check_thread(); return transition.get(); }
-        bool Cancel() { tracking.check_thread(); return canceled; }
-        void Cancel(bool value) { tracking.check_thread(); canceled = value; }
+        mux::runtime::TypeName SourcePageType();
+        Navigation::NavigationMode NavigationMode();
+        mux::runtime::Object Parameter();
+        Transition NavigationTransitionInfo();
+        bool Cancel();
+        void Cancel(bool value);
 
     private:
         mux::runtime::TypeName type;

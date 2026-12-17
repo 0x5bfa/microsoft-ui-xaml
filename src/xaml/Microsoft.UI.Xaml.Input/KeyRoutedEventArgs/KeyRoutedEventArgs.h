@@ -12,12 +12,12 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {
     struct KeyRoutedEventArgs : KeyRoutedEventArgsT<KeyRoutedEventArgs, Xaml::implementation::RoutedEventArgs>
     {
-        mux::runtime::Key Key() { return key; }
-        mux::runtime::Key OriginalKey() { return key; }
-        winrt::Windows::UI::Core::CorePhysicalKeyStatus KeyStatus() { return status; }
-        bool Handled() { return handled; }
-        void Handled(bool value) { handled = value; }
-        hstring DeviceId() { return {}; }
+        mux::runtime::Key Key();
+        mux::runtime::Key OriginalKey();
+        winrt::Windows::UI::Core::CorePhysicalKeyStatus KeyStatus();
+        bool Handled();
+        void Handled(bool value);
+        hstring DeviceId();
         bool handled{};
         mux::runtime::Key key{};
         winrt::Windows::UI::Core::CorePhysicalKeyStatus status{};

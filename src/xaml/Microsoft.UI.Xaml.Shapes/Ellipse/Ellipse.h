@@ -9,12 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Shapes::implementation
 {
     struct Ellipse : generated::EllipseT<Ellipse>
     {
-        bool uses_layout_size() const override { return true; }
-        Outline outline(Size size, Subscriptions&) override
-        {
-            auto r = outline_rect(size, false);
-            auto rx = r.Width / 2, ry = r.Height / 2;
-            return mux::runtime::geometry::ellipse({ r.X + rx, r.Y + ry }, rx, ry);
-        }
+        bool uses_layout_size() const override;
+        Outline outline(Size size, Subscriptions&) override;
     };
 }

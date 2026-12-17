@@ -51,4 +51,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             m_itemsPerLineEstimationBuffer[estimationBufferIndex] = countInLine;
         }
     }
+
+    FlowLayoutAlgorithm& FlowLayoutState::FlowAlgorithm() { return m_flowAlgorithm; }
+
+    double FlowLayoutState::TotalLineSize() const { return m_totalLineSize; }
+
+    int FlowLayoutState::TotalLinesMeasured() const { return m_totalLinesMeasured; }
+
+    double FlowLayoutState::TotalItemsPerLine() const { return m_totalItemsPerLine; }
+
+    winrt::Windows::Foundation::Size FlowLayoutState::SpecialElementDesiredSize() const { return m_specialElementDesiredSize; }
+
+    void FlowLayoutState::SpecialElementDesiredSize(winrt::Windows::Foundation::Size value) { m_specialElementDesiredSize = value; }
 }

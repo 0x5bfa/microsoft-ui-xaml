@@ -211,12 +211,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return row;
     }
 
-    MenuFlyoutSeparator::Visual MenuFlyoutSeparator::default_content()
-    {
-        Controls::Border line;
-        line.Height(1);
-        line.Margin({ 0, 4, 0, 4 });
-        line.Background(Media::SolidColorBrush({ 96, 128, 128, 128 }));
-        return line;
-    }
+#define WINUI_XAML_MENUFLYOUTITEMBASE
+#include "xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutSeparator.cpp"
+#undef WINUI_XAML_MENUFLYOUTITEMBASE
+
+    void MenuFlyoutItemBase::OnPointerCanceled(Input::PointerRoutedEventArgs const& args) { OnPointerCaptureLost(args); }
+
+    bool MenuFlyoutItemBase::actionable() const { return true; }
+
+    bool MenuFlyoutItemBase::expanded() { return false; }
+
+    std::optional<bool> MenuFlyoutItemBase::check_state() { return {}; }
+
+    bool MenuFlyoutItemBase::has_icon() { return false; }
+
+    void MenuFlyoutItemBase::hover(bool) {}
 }

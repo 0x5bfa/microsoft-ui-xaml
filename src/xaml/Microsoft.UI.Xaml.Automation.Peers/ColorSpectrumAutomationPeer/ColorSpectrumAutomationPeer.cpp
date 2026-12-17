@@ -75,4 +75,12 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
             RaisePropertyChangedEvent(Automation::ValuePatternIdentifiers::ValueProperty(),
                 box_value(value_string(before, oldHsv)), box_value(value_string(after, newHsv)));
     }
+
+    ColorSpectrumAutomationPeer::ColorSpectrumAutomationPeer(Spectrum const& value) { owner = value; }
+
+    ColorSpectrumAutomationPeer::Type ColorSpectrumAutomationPeer::GetAutomationControlTypeCore() { return Type::Slider; }
+
+    hstring ColorSpectrumAutomationPeer::GetClassNameCore() { return hstring(name_of<Spectrum>()); }
+
+    bool ColorSpectrumAutomationPeer::IsReadOnly() { return false; }
 }

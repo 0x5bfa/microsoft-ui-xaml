@@ -11,7 +11,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct DropCompletedEventArgs : DropCompletedEventArgsT<DropCompletedEventArgs, RoutedEventArgs>
     {
-        mux::runtime::drag::Result DropResult() { return result; }
+        mux::runtime::drag::Result DropResult();
         mux::runtime::drag::Result result{};
     };
 }

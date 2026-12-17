@@ -11,11 +11,11 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     {
         using Point = winrt::Windows::Foundation::Point;
         ManipulationPivot() = default;
-        ManipulationPivot(Point const& value, double distance) : center(value), radius(distance) {}
-        Point Center() { return center; }
-        void Center(Point const& value) { center = value; }
-        double Radius() { return radius; }
-        void Radius(double value) { radius = value; }
+        ManipulationPivot(Point const& value, double distance);
+        Point Center();
+        void Center(Point const& value);
+        double Radius();
+        void Radius(double value);
 
     private:
         Point center{};

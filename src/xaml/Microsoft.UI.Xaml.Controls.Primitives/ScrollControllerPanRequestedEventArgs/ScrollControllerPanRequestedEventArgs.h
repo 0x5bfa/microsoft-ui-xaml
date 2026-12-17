@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct ScrollControllerPanRequestedEventArgs : ScrollControllerPanRequestedEventArgsT<ScrollControllerPanRequestedEventArgs>
     {
-        explicit ScrollControllerPanRequestedEventArgs(UI::Input::PointerPoint const& value) : point(value) {}
-        UI::Input::PointerPoint PointerPoint() { return point; }
-        bool Handled() { return handled; }
-        void Handled(bool value) { handled = value; }
+        explicit ScrollControllerPanRequestedEventArgs(UI::Input::PointerPoint const& value);
+        UI::Input::PointerPoint PointerPoint();
+        bool Handled();
+        void Handled(bool value);
 
     private:
         UI::Input::PointerPoint point;

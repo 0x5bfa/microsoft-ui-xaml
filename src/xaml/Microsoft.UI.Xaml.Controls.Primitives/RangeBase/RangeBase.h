@@ -9,12 +9,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct RangeBase : generated::RangeBaseT<RangeBase>
     {
-        static double DefaultMaximum() { return 1.; }
-        static double DefaultSmallChange() { return .1; }
-        static double DefaultLargeChange() { return 1.; }
-        void OnMinimumChanged(double, double) {}
-        void OnMaximumChanged(double, double) {}
-        void OnValueChanged(double, double) {}
+        static double DefaultMaximum();
+        static double DefaultSmallChange();
+        static double DefaultLargeChange();
+        void OnMinimumChanged(double, double);
+        void OnMaximumChanged(double, double);
+        void OnValueChanged(double, double);
         void replaced(Property const&, Object const&, Object const&) override;
     };
 }

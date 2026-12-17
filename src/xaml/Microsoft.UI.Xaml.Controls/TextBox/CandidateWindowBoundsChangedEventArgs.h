@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct CandidateWindowBoundsChangedEventArgs : CandidateWindowBoundsChangedEventArgsT<CandidateWindowBoundsChangedEventArgs>
     {
-        explicit CandidateWindowBoundsChangedEventArgs(winrt::Windows::Foundation::Rect const& bounds) : bounds(bounds) {}
-        winrt::Windows::Foundation::Rect Bounds() const { return bounds; }
+        explicit CandidateWindowBoundsChangedEventArgs(winrt::Windows::Foundation::Rect const& bounds);
+        winrt::Windows::Foundation::Rect Bounds() const;
     private:
         winrt::Windows::Foundation::Rect const bounds;
     };

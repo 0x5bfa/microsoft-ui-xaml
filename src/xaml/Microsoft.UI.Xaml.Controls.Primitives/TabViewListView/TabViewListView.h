@@ -11,8 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     {
         using Tab = Controls::TabViewItem;
         TabViewListView();
-        bool IsItemItsOwnContainerOverride(Object const& value) override { return !!value.try_as<Tab>(); }
-        Container GetContainerForItemOverride() override { return Tab{}; }
+        bool IsItemItsOwnContainerOverride(Object const& value) override;
+        Container GetContainerForItemOverride() override;
         void PrepareContainerForItemOverride(Container const&, Object const&) override;
         void ClearContainerForItemOverride(Container const&, Object const&) override;
         Controls::Panel new_panel() override;

@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct EntranceThemeTransition : generated::EntranceThemeTransitionT<EntranceThemeTransition>
     {
-        static double DefaultFromHorizontalOffset() { return 40; }
-        static bool DefaultIsStaggeringEnabled() { return true; }
+        static double DefaultFromHorizontalOffset();
+        static bool DefaultIsStaggeringEnabled();
     };
 }

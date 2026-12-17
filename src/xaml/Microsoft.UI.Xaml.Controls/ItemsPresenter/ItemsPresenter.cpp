@@ -223,4 +223,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (has_handler(name))
             raise<winrt::Windows::Foundation::EventHandler<Object>>(name, self(), make<Xaml::implementation::RoutedEventArgs>());
     }
+
+    bool ItemsPresenter::AreHorizontalSnapPointsRegular() { return regular(Axis::Horizontal); }
+
+    bool ItemsPresenter::AreVerticalSnapPointsRegular() { return regular(Axis::Vertical); }
 }

@@ -12,17 +12,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             NavigationViewPaneClosingEventArgsT<NavigationViewPaneClosingEventArgs,
                 ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        explicit NavigationViewPaneClosingEventArgs(Controls::SplitViewPaneClosingEventArgs const& args)
-        {
-            splitArgs.set(args);
-        }
+        explicit NavigationViewPaneClosingEventArgs(Controls::SplitViewPaneClosingEventArgs const& args);
 
-        bool Cancel() const { return cancelled; }
-        void Cancel(bool value)
-        {
-            cancelled = value;
-            if (auto args = splitArgs.get()) args.Cancel(value);
-        }
+        bool Cancel() const;
+        void Cancel(bool value);
 
     private:
         bool cancelled{};

@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct NavigationView : generated::NavigationViewT<NavigationView>
     {
         NavigationView();
-        static void CoerceToGreaterThanZero(double& value) { value = std::max(value, 0.0); }
+        static void CoerceToGreaterThanZero(double& value);
         Object initial(Property const&) override;
         void update_settings();
         void OnApplyTemplate() override;

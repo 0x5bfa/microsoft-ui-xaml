@@ -12,9 +12,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using View = winrt::Windows::Foundation::Collections::IVectorView<IInspectable>;
         using Operation = winrt::Windows::ApplicationModel::DataTransfer::DataPackageOperation;
-        DragItemsCompletedEventArgs(View const& values, Operation operation) : result(operation) { items.set(values); }
-        View Items() { return items.get(); }
-        Operation DropResult() const { return result; }
+        DragItemsCompletedEventArgs(View const& values, Operation operation);
+        View Items();
+        Operation DropResult() const;
     private:
         mux::runtime::tracker_ref<View> items{ tracking };
         Operation const result;

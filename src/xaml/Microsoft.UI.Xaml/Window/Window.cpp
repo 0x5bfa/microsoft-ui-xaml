@@ -2,6 +2,249 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_WINDOWPLACEMENT_1)
+    void Window::PlacementId(hstring const& value)
+    {
+        tracking.check_thread();
+        if (value.size() > MAX_PATH) throw hresult_invalid_argument();
+        placement = value;
+    }
+
+    bool Window::restore_placement() noexcept try
+    {
+        if (placement.empty()) return false;
+        auto values = settings();
+        auto key = placement_key(placement);
+        if (!values || !values.HasKey(key)) return false;
+        auto value = values.Lookup(key).as<winrt::Windows::Foundation::IPropertyValue>();
+        if (value.Type() != winrt::Windows::Foundation::PropertyType::UInt8Array) return false;
+        com_array<uint8_t> bytes;
+        value.GetUInt8Array(bytes);
+        PlacementRecord record{};
+        auto idBytes = placement.size() * sizeof(wchar_t);
+        if (bytes.size() != sizeof(record) + idBytes) return false;
+        memcpy(&record, bytes.data(), sizeof(record));
+        if (record.version != 1 || record.idLength != placement.size() ||
+            memcmp(bytes.data() + sizeof(record), placement.c_str(), idBytes) ||
+            !valid(record.normalRect) || !valid(record.workArea) || record.dpi < 96 || record.dpi > 9600 ||
+            record.state > State::MinimizedFromSnapped) return false;
+        auto end = std::end(record.deviceName);
+        auto zero = std::find(std::begin(record.deviceName), end, L'\0');
+        if (zero == end || std::any_of(zero, end, [](wchar_t c) { return c != 0; })) return false;
+
+        PlacementEx saved{};
+        saved.normalRect = record.normalRect;
+        saved.workArea = record.workArea;
+        saved.dpi = record.dpi;
+        memcpy(saved.deviceName, record.deviceName, sizeof(saved.deviceName));
+        if (!saved.IsValid()) return false;
+        // Reopen a minimized window at its restore target, including the snap slot.
+        saved.showCmd = record.state == State::Maximized || record.state == State::MinimizedFromMaximized ?
+            SW_MAXIMIZE : SW_NORMAL;
+        bool snapped = record.state == State::Snapped || record.state == State::MinimizedFromSnapped;
+        RECT empty{}, intersection{};
+        if (snapped || !EqualRect(&record.snapRect, &empty))
+        {
+            if (!valid(record.snapRect) || !IntersectRect(&intersection, &record.snapRect, &record.workArea)) return false;
+            saved.arrangeRect = record.snapRect;
+        }
+        saved.flags = PlacementFlags::KeepHidden | PlacementFlags::NoActivate;
+        if (snapped) saved.flags |= PlacementFlags::Arranged;
+        if (GetWindowLongPtrW(handle, GWL_STYLE) & WS_THICKFRAME) saved.flags |= PlacementFlags::AllowSizing;
+        return PlacementEx::SetPlacement(handle, &saved);
+    }
+    catch (...) { return false; }
+#elif defined(WINUI_XAML_FROM_WINDOWPLACEMENT_2)
+    void Window::save_placement() noexcept try
+    {
+        if (placement.empty()) return;
+        auto values = settings();
+        if (!values) return;
+        PlacementEx saved{};
+        if (!PlacementEx::GetPlacement(handle, &saved) || saved.HasFlag(PlacementFlags::FullScreen) ||
+            !saved.IsValid() || !valid(saved.normalRect) || !valid(saved.workArea) || saved.dpi > 9600) return;
+        bool snapped = saved.HasFlag(PlacementFlags::Arranged) || saved.HasFlag(PlacementFlags::RestoreToArranged);
+        RECT intersection{};
+        if (snapped && (!valid(saved.arrangeRect) || !IntersectRect(&intersection, &saved.arrangeRect, &saved.workArea))) return;
+
+        PlacementRecord record{};
+        record.version = 1;
+        GetSystemTimeAsFileTime(&record.savedAt);
+        record.normalRect = saved.normalRect;
+        record.workArea = saved.workArea;
+        if (snapped) record.snapRect = saved.arrangeRect;
+        record.dpi = saved.dpi;
+        if (PlacementEx::IsMinimizeShowCmd(saved.showCmd))
+            record.state = saved.HasFlag(PlacementFlags::RestoreToMaximized) ? State::MinimizedFromMaximized :
+                snapped ? State::MinimizedFromSnapped : State::MinimizedFromNormal;
+        else record.state = saved.showCmd == SW_MAXIMIZE ? State::Maximized : snapped ? State::Snapped : State::Normal;
+        check_hresult(StringCchCopyW(record.deviceName, ARRAYSIZE(record.deviceName), saved.deviceName));
+        record.idLength = placement.size();
+        auto idBytes = record.idLength * sizeof(wchar_t);
+        std::vector<uint8_t> bytes(sizeof(record) + idBytes);
+        memcpy(bytes.data(), &record, sizeof(record));
+        memcpy(bytes.data() + sizeof(record), placement.c_str(), idBytes);
+        values.Insert(placement_key(placement), winrt::Windows::Foundation::PropertyValue::CreateUInt8Array(bytes));
+    }
+    catch (...) { /* A failed settings write must never prevent shutdown. */ }
+#elif defined(WINUI_XAML_FROM_WINDOWSIZING)
+    double Window::scale() const
+    {
+        return double(GetDpiForWindow(handle)) / USER_DEFAULT_SCREEN_DPI;
+    }
+
+    bool Window::overlapped() const
+    {
+        return appWindow && !!appWindow.Presenter().try_as<Presenter>();
+    }
+
+    SIZE Window::frame_pixels()
+    {
+        if (!IsZoomed(handle) && !IsIconic(handle))
+        {
+            RECT window{}, client{};
+            check_bool(GetWindowRect(handle, &window));
+            check_bool(GetClientRect(handle, &client));
+            return { window.right - window.left - client.right, window.bottom - window.top - client.bottom };
+        }
+
+        auto factor = scale();
+        return { LONG(std::round(frameDips.Width * factor)), LONG(std::round(frameDips.Height * factor)) };
+    }
+
+    void Window::remember_size()
+    {
+        if (closed || !overlapped()) return;
+        if (!IsZoomed(handle) && !IsIconic(handle))
+        {
+            auto pixels = frame_pixels();
+            auto factor = scale();
+            frameDips = { float(pixels.cx / factor), float(pixels.cy / factor) };
+        }
+        restored = restored_size();
+    }
+
+    Window::Size Window::restored_size()
+    {
+        if (closed || !overlapped()) return restored;
+        if (!IsIconic(handle) && !IsZoomed(handle))
+        {
+            auto bounds = Bounds();
+            return { bounds.Width, bounds.Height };
+        }
+        WINDOWPLACEMENT info{ sizeof(info) };
+        if (!GetWindowPlacement(handle, &info) || IsRectEmpty(&info.rcNormalPosition)) return restored;
+        auto frame = frame_pixels();
+        auto factor = scale();
+        auto r = info.rcNormalPosition;
+        return { float((r.right - r.left - frame.cx) / factor), float((r.bottom - r.top - frame.cy) / factor) };
+    }
+
+    double Window::Width()
+    {
+        tracking.check_thread();
+        return pendingWidth ? *pendingWidth : restored_size().Width;
+    }
+
+    double Window::Height()
+    {
+        tracking.check_thread();
+        return pendingHeight ? *pendingHeight : restored_size().Height;
+    }
+
+    void Window::Width(double value)
+    {
+        tracking.check_thread();
+        if (value < 0 || !std::isfinite(value)) throw hresult_invalid_argument();
+        pendingWidth = value;
+        if (shown || activating) apply_size();
+    }
+
+    void Window::Height(double value)
+    {
+        tracking.check_thread();
+        if (value < 0 || !std::isfinite(value)) throw hresult_invalid_argument();
+        pendingHeight = value;
+        explicitHeight = true;
+        if (shown || activating) apply_size();
+    }
+
+    void Window::apply_size()
+    {
+        if (closed || applyingPlacement || (!pendingWidth && !pendingHeight) || !overlapped()) return;
+        auto frame = frame_pixels();
+        auto pixels = [factor = scale()](double value, LONG chrome)
+        {
+            // WM_SIZE carries each dimension in one WORD.
+            return LONG(std::clamp(std::round(value * factor) + chrome, 0., 65535.));
+        };
+        auto width = std::exchange(pendingWidth, std::nullopt);
+        auto height = std::exchange(pendingHeight, std::nullopt);
+        WINDOWPLACEMENT info{ sizeof(info) };
+        check_bool(GetWindowPlacement(handle, &info));
+        bool iconic = IsZoomed(handle) || IsIconic(handle);
+        auto& r = info.rcNormalPosition;
+        if (!iconic || IsRectEmpty(&r)) check_bool(GetWindowRect(handle, &r));
+        if (width) r.right = r.left + pixels(*width, frame.cx);
+        if (height) r.bottom = r.top + pixels(*height, frame.cy);
+
+        auto previous = std::exchange(sizing, true);
+        struct Reset { bool& flag; bool old; ~Reset() { flag = old; } } reset{ sizing, previous };
+        if (iconic) check_bool(SetWindowPlacement(handle, &info));
+        else check_bool(SetWindowPos(handle, nullptr, 0, 0, r.right - r.left, r.bottom - r.top,
+            SWP_NOMOVE | SWP_NOACTIVATE | SWP_NOOWNERZORDER | SWP_NOZORDER));
+        remember_size();
+    }
+
+    double Window::limit(Dimension which)
+    {
+        tracking.check_thread();
+        return limits[which].value_or(which < MaxX ? 0. : std::numeric_limits<double>::infinity());
+    }
+
+    void Window::limit(Dimension which, double value)
+    {
+        tracking.check_thread();
+        if (!(value >= 0) || (which < MaxX && !std::isfinite(value))) throw hresult_invalid_argument();
+        if (limit(which) == value) return;
+        limits[which] = value;
+        apply_limits(which);
+    }
+
+    void Window::apply_limits(Dimension which, bool clear)
+    {
+        if (closed || !appWindow) return;
+        auto presenter = appWindow.Presenter().try_as<UI::Windowing::IOverlappedPresenter3>();
+        if (!presenter) return;
+        auto frame = frame_pixels();
+        auto factor = scale();
+        for (auto key : { MinX, MinY, MaxX, MaxY })
+        {
+            if (closed) break;
+            auto& limit = limits[key];
+            if (!limit || (which != All && key != which)) continue;
+            auto requested = *limit;
+            winrt::Windows::Foundation::IReference<int32_t> pixels{ nullptr };
+            if (!clear && (key < MaxX ? requested > 0 : std::isfinite(requested)))
+            {
+                auto chrome = key == MinX || key == MaxX ? frame.cx : frame.cy;
+                auto outer = std::clamp(std::round(requested * factor) + chrome, 0., double(INT_MAX));
+                pixels = box_value(int32_t(outer)).as<winrt::Windows::Foundation::IReference<int32_t>>();
+            }
+            switch (key)
+            {
+            case MinX: presenter.PreferredMinimumWidth(pixels); break;
+            case MinY: presenter.PreferredMinimumHeight(pixels); break;
+            case MaxX: presenter.PreferredMaximumWidth(pixels); break;
+            case MaxY: presenter.PreferredMaximumHeight(pixels); break;
+            default: break;
+            }
+            // A setter can reenter through WM_SIZE. Preserve any newer request.
+            if (!clear && !pixels && limit == requested) limit.reset();
+        }
+    }
+#else
 #include "xaml/Microsoft.UI.Xaml/Window/Window.h"
 #include "xaml/Microsoft.UI.Xaml/Application/Application.h"
 #include "xaml/Microsoft.UI.Xaml/WindowActivatedEventArgs/WindowActivatedEventArgs.h"
@@ -560,4 +803,43 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         }
         return DefWindowProcW(hwnd, message, w, l);
     }
+
+    Window::Core Window::CoreWindow() { tracking.check_thread(); return core; }
+
+    Window::Queue Window::DispatcherQueue() { tracking.check_thread(); return queue; }
+
+    double Window::MinWidth() { return limit(MinX); }
+
+    void Window::MinWidth(double value) { limit(MinX, value); }
+
+    double Window::MinHeight() { return limit(MinY); }
+
+    void Window::MinHeight(double value) { limit(MinY, value); }
+
+    double Window::MaxWidth() { return limit(MaxX); }
+
+    void Window::MaxWidth(double value) { limit(MaxX, value); }
+
+    double Window::MaxHeight() { return limit(MaxY); }
+
+    void Window::MaxHeight(double value) { limit(MaxY, value); }
+
+    hstring Window::PlacementId() { tracking.check_thread(); return placement; }
+
+    event_token Window::Activated(Handler<Xaml::WindowActivatedEventArgs> const& value) { return activated.add(tracking, value); }
+
+    void Window::Activated(event_token const& token) noexcept { activated.remove(token); }
+
+    event_token Window::Closed(Handler<Xaml::WindowEventArgs> const& value) { return closedEvent.add(tracking, value); }
+
+    void Window::Closed(event_token const& token) noexcept { closedEvent.remove(token); }
+
+    event_token Window::SizeChanged(Handler<Xaml::WindowSizeChangedEventArgs> const& value) { return resized.add(tracking, value); }
+
+    void Window::SizeChanged(event_token const& token) noexcept { resized.remove(token); }
+
+    event_token Window::VisibilityChanged(Handler<Xaml::WindowVisibilityChangedEventArgs> const& value) { return visibility.add(tracking, value); }
+
+    void Window::VisibilityChanged(event_token const& token) noexcept { visibility.remove(token); }
 }
+#endif

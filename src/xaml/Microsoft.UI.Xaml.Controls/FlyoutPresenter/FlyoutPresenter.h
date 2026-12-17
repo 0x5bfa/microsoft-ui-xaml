@@ -9,23 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct FlyoutPresenter : generated::FlyoutPresenterT<FlyoutPresenter>
     {
-        static bool DefaultIsDefaultShadowEnabled() { return true; }
+        static bool DefaultIsDefaultShadowEnabled();
 
-        Peer OnCreateAutomationPeer() override
-        {
-            return Automation::Peers::FlyoutPresenterAutomationPeer(self().as<Controls::FlyoutPresenter>());
-        }
+        Peer OnCreateAutomationPeer() override;
 
-        void OnApplyTemplate() override
-        {
-            ContentControl::OnApplyTemplate();
-            if (auto child = visual.get(); child && IsDefaultShadowEnabled() && !child.Shadow())
-            {
-                child.Shadow(Media::ThemeShadow{});
-                auto translation = child.Translation();
-                translation.z = 32.f;
-                child.Translation(translation);
-            }
-        }
+        void OnApplyTemplate() override;
     };
 }

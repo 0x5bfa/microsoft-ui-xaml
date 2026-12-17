@@ -11,15 +11,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         TabViewTabDragCompletedEventArgsT<TabViewTabDragCompletedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         TabViewTabDragCompletedEventArgs(Controls::DragItemsCompletedEventArgs const& source,
-            IInspectable const& value, Controls::TabViewItem const& container)
-        {
-            args.set(source);
-            item.set(value);
-            tab.set(container);
-        }
-        IInspectable Item() { return item.get(); }
-        Controls::TabViewItem Tab() { return tab.get(); }
-        auto DropResult() { return args.get().DropResult(); }
+            IInspectable const& value, Controls::TabViewItem const& container);
+        IInspectable Item();
+        Controls::TabViewItem Tab();
+        winrt::Windows::ApplicationModel::DataTransfer::DataPackageOperation DropResult();
     private:
         mux::runtime::tracker_ref<Controls::DragItemsCompletedEventArgs> args{ tracking };
         mux::runtime::tracker_ref<IInspectable> item{ tracking };

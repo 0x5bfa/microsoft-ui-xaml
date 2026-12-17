@@ -16,11 +16,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Location = Controls::SemanticZoomLocation;
 
         Hub();
-        static int32_t DefaultDefaultSectionIndex() { return -1; }
-        static auto DefaultOrientation() { return Controls::Orientation::Horizontal; }
+        static int32_t DefaultDefaultSectionIndex();
+        static Controls::Orientation DefaultOrientation();
         Vector Sections();
-        Vector SectionsInView() { return m_visible.get(); }
-        Headers SectionHeaders() { return m_headers.get(); }
+        Vector SectionsInView();
+        Headers SectionHeaders();
         void ScrollToSection(Section const&);
         void HeaderChanged(Section const&);
         void HeaderClicked(Section const&);

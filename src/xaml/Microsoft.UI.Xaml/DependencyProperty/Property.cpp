@@ -164,8 +164,7 @@ namespace mux::runtime
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
-    Xaml::RoutedEvent RoutedEvent::get(std::wstring_view name, Add add)
-    {
-        return mux::runtime::event_id(name, add);
-    }
+#define WINUI_XAML_PROPERTY
+#include "xaml/Microsoft.UI.Xaml/RoutedEvent/RoutedEvent.cpp"
+#undef WINUI_XAML_PROPERTY
 }

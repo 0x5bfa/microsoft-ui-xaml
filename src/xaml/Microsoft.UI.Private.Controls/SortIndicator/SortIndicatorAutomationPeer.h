@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
 {
     struct SortIndicatorAutomationPeer : generated::SortIndicatorAutomationPeerT<SortIndicatorAutomationPeer>
     {
-        explicit SortIndicatorAutomationPeer(Controls::SortIndicator const& element) { owner = element; }
-        Type GetAutomationControlTypeCore() override { return Type::Image; }
-        hstring GetClassNameCore() override { return L"SortIndicator"; }
+        explicit SortIndicatorAutomationPeer(Controls::SortIndicator const& element);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
     };
 }

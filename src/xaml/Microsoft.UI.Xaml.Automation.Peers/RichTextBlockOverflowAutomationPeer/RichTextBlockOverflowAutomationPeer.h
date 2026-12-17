@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct RichTextBlockOverflowAutomationPeer : TextDocumentPeer<generated::RichTextBlockOverflowAutomationPeerT<RichTextBlockOverflowAutomationPeer>>
     {
-        explicit RichTextBlockOverflowAutomationPeer(Controls::RichTextBlockOverflow const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::Text; }
+        explicit RichTextBlockOverflowAutomationPeer(Controls::RichTextBlockOverflow const& value);
+        Type GetAutomationControlTypeCore() override;
         hstring GetNameCore() override;
     };
 }

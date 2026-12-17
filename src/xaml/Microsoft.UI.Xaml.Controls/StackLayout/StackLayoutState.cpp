@@ -66,4 +66,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         m_estimationBuffer.clear();
         m_estimationBuffer.resize(BufferSize, c_unmeasuredSize);
     }
+
+    FlowLayoutAlgorithm& StackLayoutState::FlowAlgorithm() { return m_flowAlgorithm; }
+
+    double StackLayoutState::TotalElementSize() const { return m_totalElementSize; }
+
+    double StackLayoutState::MaxArrangeBounds() const { return m_maxArrangeBounds; }
+
+    bool StackLayoutState::AreElementsMeasuredRegular() const { return m_areElementsMeasuredRegular; }
+
+    int StackLayoutState::TotalElementsMeasured() const { return m_totalElementsMeasured; }
 }

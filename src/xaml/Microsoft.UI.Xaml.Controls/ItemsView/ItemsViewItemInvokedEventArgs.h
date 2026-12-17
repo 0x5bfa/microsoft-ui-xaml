@@ -11,8 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         ItemsViewItemInvokedEventArgsT<ItemsViewItemInvokedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         using Object = winrt::Windows::Foundation::IInspectable;
-        explicit ItemsViewItemInvokedEventArgs(Object const& value) { item.set(value); }
-        Object InvokedItem() { return item.get(); }
+        explicit ItemsViewItemInvokedEventArgs(Object const& value);
+        Object InvokedItem();
     private:
         mux::runtime::tracker_ref<Object> item{ tracking };
     };

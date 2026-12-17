@@ -391,4 +391,12 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
         };
         surface.shape(fill, brush, opacity);
     }
+
+    bool Glyphs::DefaultIsColorFontEnabled() { return true; }
+
+    void Glyphs::FontUri(Uri const& uri)
+    {
+        if (!uri) throw hresult_invalid_argument();
+        SetValue(FontUriProperty(), uri);
+    }
 }

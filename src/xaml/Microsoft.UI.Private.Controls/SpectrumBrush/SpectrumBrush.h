@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
 {
     struct SpectrumBrush : generated::SpectrumBrushT<SpectrumBrush>
     {
-        static double DefaultMaxSurfaceOpacity() { return 1.0; }
+        static double DefaultMaxSurfaceOpacity();
         void OnConnected();
         void OnDisconnected();
         void replaced(Property const&, Object const&, Object const&) override;

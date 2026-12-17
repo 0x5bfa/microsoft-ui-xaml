@@ -2,3 +2,12 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Controls.InkToolbarCustomToolButton.factory.g.inl"
+
+namespace winrt::Microsoft::UI::Xaml::Controls::implementation
+{
+    InkToolbarCustomToolButton::InkToolbarCustomToolButton()
+    {
+            SetToolKind(Controls::InkToolbarTool::CustomTool);
+            initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::InkToolbarCustomToolButton>())));
+        }
+}

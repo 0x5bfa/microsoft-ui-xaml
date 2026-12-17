@@ -12,11 +12,11 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
         ManipulationStartingRoutedEventArgsT<ManipulationStartingRoutedEventArgs, Xaml::implementation::RoutedEventArgs>>
     {
         using ManipulationArgs::Container;
-        void Container(Xaml::UIElement const& value) { container.set(value); }
-        Input::ManipulationModes Mode() { return mode; }
-        void Mode(Input::ManipulationModes const& value) { mode = value; }
-        Input::ManipulationPivot Pivot() { return pivot.get(); }
-        void Pivot(Input::ManipulationPivot const& value) { pivot.set(value); }
+        void Container(Xaml::UIElement const& value);
+        Input::ManipulationModes Mode();
+        void Mode(Input::ManipulationModes const& value);
+        Input::ManipulationPivot Pivot();
+        void Pivot(Input::ManipulationPivot const& value);
 
     private:
         Input::ManipulationModes mode{};

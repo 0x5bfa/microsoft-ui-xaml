@@ -129,4 +129,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         appWindow = nullptr;
         Content(nullptr);
     }
+
+    Xaml::Visibility WindowChrome::DefaultCaptionVisibility() { return Xaml::Visibility::Collapsed; }
 }

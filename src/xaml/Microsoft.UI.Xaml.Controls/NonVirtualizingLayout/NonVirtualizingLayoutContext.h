@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct NonVirtualizingLayoutContext : generated::NonVirtualizingLayoutContextT<NonVirtualizingLayoutContext>
     {
         using Elements = winrt::Windows::Foundation::Collections::IVectorView<Xaml::UIElement>;
-        Elements Children() { return overridable().ChildrenCore(); }
+        Elements Children();
         virtual Elements ChildrenCore();
     };
 }

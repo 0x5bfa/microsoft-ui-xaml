@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct TimePickerAutomationPeer : generated::TimePickerAutomationPeerT<TimePickerAutomationPeer>
     {
-        explicit TimePickerAutomationPeer(Controls::TimePicker const& value) { owner = value; }
-        hstring GetClassNameCore() override { return L"TimePicker"; }
-        Type GetAutomationControlTypeCore() override { return Type::Group; }
+        explicit TimePickerAutomationPeer(Controls::TimePicker const& value);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
         hstring GetNameCore() override;
     };
 }

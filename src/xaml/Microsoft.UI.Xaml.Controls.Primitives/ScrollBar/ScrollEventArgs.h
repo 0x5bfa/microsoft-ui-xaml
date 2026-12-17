@@ -11,9 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     struct ScrollEventArgs : ScrollEventArgsT<ScrollEventArgs, Xaml::implementation::RoutedEventArgs>
     {
         ScrollEventArgs() = default;
-        ScrollEventArgs(Primitives::ScrollEventType kind, double position) : type(kind), value(position) {}
-        double NewValue() { return value; }
-        Primitives::ScrollEventType ScrollEventType() { return type; }
+        ScrollEventArgs(Primitives::ScrollEventType kind, double position);
+        double NewValue();
+        Primitives::ScrollEventType ScrollEventType();
 
     private:
         Primitives::ScrollEventType type{};

@@ -9,12 +9,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 {
     struct TableViewSortingEventArgs : mux::runtime::Tracked<TableViewSortingEventArgs, TableViewSortingEventArgsT<TableViewSortingEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        TableViewSortingEventArgs(Tabular::TableViewColumn const& column, Tabular::SortDirection direction)
-            : direction(direction) { m_column.set(column); }
-        Tabular::TableViewColumn Column() { return m_column.get(); }
-        Tabular::SortDirection Direction() { return direction; }
-        bool Cancel() { return canceled; }
-        void Cancel(bool value) { canceled = value; }
+        TableViewSortingEventArgs(Tabular::TableViewColumn const& column, Tabular::SortDirection direction);
+        Tabular::TableViewColumn Column();
+        Tabular::SortDirection Direction();
+        bool Cancel();
+        void Cancel(bool value);
     private:
         Tabular::SortDirection direction;
         bool canceled{};

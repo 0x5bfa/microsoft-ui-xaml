@@ -11,8 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct StackLayout : generated::StackLayoutT<StackLayout>, IFlowLayoutAlgorithmDelegates, OrientationBasedMeasures
     {
         StackLayout();
-        static auto DefaultOrientation() { return Controls::Orientation::Vertical; }
-        static bool DefaultIsVirtualizationEnabled() { return true; }
+        static Controls::Orientation DefaultOrientation();
+        static bool DefaultIsVirtualizationEnabled();
 
         void InitializeForContextCore(
             Controls::VirtualizingLayoutContext const& context) override;
@@ -92,15 +92,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             int /*startIndex*/,
             int /*countInLine*/,
             double /*lineSize*/,
-            const Controls::VirtualizingLayoutContext& /*context*/) override {}
+            const Controls::VirtualizingLayoutContext& /*context*/) override;
         void Algorithm_OnLayoutRoundFactorChanged(
             const Controls::VirtualizingLayoutContext& context) override;
 
-        void Algorithm_SetRealizedRange(int first, int last) override
-        {
-            firstRealized = first;
-            lastRealized = last;
-        }
+        void Algorithm_SetRealizedRange(int first, int last) override;
         void Algorithm_SetFlowLayoutAnchorInfoDbg(
             int index,
             double offset) override;
@@ -113,21 +109,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             const Controls::VirtualizingLayoutContext& context,
             const winrt::com_ptr<StackLayoutState>& stackState);
 
-        winrt::com_ptr<StackLayoutState> GetAsStackState(const winrt::Windows::Foundation::IInspectable& state)
-        {
-            if (!state) return nullptr;
-            return winrt::get_self<StackLayoutState>(state.as<Controls::StackLayoutState>())->get_strong();
-        }
+        winrt::com_ptr<StackLayoutState> GetAsStackState(const winrt::Windows::Foundation::IInspectable& state);
 
-        void InvalidateLayout()
-        {
-            Layout::InvalidateMeasure();
-        }
+        void InvalidateLayout();
 
-        FlowLayoutAlgorithm& GetFlowAlgorithm(const Controls::VirtualizingLayoutContext& context)
-        {
-            return GetAsStackState(context.LayoutState())->FlowAlgorithm();
-        }
+        FlowLayoutAlgorithm& GetFlowAlgorithm(const Controls::VirtualizingLayoutContext& context);
 
         void UpdateIndexBasedLayoutOrientation(const Controls::Orientation& orientation);
 

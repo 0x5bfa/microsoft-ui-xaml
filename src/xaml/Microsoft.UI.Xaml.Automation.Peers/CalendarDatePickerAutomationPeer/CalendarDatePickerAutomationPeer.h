@@ -9,13 +9,13 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct CalendarDatePickerAutomationPeer : generated::CalendarDatePickerAutomationPeerT<CalendarDatePickerAutomationPeer>
     {
-        explicit CalendarDatePickerAutomationPeer(Controls::CalendarDatePicker const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::Button; }
-        hstring GetClassNameCore() override { return L"CalendarDatePicker"; }
+        explicit CalendarDatePickerAutomationPeer(Controls::CalendarDatePicker const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
         hstring GetLocalizedControlTypeCore() override;
         Object GetPatternCore(Pattern const&) override;
         void Invoke();
-        bool IsReadOnly() { return true; }
+        bool IsReadOnly();
         hstring Value();
         void SetValue(hstring const&);
     };

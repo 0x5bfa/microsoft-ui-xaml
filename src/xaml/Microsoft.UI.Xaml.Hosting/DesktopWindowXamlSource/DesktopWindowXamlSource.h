@@ -33,29 +33,19 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         void reconnect();
         void bind_bridge(Bridge const&, Island const&, mux::runtime::Container const&, HWND);
         void detach_bridge() noexcept;
-        Bridge SiteBridge() { if (thread != GetCurrentThreadId()) throw hresult_wrong_thread(); return bridge; }
-        Visual Content() { check_open(); return content; }
+        Bridge SiteBridge();
+        Visual Content();
         void Content(Visual const&);
         bool HasFocus();
-        Backdrop SystemBackdrop() { check_open(); return backdrop; }
-        void SystemBackdrop(Backdrop const& value)
-        {
-            check_open();
-            if (backdrop == value) return;
-            backdrop = value;
-            synchronize();
-        }
-        bool ShouldConstrainPopupsToWorkArea() { return constrain; }
-        void ShouldConstrainPopupsToWorkArea(bool value)
-        {
-            check_open();
-            if (std::exchange(constrain, value) != value && host) host->invalidate();
-        }
+        Backdrop SystemBackdrop();
+        void SystemBackdrop(Backdrop const& value);
+        bool ShouldConstrainPopupsToWorkArea();
+        void ShouldConstrainPopupsToWorkArea(bool value);
         Hosting::XamlSourceFocusNavigationResult NavigateFocus(Request const&);
-        event_token TakeFocusRequested(TakeFocusHandler const& value) { return takeFocus.add(value); }
-        void TakeFocusRequested(event_token const& token) noexcept { takeFocus.remove(token); }
-        event_token GotFocus(GotFocusHandler const& value) { return gotFocus.add(value); }
-        void GotFocus(event_token const& token) noexcept { gotFocus.remove(token); }
+        event_token TakeFocusRequested(TakeFocusHandler const& value);
+        void TakeFocusRequested(event_token const& token) noexcept;
+        event_token GotFocus(GotFocusHandler const& value);
+        void GotFocus(event_token const& token) noexcept;
 
         event<GotFocusHandler> gotFocus;
         event<TakeFocusHandler> takeFocus;

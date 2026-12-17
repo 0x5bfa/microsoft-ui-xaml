@@ -460,15 +460,25 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         return Automation::Peers::PipsPagerAutomationPeer(self().as<Controls::PipsPager>());
     }
+
+    int32_t PipsPager::DefaultNumberOfPages() { return -1; }
+
+    int32_t PipsPager::DefaultMaxVisiblePips() { return 5; }
+
+    Controls::Orientation PipsPager::DefaultOrientation() { return Controls::Orientation::Horizontal; }
+
+    PipsPagerButtonVisibility PipsPager::DefaultPreviousButtonVisibility() { return PipsPagerButtonVisibility::Collapsed; }
+
+    PipsPagerButtonVisibility PipsPager::DefaultNextButtonVisibility() { return PipsPagerButtonVisibility::Collapsed; }
+
+    bool PipsPager::horizontal() { return Orientation() == Controls::Orientation::Horizontal; }
+
+    bool PipsPager::wrap() { return WrapMode() == PipsPagerWrapMode::Wrap; }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    com_array<AutomationPeer::Provider> PipsPagerAutomationPeer::GetSelection()
-    {
-        if (auto pager = Owner().try_as<Controls::PipsPager>())
-            if (auto item = get_self<Controls::implementation::PipsPager>(pager)->GetSelectedItem())
-                if (auto current = CreatePeerForElement(item)) return { ProviderFromPeer(current) };
-        return {};
-    }
+#define WINUI_XAML_PIPSPAGER
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/PipsPagerAutomationPeer/PipsPagerAutomationPeer.cpp"
+#undef WINUI_XAML_PIPSPAGER
 }

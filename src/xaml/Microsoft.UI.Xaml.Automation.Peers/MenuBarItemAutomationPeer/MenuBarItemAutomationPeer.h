@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct MenuBarItemAutomationPeer : generated::MenuBarItemAutomationPeerT<MenuBarItemAutomationPeer>
     {
-        explicit MenuBarItemAutomationPeer(Controls::MenuBarItem const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::MenuItem; }
+        explicit MenuBarItemAutomationPeer(Controls::MenuBarItem const& value);
+        Type GetAutomationControlTypeCore() override;
         hstring GetNameCore() override;
         Object GetPatternCore(Pattern const&) override;
         Automation::ExpandCollapseState ExpandCollapseState();

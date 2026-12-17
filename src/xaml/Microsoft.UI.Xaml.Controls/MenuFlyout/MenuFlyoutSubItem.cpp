@@ -2,6 +2,14 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_MENUFLYOUTPEERS)
+    MenuFlyoutSubItem::Peer MenuFlyoutSubItem::OnCreateAutomationPeer()
+    {
+        return make_self<Automation::Peers::implementation::MenuFlyoutSubItemAutomationPeer>(
+            self().as<Controls::MenuFlyoutSubItem>()).as<Peer>();
+    }
+#else
 #include "xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyout.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutPresenter.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutSubItem.h"
@@ -153,4 +161,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if ((&key == &IsEnabledDescriptor && !IsEnabled()) ||
             (&key == &VisibilityDescriptor && Visibility() != Xaml::Visibility::Visible)) collapse();
     }
+
+    bool MenuFlyoutSubItem::has_icon() { return !!Icon(); }
 }
+#endif

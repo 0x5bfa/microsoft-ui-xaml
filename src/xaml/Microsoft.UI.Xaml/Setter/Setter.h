@@ -10,12 +10,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     struct Setter : generated::SetterT<Setter>
     {
         Setter() = default;
-        Setter(Xaml::DependencyProperty const& id, Object const& value) : property(id) { Value(value); }
-        Xaml::DependencyProperty Property() { return property; }
-        void Property(Xaml::DependencyProperty const& value) { check(); property = value; }
-        Xaml::TargetPropertyPath Target() { return target.get(); }
-        void Target(Xaml::TargetPropertyPath const& value) { check(); target.set(value); }
-        void replacing(mux::runtime::Property const&, Object const&, Object const&) override { check(); }
+        Setter(Xaml::DependencyProperty const& id, Object const& value);
+        Xaml::DependencyProperty Property();
+        void Property(Xaml::DependencyProperty const& value);
+        Xaml::TargetPropertyPath Target();
+        void Target(Xaml::TargetPropertyPath const& value);
+        void replacing(mux::runtime::Property const&, Object const&, Object const&) override;
         Object resolved_value();
         hstring themeKey;
         mux::runtime::tracker_ref<Object> fallback{ tracking };

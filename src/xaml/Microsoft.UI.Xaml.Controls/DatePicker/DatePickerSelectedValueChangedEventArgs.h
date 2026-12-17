@@ -10,9 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct DatePickerSelectedValueChangedEventArgs : DatePickerSelectedValueChangedEventArgsT<DatePickerSelectedValueChangedEventArgs>
     {
         using Value = winrt::Windows::Foundation::IReference<winrt::Windows::Foundation::DateTime>;
-        DatePickerSelectedValueChangedEventArgs(Value const& from, Value const& to) : previous(from), current(to) {}
-        Value OldDate() const { return previous; }
-        Value NewDate() const { return current; }
+        DatePickerSelectedValueChangedEventArgs(Value const& from, Value const& to);
+        Value OldDate() const;
+        Value NewDate() const;
 
     private:
         Value const previous, current;

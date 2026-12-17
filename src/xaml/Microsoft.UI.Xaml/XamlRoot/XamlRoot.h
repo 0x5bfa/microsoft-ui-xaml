@@ -14,29 +14,16 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         using Dimensions = mux::runtime::Size;
         using Handler = winrt::Windows::Foundation::TypedEventHandler<Xaml::XamlRoot, Xaml::XamlRootChangedEventArgs>;
         Xaml::UIElement Content();
-        void check_thread() const
-        {
-            if (thread != GetCurrentThreadId()) throw hresult_wrong_thread();
-        }
-        Dimensions Size() { check_thread(); return size; }
-        double RasterizationScale() { check_thread(); return scale; }
-        bool IsHostVisible()
-        {
-            check_thread();
-            if (!host || host->closing) return false;
-            if (island) return !island.IsClosed() && island.IsConnected() && island.IsSiteVisible();
-            return !host->window || IsWindowVisible(host->window);
-        }
-        event_token Changed(Handler const& handler) { check_thread(); return changed.add(handler); }
-        void Changed(event_token const& token) noexcept { changed.remove(token); }
-        UI::Content::ContentIslandEnvironment ContentIslandEnvironment() { return ContentIsland() ? island.Environment() : nullptr; }
+        void check_thread() const;
+        Dimensions Size();
+        double RasterizationScale();
+        bool IsHostVisible();
+        event_token Changed(Handler const& handler);
+        void Changed(event_token const& token) noexcept;
+        UI::Content::ContentIslandEnvironment ContentIslandEnvironment();
         UI::Content::ContentCoordinateConverter CoordinateConverter();
         mux::runtime::Rect popup_area(mux::runtime::Point);
-        UI::Content::ContentIsland ContentIsland()
-        {
-            check_thread();
-            return island && !island.IsClosed() ? island : nullptr;
-        }
+        UI::Content::ContentIsland ContentIsland();
         DWORD const thread{ GetCurrentThreadId() };
         UI::Content::ContentIsland island{ nullptr };
         weak_ref<Hosting::DesktopWindowXamlSource> source;

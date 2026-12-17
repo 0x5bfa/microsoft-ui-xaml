@@ -43,81 +43,19 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
             L"Microsoft.UI.Xaml.Documents.Hyperlink.LostFocus" : L"Microsoft.UI.Xaml.Documents.Hyperlink.GotFocus",
             self(), args.as<Xaml::RoutedEventArgs>());
     }
+
+    Documents::UnderlineStyle Hyperlink::DefaultUnderlineStyle() { return Documents::UnderlineStyle::Single; }
+
+    bool Hyperlink::DefaultIsTabStop() { return true; }
+
+    Media::Brush Hyperlink::DefaultForeground() { return Media::SolidColorBrush({ 255, 0, 103, 192 }); }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     using Link = Documents::implementation::Hyperlink;
 
-    void TextBlock::focus_link(Documents::Hyperlink const& value, Xaml::FocusState state)
-    {
-        auto old = focusedLink.get();
-        focusedLink = value;
-        if (old && old != value) get_self<Link>(old)->set_focus(Xaml::FocusState::Unfocused);
-        if (value && value == focusedLink.get()) get_self<Link>(value)->set_focus(state);
-    }
-
-    void TextBlock::class_PointerPressed(Input::PointerRoutedEventArgs const& e)
-    {
-        if (pointerId) return;
-        auto point = e.GetCurrentPoint(self());
-        if (!point.Properties().IsLeftButtonPressed()) return;
-        Documents::Hyperlink link{ nullptr };
-        auto target = hit_text(point.Position(), &link);
-        if (!link && !IsTextSelectionEnabled()) return;
-        if (!CapturePointer(e.Pointer())) return;
-        pointerId = e.Pointer().PointerId();
-        anchor = target.Offset();
-        pressedLink = link;
-        e.Handled(true);
-        if (Focus(Xaml::FocusState::Pointer)) focus_link(link, Xaml::FocusState::Pointer);
-        if (!link) Select(target, target);
-    }
-
-    void TextBlock::class_PointerMoved(Input::PointerRoutedEventArgs const& e)
-    {
-        if (pointerId != e.Pointer().PointerId() || !IsTextSelectionEnabled() || pressedLink.get()) return;
-        e.Handled(true);
-        if (auto first = pointer(anchor, Affinity::Forward))
-            Select(first, hit_text(e.GetCurrentPoint(self()).Position()));
-    }
-
-    void TextBlock::class_PointerReleased(Input::PointerRoutedEventArgs const& e)
-    {
-        if (pointerId != e.Pointer().PointerId()) return;
-        auto link = pressedLink.get();
-        class_PointerMoved(e);
-        class_PointerCaptureLost(e);
-        e.Handled(true);
-        if (link)
-        {
-            Documents::Hyperlink target{ nullptr };
-            hit_text(e.GetCurrentPoint(self()).Position(), &target);
-            if (target == link) get_self<Link>(link)->invoke();
-        }
-    }
-
-    void TextBlock::class_PointerCaptureLost(Input::PointerRoutedEventArgs const& e)
-    {
-        if (pointerId != e.Pointer().PointerId()) return;
-        pointerId.reset();
-        pressedLink = {};
-    }
-
-    void TextBlock::class_KeyDown(Input::KeyRoutedEventArgs const& e)
-    {
-        using mux::runtime::Key;
-        if (auto link = focusedLink.get(); link && e.Key() == Key::Enter)
-        {
-            e.Handled(true);
-            get_self<Link>(link)->invoke();
-        }
-        else if (IsTextSelectionEnabled() && (GetKeyState(VK_CONTROL) & 0x8000))
-        {
-            if (e.Key() == Key::A) SelectAll();
-            else if (e.Key() == Key::C) CopySelectionToClipboard();
-            else return;
-            e.Handled(true);
-        }
-    }
+#define WINUI_XAML_FROM_HYPERLINK
+#include "xaml/Microsoft.UI.Xaml.Controls/TextBlock/TextBlock.cpp"
+#undef WINUI_XAML_FROM_HYPERLINK
 }

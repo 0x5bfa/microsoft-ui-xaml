@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Provider::implementation
 {
     struct IRawElementProviderSimple : generated::IRawElementProviderSimpleT<IRawElementProviderSimple>
     {
-        explicit IRawElementProviderSimple(Peers::AutomationPeer const& value) { peer.set(value); }
+        explicit IRawElementProviderSimple(Peers::AutomationPeer const& value);
         mux::runtime::tracker_ref<Peers::AutomationPeer> peer{ tracking };
     };
 }

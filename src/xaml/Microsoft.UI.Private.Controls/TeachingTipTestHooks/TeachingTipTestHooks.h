@@ -39,25 +39,25 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
         static Xaml::Controls::Primitives::Popup GetPopup(Tip const&);
 
         inline static event<Handler> onOpenedStatus;
-        static event_token OpenedStatusChanged(Handler const& value) { return onOpenedStatus.add(value); }
-        static void OpenedStatusChanged(event_token const& token) noexcept { onOpenedStatus.remove(token); }
+        static event_token OpenedStatusChanged(Handler const& value);
+        static void OpenedStatusChanged(event_token const& token) noexcept;
         inline static event<Handler> onIdleStatus;
-        static event_token IdleStatusChanged(Handler const& value) { return onIdleStatus.add(value); }
-        static void IdleStatusChanged(event_token const& token) noexcept { onIdleStatus.remove(token); }
+        static event_token IdleStatusChanged(Handler const& value);
+        static void IdleStatusChanged(event_token const& token) noexcept;
         inline static event<Handler> onOffset;
-        static event_token OffsetChanged(Handler const& value) { return onOffset.add(value); }
-        static void OffsetChanged(event_token const& token) noexcept { onOffset.remove(token); }
+        static event_token OffsetChanged(Handler const& value);
+        static void OffsetChanged(event_token const& token) noexcept;
         inline static event<Handler> onEffectivePlacement;
-        static event_token EffectivePlacementChanged(Handler const& value) { return onEffectivePlacement.add(value); }
-        static void EffectivePlacementChanged(event_token const& token) noexcept { onEffectivePlacement.remove(token); }
+        static event_token EffectivePlacementChanged(Handler const& value);
+        static void EffectivePlacementChanged(event_token const& token) noexcept;
         inline static event<Handler> onEffectiveHeroContentPlacement;
-        static event_token EffectiveHeroContentPlacementChanged(Handler const& value) { return onEffectiveHeroContentPlacement.add(value); }
-        static void EffectiveHeroContentPlacementChanged(event_token const& token) noexcept { onEffectiveHeroContentPlacement.remove(token); }
+        static event_token EffectiveHeroContentPlacementChanged(Handler const& value);
+        static void EffectiveHeroContentPlacementChanged(event_token const& token) noexcept;
         inline static event<Handler> onTitleVisibility;
-        static event_token TitleVisibilityChanged(Handler const& value) { return onTitleVisibility.add(value); }
-        static void TitleVisibilityChanged(event_token const& token) noexcept { onTitleVisibility.remove(token); }
+        static event_token TitleVisibilityChanged(Handler const& value);
+        static void TitleVisibilityChanged(event_token const& token) noexcept;
         inline static event<Handler> onSubtitleVisibility;
-        static event_token SubtitleVisibilityChanged(Handler const& value) { return onSubtitleVisibility.add(value); }
-        static void SubtitleVisibilityChanged(event_token const& token) noexcept { onSubtitleVisibility.remove(token); }
+        static event_token SubtitleVisibilityChanged(Handler const& value);
+        static void SubtitleVisibilityChanged(event_token const& token) noexcept;
     };
 }

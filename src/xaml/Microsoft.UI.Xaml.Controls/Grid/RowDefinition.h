@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct RowDefinition : generated::RowDefinitionT<RowDefinition>
     {
-        double ActualHeight() { return actual; }
+        double ActualHeight();
         double actual{};
         Object initial(Property const&) override;
         std::function<void()> invalidate;
-        void changed(Property const&) override { if (invalidate) invalidate(); }
+        void changed(Property const&) override;
     };
 }

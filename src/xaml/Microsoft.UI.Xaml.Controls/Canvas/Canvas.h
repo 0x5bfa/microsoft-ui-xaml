@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct Canvas : generated::CanvasT<Canvas>
     {
-        static double DefaultLeft() { return NAN; }
-        static double DefaultTop() { return NAN; }
+        static double DefaultLeft();
+        static double DefaultTop();
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
     };

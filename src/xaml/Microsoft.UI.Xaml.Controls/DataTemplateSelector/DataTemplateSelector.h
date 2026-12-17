@@ -9,25 +9,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct DataTemplateSelector : mux::runtime::Tracked<DataTemplateSelector, DataTemplateSelectorT<DataTemplateSelector, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        Xaml::DataTemplate SelectTemplate(IInspectable const& item, Xaml::DependencyObject const& container)
-        {
-            return get_strong().as<Controls::IDataTemplateSelectorOverrides>().SelectTemplateCore(item, container);
-        }
-        Xaml::DataTemplate SelectTemplate(IInspectable const& item)
-        {
-            return get_strong().as<Controls::IDataTemplateSelectorOverrides>().SelectTemplateCore(item);
-        }
-        virtual Xaml::DataTemplate SelectTemplateCore(IInspectable const& item, Xaml::DependencyObject const&)
-        {
-            return SelectTemplate(item);
-        }
-        virtual Xaml::DataTemplate SelectTemplateCore(IInspectable const&) { return nullptr; }
-        Xaml::UIElement GetElement(Xaml::ElementFactoryGetArgs const& args)
-        {
-            if (!args) throw hresult_invalid_argument();
-            auto choice = SelectTemplate(args.Data(), args.Parent());
-            return choice ? choice.as<Xaml::IElementFactory>().GetElement(args) : nullptr;
-        }
+        Xaml::DataTemplate SelectTemplate(IInspectable const& item, Xaml::DependencyObject const& container);
+        Xaml::DataTemplate SelectTemplate(IInspectable const& item);
+        virtual Xaml::DataTemplate SelectTemplateCore(IInspectable const& item, Xaml::DependencyObject const&);
+        virtual Xaml::DataTemplate SelectTemplateCore(IInspectable const&);
+        Xaml::UIElement GetElement(Xaml::ElementFactoryGetArgs const& args);
         void RecycleElement(Xaml::ElementFactoryRecycleArgs const& args);
     };
 }

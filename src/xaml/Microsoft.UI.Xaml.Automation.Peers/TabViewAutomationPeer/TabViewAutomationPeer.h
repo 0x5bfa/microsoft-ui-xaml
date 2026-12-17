@@ -11,22 +11,12 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     struct TabViewAutomationPeer : TabViewAutomationPeerT<TabViewAutomationPeer, FrameworkElementAutomationPeer,
         Automation::Provider::ISelectionProvider>
     {
-        explicit TabViewAutomationPeer(Controls::TabView const& value) { owner = value; }
-        hstring GetClassNameCore() override { return L"Microsoft.UI.Xaml.Controls.TabView"; }
-        Type GetAutomationControlTypeCore() override { return Type::Tab; }
-        Object GetPatternCore(Pattern const& pattern) override
-        {
-            if (pattern == Pattern::Selection) return get_strong().as<Automation::Provider::ISelectionProvider>();
-            return FrameworkElementAutomationPeer::GetPatternCore(pattern);
-        }
-        bool CanSelectMultiple() { return false; }
-        bool IsSelectionRequired() { return true; }
-        com_array<Provider> GetSelection()
-        {
-            if (auto view = Owner().try_as<Controls::TabView>())
-                if (auto item = view.ContainerFromIndex(view.SelectedIndex()).try_as<Controls::TabViewItem>())
-                    if (auto peer = CreatePeerForElement(item)) return { ProviderFromPeer(peer) };
-            return {};
-        }
+        explicit TabViewAutomationPeer(Controls::TabView const& value);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
+        Object GetPatternCore(Pattern const& pattern) override;
+        bool CanSelectMultiple();
+        bool IsSelectionRequired();
+        com_array<Provider> GetSelection();
     };
 }

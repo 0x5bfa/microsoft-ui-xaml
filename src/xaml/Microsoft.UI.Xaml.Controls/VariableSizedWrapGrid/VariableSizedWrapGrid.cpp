@@ -108,4 +108,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         return size;
     }
+
+    double VariableSizedWrapGrid::DefaultItemWidth() { return NAN; }
+
+    double VariableSizedWrapGrid::DefaultItemHeight() { return NAN; }
+
+    int32_t VariableSizedWrapGrid::DefaultMaximumRowsOrColumns() { return -1; }
+
+    Controls::Orientation VariableSizedWrapGrid::DefaultOrientation() { return Controls::Orientation::Vertical; }
+
+    int32_t VariableSizedWrapGrid::DefaultColumnSpan() { return 1; }
+
+    int32_t VariableSizedWrapGrid::DefaultRowSpan() { return 1; }
 }

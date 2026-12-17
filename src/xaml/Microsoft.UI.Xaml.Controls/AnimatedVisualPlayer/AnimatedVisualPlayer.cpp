@@ -309,4 +309,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         view.Offset({ (bounds.Width - x * size.x) / 2, (bounds.Height - y * size.y) / 2, 0 });
         surface.container.Children().InsertAtTop(view);
     }
+
+    bool AnimatedVisualPlayer::DefaultAutoPlay() { return true; }
+
+    double AnimatedVisualPlayer::DefaultPlaybackRate() { return 1; }
+
+    Media::Stretch AnimatedVisualPlayer::DefaultStretch() { return Media::Stretch::Uniform; }
+
+    AnimatedVisualPlayer::Visuals AnimatedVisualPlayer::children() { return fallback.get() ? Visuals{ fallback.get() } : Visuals{}; }
 }

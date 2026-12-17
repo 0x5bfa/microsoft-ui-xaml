@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
 {
     struct XamlSourceFocusNavigationResult : XamlSourceFocusNavigationResultT<XamlSourceFocusNavigationResult>
     {
-        explicit XamlSourceFocusNavigationResult(bool value) : moved(value) {}
-        bool WasFocusMoved() { return moved; }
+        explicit XamlSourceFocusNavigationResult(bool value);
+        bool WasFocusMoved();
         bool moved;
     };
 }

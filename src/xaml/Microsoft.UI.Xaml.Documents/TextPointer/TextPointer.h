@@ -12,11 +12,11 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
         using Direction = Documents::LogicalDirection;
         using Rect = winrt::Windows::Foundation::Rect;
         TextPointer(Xaml::DependencyObject const& object, Xaml::FrameworkElement const& owner,
-            int32_t position, Direction affinity) : parent(object), visual(owner), offset(position), direction(affinity) {}
-        Xaml::DependencyObject Parent() { return parent.get(); }
-        Xaml::FrameworkElement VisualParent() { return visual.get(); }
-        int32_t Offset() { return offset; }
-        Direction LogicalDirection() { return direction; }
+            int32_t position, Direction affinity);
+        Xaml::DependencyObject Parent();
+        Xaml::FrameworkElement VisualParent();
+        int32_t Offset();
+        Direction LogicalDirection();
         Documents::TextPointer GetPositionAtOffset(int32_t delta, Direction affinity);
         Rect GetCharacterRect(Direction affinity);
     private:

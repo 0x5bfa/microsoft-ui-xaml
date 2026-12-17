@@ -14,9 +14,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Reason = Controls::AutoSuggestionBoxTextChangeReason;
         using List = Controls::Primitives::Selector;
         using KeyArgs = Input::KeyRoutedEventArgs;
-        static double DefaultMaxSuggestionListHeight() { return INFINITY; }
-        static bool DefaultUpdateTextOnSelect() { return true; }
-        static bool DefaultAutoMaximizeSuggestionArea() { return true; }
+        static double DefaultMaxSuggestionListHeight();
+        static bool DefaultUpdateTextOnSelect();
+        static bool DefaultAutoMaximizeSuggestionArea();
         Peer OnCreateAutomationPeer() override;
         Visual default_content() override;
         void OnApplyTemplate() override;
@@ -28,7 +28,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnLostFocus(Xaml::RoutedEventArgs const&) override;
         void OnKeyDown(KeyArgs const&) override;
         void submit(Object const& chosen);
-        List suggestions() { return list.get(); }
+        List suggestions();
     private:
         void detach();
         void sync_editor();

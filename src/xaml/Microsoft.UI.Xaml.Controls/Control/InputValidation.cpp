@@ -186,16 +186,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation::validation
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    void InputValidationCommand::update(Target const& target) const
-    {
-        if (auto control = target.try_as<Controls::Control>()) validation::present(*get_self<Control>(control));
-    }
+#define WINUI_XAML_INPUTVALIDATION
+#include "xaml/Microsoft.UI.Xaml.Controls/InputValidationCommand/InputValidationCommand.cpp"
+#undef WINUI_XAML_INPUTVALIDATION
 
-    void Control::apply_validation()
-    {
-        auto input = self().try_as<Controls::IInputValidationControl>();
-        if (!input || !input.try_as<Controls::IInputValidationControl2>()) return;
-        validation::settings_changed(*this);
-        validation::present(*this);
-    }
+#define WINUI_XAML_INPUTVALIDATION
+#include "xaml/Microsoft.UI.Xaml.Controls/Control/Control.cpp"
+#undef WINUI_XAML_INPUTVALIDATION
 }

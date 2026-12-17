@@ -12,26 +12,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         ScrollingAnchorRequestedEventArgsT<ScrollingAnchorRequestedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         using Candidates = winrt::Windows::Foundation::Collections::IVector<Xaml::UIElement>;
-        ScrollingAnchorRequestedEventArgs(Xaml::UIElement const& root, Candidates const& values) : content(root)
-        {
-            candidates.set(values);
-        }
+        ScrollingAnchorRequestedEventArgs(Xaml::UIElement const& root, Candidates const& values);
 
-        Candidates AnchorCandidates() { return candidates.get(); }
-        Xaml::UIElement AnchorElement() { return anchor.get(); }
-        void AnchorElement(Xaml::UIElement const& value)
-        {
-            if (value)
-            {
-                auto root = content.get();
-                auto current = value;
-                while (current && current != root)
-                    current = Xaml::implementation::UIElement::node(current).visual_parent();
-                if (!current || value.Visibility() != Xaml::Visibility::Visible)
-                    throw hresult_invalid_argument(L"The anchor must be a visible descendant of the content.");
-            }
-            anchor.set(value);
-        }
+        Candidates AnchorCandidates();
+        Xaml::UIElement AnchorElement();
+        void AnchorElement(Xaml::UIElement const& value);
 
     private:
         weak_ref<Xaml::UIElement> content;

@@ -17,7 +17,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     // this projected mirror, never the raw OS inking::InkSynchronizer.
     struct InkSynchronizer : InkSynchronizerT<InkSynchronizer>
     {
-        InkSynchronizer(winrt::weak_ref<muxc::InkPresenter> const& owner) : m_owner(owner) {}
+        InkSynchronizer(winrt::weak_ref<muxc::InkPresenter> const& owner);
 
         winrt::Windows::Foundation::Collections::IVectorView<inking::InkStroke> BeginDry();
         void EndDry();
@@ -25,7 +25,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         // Internal (not on the winmd surface). Injects the OS InkSynchronizer (from the presenter's OS
         // ActivateCustomDrying) into this UI-thread-created proxy. Called on the ink thread, where the OS
         // synchronizer is valid.
-        void Initialize(inking::InkSynchronizer const& osSynchronizer) noexcept { m_osSynchronizer = osSynchronizer; }
+        void Initialize(inking::InkSynchronizer const& osSynchronizer) noexcept;
 
     private:
         winrt::weak_ref<muxc::InkPresenter> m_owner{ nullptr };

@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct FocusEngagedEventArgs : FocusEngagedEventArgsT<FocusEngagedEventArgs, Xaml::implementation::RoutedEventArgs>
     {
-        bool Handled() { return handled; }
-        void Handled(bool value) { handled = value; }
+        bool Handled();
+        void Handled(bool value);
         bool handled{};
     };
 }

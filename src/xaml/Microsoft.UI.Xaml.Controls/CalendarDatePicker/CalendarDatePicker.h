@@ -15,9 +15,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Popup = Primitives::FlyoutBase;
         static Value DefaultMinDate();
         static Value DefaultMaxDate();
-        static hstring DefaultCalendarIdentifier() { return L"GregorianCalendar"; }
-        static bool DefaultIsTodayHighlighted() { return true; }
-        static bool DefaultIsOutOfScopeEnabled() { return true; }
+        static hstring DefaultCalendarIdentifier();
+        static bool DefaultIsTodayHighlighted();
+        static bool DefaultIsOutOfScopeEnabled();
         static hstring DefaultPlaceholderText();
         void SetDisplayDate(Value const&);
         void SetYearDecadeDisplayDimensions(int32_t columns, int32_t rows);

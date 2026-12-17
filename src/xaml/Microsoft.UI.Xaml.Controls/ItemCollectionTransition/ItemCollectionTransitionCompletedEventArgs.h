@@ -11,12 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct ItemCollectionTransitionCompletedEventArgs : mux::runtime::Tracked<ItemCollectionTransitionCompletedEventArgs,
         ItemCollectionTransitionCompletedEventArgsT<ItemCollectionTransitionCompletedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        explicit ItemCollectionTransitionCompletedEventArgs(Controls::ItemCollectionTransition const& value)
-        {
-            transition.set(value);
-        }
-        Controls::ItemCollectionTransition Transition() { return transition.get(); }
-        Xaml::UIElement Element() { return get_self<ItemCollectionTransition>(Transition())->Element(); }
+        explicit ItemCollectionTransitionCompletedEventArgs(Controls::ItemCollectionTransition const& value);
+        Controls::ItemCollectionTransition Transition();
+        Xaml::UIElement Element();
     private:
         mux::runtime::tracker_ref<Controls::ItemCollectionTransition> transition{ tracking };
     };

@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct PasswordBoxPasswordChangingEventArgs : PasswordBoxPasswordChangingEventArgsT<PasswordBoxPasswordChangingEventArgs>
     {
-        explicit PasswordBoxPasswordChangingEventArgs(bool value) : changing(value) {}
-        bool IsContentChanging() const { return changing; }
+        explicit PasswordBoxPasswordChangingEventArgs(bool value);
+        bool IsContentChanging() const;
     private:
         bool const changing;
     };

@@ -20,11 +20,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnMeasureStart();
         void OnElementSizesReset();
 
-        FlowLayoutAlgorithm& FlowAlgorithm() { return m_flowAlgorithm; }
-        double TotalElementSize() const { return m_totalElementSize; }
-        double MaxArrangeBounds() const { return m_maxArrangeBounds; }
-        bool AreElementsMeasuredRegular() const { return m_areElementsMeasuredRegular; }
-        int TotalElementsMeasured() const { return m_totalElementsMeasured; }
+        FlowLayoutAlgorithm& FlowAlgorithm();
+        double TotalElementSize() const;
+        double MaxArrangeBounds() const;
+        bool AreElementsMeasuredRegular() const;
+        int TotalElementsMeasured() const;
 
     private:
         FlowLayoutAlgorithm m_flowAlgorithm{ tracking };

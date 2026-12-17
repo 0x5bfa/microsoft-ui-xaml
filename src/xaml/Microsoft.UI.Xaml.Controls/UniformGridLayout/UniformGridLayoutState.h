@@ -17,9 +17,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             IFlowLayoutAlgorithmDelegates* callbacks);
         void UninitializeForContext(const Controls::VirtualizingLayoutContext& context);
 
-        FlowLayoutAlgorithm& FlowAlgorithm() { return m_flowAlgorithm; }
-        double EffectiveItemWidth() const { return m_effectiveItemWidth; }
-        double EffectiveItemHeight() const { return m_effectiveItemHeight; }
+        FlowLayoutAlgorithm& FlowAlgorithm();
+        double EffectiveItemWidth() const;
+        double EffectiveItemHeight() const;
 
         void EnsureElementSize(
             const winrt::Windows::Foundation::Size availableSize,

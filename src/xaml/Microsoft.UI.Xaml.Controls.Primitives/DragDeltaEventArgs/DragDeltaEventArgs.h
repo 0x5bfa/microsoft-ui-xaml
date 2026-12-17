@@ -10,10 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct DragDeltaEventArgs : DragDeltaEventArgsT<DragDeltaEventArgs, Xaml::implementation::RoutedEventArgs>
     {
-        DragDeltaEventArgs(double x, double y) :
-            m_x(x), m_y(y) {}
-        double HorizontalChange() const { return m_x; }
-        double VerticalChange() const { return m_y; }
+        DragDeltaEventArgs(double x, double y);
+        double HorizontalChange() const;
+        double VerticalChange() const;
 
     private:
         double m_x, m_y;

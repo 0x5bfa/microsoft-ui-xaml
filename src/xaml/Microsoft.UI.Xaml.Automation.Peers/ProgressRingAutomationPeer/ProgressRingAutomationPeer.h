@@ -9,30 +9,21 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct ProgressRingAutomationPeer : generated::ProgressRingAutomationPeerT<ProgressRingAutomationPeer>
     {
-        explicit ProgressRingAutomationPeer(Controls::ProgressRing const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::ProgressBar; }
-        hstring GetClassNameCore() override { return hstring(name_of<Controls::ProgressRing>()); }
+        explicit ProgressRingAutomationPeer(Controls::ProgressRing const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
         hstring GetLocalizedControlTypeCore() override;
         hstring GetNameCore() override;
-        Object GetPatternCore(Pattern const& pattern) override
-        {
-            if (pattern != Pattern::RangeValue) return FrameworkElementAutomationPeer::GetPatternCore(pattern);
-            auto ring = Owner().try_as<Controls::ProgressRing>();
-            return ring && !ring.IsIndeterminate() ? get_strong().as<Object>() : nullptr;
-        }
-        bool IsReadOnly() { return true; }
-        double SmallChange() { return std::numeric_limits<double>::quiet_NaN(); }
-        double LargeChange() { return std::numeric_limits<double>::quiet_NaN(); }
-        double Minimum() { return Ring().Minimum(); }
-        double Maximum() { return Ring().Maximum(); }
-        double Value() { return Ring().Value(); }
-        void SetValue(double value) { Ring().Value(value); }
+        Object GetPatternCore(Pattern const& pattern) override;
+        bool IsReadOnly();
+        double SmallChange();
+        double LargeChange();
+        double Minimum();
+        double Maximum();
+        double Value();
+        void SetValue(double value);
 
     private:
-        Controls::ProgressRing Ring()
-        {
-            if (auto ring = Owner().try_as<Controls::ProgressRing>()) return ring;
-            throw hresult_error(HRESULT(0x80040201)); // UIA_E_ELEMENTNOTAVAILABLE
-        }
+        Controls::ProgressRing Ring();
     };
 }

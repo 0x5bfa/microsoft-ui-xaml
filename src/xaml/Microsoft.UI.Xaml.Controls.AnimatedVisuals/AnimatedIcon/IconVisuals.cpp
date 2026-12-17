@@ -66,91 +66,35 @@ namespace mux::animated
 
 namespace winrt::Microsoft::UI::Xaml::Controls::AnimatedVisuals::implementation
 {
-    mux::animated::Animated AnimatedAcceptVisualSource::TryCreateAnimatedVisual(
-        mux::animated::Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
-    {
-        return create<mux::animated::AnimatedAcceptVisualSource_AnimatedVisual>(compositor, diagnostics);
-    }
+#define WINUI_XAML_ICONVISUALS
+#include "xaml/Microsoft.UI.Xaml.Controls.AnimatedVisuals/AnimatedIcon/AnimatedAcceptVisualSource.cpp"
+#undef WINUI_XAML_ICONVISUALS
 
-    mux::animated::Markers AnimatedAcceptVisualSource::Markers()
-    {
-        return mux::animated::AnimatedAcceptVisualSource_Markers();
-    }
+#define WINUI_XAML_ICONVISUALS
+#include "xaml/Microsoft.UI.Xaml.Controls.AnimatedVisuals/AnimatedIcon/AnimatedBackVisualSource.cpp"
+#undef WINUI_XAML_ICONVISUALS
 
-    mux::animated::Animated AnimatedBackVisualSource::TryCreateAnimatedVisual(
-        mux::animated::Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
-    {
-        return create<mux::animated::AnimatedBackVisualSource_AnimatedVisual>(compositor, diagnostics);
-    }
+#define WINUI_XAML_ICONVISUALS
+#include "xaml/Microsoft.UI.Xaml.Controls.AnimatedVisuals/AnimatedIcon/AnimatedChevronDownSmallVisualSource.cpp"
+#undef WINUI_XAML_ICONVISUALS
 
-    mux::animated::Markers AnimatedBackVisualSource::Markers()
-    {
-        return mux::animated::AnimatedBackVisualSource_Markers();
-    }
+#define WINUI_XAML_ICONVISUALS
+#include "xaml/Microsoft.UI.Xaml.Controls.AnimatedVisuals/AnimatedIcon/AnimatedChevronRightDownSmallVisualSource.cpp"
+#undef WINUI_XAML_ICONVISUALS
 
-    mux::animated::Animated AnimatedChevronDownSmallVisualSource::TryCreateAnimatedVisual(
-        mux::animated::Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
-    {
-        return create<mux::animated::AnimatedChevronDownSmallVisualSource_AnimatedVisual>(compositor, diagnostics);
-    }
+#define WINUI_XAML_ICONVISUALS
+#include "xaml/Microsoft.UI.Xaml.Controls.AnimatedVisuals/AnimatedIcon/AnimatedChevronUpDownSmallVisualSource.cpp"
+#undef WINUI_XAML_ICONVISUALS
 
-    mux::animated::Markers AnimatedChevronDownSmallVisualSource::Markers()
-    {
-        return mux::animated::AnimatedChevronDownSmallVisualSource_Markers();
-    }
+#define WINUI_XAML_ICONVISUALS
+#include "xaml/Microsoft.UI.Xaml.Controls.AnimatedVisuals/AnimatedIcon/AnimatedFindVisualSource.cpp"
+#undef WINUI_XAML_ICONVISUALS
 
-    mux::animated::Animated AnimatedChevronRightDownSmallVisualSource::TryCreateAnimatedVisual(
-        mux::animated::Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
-    {
-        return create<mux::animated::AnimatedChevronRightDownSmallVisualSource_AnimatedVisual>(compositor, diagnostics);
-    }
+#define WINUI_XAML_ICONVISUALS
+#include "xaml/Microsoft.UI.Xaml.Controls.AnimatedVisuals/AnimatedIcon/AnimatedGlobalNavigationButtonVisualSource.cpp"
+#undef WINUI_XAML_ICONVISUALS
 
-    mux::animated::Markers AnimatedChevronRightDownSmallVisualSource::Markers()
-    {
-        return mux::animated::AnimatedChevronRightDownSmallVisualSource_Markers();
-    }
-
-    mux::animated::Animated AnimatedChevronUpDownSmallVisualSource::TryCreateAnimatedVisual(
-        mux::animated::Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
-    {
-        return create<mux::animated::AnimatedChevronUpDownSmallVisualSource_AnimatedVisual>(compositor, diagnostics);
-    }
-
-    mux::animated::Markers AnimatedChevronUpDownSmallVisualSource::Markers()
-    {
-        return mux::animated::AnimatedChevronUpDownSmallVisualSource_Markers();
-    }
-
-    mux::animated::Animated AnimatedFindVisualSource::TryCreateAnimatedVisual(
-        mux::animated::Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
-    {
-        return create<mux::animated::AnimatedFindVisualSource_AnimatedVisual>(compositor, diagnostics);
-    }
-
-    mux::animated::Markers AnimatedFindVisualSource::Markers()
-    {
-        return mux::animated::AnimatedFindVisualSource_Markers();
-    }
-
-    mux::animated::Animated AnimatedGlobalNavigationButtonVisualSource::TryCreateAnimatedVisual(
-        mux::animated::Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
-    {
-        return create<mux::animated::AnimatedGlobalNavigationButtonVisualSource_AnimatedVisual>(compositor, diagnostics);
-    }
-
-    mux::animated::Markers AnimatedGlobalNavigationButtonVisualSource::Markers()
-    {
-        return mux::animated::AnimatedGlobalNavigationButtonVisualSource_Markers();
-    }
-
-    mux::animated::Animated AnimatedSettingsVisualSource::TryCreateAnimatedVisual(
-        mux::animated::Compositor const& compositor, winrt::Windows::Foundation::IInspectable& diagnostics)
-    {
-        return create<mux::animated::AnimatedSettingsVisualSource_AnimatedVisual>(compositor, diagnostics);
-    }
-
-    mux::animated::Markers AnimatedSettingsVisualSource::Markers()
-    {
-        return mux::animated::AnimatedSettingsVisualSource_Markers();
-    }
+#define WINUI_XAML_ICONVISUALS
+#include "xaml/Microsoft.UI.Xaml.Controls.AnimatedVisuals/AnimatedIcon/AnimatedSettingsVisualSource.cpp"
+#undef WINUI_XAML_ICONVISUALS
 }

@@ -48,11 +48,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 #undef MUX_PALETTE_PROPERTY
 
     private:
-        void set_color(hstring const& name, Value const& value)
-        {
-            auto key = box_value(name);
-            if (value) Insert(key, value);
-            else if (items.contains(Key{ name }) || deferred.contains(Key{ name })) Remove(key);
-        }
+        void set_color(hstring const& name, Value const& value);
     };
 }

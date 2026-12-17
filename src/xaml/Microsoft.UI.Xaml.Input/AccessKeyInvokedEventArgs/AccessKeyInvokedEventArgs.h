@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {
     struct AccessKeyInvokedEventArgs : mux::runtime::Tracked<AccessKeyInvokedEventArgs, AccessKeyInvokedEventArgsT<AccessKeyInvokedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        bool Handled() { return handled; }
-        void Handled(bool value) { handled = value; }
+        bool Handled();
+        void Handled(bool value);
         bool handled{};
     };
 }

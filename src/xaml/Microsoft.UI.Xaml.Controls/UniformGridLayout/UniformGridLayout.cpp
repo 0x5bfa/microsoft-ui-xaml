@@ -375,4 +375,60 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         SetIndexBasedLayoutOrientation(orientation == Controls::Orientation::Horizontal ?
             Controls::IndexBasedLayoutOrientation::LeftToRight : Controls::IndexBasedLayoutOrientation::TopToBottom);
     }
+
+    Controls::Orientation UniformGridLayout::DefaultOrientation() { return Controls::Orientation::Horizontal; }
+
+    int32_t UniformGridLayout::DefaultMaximumRowsOrColumns() { return -1; }
+
+    void UniformGridLayout::Algorithm_OnElementMeasured(
+            const Xaml::UIElement& /*element*/,
+            int /*index*/,
+            const winrt::Windows::Foundation::Size& /*availableSize*/,
+            const winrt::Windows::Foundation::Size& /*measureSize*/,
+            const winrt::Windows::Foundation::Size& /*desiredSize*/,
+            const winrt::Windows::Foundation::Size& /*provisionalArrangeSize*/,
+            const Controls::VirtualizingLayoutContext& /*context*/) {}
+
+    void UniformGridLayout::Algorithm_OnLineArranged(
+            int /*startIndex*/,
+            int /*countInLine*/,
+            double /*lineSize*/,
+            const Controls::VirtualizingLayoutContext& /*context*/) {}
+
+    void UniformGridLayout::Algorithm_OnLayoutRoundFactorChanged(
+            const Controls::VirtualizingLayoutContext& /*context*/) {}
+
+    void UniformGridLayout::Algorithm_SetRealizedRange(int first, int last)
+    {
+        firstRealized = first;
+        lastRealized = last;
+    }
+
+    winrt::com_ptr<UniformGridLayoutState> UniformGridLayout::GetAsGridState(
+            const winrt::Windows::Foundation::IInspectable& state)
+    {
+        if (!state) return nullptr;
+        return winrt::get_self<UniformGridLayoutState>(state.as<Controls::UniformGridLayoutState>())->get_strong();
+    }
+
+    FlowLayoutAlgorithm& UniformGridLayout::GetFlowAlgorithm(
+            const Controls::VirtualizingLayoutContext& context)
+    {
+        return GetAsGridState(context.LayoutState())->FlowAlgorithm();
+    }
+
+    void UniformGridLayout::InvalidateLayout()
+    {
+        Layout::InvalidateMeasure();
+    }
+
+    double UniformGridLayout::LineSpacing()
+    {
+        return Orientation() == Controls::Orientation::Horizontal ? m_minRowSpacing: m_minColumnSpacing;
+    }
+
+    double UniformGridLayout::MinItemSpacing()
+    {
+        return Orientation() == Controls::Orientation::Horizontal ? m_minColumnSpacing: m_minRowSpacing;
+    }
 }

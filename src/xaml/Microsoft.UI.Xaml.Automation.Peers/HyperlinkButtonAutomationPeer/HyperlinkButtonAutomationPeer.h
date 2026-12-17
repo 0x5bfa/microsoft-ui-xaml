@@ -9,12 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct HyperlinkButtonAutomationPeer : generated::HyperlinkButtonAutomationPeerT<HyperlinkButtonAutomationPeer>
     {
-        explicit HyperlinkButtonAutomationPeer(Controls::HyperlinkButton const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::Hyperlink; }
-        Object GetPatternCore(Pattern const& pattern) override
-        {
-            return pattern == Pattern::Invoke ? get_strong().as<Object>() : nullptr;
-        }
+        explicit HyperlinkButtonAutomationPeer(Controls::HyperlinkButton const& value);
+        Type GetAutomationControlTypeCore() override;
+        Object GetPatternCore(Pattern const& pattern) override;
         void Invoke();
     };
 }

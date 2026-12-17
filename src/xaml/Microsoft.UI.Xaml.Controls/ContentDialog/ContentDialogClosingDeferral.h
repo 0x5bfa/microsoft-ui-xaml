@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ContentDialogClosingDeferral : ContentDialogClosingDeferralT<ContentDialogClosingDeferral>
     {
-        explicit ContentDialogClosingDeferral(std::shared_ptr<DialogEventState> const& state) : deferral(state) {}
-        void Complete() { deferral.complete(); }
+        explicit ContentDialogClosingDeferral(std::shared_ptr<DialogEventState> const& state);
+        void Complete();
 
     private:
         DialogDeferral deferral;

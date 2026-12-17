@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
 {
     struct LayoutsTestHooksLinedFlowLayoutItemLockedEventArgs : LayoutsTestHooksLinedFlowLayoutItemLockedEventArgsT<LayoutsTestHooksLinedFlowLayoutItemLockedEventArgs>
     {
-        LayoutsTestHooksLinedFlowLayoutItemLockedEventArgs(int32_t item, int32_t line) : item(item), line(line) {}
-        int32_t ItemIndex() { return item; }
-        int32_t LineIndex() { return line; }
+        LayoutsTestHooksLinedFlowLayoutItemLockedEventArgs(int32_t item, int32_t line);
+        int32_t ItemIndex();
+        int32_t LineIndex();
         int32_t item, line;
     };
 }

@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct ElementFactoryGetArgs : mux::runtime::Tracked<ElementFactoryGetArgs, ElementFactoryGetArgsT<ElementFactoryGetArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        IInspectable Data() { return data.get(); }
-        void Data(IInspectable const& value) { data.set(value); }
-        Xaml::UIElement Parent() { return parent.get(); }
-        void Parent(Xaml::UIElement const& value) { parent.set(value); }
+        IInspectable Data();
+        void Data(IInspectable const& value);
+        Xaml::UIElement Parent();
+        void Parent(Xaml::UIElement const& value);
     private:
         mux::runtime::tracker_ref<IInspectable> data{ tracking };
         mux::runtime::tracker_ref<Xaml::UIElement> parent{ tracking };

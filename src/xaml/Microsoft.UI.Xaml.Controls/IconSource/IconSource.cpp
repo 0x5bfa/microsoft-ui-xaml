@@ -31,18 +31,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return key == ForegroundProperty() ? Controls::IconElement::ForegroundProperty() : nullptr;
     }
 
-    FontIconSource::Identifier FontIconSource::GetIconElementPropertyCore(Identifier const& key)
-    {
-        auto& source = descriptor(key);
-        if (&source == &GlyphDescriptor) return Controls::FontIcon::GlyphProperty();
-        if (&source == &FontSizeDescriptor) return Controls::FontIcon::FontSizeProperty();
-        if (&source == &FontFamilyDescriptor) return Controls::FontIcon::FontFamilyProperty();
-        if (&source == &FontWeightDescriptor) return Controls::FontIcon::FontWeightProperty();
-        if (&source == &FontStyleDescriptor) return Controls::FontIcon::FontStyleProperty();
-        if (&source == &IsTextScaleFactorEnabledDescriptor) return Controls::FontIcon::IsTextScaleFactorEnabledProperty();
-        if (&source == &MirroredWhenRightToLeftDescriptor) return Controls::FontIcon::MirroredWhenRightToLeftProperty();
-        return IconSource::GetIconElementPropertyCore(key);
-    }
+#define WINUI_XAML_ICONSOURCE
+#include "xaml/Microsoft.UI.Xaml.Controls/FontIcon/FontIconSource.cpp"
+#undef WINUI_XAML_ICONSOURCE
 
     void IconSource::replaced(Property const& key, Object const&, Object const& value)
     {
@@ -55,4 +46,5 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
     }
 
+    Controls::IconElement IconSource::CreateIconElementCore() { return nullptr; }
 }

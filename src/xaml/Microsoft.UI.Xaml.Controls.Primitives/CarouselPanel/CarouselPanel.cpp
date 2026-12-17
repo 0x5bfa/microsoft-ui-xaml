@@ -51,4 +51,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         }
         Controls::implementation::VirtualizingPanel::changing_root(connected);
     }
+
+    bool CarouselPanel::regular() { return false; }
 }

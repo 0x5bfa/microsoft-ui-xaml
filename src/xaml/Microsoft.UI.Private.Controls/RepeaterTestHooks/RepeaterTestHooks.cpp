@@ -24,4 +24,10 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
     void RepeaterTestHooks::SetElementFactoryElementIndex(int32_t value) { factoryIndex = value; }
     int32_t RepeaterTestHooks::GetLogItemIndex() { return logItemIndex; }
     void RepeaterTestHooks::SetLogItemIndex(int32_t value) { logItemIndex = value; }
+
+    event_token RepeaterTestHooks::BuildTreeCompleted(BuildTreeCompletedHandler const& value) { return onBuildTreeCompleted.add(value); }
+
+    void RepeaterTestHooks::BuildTreeCompleted(event_token const& token) noexcept { onBuildTreeCompleted.remove(token); }
+
+    void RepeaterTestHooks::notify() { onBuildTreeCompleted(nullptr, nullptr); }
 }

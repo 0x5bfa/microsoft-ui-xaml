@@ -24,17 +24,17 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
         void OnPointerCanceled(UI::Xaml::UIElement const&, UI::Xaml::Input::PointerRoutedEventArgs const&) override;
         void OnPointerCaptureLost(UI::Xaml::UIElement const&, UI::Xaml::Input::PointerRoutedEventArgs const&) override;
         using Notification = UI::Xaml::Data::PropertyChangedEventHandler;
-        event_token PropertyChanged(Notification const& handler) { return changes.add(handler); }
-        void PropertyChanged(event_token token) noexcept { changes.remove(token); }
+        event_token PropertyChanged(Notification const& handler);
+        void PropertyChanged(event_token token) noexcept;
         mux::runtime::CollectionEvent<Notification> changes{ tracking };
         using Mode = Controls::ButtonInteractionInvokeMode;
-        Mode InvokeMode() { return m_invokeMode; }
+        Mode InvokeMode();
         void InvokeMode(Mode const&);
-        bool IsHovering() { return m_isHovering; }
-        bool IsPressing() { return m_isPressing; }
+        bool IsHovering();
+        bool IsPressing();
         using InvokedHandler = winrt::Windows::Foundation::TypedEventHandler<Controls::ButtonInteraction, Controls::ButtonInteractionInvokedEventArgs>;
-        event_token Invoked(InvokedHandler const& handler) { return invoked.add(handler); }
-        void Invoked(event_token token) noexcept { invoked.remove(token); }
+        event_token Invoked(InvokedHandler const& handler);
+        void Invoked(event_token token) noexcept;
         mux::runtime::CollectionEvent<InvokedHandler> invoked{ tracking };
         void RaiseInvoked(UI::Xaml::UIElement);
         void UpdateIsHovering(bool);

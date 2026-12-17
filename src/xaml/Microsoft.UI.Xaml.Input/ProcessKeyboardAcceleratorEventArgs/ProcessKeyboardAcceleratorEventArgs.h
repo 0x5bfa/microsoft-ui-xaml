@@ -10,12 +10,12 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     struct ProcessKeyboardAcceleratorEventArgs : ProcessKeyboardAcceleratorEventArgsT<ProcessKeyboardAcceleratorEventArgs>
     {
         ProcessKeyboardAcceleratorEventArgs(winrt::Windows::System::VirtualKey key,
-            winrt::Windows::System::VirtualKeyModifiers modifiers) : m_key(key), m_modifiers(modifiers) {}
+            winrt::Windows::System::VirtualKeyModifiers modifiers);
 
-        winrt::Windows::System::VirtualKey Key() { return m_key; }
-        winrt::Windows::System::VirtualKeyModifiers Modifiers() { return m_modifiers; }
-        bool Handled() { return m_handled; }
-        void Handled(bool value) { m_handled = value; }
+        winrt::Windows::System::VirtualKey Key();
+        winrt::Windows::System::VirtualKeyModifiers Modifiers();
+        bool Handled();
+        void Handled(bool value);
         bool handledShouldNotImpedeTextInput{};
 
     private:

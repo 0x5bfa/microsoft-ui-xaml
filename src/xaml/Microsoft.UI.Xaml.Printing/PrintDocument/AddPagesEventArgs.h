@@ -13,16 +13,9 @@ namespace winrt::Microsoft::UI::Xaml::Printing::implementation
     {
         using Options = winrt::Windows::Graphics::Printing::PrintTaskOptions;
         AddPagesEventArgs() = default;
-        explicit AddPagesEventArgs(Options const& options)
-        {
-            m_options.set(options);
-        }
+        explicit AddPagesEventArgs(Options const& options);
 
-        Options PrintTaskOptions()
-        {
-            tracking.check_thread();
-            return m_options.get();
-        }
+        Options PrintTaskOptions();
 
     private:
         mux::runtime::tracker_ref<Options> m_options{ tracking };

@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Media3D::implementation
 {
     struct PerspectiveTransform3D : generated::PerspectiveTransform3DT<PerspectiveTransform3D>
     {
-        static double DefaultDepth() { return 1000; }
+        static double DefaultDepth();
     };
 }

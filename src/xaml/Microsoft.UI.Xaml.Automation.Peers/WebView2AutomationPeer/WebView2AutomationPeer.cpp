@@ -10,31 +10,9 @@
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    WebView2::Peer WebView2::OnCreateAutomationPeer()
-    {
-        return make<Automation::Peers::implementation::WebView2AutomationPeer>(get_strong().as<Controls::WebView2>());
-    }
-
-    com_ptr<::IUnknown> WebView2::provider(HWND window)
-    {
-        com_ptr<::IUnknown> result;
-        if (!m_coreWebViewCompositionController) return result;
-        while_open([&]
-        {
-            if (window)
-            {
-                auto environment = m_coreWebViewEnvironment.as<ICoreWebView2EnvironmentInterop>();
-                auto hr = environment->GetAutomationProviderForWindow(window, result.put());
-                if (hr != UIA_E_ELEMENTNOTAVAILABLE) check_hresult(hr);
-            }
-            else
-            {
-                auto interop = m_coreWebViewCompositionController.as<ICoreWebView2CompositionControllerInterop>();
-                check_hresult(interop->get_AutomationProvider(result.put()));
-            }
-        });
-        return result;
-    }
+#define WINUI_XAML_FROM_WEBVIEW2AUTOMATIONPEER
+#include "xaml/Microsoft.UI.Xaml.Controls/WebView2/WebView2.cpp"
+#undef WINUI_XAML_FROM_WEBVIEW2AUTOMATIONPEER
 
     HWND STDMETHODCALLTYPE WebView2::GetComponentHwnd() noexcept
     {
@@ -86,4 +64,10 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         }
         catch (...) { return to_hresult(); }
     }
+
+    WebView2AutomationPeer::WebView2AutomationPeer(Controls::WebView2 const& value) { owner = value; }
+
+    hstring WebView2AutomationPeer::GetClassNameCore() { return hstring(name_of<Controls::WebView2>()); }
+
+    WebView2AutomationPeer::Type WebView2AutomationPeer::GetAutomationControlTypeCore() { return Type::Pane; }
 }

@@ -11,12 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         InputValidationErrorEventArgsT<InputValidationErrorEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         InputValidationErrorEventArgs(Controls::InputValidationErrorEventAction change,
-            Controls::InputValidationError const& value) : action(change)
-        {
-            error.set(value);
-        }
-        Controls::InputValidationErrorEventAction Action() const { tracking.check_thread(); return action; }
-        Controls::InputValidationError Error() const { tracking.check_thread(); return error.get(); }
+            Controls::InputValidationError const& value);
+        Controls::InputValidationErrorEventAction Action() const;
+        Controls::InputValidationError Error() const;
     private:
         Controls::InputValidationErrorEventAction const action;
         mux::runtime::tracker_ref<Controls::InputValidationError> error{ tracking };

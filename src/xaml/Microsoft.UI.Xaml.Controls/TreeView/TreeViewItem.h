@@ -15,10 +15,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Settings = Controls::TreeViewItemTemplateSettings;
         using SettingsImpl = implementation::TreeViewItemTemplateSettings;
         TreeViewItem();
-        static double DefaultGlyphOpacity() { return 1.0; }
-        static double DefaultGlyphSize() { return 8.0; }
-        static hstring DefaultExpandedGlyph() { return L"\uE70D"; }
-        static hstring DefaultCollapsedGlyph() { return L"\uE76C"; }
+        static double DefaultGlyphOpacity();
+        static double DefaultGlyphSize();
+        static hstring DefaultExpandedGlyph();
+        static hstring DefaultCollapsedGlyph();
         Visual default_content() override;
         Peer OnCreateAutomationPeer() override;
         void OnApplyTemplate() override;

@@ -12,14 +12,14 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     {
         using Rect = mux::runtime::Rect;
         using Strategy = Input::XYFocusNavigationStrategyOverride;
-        Xaml::DependencyObject SearchRoot() { return root.get(); }
-        void SearchRoot(Xaml::DependencyObject const& value) { root.set(value); }
-        Rect ExclusionRect() { return excluded; }
-        void ExclusionRect(Rect const& value) { excluded = value; }
-        Rect HintRect() { return hint; }
-        void HintRect(Rect const& value) { hint = value; }
-        Strategy XYFocusNavigationStrategyOverride() { return strategy; }
-        void XYFocusNavigationStrategyOverride(Strategy value) { strategy = value; }
+        Xaml::DependencyObject SearchRoot();
+        void SearchRoot(Xaml::DependencyObject const& value);
+        Rect ExclusionRect();
+        void ExclusionRect(Rect const& value);
+        Rect HintRect();
+        void HintRect(Rect const& value);
+        Strategy XYFocusNavigationStrategyOverride();
+        void XYFocusNavigationStrategyOverride(Strategy value);
         Rect hint{}, excluded{};
         Strategy strategy{};
         mux::runtime::tracker_ref<Xaml::DependencyObject> root{ tracking };

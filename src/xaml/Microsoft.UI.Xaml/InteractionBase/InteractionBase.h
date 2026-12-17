@@ -34,6 +34,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
     struct InteractionBase : mux::runtime::Tracked<InteractionBase, InteractionBaseT<InteractionBase, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>, InteractionHandlers
     {
-        Events GetSupportedEvents() { return overridable().GetSupportedEventsCore(); }
+        Events GetSupportedEvents();
     };
 }

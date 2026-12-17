@@ -11,9 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using Value = winrt::Windows::Foundation::DateTime;
         DatePickedEventArgs() = default;
-        DatePickedEventArgs(Value from, Value to) : previous(from), current(to) {}
-        Value OldDate() const { return previous; }
-        Value NewDate() const { return current; }
+        DatePickedEventArgs(Value from, Value to);
+        Value OldDate() const;
+        Value NewDate() const;
     private:
         Value previous{}, current{};
     };

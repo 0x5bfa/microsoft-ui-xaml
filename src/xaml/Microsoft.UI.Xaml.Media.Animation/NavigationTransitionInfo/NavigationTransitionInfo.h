@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
     struct NavigationTransitionInfo : generated::NavigationTransitionInfoT<NavigationTransitionInfo>
     {
         // Phone transition descriptors without persisted settings use the state "0".
-        virtual hstring GetNavigationStateCore() { return L"0"; }
-        virtual void SetNavigationStateCore(hstring const&) {}
+        virtual hstring GetNavigationStateCore();
+        virtual void SetNavigationStateCore(hstring const&);
     };
 }

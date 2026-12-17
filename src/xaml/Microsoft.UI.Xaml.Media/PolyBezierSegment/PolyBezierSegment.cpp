@@ -2,3 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Media.PolyBezierSegment.factory.g.inl"
+
+namespace winrt::Microsoft::UI::Xaml::Media::implementation
+{
+    PolyBezierSegment::Object PolyBezierSegment::initial(Property const& key)
+    {
+            if (&key != &PointsDescriptor) return PathSegment::initial(key);
+            if (!list.get()) list.set(Media::PointCollection());
+            return list.get();
+        }
+}

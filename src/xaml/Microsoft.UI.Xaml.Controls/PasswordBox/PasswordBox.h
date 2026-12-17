@@ -13,10 +13,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using Mode = Controls::PasswordRevealMode;
         using Button = Primitives::ButtonBase;
-        static hstring DefaultPasswordChar() { return L"\x25cf"; }
-        static Mode DefaultPasswordRevealMode() { return Mode::Peek; }
-        static bool DefaultIsPasswordRevealButtonEnabled() { return true; }
-        static auto DefaultTextReadingOrder() { return Xaml::TextReadingOrder::DetectFromContent; }
+        static hstring DefaultPasswordChar();
+        static Mode DefaultPasswordRevealMode();
+        static bool DefaultIsPasswordRevealButtonEnabled();
+        static Xaml::TextReadingOrder DefaultTextReadingOrder();
 
         using ValidationBase::Password;
         void Password(hstring const&);

@@ -11,6 +11,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     struct SetterBaseCollection : mux::runtime::TrackedVector<SetterBaseCollection, Xaml::SetterBase,
         SetterBaseCollectionT<SetterBaseCollection, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        bool IsSealed() { return !!validate; }
+        bool IsSealed();
     };
 }

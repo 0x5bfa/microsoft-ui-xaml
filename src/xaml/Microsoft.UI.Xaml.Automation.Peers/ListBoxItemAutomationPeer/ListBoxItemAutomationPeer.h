@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct ListBoxItemAutomationPeer : generated::ListBoxItemAutomationPeerT<ListBoxItemAutomationPeer>
     {
-        explicit ListBoxItemAutomationPeer(Controls::ListBoxItem const& value) { owner = value; }
-        hstring GetClassNameCore() override { return L"ListBoxItem"; }
-        Type GetAutomationControlTypeCore() override { return Type::ListItem; }
+        explicit ListBoxItemAutomationPeer(Controls::ListBoxItem const& value);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
     };
 }

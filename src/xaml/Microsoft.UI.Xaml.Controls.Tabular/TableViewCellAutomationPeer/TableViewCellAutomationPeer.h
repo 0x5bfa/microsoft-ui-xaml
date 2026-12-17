@@ -9,20 +9,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 {
     struct TableViewCellAutomationPeer : generated::TableViewCellAutomationPeerT<TableViewCellAutomationPeer>
     {
-        explicit TableViewCellAutomationPeer(Xaml::FrameworkElement const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::DataItem; }
-        Object GetPatternCore(Pattern const& kind) override
-        {
-            if (kind == Pattern::GridItem) return get_strong().as<Automation::Provider::IGridItemProvider>();
-            if (kind == Pattern::TableItem) return get_strong().as<Automation::Provider::ITableItemProvider>();
-            return FrameworkElementAutomationPeer::GetPatternCore(kind);
-        }
+        explicit TableViewCellAutomationPeer(Xaml::FrameworkElement const& value);
+        Type GetAutomationControlTypeCore() override;
+        Object GetPatternCore(Pattern const& kind) override;
         int32_t Row();
         int32_t Column();
-        int32_t ColumnSpan() { return 1; }
-        int32_t RowSpan() { return 1; }
+        int32_t ColumnSpan();
+        int32_t RowSpan();
         Provider ContainingGrid();
-        com_array<Provider> GetRowHeaderItems() { return {}; }
+        com_array<Provider> GetRowHeaderItems();
         com_array<Provider> GetColumnHeaderItems();
         hstring GetLocalizedControlTypeCore() override;
         hstring GetNameCore() override;

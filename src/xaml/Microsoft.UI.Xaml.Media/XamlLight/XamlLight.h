@@ -15,11 +15,11 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         static void RemoveTargetElement(hstring const&, Element const&);
         static void AddTargetBrush(hstring const&, Media::Brush const&);
         static void RemoveTargetBrush(hstring const&, Media::Brush const&);
-        Light CompositionLight() { return source.get(); }
+        Light CompositionLight();
         void CompositionLight(Light const&);
-        virtual hstring GetId() { return {}; }
-        virtual void OnConnected(Element const&) {}
-        virtual void OnDisconnected(Element const&) {}
+        virtual hstring GetId();
+        virtual void OnConnected(Element const&);
+        virtual void OnDisconnected(Element const&);
         void connect(Element const&, bool);
         void begin_frame();
         void target(Element const&);

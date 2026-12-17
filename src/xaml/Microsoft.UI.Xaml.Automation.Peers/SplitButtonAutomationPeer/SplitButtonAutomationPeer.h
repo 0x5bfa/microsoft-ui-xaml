@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct SplitButtonAutomationPeer : generated::SplitButtonAutomationPeerT<SplitButtonAutomationPeer>
     {
-        explicit SplitButtonAutomationPeer(Controls::SplitButton const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::SplitButton; }
-        hstring GetClassNameCore() override { return hstring(name_of<Controls::SplitButton>()); }
+        explicit SplitButtonAutomationPeer(Controls::SplitButton const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
         Object GetPatternCore(Pattern const&) override;
         Automation::ExpandCollapseState ExpandCollapseState();
         void Expand();

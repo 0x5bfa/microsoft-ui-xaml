@@ -17,16 +17,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             Controls::ItemCollectionTransitionCompletedEventArgs>;
         using Timer = UI::Dispatching::DispatcherQueueTimer;
         ~ItemCollectionTransitionProvider();
-        bool ShouldAnimate(Transition const& value) { return overridable().ShouldAnimateCore(value); }
+        bool ShouldAnimate(Transition const& value);
         void QueueTransition(Transition const&);
-        event_token TransitionCompleted(Handler const& value) { return completed.add(value); }
-        void TransitionCompleted(event_token const& token) noexcept { completed.remove(token); }
+        event_token TransitionCompleted(Handler const& value);
+        void TransitionCompleted(event_token const& token) noexcept;
         void notify(Transition const&);
 
         // The public base is an extension point. Calling either override on the
         // unextended provider has the same E_NOTIMPL contract as the original API.
-        virtual bool ShouldAnimateCore(Transition const&) { throw hresult_error(E_NOTIMPL); }
-        virtual void StartTransitions(Transitions const&) { throw hresult_error(E_NOTIMPL); }
+        virtual bool ShouldAnimateCore(Transition const&);
+        virtual void StartTransitions(Transitions const&);
 
     private:
         struct Entry

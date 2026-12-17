@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
     struct XamlShutdownCompletedOnThreadEventArgs : XamlShutdownCompletedOnThreadEventArgsT<XamlShutdownCompletedOnThreadEventArgs>
     {
         using Shutdown = UI::Dispatching::DispatcherQueueShutdownStartingEventArgs;
-        explicit XamlShutdownCompletedOnThreadEventArgs(Shutdown const& value) : args(value) {}
-        winrt::Windows::Foundation::Deferral GetDispatcherQueueDeferral() { return args.GetDeferral(); }
+        explicit XamlShutdownCompletedOnThreadEventArgs(Shutdown const& value);
+        winrt::Windows::Foundation::Deferral GetDispatcherQueueDeferral();
         Shutdown args;
     };
 }

@@ -376,38 +376,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         return Automation::Peers::CalendarDatePickerAutomationPeer(self().as<Controls::CalendarDatePicker>());
     }
+
+    hstring CalendarDatePicker::DefaultCalendarIdentifier() { return L"GregorianCalendar"; }
+
+    bool CalendarDatePicker::DefaultIsTodayHighlighted() { return true; }
+
+    bool CalendarDatePicker::DefaultIsOutOfScopeEnabled() { return true; }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    hstring CalendarDatePickerAutomationPeer::GetLocalizedControlTypeCore()
-    {
-        return mux::runtime::command_string(5522, L"calendar date picker");
-    }
-
-    AutomationPeer::Object CalendarDatePickerAutomationPeer::GetPatternCore(Pattern const& kind)
-    {
-        if (kind == Pattern::Invoke) return get_strong().as<Automation::Provider::IInvokeProvider>();
-        if (kind == Pattern::Value) return get_strong().as<Automation::Provider::IValueProvider>();
-        return FrameworkElementAutomationPeer::GetPatternCore(kind);
-    }
-
-    void CalendarDatePickerAutomationPeer::Invoke()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        Owner().as<Controls::CalendarDatePicker>().IsCalendarOpen(true);
-    }
-
-    hstring CalendarDatePickerAutomationPeer::Value()
-    {
-        auto picker = Owner().as<Controls::CalendarDatePicker>();
-        return get_self<Controls::implementation::CalendarDatePicker>(picker)->formatted();
-    }
-
-    void CalendarDatePickerAutomationPeer::SetValue(hstring const&)
-    {
-        // Preserve the read-only CalendarDatePicker provider's HRESULT. Date changes
-        // go through the calendar's selection provider, never through a text setter.
-        throw hresult_error(E_NOTIMPL, L"CalendarDatePicker exposes a read-only automation value.");
-    }
+#define WINUI_XAML_CALENDARDATEPICKER
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/CalendarDatePickerAutomationPeer/CalendarDatePickerAutomationPeer.cpp"
+#undef WINUI_XAML_CALENDARDATEPICKER
 }

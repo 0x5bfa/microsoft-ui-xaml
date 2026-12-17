@@ -10,21 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 
     // Keep the animation target independent of a particular element's bounds.
     // Each rendered gradient binds to the same compositor properties.
-    comp::CompositionLinearGradientBrush LinearGradientBrush::animation_source()
-    {
-        tracking.check_thread();
-        if (!backing)
-        {
-            backing = Media::CompositionTarget::GetCompositorForCurrentThread().CreateLinearGradientBrush();
-            backing.Offset(Translation());
-            backing.RotationAngleInDegrees(float(Rotation()));
-            backing.Scale(Scale());
-            backing.CenterPoint(CenterPoint());
-            backing.TransformMatrix(TransformMatrix());
-            invalidated(false);
-        }
-        return backing;
-    }
+#define WINUI_XAML_BRUSHANIMATION
+#include "xaml/Microsoft.UI.Xaml.Media/LinearGradientBrush/LinearGradientBrush.cpp"
+#undef WINUI_XAML_BRUSHANIMATION
 
     static hstring property_name(hstring const& path)
     {
@@ -58,20 +46,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         else throw hresult_invalid_argument();
     }
 
-    void Brush::StartAnimation(Animation const& value) { animate(*this, value, true); }
-    void Brush::StopAnimation(Animation const& value) { animate(*this, value, false); }
-
-    void Brush::PopulatePropertyInfo(hstring const& name, Info const& info)
-    {
-        if (!info) throw hresult_invalid_argument();
-        overridable().PopulatePropertyInfoOverride(name, info);
-    }
-
-    void Brush::PopulatePropertyInfoOverride(hstring const& name, Info const& info)
-    {
-        auto linear = get_strong().try_as<Media::LinearGradientBrush>();
-        if (!linear || !info) throw hresult_invalid_argument();
-        auto source = get_self<LinearGradientBrush>(linear)->animation_source();
-        source.as<comp::IAnimationObject>().PopulatePropertyInfo(property_name(name), info);
-    }
+#define WINUI_XAML_BRUSHANIMATION
+#include "xaml/Microsoft.UI.Xaml.Media/Brush/Brush.cpp"
+#undef WINUI_XAML_BRUSHANIMATION
 }

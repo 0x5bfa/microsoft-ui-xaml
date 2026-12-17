@@ -10,35 +10,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ItemsStackPanel : generated::ItemsStackPanelT<ItemsStackPanel>
     {
-        static Controls::Orientation DefaultOrientation() { return Controls::Orientation::Vertical; }
-        static double DefaultCacheLength() { return 4; }
-        static bool DefaultAreStickyGroupHeadersEnabled() { return true; }
-        Controls::ItemsUpdatingScrollMode ItemsUpdatingScrollMode() { return mode; }
-        void ItemsUpdatingScrollMode(Controls::ItemsUpdatingScrollMode value) { mode = value; }
-        int32_t FirstCacheIndex() { return layout.firstCache; }
-        int32_t LastCacheIndex() { return layout.lastCache; }
-        int32_t FirstVisibleIndex() { return layout.firstVisible; }
-        int32_t LastVisibleIndex() { return layout.lastVisible; }
-        Controls::PanelScrollingDirection ScrollingDirection() { return layout.direction; }
-        void replacing(Property const& key, Object const& old, Object const& value) override
-        {
-            if (&key == &CacheLengthDescriptor && value && unbox_value<double>(value) < 0)
-                throw hresult_invalid_argument();
-            Panel::replacing(key, old, value);
-        }
-        Size MeasureOverride(Size const& available) override
-        {
-            ItemLayout::Options options;
-            options.vertical = Orientation() == Controls::Orientation::Vertical;
-            options.updating = mode;
-            options.cache = float(CacheLength());
-            options.sticky = AreStickyGroupHeadersEnabled();
-            options.padding = GroupPadding();
-            options.placement = GroupHeaderPlacement();
-            return layout.measure(*this, available, options);
-        }
-        Size ArrangeOverride(Size const& size) override { return layout.arrange(size); }
-        Visuals children() override { return layout.paint_order(Panel::children()); }
+        static Controls::Orientation DefaultOrientation();
+        static double DefaultCacheLength();
+        static bool DefaultAreStickyGroupHeadersEnabled();
+        Controls::ItemsUpdatingScrollMode ItemsUpdatingScrollMode();
+        void ItemsUpdatingScrollMode(Controls::ItemsUpdatingScrollMode value);
+        int32_t FirstCacheIndex();
+        int32_t LastCacheIndex();
+        int32_t FirstVisibleIndex();
+        int32_t LastVisibleIndex();
+        Controls::PanelScrollingDirection ScrollingDirection();
+        void replacing(Property const& key, Object const& old, Object const& value) override;
+        Size MeasureOverride(Size const& available) override;
+        Size ArrangeOverride(Size const& size) override;
+        Visuals children() override;
 
     private:
         Controls::ItemsUpdatingScrollMode mode{ Controls::ItemsUpdatingScrollMode::KeepItemsInView };

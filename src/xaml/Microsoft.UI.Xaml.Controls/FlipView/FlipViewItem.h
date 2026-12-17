@@ -9,17 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct FlipViewItem : generated::FlipViewItemT<FlipViewItem>
     {
-        Peer OnCreateAutomationPeer() override
-        {
-            return Automation::Peers::FlipViewItemAutomationPeer(self().as<Controls::FlipViewItem>());
-        }
+        Peer OnCreateAutomationPeer() override;
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
         void OnPointerWheelChanged(Input::PointerRoutedEventArgs const&) override;
         void OnPointerPressed(Input::PointerRoutedEventArgs const&) override;
-        void OnPointerReleased(Input::PointerRoutedEventArgs const& e) override
-        {
-            if (pressed && IsEnabled()) Focus(Xaml::FocusState::Pointer);
-            SelectorItem::OnPointerReleased(e);
-        }
+        void OnPointerReleased(Input::PointerRoutedEventArgs const& e) override;
     };
 }

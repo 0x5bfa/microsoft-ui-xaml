@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct FontFamily : FontFamilyT<FontFamily>
     {
-        explicit FontFamily(hstring const& family) : name(family == L"XamlAutoFontFamily" ? default_name() : family) {}
-        static Media::FontFamily XamlAutoFontFamily() { return Media::FontFamily(L"XamlAutoFontFamily"); }
-        hstring Source() const { return name; }
+        explicit FontFamily(hstring const& family);
+        static Media::FontFamily XamlAutoFontFamily();
+        hstring Source() const;
         static hstring default_name();
         hstring const name;
     };

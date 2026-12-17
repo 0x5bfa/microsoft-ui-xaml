@@ -10,9 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct TimePickerValueChangedEventArgs : TimePickerValueChangedEventArgsT<TimePickerValueChangedEventArgs>
     {
         using Value = winrt::Windows::Foundation::TimeSpan;
-        TimePickerValueChangedEventArgs(Value const& from, Value const& to) : previous(from), current(to) {}
-        Value OldTime() const { return previous; }
-        Value NewTime() const { return current; }
+        TimePickerValueChangedEventArgs(Value const& from, Value const& to);
+        Value OldTime() const;
+        Value NewTime() const;
 
     private:
         Value const previous, current;

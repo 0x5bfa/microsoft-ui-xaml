@@ -153,13 +153,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             !enabled() || focus == Xaml::FocusState::Unfocused ? L"Unfocused" :
             focus == Xaml::FocusState::Pointer ? L"PointerFocused" : L"Focused", transitions);
     }
+
+    int32_t RepeatButton::DefaultDelay() { return 500; }
+
+    int32_t RepeatButton::DefaultInterval() { return 33; }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    void RepeatButtonAutomationPeer::Invoke()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        Xaml::implementation::UIElement::node(Owner()).invoke();
-    }
+#define WINUI_XAML_REPEATBUTTON
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/RepeatButtonAutomationPeer/RepeatButtonAutomationPeer.cpp"
+#undef WINUI_XAML_REPEATBUTTON
 }

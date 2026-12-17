@@ -207,4 +207,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         return Automation::Peers::HubSectionAutomationPeer(self().as<Controls::HubSection>());
     }
+
+    Controls::Hub HubSection::ParentHub() { return m_parent.get(); }
 }

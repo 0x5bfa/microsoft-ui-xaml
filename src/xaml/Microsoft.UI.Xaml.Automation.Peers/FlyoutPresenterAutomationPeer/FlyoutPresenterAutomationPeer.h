@@ -9,19 +9,12 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct FlyoutPresenterAutomationPeer : generated::FlyoutPresenterAutomationPeerT<FlyoutPresenterAutomationPeer>
     {
-        explicit FlyoutPresenterAutomationPeer(Controls::FlyoutPresenter const& value)
-        {
-            if (!value) throw hresult_invalid_argument();
-            owner = value;
-        }
-        Type GetAutomationControlTypeCore() override { return Type::Pane; }
-        hstring GetClassNameCore() override { return L"Flyout"; }
+        explicit FlyoutPresenterAutomationPeer(Controls::FlyoutPresenter const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
         hstring GetAutomationIdCore() override;
         hstring GetNameCore() override;
-        Object GetPatternCore(Pattern const& pattern) override
-        {
-            return pattern == Pattern::Invoke ? get_strong().as<Object>() : FrameworkElementAutomationPeer::GetPatternCore(pattern);
-        }
+        Object GetPatternCore(Pattern const& pattern) override;
 
     private:
         Controls::Primitives::FlyoutBase flyout();

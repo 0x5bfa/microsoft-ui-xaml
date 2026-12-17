@@ -2,6 +2,59 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_SCROLLSNAPPOINTS)
+    Hooks::Presenter::ScrollPoints Hooks::GetConsolidatedHorizontalScrollSnapPoints(View const& view)
+    {
+        return presenter_impl::points_for<ScrollPoint>(view, 0);
+    }
+
+    Hooks::Point Hooks::GetHorizontalSnapPointActualApplicableZone(View const& view, ScrollPoint const& point)
+    {
+        auto range = presenter_impl::range_for(view, 0, point);
+        return { float(range.low), float(range.high) };
+    }
+
+    int32_t Hooks::GetHorizontalSnapPointCombinationCount(View const& view, ScrollPoint const& point)
+    {
+        auto range = presenter_impl::range_for(view, 0, point);
+        return range.points.empty() ? 0 : int32_t(range.points.size() - 1);
+    }
+
+    Hooks::Presenter::ScrollPoints Hooks::GetConsolidatedVerticalScrollSnapPoints(View const& view)
+    {
+        return presenter_impl::points_for<ScrollPoint>(view, 1);
+    }
+
+    Hooks::Point Hooks::GetVerticalSnapPointActualApplicableZone(View const& view, ScrollPoint const& point)
+    {
+        auto range = presenter_impl::range_for(view, 1, point);
+        return { float(range.low), float(range.high) };
+    }
+
+    int32_t Hooks::GetVerticalSnapPointCombinationCount(View const& view, ScrollPoint const& point)
+    {
+        auto range = presenter_impl::range_for(view, 1, point);
+        return range.points.empty() ? 0 : int32_t(range.points.size() - 1);
+    }
+
+    Hooks::Presenter::ZoomPoints Hooks::GetConsolidatedZoomSnapPoints(View const& view)
+    {
+        return presenter_impl::points_for<ZoomPoint>(view, 2);
+    }
+
+    Hooks::Point Hooks::GetZoomSnapPointActualApplicableZone(View const& view, ZoomPoint const& point)
+    {
+        auto range = presenter_impl::range_for(view, 2, point);
+        return { float(range.low), float(range.high) };
+    }
+
+    int32_t Hooks::GetZoomSnapPointCombinationCount(View const& view, ZoomPoint const& point)
+    {
+        auto range = presenter_impl::range_for(view, 2, point);
+        return range.points.empty() ? 0 : int32_t(range.points.size() - 1);
+    }
+#else
 #include "xaml/Microsoft.UI.Private.Controls/ScrollPresenterTestHooks/ScrollPresenterTestHooks.h"
 #include "xaml/Microsoft.UI.Private.Controls/ScrollPresenterTestHooks/ScrollPresenterTestHooksAnchorEvaluatedEventArgs.h"
 #include "xaml/Microsoft.UI.Private.Controls/ScrollPresenterTestHooks/ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgs.h"
@@ -187,4 +240,79 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
     {
         return args ? get_self<Xaml::Controls::implementation::ScrollingZoomCompletedEventArgs>(args)->result : Result::Completed;
     }
+
+    ScrollPresenterTestHooks::Flag ScrollPresenterTestHooks::IsAnimationsEnabledOverride() { return animations; }
+
+    void ScrollPresenterTestHooks::IsAnimationsEnabledOverride(Flag const& value) { animations = value; }
+
+    bool ScrollPresenterTestHooks::AreAnchorNotificationsRaised() { return reportAnchor; }
+
+    void ScrollPresenterTestHooks::AreAnchorNotificationsRaised(bool value) { reportAnchor = value; }
+
+    bool ScrollPresenterTestHooks::AreInteractionSourcesNotificationsRaised() { return reportInteractionSources; }
+
+    void ScrollPresenterTestHooks::AreInteractionSourcesNotificationsRaised(bool value) { reportInteractionSources = value; }
+
+    bool ScrollPresenterTestHooks::AreExpressionAnimationStatusNotificationsRaised() { return reportExpressionAnimationStatus; }
+
+    void ScrollPresenterTestHooks::AreExpressionAnimationStatusNotificationsRaised(bool value) { reportExpressionAnimationStatus = value; }
+
+    void ScrollPresenterTestHooks::GetOffsetsChangeVelocityParameters(int32_t& unit, int32_t& minimum, int32_t& maximum)
+    {
+        auto value = offsets;
+        unit = value.unit;
+        minimum = value.minimum;
+        maximum = value.maximum;
+    }
+
+    void ScrollPresenterTestHooks::SetOffsetsChangeVelocityParameters(int32_t unit, int32_t minimum, int32_t maximum)
+    {
+        if (minimum < 0 || minimum > maximum) throw hresult_invalid_argument();
+        offsets = { unit, minimum, maximum };
+    }
+
+    void ScrollPresenterTestHooks::GetZoomFactorChangeVelocityParameters(int32_t& unit, int32_t& minimum, int32_t& maximum)
+    {
+        auto value = zoom;
+        unit = value.unit;
+        minimum = value.minimum;
+        maximum = value.maximum;
+    }
+
+    void ScrollPresenterTestHooks::SetZoomFactorChangeVelocityParameters(int32_t unit, int32_t minimum, int32_t maximum)
+    {
+        if (minimum < 0 || minimum > maximum) throw hresult_invalid_argument();
+        zoom = { unit, minimum, maximum };
+    }
+
+    void ScrollPresenterTestHooks::GetContentLayoutOffsetX(View const& view, float& offset)
+    {
+        offset = view ? get_self<Presenter>(view)->layoutOffset.x : 0;
+    }
+
+    void ScrollPresenterTestHooks::GetContentLayoutOffsetY(View const& view, float& offset)
+    {
+        offset = view ? get_self<Presenter>(view)->layoutOffset.y : 0;
+    }
+
+    event_token ScrollPresenterTestHooks::AnchorEvaluated(AnchorEvaluatedHandler const& handler) { return onAnchorEvaluated.add(handler); }
+
+    void ScrollPresenterTestHooks::AnchorEvaluated(event_token const& token) noexcept { onAnchorEvaluated.remove(token); }
+
+    event_token ScrollPresenterTestHooks::InteractionSourcesChanged(InteractionSourcesChangedHandler const& handler) { return onInteractionSourcesChanged.add(handler); }
+
+    void ScrollPresenterTestHooks::InteractionSourcesChanged(event_token const& token) noexcept { onInteractionSourcesChanged.remove(token); }
+
+    event_token ScrollPresenterTestHooks::ExpressionAnimationStatusChanged(ExpressionAnimationStatusChangedHandler const& handler) { return onExpressionAnimationStatusChanged.add(handler); }
+
+    void ScrollPresenterTestHooks::ExpressionAnimationStatusChanged(event_token const& token) noexcept { onExpressionAnimationStatusChanged.remove(token); }
+
+    event_token ScrollPresenterTestHooks::ContentLayoutOffsetXChanged(ContentLayoutOffsetXChangedHandler const& handler) { return onContentLayoutOffsetXChanged.add(handler); }
+
+    void ScrollPresenterTestHooks::ContentLayoutOffsetXChanged(event_token const& token) noexcept { onContentLayoutOffsetXChanged.remove(token); }
+
+    event_token ScrollPresenterTestHooks::ContentLayoutOffsetYChanged(ContentLayoutOffsetYChangedHandler const& handler) { return onContentLayoutOffsetYChanged.add(handler); }
+
+    void ScrollPresenterTestHooks::ContentLayoutOffsetYChanged(event_token const& token) noexcept { onContentLayoutOffsetYChanged.remove(token); }
 }
+#endif

@@ -15,16 +15,16 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         using View = mux::runtime::drag::View;
         using Flags = mux::runtime::drag::Modifiers;
         using Operation = mux::runtime::drag::Result;
-        bool Handled() { return handled; }
-        void Handled(bool value) { handled = value; }
-        Package Data() { return data.get(); }
-        void Data(Package const& value) { data.set(value); view.set(value ? value.GetView() : nullptr); }
-        View DataView() { return view.get(); }
-        Xaml::DragUIOverride DragUIOverride() { return visual.get(); }
-        Flags Modifiers() { return flags; }
-        Operation AcceptedOperation() { return accepted; }
-        void AcceptedOperation(Operation value) { accepted = value; }
-        Operation AllowedOperations() { return allowed; }
+        bool Handled();
+        void Handled(bool value);
+        Package Data();
+        void Data(Package const& value);
+        View DataView();
+        Xaml::DragUIOverride DragUIOverride();
+        Flags Modifiers();
+        Operation AcceptedOperation();
+        void AcceptedOperation(Operation value);
+        Operation AllowedOperations();
         mux::runtime::tracker_ref<Package> data{ tracking };
         mux::runtime::tracker_ref<View> view{ tracking };
         mux::runtime::tracker_ref<Xaml::DragUIOverride> visual{ tracking };

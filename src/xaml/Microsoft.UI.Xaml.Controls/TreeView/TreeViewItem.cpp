@@ -262,4 +262,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         if (!args.Handled()) ListViewItem::OnKeyDown(args);
     }
+
+    double TreeViewItem::DefaultGlyphOpacity() { return 1.0; }
+
+    double TreeViewItem::DefaultGlyphSize() { return 8.0; }
+
+    hstring TreeViewItem::DefaultExpandedGlyph() { return L"\uE70D"; }
+
+    hstring TreeViewItem::DefaultCollapsedGlyph() { return L"\uE76C"; }
 }

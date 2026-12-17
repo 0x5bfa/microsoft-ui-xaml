@@ -14,7 +14,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Peer OnCreateAutomationPeer() override;
         void invoke() override;
         void replaced(Property const&, Object const&, Object const&) override;
-        bool has_icon() override { return !!Icon(); }
+        bool has_icon() override;
         double accelerator_width();
         void accelerator_width(double);
     protected:

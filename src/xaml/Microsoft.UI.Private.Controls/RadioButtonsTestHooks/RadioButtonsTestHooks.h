@@ -15,9 +15,9 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
         static int32_t GetRows(Group const&);
         static int32_t GetColumns(Group const&);
         static int32_t GetLargerColumns(Group const&);
-        static event_token LayoutChanged(Handler const& handler) { return changed.add(handler); }
-        static void LayoutChanged(event_token const& token) noexcept { changed.remove(token); }
-        static void notify(Group const& group) { changed(group, nullptr); }
+        static event_token LayoutChanged(Handler const& handler);
+        static void LayoutChanged(event_token const& token) noexcept;
+        static void notify(Group const& group);
 
     private:
         inline static event<Handler> changed;

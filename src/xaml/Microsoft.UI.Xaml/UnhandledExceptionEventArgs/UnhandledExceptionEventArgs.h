@@ -9,11 +9,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct UnhandledExceptionEventArgs : mux::runtime::Tracked<UnhandledExceptionEventArgs, UnhandledExceptionEventArgsT<UnhandledExceptionEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        UnhandledExceptionEventArgs(hresult code, hstring const& message) : m_code(code), m_message(message) {}
-        hresult Exception() const { return m_code; }
-        hstring Message() const { return m_message; }
-        bool Handled() const { return m_handled; }
-        void Handled(bool value) { m_handled = value; }
+        UnhandledExceptionEventArgs(hresult code, hstring const& message);
+        hresult Exception() const;
+        hstring Message() const;
+        bool Handled() const;
+        void Handled(bool value);
     private:
         hresult m_code;
         hstring m_message;

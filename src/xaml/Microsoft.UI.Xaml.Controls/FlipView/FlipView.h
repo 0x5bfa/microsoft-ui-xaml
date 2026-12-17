@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct FlipView : generated::FlipViewT<FlipView>
     {
-        static bool DefaultUseTouchAnimationsForAllNavigation() { return true; }
+        static bool DefaultUseTouchAnimationsForAllNavigation();
         Peer OnCreateAutomationPeer() override;
-        bool IsItemItsOwnContainerOverride(Object const& item) override { return !!item.try_as<Controls::FlipViewItem>(); }
-        Container GetContainerForItemOverride() override { return Controls::FlipViewItem{}; }
+        bool IsItemItsOwnContainerOverride(Object const& item) override;
+        Container GetContainerForItemOverride() override;
         void replaced(Property const&, Object const&, Object const&) override;
         void PrepareContainerForItemOverride(Container const&, Object const&) override;
         void ClearContainerForItemOverride(Container const&, Object const&) override;
@@ -30,7 +30,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnPointerEntered(Input::PointerRoutedEventArgs const&) override;
         void OnPointerReleased(Input::PointerRoutedEventArgs const&) override;
         void OnPointerCaptureLost(Input::PointerRoutedEventArgs const&) override;
-        void OnPointerCanceled(Input::PointerRoutedEventArgs const& e) override { OnPointerCaptureLost(e); }
+        void OnPointerCanceled(Input::PointerRoutedEventArgs const& e) override;
         void OnManipulationCompleted(Input::ManipulationCompletedRoutedEventArgs const&) override;
         void update_state(bool) override;
         bool vertical();

@@ -19,22 +19,22 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using Handler = winrt::Windows::Foundation::TypedEventHandler<muxc::CoreWetStrokeUpdateSource, inking::Core::CoreWetStrokeUpdateEventArgs>;
 
-        CoreWetStrokeUpdateSource(winrt::weak_ref<muxc::InkPresenter> const& owner) : m_owner(owner) {}
+        CoreWetStrokeUpdateSource(winrt::weak_ref<muxc::InkPresenter> const& owner);
 
         static muxc::CoreWetStrokeUpdateSource Create(muxc::InkPresenter const& inkPresenter);
 
-        muxc::InkPresenter InkPresenter() { return m_owner.get(); }
+        muxc::InkPresenter InkPresenter();
 
-        winrt::event_token WetStrokeStarting(Handler const& h) { return m_wetStrokeStarting.add(h); }
-        void WetStrokeStarting(winrt::event_token const& t) noexcept { m_wetStrokeStarting.remove(t); }
-        winrt::event_token WetStrokeContinuing(Handler const& h) { return m_wetStrokeContinuing.add(h); }
-        void WetStrokeContinuing(winrt::event_token const& t) noexcept { m_wetStrokeContinuing.remove(t); }
-        winrt::event_token WetStrokeStopping(Handler const& h) { return m_wetStrokeStopping.add(h); }
-        void WetStrokeStopping(winrt::event_token const& t) noexcept { m_wetStrokeStopping.remove(t); }
-        winrt::event_token WetStrokeCompleted(Handler const& h) { return m_wetStrokeCompleted.add(h); }
-        void WetStrokeCompleted(winrt::event_token const& t) noexcept { m_wetStrokeCompleted.remove(t); }
-        winrt::event_token WetStrokeCanceled(Handler const& h) { return m_wetStrokeCanceled.add(h); }
-        void WetStrokeCanceled(winrt::event_token const& t) noexcept { m_wetStrokeCanceled.remove(t); }
+        winrt::event_token WetStrokeStarting(Handler const& h);
+        void WetStrokeStarting(winrt::event_token const& t) noexcept;
+        winrt::event_token WetStrokeContinuing(Handler const& h);
+        void WetStrokeContinuing(winrt::event_token const& t) noexcept;
+        winrt::event_token WetStrokeStopping(Handler const& h);
+        void WetStrokeStopping(winrt::event_token const& t) noexcept;
+        winrt::event_token WetStrokeCompleted(Handler const& h);
+        void WetStrokeCompleted(winrt::event_token const& t) noexcept;
+        winrt::event_token WetStrokeCanceled(Handler const& h);
+        void WetStrokeCanceled(winrt::event_token const& t) noexcept;
 
         // Internal (not on the winmd surface). Subscribes to the OS source and forwards its events. Called once,
         // on the ink thread, where the OS source accepts handlers.

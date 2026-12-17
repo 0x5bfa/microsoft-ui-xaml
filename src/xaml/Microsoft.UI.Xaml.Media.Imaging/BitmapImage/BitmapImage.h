@@ -12,8 +12,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         using Uri = winrt::Windows::Foundation::Uri;
         using Timer = winrt::Microsoft::UI::Dispatching::DispatcherQueueTimer;
         BitmapImage() = default;
-        explicit BitmapImage(Uri const& uri) { UriSource(uri); }
-        static bool DefaultAutoPlay() { return true; }
+        explicit BitmapImage(Uri const& uri);
+        static bool DefaultAutoPlay();
         void replaced(Property const&, Object const&, Object const&) override;
         void Play();
         void Stop();

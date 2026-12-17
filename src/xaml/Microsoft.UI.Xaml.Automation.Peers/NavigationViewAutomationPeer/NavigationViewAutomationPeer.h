@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct NavigationViewAutomationPeer : generated::NavigationViewAutomationPeerT<NavigationViewAutomationPeer>
     {
-        explicit NavigationViewAutomationPeer(Controls::NavigationView const& value) { owner = value; }
+        explicit NavigationViewAutomationPeer(Controls::NavigationView const& value);
         Object GetPatternCore(Pattern const&) override;
-        Type GetAutomationControlTypeCore() override { return Type::Pane; }
+        Type GetAutomationControlTypeCore() override;
     };
 }

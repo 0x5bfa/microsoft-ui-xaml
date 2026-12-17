@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
 {
     struct Italic : generated::ItalicT<Italic>
     {
-        Italic() { initialize(FontStyleDescriptor, box_value(winrt::Windows::UI::Text::FontStyle::Italic)); }
+        Italic();
     };
 }

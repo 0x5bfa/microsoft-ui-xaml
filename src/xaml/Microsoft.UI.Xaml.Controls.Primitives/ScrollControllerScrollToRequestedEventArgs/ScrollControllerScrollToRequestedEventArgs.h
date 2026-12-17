@@ -9,12 +9,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct ScrollControllerScrollToRequestedEventArgs : ScrollControllerScrollToRequestedEventArgsT<ScrollControllerScrollToRequestedEventArgs>
     {
-        ScrollControllerScrollToRequestedEventArgs(double value, Controls::ScrollingScrollOptions const& settings) :
-            offset(value), options(settings) {}
-        double Offset() { return offset; }
-        Controls::ScrollingScrollOptions Options() { return options; }
-        int32_t CorrelationId() { return id; }
-        void CorrelationId(int32_t value) { id = value; }
+        ScrollControllerScrollToRequestedEventArgs(double value, Controls::ScrollingScrollOptions const& settings);
+        double Offset();
+        Controls::ScrollingScrollOptions Options();
+        int32_t CorrelationId();
+        void CorrelationId(int32_t value);
 
     private:
         double offset;

@@ -383,4 +383,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         software = false;
         target = {};
     }
+
+    ParallaxSourceOffsetKind ParallaxView::DefaultHorizontalSourceOffsetKind() { return ParallaxSourceOffsetKind::Relative; }
+
+    ParallaxSourceOffsetKind ParallaxView::DefaultVerticalSourceOffsetKind() { return ParallaxSourceOffsetKind::Relative; }
+
+    bool ParallaxView::DefaultIsHorizontalShiftClamped() { return true; }
+
+    bool ParallaxView::DefaultIsVerticalShiftClamped() { return true; }
+
+    double ParallaxView::DefaultMaxHorizontalShiftRatio() { return 1.; }
+
+    double ParallaxView::DefaultMaxVerticalShiftRatio() { return 1.; }
+
+    ParallaxView::Visuals ParallaxView::children() { return Child() ? Visuals{ Child() } : Visuals{}; }
 }

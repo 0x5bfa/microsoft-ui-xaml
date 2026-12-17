@@ -13,7 +13,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         using Values = std::vector<Object>;
         using Action = winrt::Windows::Foundation::Collections::CollectionChange;
         ~Selector();
-        static int32_t DefaultSelectedIndex() { return -1; }
+        static int32_t DefaultSelectedIndex();
         static bool GetIsSelectionActive(Xaml::DependencyObject const&);
         Peer OnCreateAutomationPeer() override;
         void replacing(Property const&, Object const&, Object const&) override;
@@ -24,12 +24,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         void OnGotFocus(Xaml::RoutedEventArgs const&) override;
         void OnLostFocus(Xaml::RoutedEventArgs const&) override;
 
-        virtual bool multiple() { return false; }
+        virtual bool multiple();
         virtual void activate(int32_t, bool pointer);
-        virtual bool highlighted(int32_t, bool isSelected) { return isSelected; }
+        virtual bool highlighted(int32_t, bool isSelected);
         int32_t index_of(Object const&);
         bool selected(int32_t) const;
-        Indices const& selected_indices() const { return indices; }
+        Indices const& selected_indices() const;
         void set_selected(int32_t index, bool value);
         void select_only(int32_t index);
         void scroll_to(int32_t index);
@@ -37,7 +37,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         void notify_automation(Controls::SelectionChangedEventArgs const&);
 
     protected:
-        virtual bool allow_custom() { return false; }
+        virtual bool allow_custom();
         virtual void selection_changed(int32_t previous, int32_t current);
         virtual void selection_active(bool);
         void apply_selection(Indices next, Object const& custom = nullptr, bool preserveValue = false);

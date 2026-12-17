@@ -12,17 +12,11 @@ namespace winrt::Microsoft::UI::Xaml::Markup::implementation
         using TypeName = mux::runtime::TypeName;
 
         ProvideValueTargetProperty() = default;
-        explicit ProvideValueTargetProperty(Markup::IXamlMember const& member)
-        {
-            if (!member) throw hresult_invalid_argument();
-            name = member.Name();
-            if (auto valueType = member.Type()) type = valueType.UnderlyingType();
-            if (auto owner = member.TargetType()) declaringType = owner.UnderlyingType();
-        }
+        explicit ProvideValueTargetProperty(Markup::IXamlMember const& member);
 
-        hstring Name() const { return name; }
-        TypeName Type() const { return type; }
-        TypeName DeclaringType() const { return declaringType; }
+        hstring Name() const;
+        TypeName Type() const;
+        TypeName DeclaringType() const;
 
     private:
         hstring name;

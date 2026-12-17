@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct FadeInThemeAnimation : generated::FadeInThemeAnimationT<FadeInThemeAnimation>
     {
-        double natural() override { return 0.25; }
+        double natural() override;
     };
 }

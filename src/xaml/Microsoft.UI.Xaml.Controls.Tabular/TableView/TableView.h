@@ -17,19 +17,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
         TableView();
         ~TableView();
         void Select(int32_t);
-        void Deselect(int32_t index) { if (IsSelected(index)) DeselectAll(); }
+        void Deselect(int32_t index);
         void DeselectAll();
-        bool IsSelected(int32_t index) { return index >= 0 && index == SelectedIndex(); }
+        bool IsSelected(int32_t index);
         int32_t IndexOf(Object const&);
         void StartBringItemIntoView(int32_t, Options const&);
-        void StartBringItemIntoView(Object const& item, Options const& options) { StartBringItemIntoView(IndexOf(item), options); }
+        void StartBringItemIntoView(Object const& item, Options const& options);
         bool SortByColumn(Column const&, Direction);
         bool ToggleSortDirection(Column const&);
         bool ClearSort();
-        void CollapseGroup(Object const& key) { expand(key, false); }
-        void ExpandGroup(Object const& key) { expand(key, true); }
-        void ExpandAllGroups() { expand(nullptr, true); }
-        void CollapseAllGroups() { expand(nullptr, false); }
+        void CollapseGroup(Object const& key);
+        void ExpandGroup(Object const& key);
+        void ExpandAllGroups();
+        void CollapseAllGroups();
         void replaced(Property const&, Object const&, Object const&) override;
         Visual default_content() override;
         Size MeasureOverride(Size const&) override;
@@ -42,7 +42,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
         void preview_reorder(Column const&, Column const&);
         void cancel_reorder();
         weak_ref<Column> dragged;
-        List displayed() { return rows.get(); }
+        List displayed();
         weak_ref<Controls::ItemsRepeater> repeater;
         weak_ref<Tabular::TableViewCellsPanel> headers;
         weak_ref<Controls::ScrollViewer> viewer;

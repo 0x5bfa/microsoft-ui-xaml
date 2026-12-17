@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct AnimatedVisualPlayerAutomationPeer : generated::AnimatedVisualPlayerAutomationPeerT<AnimatedVisualPlayerAutomationPeer>
     {
-        explicit AnimatedVisualPlayerAutomationPeer(Controls::AnimatedVisualPlayer const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::Image; }
-        hstring GetClassNameCore() override { return hstring(name_of<Controls::AnimatedVisualPlayer>()); }
+        explicit AnimatedVisualPlayerAutomationPeer(Controls::AnimatedVisualPlayer const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
     };
 }

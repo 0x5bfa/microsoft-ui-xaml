@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
 {
     struct PropertyChangedEventArgs : PropertyChangedEventArgsT<PropertyChangedEventArgs>
     {
-        explicit PropertyChangedEventArgs(hstring const& name) : name(name) {}
-        hstring PropertyName() { return name; }
+        explicit PropertyChangedEventArgs(hstring const& name);
+        hstring PropertyName();
         hstring name;
     };
 }

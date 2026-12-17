@@ -482,4 +482,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         if (!args.Handled()) ListViewItem::OnKeyDown(args);
     }
+
+    bool TabViewItem::DefaultIsClosable() { return true; }
 }

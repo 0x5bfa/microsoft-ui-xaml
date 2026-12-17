@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct GridViewItemAutomationPeer : generated::GridViewItemAutomationPeerT<GridViewItemAutomationPeer>
     {
-        explicit GridViewItemAutomationPeer(Controls::GridViewItem const& value) { owner = value; }
-        hstring GetClassNameCore() override { return L"GridViewItem"; }
+        explicit GridViewItemAutomationPeer(Controls::GridViewItem const& value);
+        hstring GetClassNameCore() override;
         Object GetPatternCore(Pattern const&) override;
-        Type GetAutomationControlTypeCore() override { return Type::ListItem; }
+        Type GetAutomationControlTypeCore() override;
     };
 }

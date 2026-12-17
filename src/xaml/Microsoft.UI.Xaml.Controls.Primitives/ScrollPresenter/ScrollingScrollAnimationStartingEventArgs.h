@@ -11,18 +11,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using Point = winrt::Windows::Foundation::Numerics::float2;
         ScrollingScrollAnimationStartingEventArgs(int32_t correlation, UI::Composition::CompositionAnimation const& value,
-            Point from, Point to) :
-            id(correlation), animation(value), start(from), end(to) {}
+            Point from, Point to);
 
-        int32_t CorrelationId() { return id; }
-        UI::Composition::CompositionAnimation Animation() { return animation; }
-        void Animation(UI::Composition::CompositionAnimation const& value)
-        {
-            if (!value) throw hresult_invalid_argument(L"Animation cannot be set to null.");
-            animation = value;
-        }
-        Point StartPosition() { return start; }
-        Point EndPosition() { return end; }
+        int32_t CorrelationId();
+        UI::Composition::CompositionAnimation Animation();
+        void Animation(UI::Composition::CompositionAnimation const& value);
+        Point StartPosition();
+        Point EndPosition();
 
     private:
         int32_t id;

@@ -11,8 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct AutoSuggestBoxSuggestionChosenEventArgs : AutoSuggestBoxSuggestionChosenEventArgsT<AutoSuggestBoxSuggestionChosenEventArgs, Xaml::implementation::DependencyObject>
     {
         AutoSuggestBoxSuggestionChosenEventArgs() = default;
-        explicit AutoSuggestBoxSuggestionChosenEventArgs(Object const& item) { selected.set(item); }
-        Object SelectedItem() { return selected.get(); }
+        explicit AutoSuggestBoxSuggestionChosenEventArgs(Object const& item);
+        Object SelectedItem();
     private:
         mux::runtime::tracker_ref<Object> selected{ tracking };
     };

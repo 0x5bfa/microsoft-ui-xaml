@@ -15,18 +15,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Trigger = Controls::ItemCollectionTransitionTriggers;
         using Provider = Controls::ItemCollectionTransitionProvider;
         ItemCollectionTransition(Provider const& owner, Xaml::UIElement const& value, OperationKind kind,
-            Trigger reason, Rect const& from = {}, Rect const& to = {}) :
-            provider(owner), operation(kind), triggers(reason), oldBounds(from), newBounds(to)
-        {
-            element.set(value);
-        }
-        OperationKind Operation() { return operation; }
-        Trigger Triggers() { return triggers; }
-        Rect OldBounds() { return oldBounds; }
-        Rect NewBounds() { return newBounds; }
-        bool HasStarted() { return !!progress.get(); }
+            Trigger reason, Rect const& from = {}, Rect const& to = {});
+        OperationKind Operation();
+        Trigger Triggers();
+        Rect OldBounds();
+        Rect NewBounds();
+        bool HasStarted();
         Controls::ItemCollectionTransitionProgress Start();
-        Xaml::UIElement Element() { return element.get(); }
+        Xaml::UIElement Element();
         weak_ref<Provider> provider;
     private:
         OperationKind operation;

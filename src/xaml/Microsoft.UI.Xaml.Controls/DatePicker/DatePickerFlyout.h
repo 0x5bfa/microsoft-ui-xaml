@@ -11,27 +11,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using Value = winrt::Windows::Foundation::DateTime;
         using Result = winrt::Windows::Foundation::IReference<Value>;
-        winrt::Windows::Foundation::IAsyncOperation<Result> ShowAtAsync(Xaml::FrameworkElement const& target)
-        {
-            return show<Result>(target);
-        }
-        DatePickerFlyout()
-        {
-            initialize(DateDescriptor, box_value(DefaultDate()));
-            initialize(MinYearDescriptor, box_value(DefaultMinYear()));
-            initialize(MaxYearDescriptor, box_value(DefaultMaxYear()));
-        }
-        static hstring DefaultCalendarIdentifier() { return L"GregorianCalendar"; }
-        static Value DefaultDate() { return winrt::clock::now(); }
+        winrt::Windows::Foundation::IAsyncOperation<Result> ShowAtAsync(Xaml::FrameworkElement const& target);
+        DatePickerFlyout();
+        static hstring DefaultCalendarIdentifier();
+        static Value DefaultDate();
         static Value DefaultMinYear();
         static Value DefaultMaxYear();
-        static bool DefaultDayVisible() { return true; }
-        static bool DefaultMonthVisible() { return true; }
-        static bool DefaultYearVisible() { return true; }
-        static hstring DefaultDayFormat() { return L"day"; }
-        static hstring DefaultMonthFormat() { return L"{month.full}"; }
-        static hstring DefaultYearFormat() { return L"year.full"; }
-        bool ShouldShowConfirmationButtons() override { return false; }
+        static bool DefaultDayVisible();
+        static bool DefaultMonthVisible();
+        static bool DefaultYearVisible();
+        static hstring DefaultDayFormat();
+        static hstring DefaultMonthFormat();
+        static hstring DefaultYearFormat();
+        bool ShouldShowConfirmationButtons() override;
         Controls::Control CreatePresenter() override;
         void OnConfirmed() override;
     private:

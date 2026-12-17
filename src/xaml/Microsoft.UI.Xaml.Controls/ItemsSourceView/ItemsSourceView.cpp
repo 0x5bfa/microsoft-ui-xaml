@@ -116,4 +116,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         changed.notify(get_strong().as<Controls::ItemsSourceView>(), args);
     }
+
+    int32_t ItemsSourceView::Count() { return int32_t(values.get().Size()); }
+
+    winrt::Windows::Foundation::IInspectable ItemsSourceView::GetAt(int32_t index) { return values.get().GetAt(index); }
+
+    bool ItemsSourceView::HasKeyIndexMapping() { return !!source.get().try_as<Controls::IKeyIndexMapping>(); }
+
+    hstring ItemsSourceView::KeyFromIndex(int32_t index) { return source.get().as<Controls::IKeyIndexMapping>().KeyFromIndex(index); }
+
+    int32_t ItemsSourceView::IndexFromKey(hstring const& key) { return source.get().as<Controls::IKeyIndexMapping>().IndexFromKey(key); }
+
+    event_token ItemsSourceView::CollectionChanged(Handler const& handler) { return changed.add(handler); }
+
+    void ItemsSourceView::CollectionChanged(event_token const& token) noexcept { changed.remove(token); }
 }

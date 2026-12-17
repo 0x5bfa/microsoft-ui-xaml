@@ -14,7 +14,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnApplyTemplate() override;
         void replaced(Property const&, Object const&, Object const&) override;
         Peer OnCreateAutomationPeer() override;
-        Controls::Hub ParentHub() { return m_parent.get(); }
+        Controls::Hub ParentHub();
         void ParentHub(Controls::Hub const&);
         void RefreshHeader();
         bool FocusHeader(Xaml::FocusState);

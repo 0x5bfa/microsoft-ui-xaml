@@ -720,26 +720,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         rootChanged.revoke();
         accelerator.revoke();
     }
+
+    bool SwipeControl::GetIsOpen() const { return open; }
+
+    bool SwipeControl::GetIsIdle() const { return idle; }
+
+    bool SwipeControl::near_side() const { return side == Side::Left || side == Side::Top; }
 }
 
 namespace winrt::Microsoft::UI::Private::Controls::implementation
 {
     using Swipe = Xaml::Controls::implementation::SwipeControl;
 
-    SwipeTestHooks::Control SwipeTestHooks::GetLastInteractedWithSwipeControl()
-    {
-        return Swipe::GetLastInteractedWithSwipeControl();
-    }
-
-    bool SwipeTestHooks::GetIsOpen(Control const& value)
-    {
-        auto control = value ? value : GetLastInteractedWithSwipeControl();
-        return control && get_self<Swipe>(control)->GetIsOpen();
-    }
-
-    bool SwipeTestHooks::GetIsIdle(Control const& value)
-    {
-        auto control = value ? value : GetLastInteractedWithSwipeControl();
-        return control && get_self<Swipe>(control)->GetIsIdle();
-    }
+#define WINUI_XAML_SWIPECONTROL
+#include "xaml/Microsoft.UI.Private.Controls/SwipeTestHooks/SwipeTestHooks.cpp"
+#undef WINUI_XAML_SWIPECONTROL
 }

@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct TextCompositionEndedEventArgs : TextCompositionEndedEventArgsT<TextCompositionEndedEventArgs>
     {
-        explicit TextCompositionEndedEventArgs(int32_t start, int32_t length) : start(start), length(length) {}
-        int32_t StartIndex() const { return start; }
-        int32_t Length() const { return length; }
+        explicit TextCompositionEndedEventArgs(int32_t start, int32_t length);
+        int32_t StartIndex() const;
+        int32_t Length() const;
     private:
         int32_t const start;
         int32_t const length;

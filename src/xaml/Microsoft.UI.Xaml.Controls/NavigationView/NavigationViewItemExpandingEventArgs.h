@@ -12,19 +12,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             NavigationViewItemExpandingEventArgsT<NavigationViewItemExpandingEventArgs,
                 ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        NavigationViewItemExpandingEventArgs(Controls::NavigationView const& view, Controls::NavigationViewItemBase const& value)
-        {
-            owner.set(view);
-            container.set(value);
-        }
+        NavigationViewItemExpandingEventArgs(Controls::NavigationView const& view, Controls::NavigationViewItemBase const& value);
 
-        Controls::NavigationViewItemBase ExpandingItemContainer() { return container.get(); }
-        IInspectable ExpandingItem()
-        {
-            if (auto value = item.get()) return value;
-            if (auto view = owner.get()) item.set(view.MenuItemFromContainer(container.get()));
-            return item.get();
-        }
+        Controls::NavigationViewItemBase ExpandingItemContainer();
+        IInspectable ExpandingItem();
 
     private:
         mux::runtime::tracker_ref<Controls::NavigationView> owner{ tracking };

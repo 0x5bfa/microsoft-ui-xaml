@@ -20,60 +20,21 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             ItemCollectionT<ItemCollection, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>;
         using ChangeArgs = mux::runtime::VectorChangeArgs;
 
-        event_token VectorChanged(Handler const& handler) { return events.add(handler); }
-        void VectorChanged(event_token const& token) noexcept { events.remove(token); }
-        void SetAt(uint32_t index, IInspectable const& item)
-        {
-            writable();
-            Base::SetAt(index, item);
-            notify(Change::ItemChanged, index);
-        }
-        void InsertAt(uint32_t index, IInspectable const& item)
-        {
-            writable();
-            Base::InsertAt(index, item);
-            notify(Change::ItemInserted, index);
-        }
-        void Append(IInspectable const& item) { InsertAt(Size(), item); }
-        void RemoveAt(uint32_t index)
-        {
-            writable();
-            Base::RemoveAt(index);
-            notify(Change::ItemRemoved, index);
-        }
-        void RemoveAtEnd() { RemoveAt(Size() - 1); }
-        void Clear()
-        {
-            writable();
-            Base::Clear();
-            notify(Change::Reset, 0);
-        }
-        void ReplaceAll(array_view<IInspectable const> items)
-        {
-            writable();
-            Base::ReplaceAll(items);
-            notify(Change::Reset, 0);
-        }
-        void synchronize(List const& values, bool fromSource, Args const& args = nullptr)
-        {
-            Base::ReplaceAll(values);
-            bound = fromSource;
-            if (args) notify(args.CollectionChange(), args.Index());
-            else notify(Change::Reset, 0);
-        }
+        event_token VectorChanged(Handler const& handler);
+        void VectorChanged(event_token const& token) noexcept;
+        void SetAt(uint32_t index, IInspectable const& item);
+        void InsertAt(uint32_t index, IInspectable const& item);
+        void Append(IInspectable const& item);
+        void RemoveAt(uint32_t index);
+        void RemoveAtEnd();
+        void Clear();
+        void ReplaceAll(array_view<IInspectable const> items);
+        void synchronize(List const& values, bool fromSource, Args const& args = nullptr);
 
     private:
         bool bound{};
         mux::runtime::CollectionEvent<Handler> events{ tracking };
-        void writable()
-        {
-            tracking.check_thread();
-            if (bound) throw hresult_illegal_method_call(L"ItemsSource owns the item collection.");
-        }
-        void notify(Change change, uint32_t index)
-        {
-            auto sender = get_strong().as<Observable>();
-            events.notify(sender, make<ChangeArgs>(change, index));
-        }
+        void writable();
+        void notify(Change change, uint32_t index);
     };
 }

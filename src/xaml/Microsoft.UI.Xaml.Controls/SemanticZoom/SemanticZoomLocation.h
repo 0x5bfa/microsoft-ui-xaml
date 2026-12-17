@@ -11,10 +11,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         SemanticZoomLocationT<SemanticZoomLocation, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         using Rect = winrt::Windows::Foundation::Rect;
-        IInspectable Item() { return item.get(); }
-        void Item(IInspectable const& value) { item.set(value); }
-        Rect Bounds() { return bounds; }
-        void Bounds(Rect const& value) { bounds = value; }
+        IInspectable Item();
+        void Item(IInspectable const& value);
+        Rect Bounds();
+        void Bounds(Rect const& value);
 
     private:
         mux::runtime::tracker_ref<IInspectable> item{ tracking };

@@ -11,16 +11,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct CleanUpVirtualizedItemEventArgs : CleanUpVirtualizedItemEventArgsT<CleanUpVirtualizedItemEventArgs,
         Xaml::implementation::RoutedEventArgs>
     {
-        CleanUpVirtualizedItemEventArgs(IInspectable const& sender, IInspectable const& item, Xaml::UIElement const& element)
-        {
-            original.set(sender);
-            value.set(item);
-            visual.set(element);
-        }
-        IInspectable Value() { return value.get(); }
-        Xaml::UIElement UIElement() { return visual.get(); }
-        bool Cancel() { return cancel; }
-        void Cancel(bool next) { cancel = next; }
+        CleanUpVirtualizedItemEventArgs(IInspectable const& sender, IInspectable const& item, Xaml::UIElement const& element);
+        IInspectable Value();
+        Xaml::UIElement UIElement();
+        bool Cancel();
+        void Cancel(bool next);
 
     private:
         mux::runtime::tracker_ref<IInspectable> value{ tracking };

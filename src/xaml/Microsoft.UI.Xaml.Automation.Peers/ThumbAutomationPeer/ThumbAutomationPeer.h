@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct ThumbAutomationPeer : generated::ThumbAutomationPeerT<ThumbAutomationPeer>
     {
-        explicit ThumbAutomationPeer(Controls::Primitives::Thumb const& value) { owner = value; }
-        hstring GetClassNameCore() override { return L"Thumb"; }
-        Type GetAutomationControlTypeCore() override { return Type::Thumb; }
+        explicit ThumbAutomationPeer(Controls::Primitives::Thumb const& value);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
     };
 }

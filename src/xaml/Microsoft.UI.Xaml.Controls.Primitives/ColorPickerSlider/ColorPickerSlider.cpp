@@ -239,4 +239,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         auto color = ColorFromRgba(HsvToRgb(with_value(current(picker), ColorChannel(), Value())));
         return colorpicker::format(colorpicker::resource(key), { number, Xaml::implementation::ColorDisplayNameHelper::ToDisplayName(color) });
     }
+
+    Controls::ColorPickerHsvChannel ColorPickerSlider::DefaultColorChannel() { return Controls::ColorPickerHsvChannel::Value; }
 }

@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct InfoBar : generated::InfoBarT<InfoBar>
     {
         InfoBar();
-        static bool DefaultIsClosable() { return true; }
-        static bool DefaultIsIconVisible() { return true; }
+        static bool DefaultIsClosable();
+        static bool DefaultIsIconVisible();
         Visual default_content() override;
         void OnApplyTemplate() override;
         Peer OnCreateAutomationPeer() override;

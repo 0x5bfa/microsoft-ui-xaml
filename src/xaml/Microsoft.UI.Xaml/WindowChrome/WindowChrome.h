@@ -13,7 +13,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         using Pixels = winrt::Windows::Graphics::RectInt32;
         WindowChrome() = default;
         explicit WindowChrome(Xaml::Window const& parent);
-        static Xaml::Visibility DefaultCaptionVisibility() { return Xaml::Visibility::Collapsed; }
+        static Xaml::Visibility DefaultCaptionVisibility();
         void initialize(UI::Windowing::AppWindow const&, std::weak_ptr<mux::runtime::Host> = {});
         void extend(bool);
         void disconnect();

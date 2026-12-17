@@ -11,10 +11,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         ChoosingGroupHeaderContainerEventArgsT<ChoosingGroupHeaderContainerEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         using Header = Controls::ListViewBaseHeaderItem;
-        int32_t GroupIndex() const { return index; }
-        IInspectable Group() { return group.get(); }
-        Header GroupHeaderContainer() { return container.get(); }
-        void GroupHeaderContainer(Header const& value) { container.set(value); }
+        int32_t GroupIndex() const;
+        IInspectable Group();
+        Header GroupHeaderContainer();
+        void GroupHeaderContainer(Header const& value);
 
         int32_t index{};
         mux::runtime::tracker_ref<IInspectable> group{ tracking };

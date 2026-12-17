@@ -9,12 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct PolyQuadraticBezierSegment : generated::PolyQuadraticBezierSegmentT<PolyQuadraticBezierSegment>
     {
-        Object initial(Property const& key) override
-        {
-            if (&key != &PointsDescriptor) return PathSegment::initial(key);
-            if (!list.get()) list.set(Media::PointCollection());
-            return list.get();
-        }
+        Object initial(Property const& key) override;
 
         mux::runtime::tracker_ref<Media::PointCollection> list{ tracking };
     };

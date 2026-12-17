@@ -11,9 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using Map = winrt::Windows::Foundation::Collections::IMap<hstring, Xaml::DataTemplate>;
         Controls::RecyclePool RecyclePool();
-        void RecyclePool(Controls::RecyclePool const& value) { pool.set(value); }
+        void RecyclePool(Controls::RecyclePool const& value);
         Map Templates();
-        void Templates(Map const& value) { templates.set(value); }
+        void Templates(Map const& value);
         hstring OnSelectTemplateKeyCore(Object const&, Xaml::UIElement const&);
         Xaml::UIElement GetElementCore(Xaml::ElementFactoryGetArgs const&) override;
         void RecycleElementCore(Xaml::ElementFactoryRecycleArgs const&) override;

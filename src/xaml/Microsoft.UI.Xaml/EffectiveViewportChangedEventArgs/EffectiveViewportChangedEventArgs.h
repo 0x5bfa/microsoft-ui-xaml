@@ -10,13 +10,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     struct EffectiveViewportChangedEventArgs : EffectiveViewportChangedEventArgsT<EffectiveViewportChangedEventArgs>
     {
         using Rect = winrt::Windows::Foundation::Rect;
-        EffectiveViewportChangedEventArgs(Rect const& visible, Rect const& maximum, double x, double y) :
-            effective(visible), largest(maximum), dx(x), dy(y) {}
+        EffectiveViewportChangedEventArgs(Rect const& visible, Rect const& maximum, double x, double y);
 
-        Rect EffectiveViewport() { return effective; }
-        Rect MaxViewport() { return largest; }
-        double BringIntoViewDistanceX() { return dx; }
-        double BringIntoViewDistanceY() { return dy; }
+        Rect EffectiveViewport();
+        Rect MaxViewport();
+        double BringIntoViewDistanceX();
+        double BringIntoViewDistanceY();
 
     private:
         Rect effective, largest;

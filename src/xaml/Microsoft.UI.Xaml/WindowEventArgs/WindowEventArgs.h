@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct WindowEventArgs : WindowEventArgsT<WindowEventArgs>
     {
-        bool Handled() const { return handled; }
-        void Handled(bool value) { handled = value; }
+        bool Handled() const;
+        void Handled(bool value);
 
     private:
         bool handled{};

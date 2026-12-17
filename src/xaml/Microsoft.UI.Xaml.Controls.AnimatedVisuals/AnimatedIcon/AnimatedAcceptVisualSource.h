@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::AnimatedVisuals::implementation
 {
     struct AnimatedAcceptVisualSource : mux::animated::Source<AnimatedAcceptVisualSourceT<AnimatedAcceptVisualSource>>
     {
-        AnimatedAcceptVisualSource() : Source({ 0xFF, 0x00, 0x00, 0x00 }) {}
+        AnimatedAcceptVisualSource();
         mux::animated::Animated TryCreateAnimatedVisual(mux::animated::Compositor const&,
             winrt::Windows::Foundation::IInspectable&);
         mux::animated::Markers Markers();

@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct PlaneProjection : generated::PlaneProjectionT<PlaneProjection>
     {
-        static double DefaultCenterOfRotationX() { return .5; }
-        static double DefaultCenterOfRotationY() { return .5; }
-        static Media::Media3D::Matrix3D DefaultProjectionMatrix() { return Media::Media3D::Matrix3DHelper::Identity(); }
+        static double DefaultCenterOfRotationX();
+        static double DefaultCenterOfRotationY();
+        static Media::Media3D::Matrix3D DefaultProjectionMatrix();
     };
 }

@@ -122,27 +122,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         return peer;
     }
 
-    Popup::Peer Popup::OnCreateAutomationPeer()
-    {
-        auto result = make_self<Automation::Peers::implementation::PopupAutomationPeer>(self().as<Primitives::Popup>()).as<Peer>();
-        if (IsOpen()) result.SetParent(root_peer(*this));
-        return result;
-    }
-
-    void Popup::announce(bool opened)
-    {
-        using Event = Automation::Peers::AutomationEvents;
-        using Change = Automation::Peers::AutomationStructureChangeType;
-        auto event = opened ? Event::WindowOpened : Event::WindowClosed;
-        bool notify = (modal() || IsLightDismissEnabled()) && Peer::ListenerExists(event);
-        bool structure = Peer::ListenerExists(Event::StructureChanged);
-        auto current = peer.get();
-        if (!current && !notify && !structure) return;
-        if (!current) current = FactoryPeer::CreatePeerForElement(self());
-        auto parent = root_peer(*this);
-        if (opened && parent) current.SetParent(parent);
-        if (notify) current.RaiseAutomationEvent(event);
-        if (structure && parent) parent.RaiseStructureChangedEvent(opened ? Change::ChildAdded : Change::ChildRemoved, current);
-        if (!opened && !visual_parent()) current.SetParent(nullptr);
-    }
+#define WINUI_XAML_FROM_POPUPAUTOMATIONPEER
+#include "xaml/Microsoft.UI.Xaml.Controls.Primitives/Popup/Popup.cpp"
+#undef WINUI_XAML_FROM_POPUPAUTOMATIONPEER
 }

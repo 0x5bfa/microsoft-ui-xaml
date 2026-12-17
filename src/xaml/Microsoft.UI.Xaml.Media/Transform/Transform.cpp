@@ -32,23 +32,17 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         return true;
     }
 
-    Affine MatrixTransform::matrix()
-    {
-        auto m = Matrix();
-        return { float(m.M11), float(m.M12), float(m.M21), float(m.M22), float(m.OffsetX), float(m.OffsetY) };
-    }
+#define WINUI_XAML_TRANSFORM
+#include "xaml/Microsoft.UI.Xaml.Media/MatrixTransform/MatrixTransform.cpp"
+#undef WINUI_XAML_TRANSFORM
 
-    Affine ScaleTransform::matrix()
-    {
-        return Affine::Scale(float(ScaleX()), float(ScaleY()), { float(CenterX()), float(CenterY()) });
-    }
+#define WINUI_XAML_TRANSFORM
+#include "xaml/Microsoft.UI.Xaml.Media/ScaleTransform/ScaleTransform.cpp"
+#undef WINUI_XAML_TRANSFORM
 
-    Affine CompositeTransform::matrix()
-    {
-        D2D1_POINT_2F center{ float(CenterX()), float(CenterY()) };
-        return Affine::Scale(float(ScaleX()), float(ScaleY()), center) *
-            Affine::Skew(float(SkewX()), float(SkewY()), center) *
-            Affine::Rotation(float(Rotation()), center) *
-            Affine::Translation(float(TranslateX()), float(TranslateY()));
-    }
+#define WINUI_XAML_TRANSFORM
+#include "xaml/Microsoft.UI.Xaml.Media/CompositeTransform/CompositeTransform.cpp"
+#undef WINUI_XAML_TRANSFORM
+
+    Transform::Affine Transform::matrix() { return Affine::Identity(); }
 }

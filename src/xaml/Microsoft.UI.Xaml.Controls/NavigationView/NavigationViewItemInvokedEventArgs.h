@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct NavigationViewItemInvokedEventArgs : mux::runtime::Tracked<NavigationViewItemInvokedEventArgs, NavigationViewItemInvokedEventArgsT<NavigationViewItemInvokedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        IInspectable InvokedItem() { return item.get(); }
-        Controls::NavigationViewItemBase InvokedItemContainer() { return container.get(); }
-        bool IsSettingsInvoked() { return settings; }
-        Media::Animation::NavigationTransitionInfo RecommendedNavigationTransitionInfo() { return transition.get(); }
+        IInspectable InvokedItem();
+        Controls::NavigationViewItemBase InvokedItemContainer();
+        bool IsSettingsInvoked();
+        Media::Animation::NavigationTransitionInfo RecommendedNavigationTransitionInfo();
         bool settings{};
         mux::runtime::tracker_ref<IInspectable> item{ tracking };
         mux::runtime::tracker_ref<Controls::NavigationViewItemBase> container{ tracking };

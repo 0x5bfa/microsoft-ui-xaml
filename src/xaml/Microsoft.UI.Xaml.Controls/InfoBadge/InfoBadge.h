@@ -10,14 +10,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct InfoBadge : generated::InfoBadgeT<InfoBadge>
     {
         InfoBadge();
-        static int32_t DefaultValue() { return -1; }
+        static int32_t DefaultValue();
         Visual default_content() override;
         // The root of the built-in template already paints the chrome and applies padding.
-        Xaml::Thickness inset() override { return {}; }
-        void paint(Surface& surface, Rect const& area, double opacity) override
-        {
-            if (!visual.get()) Control::paint(surface, area, opacity);
-        }
+        Xaml::Thickness inset() override;
+        void paint(Surface& surface, Rect const& area, double opacity) override;
         void OnApplyTemplate() override;
         Size MeasureOverride(Size const&) override;
         void replacing(Property const&, Object const&, Object const&) override;

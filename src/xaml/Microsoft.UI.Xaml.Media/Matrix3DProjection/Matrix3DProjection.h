@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct Matrix3DProjection : generated::Matrix3DProjectionT<Matrix3DProjection>
     {
-        static Media::Media3D::Matrix3D DefaultProjectionMatrix() { return Media::Media3D::Matrix3DHelper::Identity(); }
+        static Media::Media3D::Matrix3D DefaultProjectionMatrix();
     };
 }

@@ -9,11 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct CornerRadiusHelper : CornerRadiusHelperT<CornerRadiusHelper>
     {
-        static Xaml::CornerRadius FromRadii(double tl, double tr, double br, double bl)
-        {
-            if (!(tl >= 0 && tr >= 0 && br >= 0 && bl >= 0)) throw hresult_invalid_argument();
-            return { tl, tr, br, bl };
-        }
-        static Xaml::CornerRadius FromUniformRadius(double radius) { return FromRadii(radius, radius, radius, radius); }
+        static Xaml::CornerRadius FromRadii(double tl, double tr, double br, double bl);
+        static Xaml::CornerRadius FromUniformRadius(double radius);
     };
 }

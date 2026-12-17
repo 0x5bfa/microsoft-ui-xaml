@@ -35,19 +35,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void CloseL3();
 
         // get_ToolKind (plain read-only property, impl-owned; not a DP).
-        Controls::InkToolbarTool ToolKind() { return m_toolKind; }
+        Controls::InkToolbarTool ToolKind();
 
         // UWP IToolButtonDerived::GetLocalizedToolName: leaf buttons supply their localized tool name;
         // InkToolbarToolButton::OnApplyTemplate applies it as the tooltip + AutomationProperties.Name.
-        virtual winrt::hstring GetLocalizedToolName() { return {}; }
+        virtual winrt::hstring GetLocalizedToolName();
 
         // UWP IToolButtonDerived::GetFlyoutName: leaf buttons supply the accessible name of their
         // attached flyout; InkToolbarToolButton::OnApplyTemplate applies it via AutomationProperties.Name
         // so Narrator announces e.g. "Ballpoint pen flyout" instead of "popup".
-        virtual winrt::hstring GetFlyoutName() { return {}; }
+        virtual winrt::hstring GetFlyoutName();
 
     protected:
-        void SetToolKind(Controls::InkToolbarTool kind) { m_toolKind = kind; }
+        void SetToolKind(Controls::InkToolbarTool kind);
 
         // Derived-class OnApplyTemplate extension point. The generated per-leaf IFrameworkElementOverridesT<D>
         // default forwarder shadows any OnApplyTemplate declared on an *intermediate* impl (e.g. PenButton,
@@ -55,7 +55,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         // leaf button (Ballpoint/Pencil/Highlighter/Eraser). To reach the intermediate logic we invoke this
         // plain C++ virtual at the end of OnApplyTemplate: ordinary vtable dispatch on the impl object reliably
         // reaches the most-derived override.
-        virtual void OnApplyTemplateCore() {}
+        virtual void OnApplyTemplateCore();
 
     private:
         // Pushes IsExtensionGlyphShown / RTL / flyout-direction visual states (UWP UpdateStates).

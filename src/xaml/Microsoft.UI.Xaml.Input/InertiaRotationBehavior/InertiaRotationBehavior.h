@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {
     struct InertiaRotationBehavior : InertiaRotationBehaviorT<InertiaRotationBehavior>
     {
-        double DesiredDeceleration() { return deceleration; }
-        void DesiredDeceleration(double value) { deceleration = value; }
-        double DesiredRotation() { return distance; }
-        void DesiredRotation(double value) { distance = value; }
+        double DesiredDeceleration();
+        void DesiredDeceleration(double value);
+        double DesiredRotation();
+        void DesiredRotation(double value);
 
     private:
         double deceleration{}, distance{};

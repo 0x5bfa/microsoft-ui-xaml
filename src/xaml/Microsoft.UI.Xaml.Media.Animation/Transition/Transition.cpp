@@ -2,6 +2,107 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_COLLECTIONTIMELINES)
+    void Transition::recycled(Xaml::UIElement const& container)
+    {
+        if (!container) return;
+        if (!transitions::recycleTick)
+            transitions::recycleTick = Media::implementation::CompositionTarget::Rendered([](auto const&, auto const&)
+            {
+                Media::implementation::CompositionTarget::Rendered(transitions::recycleTick);
+                transitions::recycleTick = {};
+                transitions::reused.clear();
+            });
+        transitions::reused.emplace_back(container);
+    }
+
+    void Transition::items_reordered(Controls::ItemsControl const& owner, uint32_t count)
+    {
+        // ReplaceAll emits Reset. Restore the more specific operation before
+        // this pass is measured so the item copies take the reorder path.
+        transitions::changed(owner, transitions::Change::Reset);
+        for (auto& batch : transitions::batches)
+            if (batch.tick && batch.owner.get() == owner)
+            {
+                auto& change = batch.change;
+                change.reset = change.adding = change.deleting = false;
+                change.reordered = true;
+                change.multiple = count > 1;
+            }
+    }
+
+    void Transition::items_changed(Controls::ItemsControl const& owner, transitions::Change change)
+    {
+        transitions::changed(owner, change);
+    }
+#elif defined(WINUI_XAML_FROM_THEMETIMELINES)
+    Xaml::UIElement Transition::source(Animation::Storyboard const& board, Xaml::UIElement const& fallback)
+    {
+        if (board)
+            if (auto owner = get_self<Timeline>(board.as<Animation::Timeline>())->target.get())
+                if (auto element = owner.try_as<Xaml::UIElement>()) return element;
+        return fallback;
+    }
+
+    void Transition::prepare(Animation::Storyboard const& board, Xaml::UIElement const& proxy)
+    {
+        if (!board || !proxy) throw hresult_invalid_argument();
+        bool transform{}, clip{}, projection{};
+        for (auto const& child : board.Children())
+        {
+            auto target = Animation::Storyboard::GetTargetProperty(child);
+            std::wstring_view path{ target };
+            transform |= path.starts_with(L"RenderTransform.");
+            clip |= path.starts_with(L"Clip.Transform.");
+            projection |= path.starts_with(L"Projection.");
+        }
+        if (transform) proxy.RenderTransform(Media::CompositeTransform());
+        if (clip)
+        {
+            Media::RectangleGeometry rectangle;
+            auto size = proxy.RenderSize();
+            if (!(size.Width > 0 && size.Height > 0))
+                size = source(board, proxy).RenderSize();
+            rectangle.Rect({ 0, 0, size.Width, size.Height });
+            rectangle.Transform(Media::CompositeTransform());
+            proxy.Clip(rectangle);
+        }
+        if (projection) proxy.Projection(Media::PlaneProjection());
+        Animation::Storyboard::SetTarget(board, proxy);
+    }
+
+    Transition::Span Transition::stagger(Animation::Transition const& transition, uint32_t index)
+    {
+        if (!transition) return {};
+        int story{}, target{};
+        if (auto entrance = transition.try_as<Animation::EntranceThemeTransition>(); entrance && entrance.IsStaggeringEnabled())
+        {
+            story = TAS_ENTERPAGE;
+            target = TA_ENTERPAGE_TARGET;
+        }
+        else if (auto reposition = transition.try_as<Animation::RepositionThemeTransition>(); reposition && reposition.IsStaggeringEnabled())
+        {
+            story = TAS_REPOSITION;
+            target = TA_REPOSITION_TARGET;
+        }
+        else return {};
+        transitions::Theme theme;
+        if (!(theme.property<DWORD>(story, target, TAP_FLAGS) & TAPF_HASSTAGGER)) return {};
+        double delay = theme.property<DWORD>(story, target, TAP_STAGGERDELAY);
+        double factor = theme.property<float>(story, target, TAP_STAGGERDELAYFACTOR);
+        // PVLStaggerFunction assigns the first item one delay, then reduces
+        // each subsequent interval before adding it to the accumulated time.
+        Span offset{};
+        while (delay >= .0001)
+        {
+            offset += Span{ int64_t(delay * 10000) };
+            if (!index--) break;
+            delay *= factor;
+        }
+        return offset;
+    }
+#else
 #include "xaml/Microsoft.UI.Xaml.Media.Animation/Transition/Transition.h"
 #include "xaml/Microsoft.UI.Xaml/UIElement/UIElement.h"
 #include "ThemeTimelines.h"
@@ -165,3 +266,16 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         tracks.append(boards);
     }
 }
+
+namespace winrt::Microsoft::UI::Xaml::Media::Animation::factory_implementation
+{
+    hstring Transition::GetRuntimeClassName() const { return L"Microsoft.UI.Xaml.Media.Animation.Transition"; }
+
+    Transition::Object Transition::ActivateInstance() const { return make<implementation::Transition>(); }
+
+    Animation::Transition Transition::CreateInstance(Object const& outer, Object& inner)
+    {
+        return winrt::impl::composable_factory<implementation::Transition>::CreateInstance<Animation::Transition>(outer, inner);
+    }
+}
+#endif

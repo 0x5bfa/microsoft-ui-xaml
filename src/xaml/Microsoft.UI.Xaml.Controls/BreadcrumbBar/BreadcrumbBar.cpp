@@ -459,4 +459,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if ((args.OriginalKey() == Key::GamepadDPadRight || args.OriginalKey() == Key::GamepadDPadLeft) && host())
             args.Handled(host()->navigate(!next));
     }
+
+    int32_t BreadcrumbBar::FirstTabStop() const { return m_overflow ? 0 : 1; }
 }

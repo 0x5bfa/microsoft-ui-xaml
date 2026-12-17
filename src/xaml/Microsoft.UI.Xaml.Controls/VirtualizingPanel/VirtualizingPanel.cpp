@@ -222,34 +222,65 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (has_handler(name))
             raise<winrt::Windows::Foundation::EventHandler<Object>>(name, self(), make<Xaml::implementation::RoutedEventArgs>());
     }
+
+    void VirtualizingPanel::AddInternalChild(Visual const& value) { Children().Append(value); }
+
+    bool VirtualizingPanel::CanVerticallyScroll() { return layout.canVertical; }
+
+    bool VirtualizingPanel::CanHorizontallyScroll() { return layout.canHorizontal; }
+
+    double VirtualizingPanel::ExtentWidth() { return layout.extent.Width; }
+
+    double VirtualizingPanel::ExtentHeight() { return layout.extent.Height; }
+
+    double VirtualizingPanel::ViewportWidth() { return layout.viewport.Width; }
+
+    double VirtualizingPanel::ViewportHeight() { return layout.viewport.Height; }
+
+    double VirtualizingPanel::HorizontalOffset() { return layout.x; }
+
+    double VirtualizingPanel::VerticalOffset() { return layout.y; }
+
+    void VirtualizingPanel::SetHorizontalOffset(double value) { layout.set_offset(*this, true, value); }
+
+    void VirtualizingPanel::SetVerticalOffset(double value) { layout.set_offset(*this, false, value); }
+
+    void VirtualizingPanel::LineUp() { SetVerticalOffset(VerticalOffset() - 16); }
+
+    void VirtualizingPanel::LineDown() { SetVerticalOffset(VerticalOffset() + 16); }
+
+    void VirtualizingPanel::LineLeft() { SetHorizontalOffset(HorizontalOffset() - 16); }
+
+    void VirtualizingPanel::LineRight() { SetHorizontalOffset(HorizontalOffset() + 16); }
+
+    void VirtualizingPanel::PageUp() { SetVerticalOffset(VerticalOffset() - ViewportHeight()); }
+
+    void VirtualizingPanel::PageDown() { SetVerticalOffset(VerticalOffset() + ViewportHeight()); }
+
+    void VirtualizingPanel::PageLeft() { SetHorizontalOffset(HorizontalOffset() - ViewportWidth()); }
+
+    void VirtualizingPanel::PageRight() { SetHorizontalOffset(HorizontalOffset() + ViewportWidth()); }
+
+    void VirtualizingPanel::MouseWheelUp() { SetVerticalOffset(VerticalOffset() - 48); }
+
+    void VirtualizingPanel::MouseWheelDown() { SetVerticalOffset(VerticalOffset() + 48); }
+
+    void VirtualizingPanel::MouseWheelLeft() { SetHorizontalOffset(HorizontalOffset() - 48); }
+
+    void VirtualizingPanel::MouseWheelRight() { SetHorizontalOffset(HorizontalOffset() + 48); }
+
+    bool VirtualizingPanel::AreHorizontalSnapPointsRegular() { return axis() == Axis::Horizontal && regular(); }
+
+    bool VirtualizingPanel::AreVerticalSnapPointsRegular() { return axis() == Axis::Vertical && regular(); }
+
+    VirtualizingPanel::Axis VirtualizingPanel::axis() { return Axis::Vertical; }
+
+    bool VirtualizingPanel::regular() { return true; }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
-    void OrientedVirtualizingPanel::GetInsertionIndexes(winrt::Windows::Foundation::Point const& position,
-        int32_t& first, int32_t& second)
-    {
-        float along = layout.vertical ? position.Y : position.X;
-        float across = layout.vertical ? position.X : position.Y;
-        if (!layout.external)
-        {
-            along += layout.vertical ? layout.y : layout.x;
-            across += layout.vertical ? layout.x : layout.y;
-        }
-        int32_t index{};
-        for (auto const& slot : layout.slots)
-        {
-            if (slot.index < 0) continue;
-            auto const& rect = slot.rect;
-            index = slot.index;
-            if (!layout.wrapping)
-            {
-                if (along <= rect.Y + rect.Height / 2) break;
-            }
-            else if (along < rect.Y || (along < rect.Y + rect.Height && across <= rect.X + rect.Width / 2)) break;
-            ++index;
-        }
-        first = index - 1;
-        second = index < layout.count ? index : -1;
-    }
+#define WINUI_XAML_VIRTUALIZINGPANEL
+#include "xaml/Microsoft.UI.Xaml.Controls.Primitives/OrientedVirtualizingPanel/OrientedVirtualizingPanel.cpp"
+#undef WINUI_XAML_VIRTUALIZINGPANEL
 }

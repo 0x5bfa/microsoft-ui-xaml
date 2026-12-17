@@ -10,9 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct ScrollSnapPoint : ScrollSnapPointT<ScrollSnapPoint, ScrollSnapPointBase>
     {
-        explicit ScrollSnapPoint(double position, ScrollSnapPointsAlignment origin) : value(position)
-        { alignment = origin; }
-        double Value() { return value; }
+        explicit ScrollSnapPoint(double position, ScrollSnapPointsAlignment origin);
+        double Value();
 
     private:
         double value;

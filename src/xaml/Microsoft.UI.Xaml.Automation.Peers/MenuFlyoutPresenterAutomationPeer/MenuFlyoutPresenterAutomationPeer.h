@@ -9,13 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct MenuFlyoutPresenterAutomationPeer : generated::MenuFlyoutPresenterAutomationPeerT<MenuFlyoutPresenterAutomationPeer>
     {
-        explicit MenuFlyoutPresenterAutomationPeer(Controls::MenuFlyoutPresenter const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::Menu; }
-        hstring GetClassNameCore() override { return L"MenuFlyout"; }
-        Peers::ItemAutomationPeer OnCreateItemAutomationPeer(Object const& item) override
-        {
-            if (item.try_as<Controls::MenuFlyoutSeparator>()) return nullptr;
-            return ItemsControlAutomationPeer::OnCreateItemAutomationPeer(item);
-        }
+        explicit MenuFlyoutPresenterAutomationPeer(Controls::MenuFlyoutPresenter const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
+        Peers::ItemAutomationPeer OnCreateItemAutomationPeer(Object const& item) override;
     };
 }

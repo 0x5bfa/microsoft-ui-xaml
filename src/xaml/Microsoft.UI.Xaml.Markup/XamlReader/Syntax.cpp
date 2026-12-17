@@ -188,6 +188,44 @@ namespace mux::runtime::markup::syntax
             }
             std::erase_if(node.children, [](auto const& child) { return child->is_text() && child->text.empty(); });
         }
+
+        struct Names
+        {
+            std::map<Text, Text> byName;
+            std::map<Text, uint16_t> stable;
+
+            Names()
+            {
+                constexpr Text known[]{
+#include "WinUI.xamlNames.g.inl"
+                };
+                for (auto full : known) byName.emplace(full.substr(full.rfind(L'.') + 1), full);
+                auto name = [](uint16_t id) -> Text
+                {
+                    switch (id)
+                    {
+#include "WinUI.names.g.inl"
+                    default: return {};
+                    }
+                };
+                for (uint16_t id = 1; id < 0x8000; ++id)
+                {
+                    auto full = name(id);
+                    if (full.empty()) continue;
+                    stable.emplace(full, id);
+                    byName.emplace(full.substr(full.rfind(L'.') + 1), full);
+                }
+                for (Text full : { L"Windows.Foundation.Point", L"Windows.Foundation.Rect", L"Windows.Foundation.Size",
+                    L"Windows.Foundation.Uri", L"Windows.Foundation.TimeSpan", L"Windows.UI.Color", L"Windows.UI.Text.FontWeight" })
+                    byName.emplace(full.substr(full.rfind(L'.') + 1), full);
+            }
+        };
+
+        Names const& table()
+        {
+            static Names const names;
+            return names;
+        }
     }
 
     Text xml_diagnostic(HRESULT result) noexcept
@@ -364,47 +402,6 @@ namespace mux::runtime::markup::syntax
     {
         if (auto value = resolve(full)) return value;
         return provider ? provider.GetXamlType(full) : nullptr;
-    }
-
-    namespace
-    {
-        struct Names
-        {
-            std::map<Text, Text> byName;
-            std::map<Text, uint16_t> stable;
-
-            Names()
-            {
-                constexpr Text known[]{
-#include "WinUI.xamlNames.g.inl"
-                };
-                for (auto full : known) byName.emplace(full.substr(full.rfind(L'.') + 1), full);
-                auto name = [](uint16_t id) -> Text
-                {
-                    switch (id)
-                    {
-#include "WinUI.names.g.inl"
-                    default: return {};
-                    }
-                };
-                for (uint16_t id = 1; id < 0x8000; ++id)
-                {
-                    auto full = name(id);
-                    if (full.empty()) continue;
-                    stable.emplace(full, id);
-                    byName.emplace(full.substr(full.rfind(L'.') + 1), full);
-                }
-                for (Text full : { L"Windows.Foundation.Point", L"Windows.Foundation.Rect", L"Windows.Foundation.Size",
-                    L"Windows.Foundation.Uri", L"Windows.Foundation.TimeSpan", L"Windows.UI.Color", L"Windows.UI.Text.FontWeight" })
-                    byName.emplace(full.substr(full.rfind(L'.') + 1), full);
-            }
-        };
-
-        Names const& table()
-        {
-            static Names const names;
-            return names;
-        }
     }
 
     uint16_t stable_type(Text full)

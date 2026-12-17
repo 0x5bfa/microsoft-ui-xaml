@@ -97,4 +97,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         for (auto const& child : children()) child.Arrange({ float(p.Left), float(p.Top), inner.Width, inner.Height });
         return size;
     }
+
+    Media::Brush LayoutPanel::BorderBrushProtected() { return BorderBrush(); }
+
+    void LayoutPanel::BorderBrushProtected(Media::Brush const& value) { BorderBrush(value); }
+
+    Xaml::Thickness LayoutPanel::BorderThicknessProtected() { return BorderThickness(); }
+
+    void LayoutPanel::BorderThicknessProtected(Xaml::Thickness const& value) { BorderThickness(value); }
+
+    Xaml::CornerRadius LayoutPanel::CornerRadiusProtected() { return CornerRadius(); }
+
+    void LayoutPanel::CornerRadiusProtected(Xaml::CornerRadius const& value) { CornerRadius(value); }
 }

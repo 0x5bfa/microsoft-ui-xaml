@@ -61,4 +61,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (Content() || ToggleKind() == InkToolbarToggle::Custom) return ContentControl::default_content();
         return ink::Glyph(L"\uECC6");
     }
+
+    Controls::InkToolbarToggle InkToolbarToggleButton::ToggleKind() { return m_toggleKind; }
+
+    void InkToolbarToggleButton::SetToggleKind(Controls::InkToolbarToggle value) { m_toggleKind = value; }
+
+    winrt::hstring InkToolbarToggleButton::GetLocalizedToggleName() { return {}; }
 }

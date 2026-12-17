@@ -188,4 +188,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         timer.Interval(delay);
         timer.Start();
     }
+
+    BitmapImage::BitmapImage(Uri const& uri) { UriSource(uri); }
+
+    bool BitmapImage::DefaultAutoPlay() { return true; }
 }

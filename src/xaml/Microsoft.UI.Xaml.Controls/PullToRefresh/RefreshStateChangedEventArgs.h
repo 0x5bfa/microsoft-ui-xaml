@@ -9,10 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct RefreshStateChangedEventArgs : RefreshStateChangedEventArgsT<RefreshStateChangedEventArgs>
     {
-        RefreshStateChangedEventArgs(RefreshVisualizerState previous, RefreshVisualizerState current) :
-            previous(previous), current(current) {}
-        RefreshVisualizerState OldState() const { return previous; }
-        RefreshVisualizerState NewState() const { return current; }
+        RefreshStateChangedEventArgs(RefreshVisualizerState previous, RefreshVisualizerState current);
+        RefreshVisualizerState OldState() const;
+        RefreshVisualizerState NewState() const;
 
     private:
         RefreshVisualizerState previous, current;

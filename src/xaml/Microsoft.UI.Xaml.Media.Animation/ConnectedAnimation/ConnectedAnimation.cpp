@@ -15,65 +15,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
     using Effect = Animation::ConnectedAnimation;
     namespace composition = winrt::Microsoft::UI::Composition;
 
-    Animation::ConnectedAnimationService Service::GetForCurrentView()
-    {
-        auto& owner = Manager::current();
-        owner.verify();
-        if (!owner.animations) owner.animations = make<ConnectedAnimationService>();
-        return owner.animations;
-    }
-
-    Service::Easing Service::DefaultEasingFunction()
-    {
-        tracking.check_thread();
-        if (!easing) easing = Manager::current().compositor.CreateCubicBezierEasingFunction({ .1f, .9f }, { .2f, 1 });
-        return easing;
-    }
-
-    Effect Service::PrepareToAnimate(hstring const& key, Element const& source)
-    {
-        tracking.check_thread();
-        if (!source || key.empty()) throw hresult_invalid_argument();
-        auto next = make_self<ConnectedAnimation>(source);
-        next->service = get_strong().as<Animation::ConnectedAnimationService>();
-        auto& slot = pending.try_emplace(key, tracking).first->second;
-        auto previous = slot.get();
-        auto result = next.as<Effect>();
-        slot.set(result);
-        if (previous) previous.Cancel();
-        return result;
-    }
-
-    Effect Service::GetAnimation(hstring const& key)
-    {
-        tracking.check_thread();
-        auto it = pending.find(key);
-        if (it == pending.end()) return nullptr;
-        auto effect = it->second.get();
-        pending.erase(it);
-        auto data = get_self<ConnectedAnimation>(effect);
-        if (data->closed || std::chrono::steady_clock::now() - data->prepared > std::chrono::seconds(3))
-        {
-            effect.Cancel();
-            return nullptr;
-        }
-        return effect;
-    }
-
-    void Service::discard(Effect const& effect)
-    {
-        active.erase(get_abi(effect));
-        std::erase_if(pending, [&](auto& pair) { return pair.second.get() == effect; });
-    }
-
-    void Service::close()
-    {
-        auto waiting = std::exchange(pending, {});
-        auto playing = std::exchange(active, {});
-        for (auto& [_, slot] : waiting) slot.get().Cancel();
-        for (auto& [_, slot] : playing) slot.get().Cancel();
-        easing = nullptr;
-    }
+#define WINUI_XAML_CONNECTEDANIMATION_MEMBERS
+#include "xaml/Microsoft.UI.Xaml.Media.Animation/ConnectedAnimationService/ConnectedAnimationService.cpp"
+#undef WINUI_XAML_CONNECTEDANIMATION_MEMBERS
 
     ConnectedAnimation::ConnectedAnimation(Element const& source)
     {
@@ -200,4 +144,18 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
             throw;
         }
     }
+
+    bool ConnectedAnimation::TryStart(Element const& destination) { return TryStart(destination, nullptr); }
+
+    bool ConnectedAnimation::IsScaleAnimationEnabled() { return scale; }
+
+    void ConnectedAnimation::IsScaleAnimationEnabled(bool value) { scale = value; }
+
+    ConnectedAnimation::Config ConnectedAnimation::Configuration() { return config.get(); }
+
+    void ConnectedAnimation::Configuration(Config const& value) { config.set(value); }
+
+    event_token ConnectedAnimation::Completed(Handler const& value) { return completed.add(value); }
+
+    void ConnectedAnimation::Completed(event_token const& token) noexcept { completed.remove(token); }
 }

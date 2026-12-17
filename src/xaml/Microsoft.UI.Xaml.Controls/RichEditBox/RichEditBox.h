@@ -17,17 +17,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Strings = winrt::Windows::Foundation::Collections::IVectorView<hstring>;
         using PointerArgs = Input::PointerRoutedEventArgs;
 
-        static bool DefaultAcceptsReturn() { return true; }
-        static bool DefaultIsSpellCheckEnabled() { return true; }
-        static bool DefaultIsTextPredictionEnabled() { return true; }
-        static bool DefaultIsColorFontEnabled() { return true; }
-        static auto DefaultTextAlignment() { return Xaml::TextAlignment::Left; }
-        static auto DefaultHorizontalTextAlignment() { return Xaml::TextAlignment::Left; }
-        static auto DefaultTextWrapping() { return Xaml::TextWrapping::NoWrap; }
-        static auto DefaultTextReadingOrder() { return Xaml::TextReadingOrder::DetectFromContent; }
+        static bool DefaultAcceptsReturn();
+        static bool DefaultIsSpellCheckEnabled();
+        static bool DefaultIsTextPredictionEnabled();
+        static bool DefaultIsColorFontEnabled();
+        static Xaml::TextAlignment DefaultTextAlignment();
+        static Xaml::TextAlignment DefaultHorizontalTextAlignment();
+        static Xaml::TextWrapping DefaultTextWrapping();
+        static Xaml::TextReadingOrder DefaultTextReadingOrder();
 
         DocumentType Document();
-        DocumentType TextDocument() { return Document(); }
+        DocumentType TextDocument();
         winrt::Windows::Foundation::IAsyncOperation<Strings> GetLinguisticAlternativesAsync();
         Primitives::FlyoutBase ProofingMenuFlyout();
         Object initial(Property const&) override;

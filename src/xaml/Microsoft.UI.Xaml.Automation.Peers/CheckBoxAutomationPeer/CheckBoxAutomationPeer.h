@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     struct CheckBoxAutomationPeer : CheckBoxAutomationPeerT<CheckBoxAutomationPeer, ToggleButtonAutomationPeer>
     {
         using PeerBase = CheckBoxAutomationPeerT<CheckBoxAutomationPeer, ToggleButtonAutomationPeer>;
-        explicit CheckBoxAutomationPeer(Controls::CheckBox const& value) : PeerBase(value) {}
-        hstring GetClassNameCore() override { return L"CheckBox"; }
-        Type GetAutomationControlTypeCore() override { return Type::CheckBox; }
+        explicit CheckBoxAutomationPeer(Controls::CheckBox const& value);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
     };
 }

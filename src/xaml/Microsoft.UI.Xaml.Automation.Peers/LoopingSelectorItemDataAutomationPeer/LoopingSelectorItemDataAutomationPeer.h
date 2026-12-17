@@ -11,10 +11,10 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     {
         LoopingSelectorItemDataAutomationPeer(Peer const& parent, int32_t index, Object const& data);
         void Realize();
-        Type GetAutomationControlTypeCore() override { return Type::ListItem; }
+        Type GetAutomationControlTypeCore() override;
         Object GetPatternCore(Pattern const&) override;
         hstring GetNameCore() override;
-        int32_t GetPositionInSetCore() override { return position + 1; }
+        int32_t GetPositionInSetCore() override;
         int32_t GetSizeOfSetCore() override;
         int32_t position;
         mux::runtime::tracker_ref<Object> item{ tracking };

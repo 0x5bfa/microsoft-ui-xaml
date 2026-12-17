@@ -9,9 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Shapes::implementation
 {
     struct Line : generated::LineT<Line>
     {
-        Outline outline(Size, Subscriptions&) override
-        {
-            return mux::runtime::geometry::line({ float(X1()), float(Y1()) }, { float(X2()), float(Y2()) });
-        }
+        Outline outline(Size, Subscriptions&) override;
     };
 }

@@ -12,11 +12,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using Object = winrt::Windows::Foundation::IInspectable;
         using Trigger = Controls::ItemContainerInteractionTrigger;
-        ItemContainerInvokedEventArgs(Trigger reason, Object const& value) : trigger(reason) { source.set(value); }
-        Object OriginalSource() { return source.get(); }
-        Trigger InteractionTrigger() { return trigger; }
-        bool Handled() { return handled; }
-        void Handled(bool value) { handled = value; }
+        ItemContainerInvokedEventArgs(Trigger reason, Object const& value);
+        Object OriginalSource();
+        Trigger InteractionTrigger();
+        bool Handled();
+        void Handled(bool value);
     private:
         mux::runtime::tracker_ref<Object> source{ tracking };
         Trigger trigger;

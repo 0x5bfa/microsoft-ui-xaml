@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct SplitViewPaneClosingEventArgs : SplitViewPaneClosingEventArgsT<SplitViewPaneClosingEventArgs>
     {
-        bool Cancel() const { return cancelled; }
-        void Cancel(bool value) { cancelled = value; }
+        bool Cancel() const;
+        void Cancel(bool value);
 
     private:
         bool cancelled{};

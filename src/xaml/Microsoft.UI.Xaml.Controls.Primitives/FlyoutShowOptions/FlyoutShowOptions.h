@@ -11,14 +11,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     {
         using OptionalPoint = winrt::Windows::Foundation::IReference<winrt::Windows::Foundation::Point>;
         using OptionalRect = winrt::Windows::Foundation::IReference<winrt::Windows::Foundation::Rect>;
-        OptionalPoint Position() { return position; }
-        void Position(OptionalPoint const& value) { position = value; }
-        OptionalRect ExclusionRect() { return exclusion; }
-        void ExclusionRect(OptionalRect const& value) { exclusion = value; }
-        FlyoutPlacementMode Placement() { return placement; }
-        void Placement(FlyoutPlacementMode value) { placement = value; }
-        FlyoutShowMode ShowMode() { return mode; }
-        void ShowMode(FlyoutShowMode value) { mode = value; }
+        OptionalPoint Position();
+        void Position(OptionalPoint const& value);
+        OptionalRect ExclusionRect();
+        void ExclusionRect(OptionalRect const& value);
+        FlyoutPlacementMode Placement();
+        void Placement(FlyoutPlacementMode value);
+        FlyoutShowMode ShowMode();
+        void ShowMode(FlyoutShowMode value);
         OptionalPoint position{ nullptr };
         OptionalRect exclusion{ nullptr };
         FlyoutPlacementMode placement{ FlyoutPlacementMode::Auto };

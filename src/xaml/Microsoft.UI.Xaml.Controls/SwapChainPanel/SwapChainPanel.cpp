@@ -163,4 +163,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Grid::paint(target, rect, opacity);
         presentation.paint(target, rect, input);
     }
+
+    float SwapChainPanel::DefaultCompositionScaleX() { return 1; }
+
+    float SwapChainPanel::DefaultCompositionScaleY() { return 1; }
+
+    float SwapChainPanel::CompositionScaleX() { return composition_scale().Width; }
+
+    float SwapChainPanel::CompositionScaleY() { return composition_scale().Height; }
+
+    void SwapChainPanel::changing_root(bool) { drawn = false; }
 }

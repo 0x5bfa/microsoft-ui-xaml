@@ -10,9 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct ZoomSnapPoint : ZoomSnapPointT<ZoomSnapPoint, ZoomSnapPointBase>
     {
-        explicit ZoomSnapPoint(double position) : value(position)
-        {}
-        double Value() { return value; }
+        explicit ZoomSnapPoint(double position);
+        double Value();
 
     private:
         double value;

@@ -13,10 +13,10 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     {
         using Base = TreeViewItemAutomationPeerT<TreeViewItemAutomationPeer, ListViewItemAutomationPeer,
             Automation::Provider::ISelectionItemProvider>;
-        explicit TreeViewItemAutomationPeer(Controls::TreeViewItem const& value) : Base(value) {}
+        explicit TreeViewItemAutomationPeer(Controls::TreeViewItem const& value);
         Object GetPatternCore(Pattern const&) override;
-        Type GetAutomationControlTypeCore() override { return Type::TreeItem; }
-        hstring GetClassNameCore() override { return L"Microsoft.UI.Xaml.Controls.TreeViewItem"; }
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
         hstring GetNameCore() override;
         int32_t GetPositionInSetCore() override;
         int32_t GetSizeOfSetCore() override;
@@ -27,7 +27,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         void Expand();
         bool IsSelected();
         Provider SelectionContainer();
-        void AddToSelection() { Select(); }
+        void AddToSelection();
         void Select();
         void RemoveFromSelection();
     private:

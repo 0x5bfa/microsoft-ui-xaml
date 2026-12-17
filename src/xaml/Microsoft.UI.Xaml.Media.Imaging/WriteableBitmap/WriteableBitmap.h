@@ -9,13 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
 {
     struct WriteableBitmap : generated::WriteableBitmapT<WriteableBitmap>
     {
-        WriteableBitmap(int32_t width, int32_t height)
-        {
-            current = allocate(width, height);
-            initialize(PixelWidthDescriptor, box_value(width));
-            initialize(PixelHeightDescriptor, box_value(height));
-        }
-        Buffer PixelBuffer() { tracking.check_thread(); return current.pixels; }
-        void Invalidate() { tracking.check_thread(); invalidate(); }
+        WriteableBitmap(int32_t width, int32_t height);
+        Buffer PixelBuffer();
+        void Invalidate();
     };
 }

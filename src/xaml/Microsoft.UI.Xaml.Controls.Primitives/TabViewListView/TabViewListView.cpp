@@ -94,4 +94,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         ListView::OnDrop(args);
         if (auto owner = view.get()) get_self<ViewImpl>(owner)->drop(args);
     }
+
+    bool TabViewListView::IsItemItsOwnContainerOverride(Object const& value) { return !!value.try_as<Tab>(); }
+
+    TabViewListView::Container TabViewListView::GetContainerForItemOverride() { return Tab{}; }
 }

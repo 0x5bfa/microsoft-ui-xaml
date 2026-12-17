@@ -18,9 +18,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         std::set<hstring> lightTargets;
         event<delegate<bool>> invalidated;
 
-        void changed(Property const& property) override
-        {
-            invalidated(property.name == L"GradientStops");
-        }
+        void changed(Property const& property) override;
     };
 }

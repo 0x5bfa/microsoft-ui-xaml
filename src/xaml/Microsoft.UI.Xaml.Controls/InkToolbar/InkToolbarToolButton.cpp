@@ -232,4 +232,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         return root;
     }
+
+    Controls::InkToolbarTool InkToolbarToolButton::ToolKind() { return m_toolKind; }
+
+    winrt::hstring InkToolbarToolButton::GetLocalizedToolName() { return {}; }
+
+    winrt::hstring InkToolbarToolButton::GetFlyoutName() { return {}; }
+
+    void InkToolbarToolButton::SetToolKind(Controls::InkToolbarTool kind) { m_toolKind = kind; }
+
+    void InkToolbarToolButton::OnApplyTemplateCore() {}
 }

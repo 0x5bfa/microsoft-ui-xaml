@@ -10,16 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct MapElementsLayer : generated::MapElementsLayerT<MapElementsLayer>
     {
-        MapElementsLayer()
-        {
-            MapElements(make<MapVector<Controls::MapElement>>());
-        }
+        MapElementsLayer();
 
-        void raise_click(Controls::MapElementClickEventArgs const& args)
-        {
-            using Handler = winrt::Windows::Foundation::TypedEventHandler<Controls::MapElementsLayer, Controls::MapElementClickEventArgs>;
-            raise<Handler>(L"Microsoft.UI.Xaml.Controls.MapElementsLayer.MapElementClick",
-                get_strong().as<Controls::MapElementsLayer>(), args);
-        }
+        void raise_click(Controls::MapElementClickEventArgs const& args);
     };
 }

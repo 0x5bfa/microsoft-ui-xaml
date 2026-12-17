@@ -14,26 +14,26 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using InvokeMode = Controls::ItemContainerUserInvokeMode;
         using Trigger = Controls::ItemContainerInteractionTrigger;
         using PointerArgs = Input::PointerRoutedEventArgs;
-        static Multi DefaultMultiSelectMode() { return Multi::Auto; }
-        static SelectMode DefaultCanUserSelect() { return SelectMode::Auto; }
-        static InvokeMode DefaultCanUserInvoke() { return InvokeMode::Auto; }
+        static Multi DefaultMultiSelectMode();
+        static SelectMode DefaultCanUserSelect();
+        static InvokeMode DefaultCanUserInvoke();
         Visual default_content() override;
         void OnApplyTemplate() override;
         Peer OnCreateAutomationPeer() override;
         void replaced(Property const&, Object const&, Object const&) override;
         void update_state(bool) override;
-        void OnPointerEntered(PointerArgs const& e) override { pointer_over(e, true); }
-        void OnPointerMoved(PointerArgs const& e) override { pointer_over(e, true); }
-        void OnPointerExited(PointerArgs const& e) override { pointer_over(e, false); }
-        void OnPointerCanceled(PointerArgs const& e) override { pointer_over(e, false); }
-        void OnPointerCaptureLost(PointerArgs const& e) override { pointer_over(e, false); }
+        void OnPointerEntered(PointerArgs const& e) override;
+        void OnPointerMoved(PointerArgs const& e) override;
+        void OnPointerExited(PointerArgs const& e) override;
+        void OnPointerCanceled(PointerArgs const& e) override;
+        void OnPointerCaptureLost(PointerArgs const& e) override;
         void OnPointerPressed(PointerArgs const&) override;
         void OnPointerReleased(PointerArgs const&) override;
         void OnTapped(Input::TappedRoutedEventArgs const&) override;
         void OnDoubleTapped(Input::DoubleTappedRoutedEventArgs const&) override;
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
-        bool can_select() { return bool(CanUserSelect() & (SelectMode::Auto | SelectMode::UserCanSelect)); }
-        bool can_invoke() { return bool(CanUserInvoke() & InvokeMode::UserCanInvoke); }
+        bool can_select();
+        bool can_invoke();
         bool invoke(Trigger, Object const&);
     private:
         void detach();

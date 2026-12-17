@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct PowerEase : generated::PowerEaseT<PowerEase>
     {
-        static double DefaultPower() { return 2; }
-        double curve(double t) override { return std::pow(t, std::max(0., Power())); }
+        static double DefaultPower();
+        double curve(double t) override;
     };
 }

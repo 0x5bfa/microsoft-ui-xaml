@@ -12,8 +12,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     struct DropDownButtonAutomationPeer : DropDownButtonAutomationPeerT<DropDownButtonAutomationPeer, ButtonAutomationPeer>
     {
         using Base = DropDownButtonAutomationPeerT<DropDownButtonAutomationPeer, ButtonAutomationPeer>;
-        explicit DropDownButtonAutomationPeer(Controls::DropDownButton const& value) : Base(value.as<Controls::Button>()) {}
-        hstring GetClassNameCore() override { return hstring(name_of<Controls::DropDownButton>()); }
+        explicit DropDownButtonAutomationPeer(Controls::DropDownButton const& value);
+        hstring GetClassNameCore() override;
         Object GetPatternCore(Pattern const&) override;
         Automation::ExpandCollapseState ExpandCollapseState();
         void Expand();

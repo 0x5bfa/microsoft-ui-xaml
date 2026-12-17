@@ -61,4 +61,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         border.Arrange({ 0, 0, content.Width, content.Height });
         return { content.Width * factor.Width, content.Height * factor.Height };
     }
+
+    Media::Stretch Viewbox::DefaultStretch() { return Media::Stretch::Uniform; }
+
+    Controls::StretchDirection Viewbox::DefaultStretchDirection() { return Controls::StretchDirection::Both; }
 }

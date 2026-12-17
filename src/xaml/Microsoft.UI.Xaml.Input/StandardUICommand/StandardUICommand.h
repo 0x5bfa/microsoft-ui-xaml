@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     struct StandardUICommand : generated::StandardUICommandT<StandardUICommand>
     {
         StandardUICommand() = default;
-        explicit StandardUICommand(Input::StandardUICommandKind const& kind) { Kind(kind); }
+        explicit StandardUICommand(Input::StandardUICommandKind const& kind);
         void replaced(Property const&, Object const&, Object const&) override;
         void validate_for_tree();
 

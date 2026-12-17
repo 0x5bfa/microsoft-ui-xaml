@@ -1904,4 +1904,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         panel.Orientation(Orientation());
         return panel;
     }
+
+    void InkToolbar::OnApplyTemplate() { m_childrenDirty = true; }
+
+    Controls::Orientation InkToolbar::DefaultOrientation() { return Controls::Orientation::Horizontal; }
+
+    void InkToolbar::OnPenL3ColorPickerGotFocus() { m_widthFocused = false; }
+
+    void InkToolbar::OnPenL3StrokeWidthGotFocus() { m_widthFocused = true; }
+
+    InkToolbar::TrackedChild InkToolbar::TrackChild(Xaml::UIElement const& value)
+    {
+        auto ref = std::make_unique<::mux::runtime::tracker_ref<Xaml::UIElement>>(tracking);
+        ref->set(value);
+        return ref;
+    }
 }

@@ -13,10 +13,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     // the UI thread.
     struct InkStrokesCollectedEventArgs : InkStrokesCollectedEventArgsT<InkStrokesCollectedEventArgs>
     {
-        InkStrokesCollectedEventArgs(winrt::Windows::Foundation::Collections::IVectorView<inking::InkStroke> const& strokes)
-            : m_strokes(strokes) {}
+        InkStrokesCollectedEventArgs(winrt::Windows::Foundation::Collections::IVectorView<inking::InkStroke> const& strokes);
 
-        winrt::Windows::Foundation::Collections::IVectorView<inking::InkStroke> Strokes() const noexcept { return m_strokes; }
+        winrt::Windows::Foundation::Collections::IVectorView<inking::InkStroke> Strokes() const noexcept;
 
     private:
         winrt::Windows::Foundation::Collections::IVectorView<inking::InkStroke> m_strokes{ nullptr };

@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     struct ItemsControlAutomationPeer : generated::ItemsControlAutomationPeerT<ItemsControlAutomationPeer>
     {
         ItemsControlAutomationPeer() = default;
-        explicit ItemsControlAutomationPeer(Controls::ItemsControl const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::List; }
+        explicit ItemsControlAutomationPeer(Controls::ItemsControl const& value);
+        Type GetAutomationControlTypeCore() override;
         Object GetPatternCore(Pattern const& kind) override;
         collections::IVector<Peer> GetChildrenCore() override;
         Peers::ItemAutomationPeer CreateItemAutomationPeer(Object const& item);

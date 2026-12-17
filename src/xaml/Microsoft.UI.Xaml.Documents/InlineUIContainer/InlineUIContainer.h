@@ -9,14 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
 {
     struct InlineUIContainer : generated::InlineUIContainerT<InlineUIContainer>
     {
-        Xaml::UIElement Child() { return child.get(); }
-        void Child(Xaml::UIElement const& value)
-        {
-            if (child.get() == value) return;
-            child.set(value);
-            invalidate();
-        }
-        void OnDisconnectVisualChildren() override { Child(nullptr); }
+        Xaml::UIElement Child();
+        void Child(Xaml::UIElement const& value);
+        void OnDisconnectVisualChildren() override;
         mux::runtime::tracker_ref<Xaml::UIElement> child{ tracking };
     };
 }

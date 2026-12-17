@@ -10,15 +10,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct TabViewTabTearOutRequestedEventArgs : mux::runtime::Tracked<TabViewTabTearOutRequestedEventArgs,
         TabViewTabTearOutRequestedEventArgsT<TabViewTabTearOutRequestedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        TabViewTabTearOutRequestedEventArgs(IInspectable const& value, Xaml::UIElement const& container, UI::WindowId id) : window(id)
-        {
-            item.set(value);
-            tab.set(container);
-        }
+        TabViewTabTearOutRequestedEventArgs(IInspectable const& value, Xaml::UIElement const& container, UI::WindowId id);
         // Managed callers take ownership of each returned array.
-        com_array<IInspectable> Items() { return { item.get() }; }
-        com_array<Xaml::UIElement> Tabs() { return { tab.get() }; }
-        UI::WindowId NewWindowId() const { return window; }
+        com_array<IInspectable> Items();
+        com_array<Xaml::UIElement> Tabs();
+        UI::WindowId NewWindowId() const;
     private:
         mux::runtime::tracker_ref<IInspectable> item{ tracking };
         mux::runtime::tracker_ref<Xaml::UIElement> tab{ tracking };

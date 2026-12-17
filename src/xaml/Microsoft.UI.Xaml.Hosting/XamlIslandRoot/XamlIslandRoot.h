@@ -15,7 +15,7 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         ~XamlIslandRoot();
         void close();
         static Hosting::XamlIslandRoot GetIslandFromElement(Xaml::DependencyObject const&);
-        Xaml::UIElement Content() { return source->Content(); }
+        Xaml::UIElement Content();
         void Content(Xaml::UIElement const&);
         mux::runtime::Object FocusController();
         void SetScreenOffsetOverride(Point const&);

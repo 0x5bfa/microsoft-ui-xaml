@@ -103,55 +103,23 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         light.Targets().Add(visual);
         targets.push_back(visual);
     }
+
+    XamlLight::Light XamlLight::CompositionLight() { return source.get(); }
+
+    hstring XamlLight::GetId() { return {}; }
+
+    void XamlLight::OnConnected(Element const&) {}
+
+    void XamlLight::OnDisconnected(Element const&) {}
 }
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
     using LightImpl = Media::implementation::XamlLight;
 
-    UIElement::Object UIElement::initial(Property const& key)
-    {
-        if (&key == &Media::implementation::RevealBrush::StateDescriptor)
-        {
-            // Install the observer once on first access, including a direct
-            // SetValue by the visual state system. Keep the local value unset.
-            auto value = DependencyObject::initial(key);
-            initialize(key, value);
-            RegisterPropertyChangedCallback(mux::runtime::property(key),
-                [](Xaml::DependencyObject const& sender, Xaml::DependencyProperty const&)
-                {
-                    UI::Private::Media::implementation::RevealHoverLight::state_changed(sender.as<Xaml::UIElement>());
-                });
-            return value;
-        }
-        if (&key != &LightsDescriptor) return DependencyObject::initial(key);
-        if (!lightList)
-        {
-            auto list = make_self<mux::runtime::ObjectVector<Media::XamlLight>>();
-            list->validate = [](auto const&, auto const& next)
-            {
-                std::set<Media::XamlLight> unique;
-                for (auto const& light : next)
-                    if (!light || !unique.insert(light).second) throw hresult_invalid_argument();
-            };
-            list->changed = [weak = get_weak()](auto const& previous, auto const& next)
-            {
-                auto item = weak.get();
-                if (!item || !item->XamlRoot()) return;
-                auto element = item->self();
-                for (auto const& light : previous)
-                    if (std::find(next.begin(), next.end(), light) == next.end())
-                        get_self<LightImpl>(light)->connect(element, false);
-                for (auto const& light : next)
-                    if (std::find(previous.begin(), previous.end(), light) == previous.end())
-                        get_self<LightImpl>(light)->connect(element, true);
-                item->InvalidateArrange();
-            };
-            lightList = std::make_unique<mux::runtime::tracker_ref<LightVector>>(tracking);
-            lightList->set(list.as<LightVector>());
-        }
-        return lightList->get();
-    }
+#define WINUI_XAML_FROM_XAMLLIGHT_1
+#include "xaml/Microsoft.UI.Xaml/UIElement/UIElement.cpp"
+#undef WINUI_XAML_FROM_XAMLLIGHT_1
 
     static void connect_brushes(UIElement& node, bool connected)
     {
@@ -169,23 +137,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
                 get_self<Media::implementation::XamlCompositionBrushBase>(brush)->connect(element, *key, connected);
     }
 
-    void UIElement::connect_lights(bool connected)
-    {
-        connect_brushes(*this, connected);
-        if (lightList)
-            for (auto const& light : lightList->get().GetView()) get_self<LightImpl>(light)->connect(self(), connected);
-    }
-
-    void UIElement::apply_lights()
-    {
-        // Styles, templates and direct assignments can introduce brushes
-        // after the element was first connected to the island.
-        connect_brushes(*this, true);
-        if (lightList)
-            for (auto const& light : lightList->get().GetView()) get_self<LightImpl>(light)->begin_frame();
-        if (lightTargets.empty() && brushes.empty()) return;
-        for (auto parent = self(); parent; parent = node(parent).visual_parent())
-            if (auto const& list = node(parent).lightList)
-                for (auto const& light : list->get().GetView()) get_self<LightImpl>(light)->target(self());
-    }
+#define WINUI_XAML_FROM_XAMLLIGHT_2
+#include "xaml/Microsoft.UI.Xaml/UIElement/UIElement.cpp"
+#undef WINUI_XAML_FROM_XAMLLIGHT_2
 }

@@ -458,4 +458,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         // The restored page may initiate another navigation in OnNavigatedTo.
         notify_page(false);
     }
+
+    int32_t Frame::DefaultCacheSize() { return 10; }
+
+    bool Frame::DefaultIsNavigationStackEnabled() { return true; }
+
+    Frame::Transition Frame::navigation_transition() { return transition.get(); }
+
+    Frame::Mode Frame::navigation_mode() const { return mode; }
+
+    bool Frame::initial_page() { return BackStack().Size() == 0; }
 }

@@ -22,4 +22,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         return available;
     }
+
+    double Canvas::DefaultLeft() { return NAN; }
+
+    double Canvas::DefaultTop() { return NAN; }
 }

@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct ExpanderAutomationPeer : generated::ExpanderAutomationPeerT<ExpanderAutomationPeer>
     {
-        explicit ExpanderAutomationPeer(Controls::Expander const& value) { owner = value; }
+        explicit ExpanderAutomationPeer(Controls::Expander const& value);
         Object GetPatternCore(Pattern const&) override;
-        Type GetAutomationControlTypeCore() override { return Type::Button; }
-        hstring GetClassNameCore() override { return hstring(name_of<Controls::Expander>()); }
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
         bool HasKeyboardFocusCore() override;
         bool IsKeyboardFocusableCore() override;
         Peer GetPeerFromPointCore(Point const&) override;

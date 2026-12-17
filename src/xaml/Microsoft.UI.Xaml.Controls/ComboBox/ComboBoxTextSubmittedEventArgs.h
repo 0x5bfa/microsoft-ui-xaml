@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ComboBoxTextSubmittedEventArgs : ComboBoxTextSubmittedEventArgsT<ComboBoxTextSubmittedEventArgs>
     {
-        explicit ComboBoxTextSubmittedEventArgs(hstring const& text) : submittedText(text) {}
-        hstring Text() const { return submittedText; }
-        bool Handled() const { return handled; }
-        void Handled(bool value) { handled = value; }
+        explicit ComboBoxTextSubmittedEventArgs(hstring const& text);
+        hstring Text() const;
+        bool Handled() const;
+        void Handled(bool value);
     private:
         hstring const submittedText;
         bool handled{};

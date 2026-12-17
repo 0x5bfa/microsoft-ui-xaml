@@ -9,18 +9,9 @@ namespace winrt::Microsoft::UI::Private::Media::implementation
 {
     struct XamlAmbientLight : generated::XamlAmbientLightT<XamlAmbientLight>
     {
-        hstring GetId() override { return L"Microsoft.UI.Xaml.Media.XamlAmbientLight"; }
-        void OnConnected(Element const& element) override
-        {
-            auto source = UI::Xaml::Hosting::ElementCompositionPreview::GetElementVisual(element).Compositor().CreateAmbientLight();
-            source.Color(Color());
-            CompositionLight(source);
-        }
-        void OnDisconnected(Element const&) override { CompositionLight(nullptr); }
-        void changed(Property const& key) override
-        {
-            if (&key == &ColorDescriptor)
-                if (auto light = CompositionLight().try_as<UI::Composition::AmbientLight>()) light.Color(Color());
-        }
+        hstring GetId() override;
+        void OnConnected(Element const& element) override;
+        void OnDisconnected(Element const&) override;
+        void changed(Property const& key) override;
     };
 }

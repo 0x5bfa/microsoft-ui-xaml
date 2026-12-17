@@ -10,14 +10,14 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct DragUIOverride : mux::runtime::drag::VisualContent<mux::runtime::Tracked<DragUIOverride, DragUIOverrideT<DragUIOverride, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>, UI::Input::DragDrop::DragUIOverride>
     {
-        hstring Caption() { return content.Caption(); }
-        void Caption(hstring const& value) { content.Caption(value); }
-        void Clear() { content.Clear(); }
-        bool IsContentVisible() { return content.IsContentVisible(); }
-        void IsContentVisible(bool value) { content.IsContentVisible(value); }
-        bool IsCaptionVisible() { return content.IsCaptionVisible(); }
-        void IsCaptionVisible(bool value) { content.IsCaptionVisible(value); }
-        bool IsGlyphVisible() { return content.IsGlyphVisible(); }
-        void IsGlyphVisible(bool value) { content.IsGlyphVisible(value); }
+        hstring Caption();
+        void Caption(hstring const& value);
+        void Clear();
+        bool IsContentVisible();
+        void IsContentVisible(bool value);
+        bool IsCaptionVisible();
+        void IsCaptionVisible(bool value);
+        bool IsGlyphVisible();
+        void IsGlyphVisible(bool value);
     };
 }

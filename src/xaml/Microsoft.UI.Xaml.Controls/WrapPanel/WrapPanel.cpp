@@ -77,4 +77,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto across = v + height + float(vertical ? p.Right : p.Bottom);
         return vertical ? Size{ across, measuredLength } : Size{ measuredLength, across };
     }
+
+    Controls::Orientation WrapPanel::DefaultOrientation() { return Controls::Orientation::Horizontal; }
 }

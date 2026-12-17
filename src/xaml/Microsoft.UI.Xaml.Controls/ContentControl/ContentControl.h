@@ -9,11 +9,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ContentControl : generated::ContentControlT<ContentControl>
     {
-        Visual ContentTemplateRoot() { return visual.get(); }
+        Visual ContentTemplateRoot();
         Visual default_content() override;
         void replaced(Property const&, Object const&, Object const&) override;
-        virtual void OnContentChanged(Object const&, Object const&) {}
-        virtual void OnContentTemplateChanged(Xaml::DataTemplate const&, Xaml::DataTemplate const&) {}
-        virtual void OnContentTemplateSelectorChanged(Controls::DataTemplateSelector const&, Controls::DataTemplateSelector const&) {}
+        virtual void OnContentChanged(Object const&, Object const&);
+        virtual void OnContentTemplateChanged(Xaml::DataTemplate const&, Xaml::DataTemplate const&);
+        virtual void OnContentTemplateSelectorChanged(Controls::DataTemplateSelector const&, Controls::DataTemplateSelector const&);
     };
 }

@@ -44,7 +44,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         muxc::InkSynchronizer ActivateCustomDrying();
         bool IsInking() const noexcept;
-        bool IsCustomDrying() const noexcept { return !!m_customDrySynchronizer; }
+        bool IsCustomDrying() const noexcept;
 
         winrt::event_token StrokesCollected(winrt::Windows::Foundation::TypedEventHandler<muxc::InkPresenter, muxc::InkStrokesCollectedEventArgs> const& handler);
         void StrokesCollected(winrt::event_token const& token);

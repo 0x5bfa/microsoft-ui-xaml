@@ -30,8 +30,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         WebView2();
         ~WebView2();
-        static Color DefaultDefaultBackgroundColor() { return { 255, 255, 255, 255 }; }
-        web::CoreWebView2 CoreWebView2() { tracking.check_thread(); return m_coreWebView; }
+        static Color DefaultDefaultBackgroundColor();
+        web::CoreWebView2 CoreWebView2();
         Action EnsureCoreWebView2Async();
         Action EnsureCoreWebView2Async(Environment environment);
         Action EnsureCoreWebView2Async(Environment environment, Options controllerOptions);

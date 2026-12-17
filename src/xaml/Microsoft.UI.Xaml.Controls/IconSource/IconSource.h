@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct IconSource : generated::IconSourceT<IconSource>
     {
         Controls::IconElement CreateIconElement();
-        virtual Controls::IconElement CreateIconElementCore() { return nullptr; }
+        virtual Controls::IconElement CreateIconElementCore();
         virtual Identifier GetIconElementPropertyCore(Identifier const& key);
         void replaced(Property const&, Object const&, Object const&) override;
         std::vector<weak_ref<Controls::IconElement>> icons;

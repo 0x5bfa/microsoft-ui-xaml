@@ -13,12 +13,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         using Argb = winrt::Windows::UI::Color;
         using Hsva = winrt::Windows::Foundation::Numerics::float4;
         using PointerArgs = Input::PointerRoutedEventArgs;
-        static Argb DefaultColor() { return { 255, 255, 255, 255 }; }
-        static Hsva DefaultHsvColor() { return { 0, 0, 1, 1 }; }
-        static int DefaultMaxHue() { return 359; }
-        static int DefaultMaxSaturation() { return 100; }
-        static int DefaultMaxValue() { return 100; }
-        static ColorSpectrumComponents DefaultComponents() { return ColorSpectrumComponents::HueSaturation; }
+        static Argb DefaultColor();
+        static Hsva DefaultHsvColor();
+        static int DefaultMaxHue();
+        static int DefaultMaxSaturation();
+        static int DefaultMaxValue();
+        static ColorSpectrumComponents DefaultComponents();
 
         Visual default_content() override;
         Peer OnCreateAutomationPeer() override;

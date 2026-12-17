@@ -223,4 +223,6 @@ namespace winrt::Microsoft::UI::Private::Media::implementation
         });
         batch.End();
     }
+
+    hstring RevealHoverLight::GetId() { return id; }
 }

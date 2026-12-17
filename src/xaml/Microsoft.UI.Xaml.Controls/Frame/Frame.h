@@ -19,8 +19,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using History = mux::runtime::navigation::History;
         using Stack = winrt::Windows::Foundation::Collections::IVector<Entry>;
 
-        static int32_t DefaultCacheSize() { return 10; }
-        static bool DefaultIsNavigationStackEnabled() { return true; }
+        static int32_t DefaultCacheSize();
+        static bool DefaultIsNavigationStackEnabled();
         Object initial(Property const&) override;
         void replaced(Property const&, Object const&, Object const&) override;
         void OnApplyTemplate() override;
@@ -36,9 +36,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         // NavigationThemeTransition uses the transition of the page being
         // left on Back and the destination entry on New and Forward.
-        Transition navigation_transition() { return transition.get(); }
-        Mode navigation_mode() const { return mode; }
-        bool initial_page() { return BackStack().Size() == 0; }
+        Transition navigation_transition();
+        Mode navigation_mode() const;
+        bool initial_page();
         void set_navigation_transition(Transition const&);
 
     private:

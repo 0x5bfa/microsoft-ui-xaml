@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct ScrollBar : generated::ScrollBarT<ScrollBar>
     {
-        static Controls::Orientation DefaultOrientation() { return Controls::Orientation::Vertical; }
+        static Controls::Orientation DefaultOrientation();
         Peer OnCreateAutomationPeer() override;
         void OnApplyTemplate() override;
         void replaced(Property const&, Object const&, Object const&) override;

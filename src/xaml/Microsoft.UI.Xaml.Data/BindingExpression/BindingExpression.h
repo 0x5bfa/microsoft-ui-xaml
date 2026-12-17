@@ -15,21 +15,17 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         using Source = Xaml::DependencyObject;
         using Value = mux::runtime::Object;
         BindingExpression(Source const& owner, Identifier const& property, Data::Binding const& binding,
-            Element const& parent) : target(owner), templatedParent(parent), dp(property) { definition.set(binding); }
+            Element const& parent);
         ~BindingExpression();
-        Value DataItem()
-        {
-            if (auto source = relative.get()) return source;
-            return item.get();
-        }
+        Value DataItem();
         weak_ref<Source> relative;
-        Data::Binding ParentBinding() { return definition.get(); }
+        Data::Binding ParentBinding();
         void UpdateSource();
         void configure_source_trigger(Source const& owner);
         void target_changed();
         void refresh();
         void disconnect() noexcept;
-        void detach() noexcept { lostFocus.revoke(); disconnect(); target = {}; }
+        void detach() noexcept;
         bool busy{};
         weak_ref<Source> target;
         weak_ref<Element> templatedParent;
@@ -60,25 +56,7 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         };
         // CollectionViewSource supplies a view even for a pathless binding.
         // Keep the prefix subscribed while View is null or has no current item.
-        Value resolve_collection_source(Value const& value, bool observe)
-        {
-            auto source = value.try_as<Data::CollectionViewSource>();
-            if (!source) return value;
-            if (observe)
-            {
-                auto entry = std::make_unique<Subscription>(tracking);
-                entry->source.set(source);
-                entry->viewPrefix = true;
-                entry->dp = Data::CollectionViewSource::ViewProperty();
-                entry->token.value = source.RegisterPropertyChangedCallback(entry->dp,
-                    [weak = public_weak<BindingExpression>()](auto const&, auto const&)
-                    {
-                        if (auto self = weak.get()) self->refresh();
-                    });
-                subscriptions.push_back(std::move(entry));
-            }
-            return source.View();
-        }
+        Value resolve_collection_source(Value const& value, bool observe);
         static Value evaluate(Value, std::wstring_view);
         bool step(Value&, std::wstring_view&, bool);
         bool resolved{};

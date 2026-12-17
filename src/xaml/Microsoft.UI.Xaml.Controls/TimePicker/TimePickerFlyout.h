@@ -11,15 +11,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using Value = winrt::Windows::Foundation::TimeSpan;
         using Result = winrt::Windows::Foundation::IReference<Value>;
-        winrt::Windows::Foundation::IAsyncOperation<Result> ShowAtAsync(Xaml::FrameworkElement const& target)
-        {
-            return show<Result>(target);
-        }
-        TimePickerFlyout() { initialize(TimeDescriptor, box_value(DefaultTime())); }
+        winrt::Windows::Foundation::IAsyncOperation<Result> ShowAtAsync(Xaml::FrameworkElement const& target);
+        TimePickerFlyout();
         static hstring DefaultClockIdentifier();
         static Value DefaultTime();
-        static int32_t DefaultMinuteIncrement() { return 1; }
-        bool ShouldShowConfirmationButtons() override { return false; }
+        static int32_t DefaultMinuteIncrement();
+        bool ShouldShowConfirmationButtons() override;
         Controls::Control CreatePresenter() override;
         void OnConfirmed() override;
     private:

@@ -70,4 +70,6 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
         setSource(L"MaxSurface", high);
         effect.Properties().InsertScalar(L"Blend.Weight", weight);
     }
+
+    double SpectrumBrush::DefaultMaxSurfaceOpacity() { return 1.0; }
 }

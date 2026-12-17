@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct BackEase : generated::BackEaseT<BackEase>
     {
-        static double DefaultAmplitude() { return 1; }
-        double curve(double t) override { return t * t * t - Amplitude() * t * std::sin(pi * t); }
+        static double DefaultAmplitude();
+        double curve(double t) override;
     };
 }

@@ -11,19 +11,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         Controls::RowDefinitionCollection RowDefinitions();
         Controls::ColumnDefinitionCollection ColumnDefinitions();
-        static int32_t DefaultRowSpan() { return 1; }
-        static int32_t DefaultColumnSpan() { return 1; }
+        static int32_t DefaultRowSpan();
+        static int32_t DefaultColumnSpan();
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
         Size layout(Size, bool arrange);
         Xaml::Thickness inset() override;
-        Controls::BackgroundSizing sizing() override { return BackgroundSizing(); }
-        Media::Brush BorderBrushProtected() override { return BorderBrush(); }
-        void BorderBrushProtected(Media::Brush const& value) override { BorderBrush(value); }
-        Xaml::Thickness BorderThicknessProtected() override { return BorderThickness(); }
-        void BorderThicknessProtected(Xaml::Thickness const& value) override { BorderThickness(value); }
-        Xaml::CornerRadius CornerRadiusProtected() override { return CornerRadius(); }
-        void CornerRadiusProtected(Xaml::CornerRadius const& value) override { CornerRadius(value); }
+        Controls::BackgroundSizing sizing() override;
+        Media::Brush BorderBrushProtected() override;
+        void BorderBrushProtected(Media::Brush const& value) override;
+        Xaml::Thickness BorderThicknessProtected() override;
+        void BorderThicknessProtected(Xaml::Thickness const& value) override;
+        Xaml::CornerRadius CornerRadiusProtected() override;
+        void CornerRadiusProtected(Xaml::CornerRadius const& value) override;
         mux::runtime::tracker_ref<Controls::RowDefinitionCollection> rows{ tracking };
         mux::runtime::tracker_ref<Controls::ColumnDefinitionCollection> columns{ tracking };
     };

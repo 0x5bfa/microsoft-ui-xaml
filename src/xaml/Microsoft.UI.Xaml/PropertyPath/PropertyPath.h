@@ -11,8 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct PropertyPath : PropertyPathT<PropertyPath, DependencyObject>
     {
-        explicit PropertyPath(hstring const& value) : path(value) {}
-        hstring Path() { return path; }
+        explicit PropertyPath(hstring const& value);
+        hstring Path();
         hstring path;
     };
 }

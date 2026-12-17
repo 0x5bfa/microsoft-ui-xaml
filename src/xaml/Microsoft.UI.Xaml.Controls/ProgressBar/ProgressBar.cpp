@@ -256,20 +256,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         m_animation.set(storyboard);
         storyboard.Begin();
     }
+
+    Xaml::Thickness ProgressBar::inset() { return {}; }
+
+    void ProgressBar::paint(Surface& surface, Rect const& area, double opacity)
+    {
+        if (!visual.get()) Control::paint(surface, area, opacity);
+    }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    hstring ProgressBarAutomationPeer::GetNameCore()
-    {
-        auto name = RangeBaseAutomationPeer::GetNameCore();
-        if (auto bar = Owner().try_as<Controls::ProgressBar>())
-        {
-            using Controls::implementation::bar_resource;
-            if (bar.ShowError()) return bar_resource(L"ProgressBarErrorStatus", L"Error") + name;
-            if (bar.ShowPaused()) return bar_resource(L"ProgressBarPausedStatus", L"Paused") + name;
-            if (bar.IsIndeterminate()) return bar_resource(L"ProgressBarIndeterminateStatus", L"Busy") + name;
-        }
-        return name;
-    }
+#define WINUI_XAML_PROGRESSBAR
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/ProgressBarAutomationPeer/ProgressBarAutomationPeer.cpp"
+#undef WINUI_XAML_PROGRESSBAR
 }

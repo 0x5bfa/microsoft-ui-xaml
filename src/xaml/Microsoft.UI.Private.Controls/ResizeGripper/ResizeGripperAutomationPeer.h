@@ -10,15 +10,9 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
 {
     struct ResizeGripperAutomationPeer : generated::ResizeGripperAutomationPeerT<ResizeGripperAutomationPeer>
     {
-        explicit ResizeGripperAutomationPeer(Controls::ResizeGripper const& element) { owner = element; }
-        Type GetAutomationControlTypeCore() override { return Type::Thumb; }
-        hstring GetClassNameCore() override { return L"ResizeGripper"; }
-        hstring GetNameCore() override
-        {
-            if (auto name = AutomationPeer::GetNameCore(); !name.empty()) return name;
-            auto name = mux::runtime::tabular_string(L"ResizeGripperName", L"Resize gripper");
-            auto gripper = Owner().try_as<Controls::ResizeGripper>();
-            return gripper ? mux::runtime::tabular_pair(L"ResizeGripperNameFormat", L"%1!s!, %2!s!", gripper.OwnerName(), name) : name;
-        }
+        explicit ResizeGripperAutomationPeer(Controls::ResizeGripper const& element);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
+        hstring GetNameCore() override;
     };
 }

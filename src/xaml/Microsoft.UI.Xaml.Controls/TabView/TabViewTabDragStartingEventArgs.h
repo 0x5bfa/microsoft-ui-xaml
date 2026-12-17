@@ -11,17 +11,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         TabViewTabDragStartingEventArgsT<TabViewTabDragStartingEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         TabViewTabDragStartingEventArgs(Controls::DragItemsStartingEventArgs const& source,
-            IInspectable const& value, Controls::TabViewItem const& container)
-        {
-            args.set(source);
-            item.set(value);
-            tab.set(container);
-        }
-        IInspectable Item() { return item.get(); }
-        Controls::TabViewItem Tab() { return tab.get(); }
-        bool Cancel() { return args.get().Cancel(); }
-        void Cancel(bool value) { args.get().Cancel(value); }
-        auto Data() { return args.get().Data(); }
+            IInspectable const& value, Controls::TabViewItem const& container);
+        IInspectable Item();
+        Controls::TabViewItem Tab();
+        bool Cancel();
+        void Cancel(bool value);
+        winrt::Windows::ApplicationModel::DataTransfer::DataPackage Data();
     private:
         mux::runtime::tracker_ref<Controls::DragItemsStartingEventArgs> args{ tracking };
         mux::runtime::tracker_ref<IInspectable> item{ tracking };

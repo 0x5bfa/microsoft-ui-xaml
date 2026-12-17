@@ -9,35 +9,29 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ScrollView : generated::ScrollViewT<ScrollView>
     {
-        static auto DefaultContentOrientation() { return ScrollingContentOrientation::Vertical; }
-        static auto DefaultHorizontalScrollBarVisibility() { return ScrollingScrollBarVisibility::Auto; }
-        static auto DefaultVerticalScrollBarVisibility() { return ScrollingScrollBarVisibility::Auto; }
-        static auto DefaultComputedHorizontalScrollBarVisibility() { return Xaml::Visibility::Collapsed; }
-        static auto DefaultComputedVerticalScrollBarVisibility() { return Xaml::Visibility::Collapsed; }
-        static auto DefaultHorizontalScrollChainMode() { return ScrollingChainMode::Auto; }
-        static auto DefaultVerticalScrollChainMode() { return ScrollingChainMode::Auto; }
-        static auto DefaultHorizontalScrollRailMode() { return ScrollingRailMode::Enabled; }
-        static auto DefaultVerticalScrollRailMode() { return ScrollingRailMode::Enabled; }
-        static auto DefaultZoomChainMode() { return ScrollingChainMode::Auto; }
-        static auto DefaultIgnoredInputKinds() { return ScrollingInputKinds::None; }
-        static double DefaultHorizontalAnchorRatio() { return 0.; }
-        static double DefaultVerticalAnchorRatio() { return 0.; }
-        static bool DefaultCanContentRenderOutsideBounds() { return false; }
-        static auto DefaultHorizontalScrollMode() { return ScrollingScrollMode::Auto; }
-        static auto DefaultVerticalScrollMode() { return ScrollingScrollMode::Auto; }
-        static auto DefaultComputedHorizontalScrollMode() { return ScrollingScrollMode::Disabled; }
-        static auto DefaultComputedVerticalScrollMode() { return ScrollingScrollMode::Disabled; }
-        static auto DefaultZoomMode() { return ScrollingZoomMode::Disabled; }
-        static double DefaultMinZoomFactor() { return .1; }
-        static double DefaultMaxZoomFactor() { return 10.; }
-        static void ValidateZoomFactoryBoundary(double value)
-        {
-            if (!std::isfinite(value)) throw hresult_invalid_argument(L"Zoom-factor boundary must be finite.");
-        }
-        static void ValidateAnchorRatio(double value)
-        {
-            if (value < 0 || value > 1) throw hresult_invalid_argument(L"Anchor ratio must be NaN or between 0 and 1.");
-        }
+        static ScrollingContentOrientation DefaultContentOrientation();
+        static ScrollingScrollBarVisibility DefaultHorizontalScrollBarVisibility();
+        static ScrollingScrollBarVisibility DefaultVerticalScrollBarVisibility();
+        static Xaml::Visibility DefaultComputedHorizontalScrollBarVisibility();
+        static Xaml::Visibility DefaultComputedVerticalScrollBarVisibility();
+        static ScrollingChainMode DefaultHorizontalScrollChainMode();
+        static ScrollingChainMode DefaultVerticalScrollChainMode();
+        static ScrollingRailMode DefaultHorizontalScrollRailMode();
+        static ScrollingRailMode DefaultVerticalScrollRailMode();
+        static ScrollingChainMode DefaultZoomChainMode();
+        static ScrollingInputKinds DefaultIgnoredInputKinds();
+        static double DefaultHorizontalAnchorRatio();
+        static double DefaultVerticalAnchorRatio();
+        static bool DefaultCanContentRenderOutsideBounds();
+        static ScrollingScrollMode DefaultHorizontalScrollMode();
+        static ScrollingScrollMode DefaultVerticalScrollMode();
+        static ScrollingScrollMode DefaultComputedHorizontalScrollMode();
+        static ScrollingScrollMode DefaultComputedVerticalScrollMode();
+        static ScrollingZoomMode DefaultZoomMode();
+        static double DefaultMinZoomFactor();
+        static double DefaultMaxZoomFactor();
+        static void ValidateZoomFactoryBoundary(double value);
+        static void ValidateAnchorRatio(double value);
         using Presenter = Primitives::ScrollPresenter;
         using Controller = Primitives::IScrollController;
         using Bar = Primitives::ScrollBar;

@@ -11,8 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct UniformGridLayout : generated::UniformGridLayoutT<UniformGridLayout>, IFlowLayoutAlgorithmDelegates, OrientationBasedMeasures
     {
         UniformGridLayout();
-        static auto DefaultOrientation() { return Controls::Orientation::Horizontal; }
-        static int32_t DefaultMaximumRowsOrColumns() { return -1; }
+        static Controls::Orientation DefaultOrientation();
+        static int32_t DefaultMaximumRowsOrColumns();
 
         void InitializeForContextCore(Controls::VirtualizingLayoutContext const& context) override;
         void UninitializeForContextCore(Controls::VirtualizingLayoutContext const& context) override;
@@ -63,20 +63,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             const winrt::Windows::Foundation::Size& /*measureSize*/,
             const winrt::Windows::Foundation::Size& /*desiredSize*/,
             const winrt::Windows::Foundation::Size& /*provisionalArrangeSize*/,
-            const Controls::VirtualizingLayoutContext& /*context*/) override {}
+            const Controls::VirtualizingLayoutContext& /*context*/) override;
         void Algorithm_OnLineArranged(
             int /*startIndex*/,
             int /*countInLine*/,
             double /*lineSize*/,
-            const Controls::VirtualizingLayoutContext& /*context*/) override {}
+            const Controls::VirtualizingLayoutContext& /*context*/) override;
         void Algorithm_OnLayoutRoundFactorChanged(
-            const Controls::VirtualizingLayoutContext& /*context*/) override {}
+            const Controls::VirtualizingLayoutContext& /*context*/) override;
 
-        void Algorithm_SetRealizedRange(int first, int last) override
-        {
-            firstRealized = first;
-            lastRealized = last;
-        }
+        void Algorithm_SetRealizedRange(int first, int last) override;
         void Algorithm_SetFlowLayoutAnchorInfoDbg(
             int index,
             double offset) override;
@@ -104,32 +100,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             const Controls::VirtualizingLayoutContext& context);
 
         winrt::com_ptr<UniformGridLayoutState> GetAsGridState(
-            const winrt::Windows::Foundation::IInspectable& state)
-        {
-            if (!state) return nullptr;
-            return winrt::get_self<UniformGridLayoutState>(state.as<Controls::UniformGridLayoutState>())->get_strong();
-        }
+            const winrt::Windows::Foundation::IInspectable& state);
 
         FlowLayoutAlgorithm& GetFlowAlgorithm(
-            const Controls::VirtualizingLayoutContext& context)
-        {
-            return GetAsGridState(context.LayoutState())->FlowAlgorithm();
-        }
+            const Controls::VirtualizingLayoutContext& context);
 
-        void InvalidateLayout()
-        {
-            Layout::InvalidateMeasure();
-        }
+        void InvalidateLayout();
 
-        double LineSpacing()
-        {
-            return Orientation() == Controls::Orientation::Horizontal ? m_minRowSpacing: m_minColumnSpacing;
-        }
+        double LineSpacing();
 
-        double MinItemSpacing()
-        {
-            return Orientation() == Controls::Orientation::Horizontal ? m_minColumnSpacing: m_minRowSpacing;
-        }
+        double MinItemSpacing();
 
         void UpdateIndexBasedLayoutOrientation(const Controls::Orientation& orientation);
 

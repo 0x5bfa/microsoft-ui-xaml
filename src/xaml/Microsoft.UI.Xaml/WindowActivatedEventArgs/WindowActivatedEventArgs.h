@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct WindowActivatedEventArgs : WindowActivatedEventArgsT<WindowActivatedEventArgs>
     {
-        explicit WindowActivatedEventArgs(Xaml::WindowActivationState const& value) : state(value) {}
-        Xaml::WindowActivationState WindowActivationState() const { return state; }
-        bool Handled() const { return handled; }
-        void Handled(bool value) { handled = value; }
+        explicit WindowActivatedEventArgs(Xaml::WindowActivationState const& value);
+        Xaml::WindowActivationState WindowActivationState() const;
+        bool Handled() const;
+        void Handled(bool value);
 
     private:
         Xaml::WindowActivationState state;

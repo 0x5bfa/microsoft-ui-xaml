@@ -14,11 +14,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         winrt::Windows::UI::Color color{ 255, 0, 0, 0 };
 
     protected:
-        static void validate(double offset, double interval, double start, double end)
-        {
-            if (end <= start) throw hresult_invalid_argument(L"'end' must be greater than 'start'.");
-            if (offset < start || offset > end) throw hresult_invalid_argument(L"'offset' must be within [start, end].");
-            if (interval <= 0) throw hresult_invalid_argument(L"'interval' must be strictly positive.");
-        }
+        static void validate(double offset, double interval, double start, double end);
     };
 }

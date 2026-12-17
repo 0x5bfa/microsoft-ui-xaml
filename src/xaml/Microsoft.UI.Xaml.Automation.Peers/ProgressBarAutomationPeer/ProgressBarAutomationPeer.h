@@ -9,19 +9,14 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct ProgressBarAutomationPeer : generated::ProgressBarAutomationPeerT<ProgressBarAutomationPeer>
     {
-        explicit ProgressBarAutomationPeer(Controls::ProgressBar const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::ProgressBar; }
-        hstring GetClassNameCore() override { return hstring(name_of<Controls::ProgressBar>()); }
+        explicit ProgressBarAutomationPeer(Controls::ProgressBar const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
         hstring GetNameCore() override;
-        Object GetPatternCore(Pattern const& pattern) override
-        {
-            if (pattern == Pattern::RangeValue)
-                if (auto bar = Owner().try_as<Controls::ProgressBar>(); !bar || bar.IsIndeterminate()) return nullptr;
-            return RangeBaseAutomationPeer::GetPatternCore(pattern);
-        }
-        bool IsReadOnly() override { return true; }
-        double SmallChange() override { return std::numeric_limits<double>::quiet_NaN(); }
-        double LargeChange() override { return std::numeric_limits<double>::quiet_NaN(); }
-        void SetValue(double value) override { Range().Value(value); }
+        Object GetPatternCore(Pattern const& pattern) override;
+        bool IsReadOnly() override;
+        double SmallChange() override;
+        double LargeChange() override;
+        void SetValue(double value) override;
     };
 }

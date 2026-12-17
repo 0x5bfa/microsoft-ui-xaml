@@ -19,8 +19,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void changing_root(bool) override;
         void replaced(Property const&, Object const&, Object const&) override;
 
-        bool GetIsOpen() const { return open; }
-        bool GetIsIdle() const { return idle; }
+        bool GetIsOpen() const;
+        bool GetIsIdle() const;
         static Controls::SwipeControl GetLastInteractedWithSwipeControl();
 
     private:
@@ -35,7 +35,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         static constexpr double epsilon = 0.0001;
         static constexpr Side sides[]{ Side::Left, Side::Right, Side::Top, Side::Bottom };
         static constexpr wchar_t const* availability[]{ L"hasLeftContent", L"hasRightContent", L"hasTopContent", L"hasBottomContent" };
-        bool near_side() const { return side == Side::Left || side == Side::Top; }
+        bool near_side() const;
         Items collection(Side);
         bool has_items(Side);
         void validate_orientation(bool initialize);

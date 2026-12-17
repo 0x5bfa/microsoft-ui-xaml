@@ -12,8 +12,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct ControlTemplate : ControlTemplateT<ControlTemplate, Xaml::implementation::FrameworkTemplate>
     {
         using TypeName = mux::runtime::TypeName;
-        TypeName TargetType() { return target; }
-        void TargetType(TypeName const& value) { target = value; }
+        TypeName TargetType();
+        void TargetType(TypeName const& value);
         static void bind(Controls::Control const&, Identifier const& source, Xaml::DependencyPropertyChangedCallback const&);
         static void bind(Controls::Control const&, Identifier const& source, Xaml::FrameworkElement const&, Identifier const& target);
         TypeName target{};

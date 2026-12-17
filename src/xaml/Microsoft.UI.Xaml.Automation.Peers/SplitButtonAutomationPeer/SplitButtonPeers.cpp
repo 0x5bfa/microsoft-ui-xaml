@@ -38,67 +38,15 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         return item ? state(item.Flyout()) : Expansion::Collapsed;
     }
 
-    AutomationPeer::Object DropDownButtonAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        if (pattern == Pattern::ExpandCollapse) return get_strong().as<Object>();
-        return ButtonAutomationPeer::GetPatternCore(pattern);
-    }
+#define WINUI_XAML_SPLITBUTTONPEERS
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/DropDownButtonAutomationPeer/DropDownButtonAutomationPeer.cpp"
+#undef WINUI_XAML_SPLITBUTTONPEERS
 
-    Expansion DropDownButtonAutomationPeer::ExpandCollapseState()
-    {
-        auto item = Owner().try_as<Controls::DropDownButton>();
-        return item ? state(item.Flyout()) : Expansion::Collapsed;
-    }
+#define WINUI_XAML_SPLITBUTTONPEERS
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/SplitButtonAutomationPeer/SplitButtonAutomationPeer.cpp"
+#undef WINUI_XAML_SPLITBUTTONPEERS
 
-    void DropDownButtonAutomationPeer::Expand()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        auto item = Owner().as<Controls::DropDownButton>();
-        if (auto value = item.Flyout()) value.ShowAt(item);
-    }
-
-    void DropDownButtonAutomationPeer::Collapse()
-    {
-        if (auto item = Owner().try_as<Controls::DropDownButton>())
-            if (auto value = item.Flyout()) value.Hide();
-    }
-
-    AutomationPeer::Object SplitButtonAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        if (pattern == Pattern::ExpandCollapse || pattern == Pattern::Invoke) return get_strong().as<Object>();
-        return FrameworkElementAutomationPeer::GetPatternCore(pattern);
-    }
-
-    Expansion SplitButtonAutomationPeer::ExpandCollapseState() { return split_state(Owner()); }
-    void SplitButtonAutomationPeer::Expand() { expand_split(Owner()); }
-    void SplitButtonAutomationPeer::Collapse() { collapse_split(Owner()); }
-
-    void SplitButtonAutomationPeer::Invoke()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        Xaml::implementation::UIElement::node(Owner()).invoke();
-    }
-
-    AutomationPeer::Object ToggleSplitButtonAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        if (pattern == Pattern::ExpandCollapse || pattern == Pattern::Toggle) return get_strong().as<Object>();
-        return FrameworkElementAutomationPeer::GetPatternCore(pattern);
-    }
-
-    Expansion ToggleSplitButtonAutomationPeer::ExpandCollapseState() { return split_state(Owner()); }
-    void ToggleSplitButtonAutomationPeer::Expand() { expand_split(Owner()); }
-    void ToggleSplitButtonAutomationPeer::Collapse() { collapse_split(Owner()); }
-
-    Automation::ToggleState ToggleSplitButtonAutomationPeer::ToggleState()
-    {
-        auto item = Owner().try_as<Controls::ToggleSplitButton>();
-        return item && item.IsChecked() ? Automation::ToggleState::On : Automation::ToggleState::Off;
-    }
-
-    void ToggleSplitButtonAutomationPeer::Toggle()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        auto item = Owner().as<Controls::ToggleSplitButton>();
-        item.IsChecked(!item.IsChecked());
-    }
+#define WINUI_XAML_SPLITBUTTONPEERS
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/ToggleSplitButtonAutomationPeer/ToggleSplitButtonAutomationPeer.cpp"
+#undef WINUI_XAML_SPLITBUTTONPEERS
 }

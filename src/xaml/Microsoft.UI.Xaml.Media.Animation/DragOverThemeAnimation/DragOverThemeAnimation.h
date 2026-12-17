@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct DragOverThemeAnimation : generated::DragOverThemeAnimationT<DragOverThemeAnimation>
     {
-        double natural() override { return 0.2; }
+        double natural() override;
     };
 }

@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct RepeaterAutomationPeer : generated::RepeaterAutomationPeerT<RepeaterAutomationPeer>
     {
-        explicit RepeaterAutomationPeer(Controls::ItemsRepeater const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::Group; }
+        explicit RepeaterAutomationPeer(Controls::ItemsRepeater const& value);
+        Type GetAutomationControlTypeCore() override;
         collections::IVector<Peer> GetChildrenCore() override;
     };
 }

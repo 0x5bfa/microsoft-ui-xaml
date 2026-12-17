@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct ToggleSwitch : generated::ToggleSwitchT<ToggleSwitch>
     {
         ToggleSwitch();
-        Primitives::ToggleSwitchTemplateSettings TemplateSettings() { return m_settings.get(); }
+        Primitives::ToggleSwitchTemplateSettings TemplateSettings();
         Peer OnCreateAutomationPeer() override;
         Visual default_content() override;
         void OnApplyTemplate() override;

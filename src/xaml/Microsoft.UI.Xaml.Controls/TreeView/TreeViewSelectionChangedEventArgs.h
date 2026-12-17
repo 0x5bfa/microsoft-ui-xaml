@@ -11,13 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         TreeViewSelectionChangedEventArgsT<TreeViewSelectionChangedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         using Vector = winrt::Windows::Foundation::Collections::IVector<IInspectable>;
-        TreeViewSelectionChangedEventArgs(Vector const& additions, Vector const& removals)
-        {
-            added.set(additions);
-            removed.set(removals);
-        }
-        Vector AddedItems() { return added.get(); }
-        Vector RemovedItems() { return removed.get(); }
+        TreeViewSelectionChangedEventArgs(Vector const& additions, Vector const& removals);
+        Vector AddedItems();
+        Vector RemovedItems();
     private:
         mux::runtime::tracker_ref<Vector> added{ tracking }, removed{ tracking };
     };

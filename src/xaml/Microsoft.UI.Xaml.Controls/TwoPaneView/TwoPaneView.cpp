@@ -259,4 +259,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         raise<winrt::Windows::Foundation::TypedEventHandler<Controls::TwoPaneView, Object>>(
             L"Microsoft.UI.Xaml.Controls.TwoPaneView.ModeChanged", view, view);
     }
+
+    double TwoPaneView::DefaultMinWideModeWidth() { return 641; }
+
+    double TwoPaneView::DefaultMinTallModeHeight() { return 641; }
+
+    Xaml::GridLength TwoPaneView::DefaultPane1Length() { return { 1, GridUnitType::Auto }; }
+
+    Xaml::GridLength TwoPaneView::DefaultPane2Length() { return { 1, GridUnitType::Star }; }
+
+    TwoPaneViewWideModeConfiguration TwoPaneView::DefaultWideModeConfiguration() { return TwoPaneViewWideModeConfiguration::LeftRight; }
+
+    TwoPaneViewTallModeConfiguration TwoPaneView::DefaultTallModeConfiguration() { return TwoPaneViewTallModeConfiguration::TopBottom; }
 }

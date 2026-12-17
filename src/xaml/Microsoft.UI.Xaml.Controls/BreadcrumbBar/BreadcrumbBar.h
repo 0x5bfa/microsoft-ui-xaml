@@ -34,7 +34,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void PrepareItem(Repeater const&, Visual const&, int32_t index, bool dropdown);
         void OnGettingFocus(Input::GettingFocusEventArgs const&);
         bool FocusItem(int32_t index);
-        int32_t FirstTabStop() const { return m_overflow ? 0 : 1; }
+        int32_t FirstTabStop() const;
 
         mux::runtime::tracker_ref<Controls::ItemsSourceView> m_source{ tracking };
         mux::runtime::tracker_ref<Repeater> m_repeater{ tracking };

@@ -198,4 +198,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 media::current_session(playback->player)) request_frame();
         }
     }
+
+    Media::Stretch MediaPlayerPresenter::DefaultStretch() { return Media::Stretch::Uniform; }
 }

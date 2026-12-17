@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     struct AccessKeyDisplayRequestedEventArgs : mux::runtime::Tracked<AccessKeyDisplayRequestedEventArgs, AccessKeyDisplayRequestedEventArgsT<AccessKeyDisplayRequestedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         AccessKeyDisplayRequestedEventArgs() = default;
-        explicit AccessKeyDisplayRequestedEventArgs(hstring const& text) : keys(text) {}
-        hstring PressedKeys() { return keys; }
+        explicit AccessKeyDisplayRequestedEventArgs(hstring const& text);
+        hstring PressedKeys();
         hstring keys;
     };
 }

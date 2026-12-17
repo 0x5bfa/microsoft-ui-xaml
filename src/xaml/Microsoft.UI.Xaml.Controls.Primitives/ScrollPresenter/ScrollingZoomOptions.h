@@ -10,12 +10,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct ScrollingZoomOptions : ScrollingZoomOptionsT<ScrollingZoomOptions>
     {
         explicit ScrollingZoomOptions(ScrollingAnimationMode mode = ScrollingAnimationMode::Auto,
-            ScrollingSnapPointsMode points = ScrollingSnapPointsMode::Default) : animation(mode), snap(points) {}
+            ScrollingSnapPointsMode points = ScrollingSnapPointsMode::Default);
 
-        ScrollingAnimationMode AnimationMode() { return animation; }
-        void AnimationMode(ScrollingAnimationMode value) { animation = value; }
-        ScrollingSnapPointsMode SnapPointsMode() { return snap; }
-        void SnapPointsMode(ScrollingSnapPointsMode value) { snap = value; }
+        ScrollingAnimationMode AnimationMode();
+        void AnimationMode(ScrollingAnimationMode value);
+        ScrollingSnapPointsMode SnapPointsMode();
+        void SnapPointsMode(ScrollingSnapPointsMode value);
 
     private:
         ScrollingAnimationMode animation;

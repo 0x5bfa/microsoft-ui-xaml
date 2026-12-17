@@ -10,17 +10,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ContentDialogClosingEventArgs : ContentDialogClosingEventArgsT<ContentDialogClosingEventArgs>
     {
-        ContentDialogClosingEventArgs(ContentDialogResult result, std::function<void(bool)> callback)
-            : result(result), state(std::make_shared<DialogEventState>(std::move(callback))) {}
+        ContentDialogClosingEventArgs(ContentDialogResult result, std::function<void(bool)> callback);
 
-        ContentDialogResult Result() const { return result; }
-        bool Cancel() const { return state->cancel; }
-        void Cancel(bool value) { state->cancel = value; }
-        Controls::ContentDialogClosingDeferral GetDeferral()
-        {
-            return DialogEventState::defer<ContentDialogClosingDeferral>(state);
-        }
-        void finish_dispatch() { state->finish_dispatch(); }
+        ContentDialogResult Result() const;
+        bool Cancel() const;
+        void Cancel(bool value);
+        Controls::ContentDialogClosingDeferral GetDeferral();
+        void finish_dispatch();
 
     private:
         ContentDialogResult const result;

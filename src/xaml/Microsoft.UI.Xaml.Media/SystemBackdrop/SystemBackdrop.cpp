@@ -207,4 +207,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         for (auto const& entry : snapshot)
             if (auto current = entry->controller) current.as<materials::MicaController>().Kind(kind);
     }
+
+    void SystemBackdrop::OnDefaultSystemBackdropConfigurationChanged(Target const&, Root const&) {}
+
+    SystemBackdrop::Controller SystemBackdrop::create_controller() { return nullptr; }
 }

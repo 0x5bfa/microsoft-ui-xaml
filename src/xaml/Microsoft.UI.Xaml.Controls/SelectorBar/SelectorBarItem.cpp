@@ -96,23 +96,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 parent.Visibility(hasIcon || hasText ? Visibility::Visible : Visibility::Collapsed);
         }
     }
+
+    Xaml::Thickness SelectorBarItem::inset() { return {}; }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    hstring SelectorBarItemAutomationPeer::GetLocalizedControlTypeCore()
-    {
-        return Controls::implementation::bar_resource(L"SelectorBarItemDefaultControlName", L"SelectorBarItem");
-    }
-
-    hstring SelectorBarItemAutomationPeer::GetNameCore()
-    {
-        if (auto item = Owner().try_as<Controls::SelectorBarItem>())
-        {
-            if (auto name = Automation::AutomationProperties::GetName(item); !name.empty()) return name;
-            if (auto text = item.Text(); !text.empty()) return text;
-            if (auto child = child_name(); !child.empty()) return child;
-        }
-        return GetLocalizedControlTypeCore();
-    }
+#define WINUI_XAML_SELECTORBARITEM
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/SelectorBarItemAutomationPeer/SelectorBarItemAutomationPeer.cpp"
+#undef WINUI_XAML_SELECTORBARITEM
 }

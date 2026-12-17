@@ -181,4 +181,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         args.Handled(true);
     }
+
+    bool ListBox::DefaultSingleSelectionFollowsFocus() { return true; }
+
+    ListBox::Vector ListBox::SelectedItems() { return selected_items().as<Vector>(); }
+
+    bool ListBox::multiple() { return SelectionMode() != Controls::SelectionMode::Single; }
+
+    bool ListBox::IsItemItsOwnContainerOverride(Object const& item) { return !!item.try_as<Controls::ListBoxItem>(); }
+
+    ListBox::Container ListBox::GetContainerForItemOverride() { return Controls::ListBoxItem{}; }
 }

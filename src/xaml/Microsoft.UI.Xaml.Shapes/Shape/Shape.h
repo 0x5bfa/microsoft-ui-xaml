@@ -15,8 +15,8 @@ namespace winrt::Microsoft::UI::Xaml::Shapes::implementation
         using Outline = mux::runtime::geometry::Outline;
         using Subscriptions = mux::runtime::geometry::Subscriptions;
 
-        static double DefaultStrokeThickness() { return 1.; }
-        static double DefaultStrokeMiterLimit() { return 10.; }
+        static double DefaultStrokeThickness();
+        static double DefaultStrokeMiterLimit();
         Object initial(Property const&) override;
         void changed(Property const&) override;
         Size MeasureOverride(Size const&) override;
@@ -29,8 +29,8 @@ namespace winrt::Microsoft::UI::Xaml::Shapes::implementation
     protected:
         // Rectangles and ellipses construct their outlines at the final size.
         // Other shapes stretch an existing geometry, leaving the pen unscaled.
-        virtual bool uses_layout_size() const { return false; }
-        virtual Outline outline(Size, Subscriptions&) { return {}; }
+        virtual bool uses_layout_size() const;
+        virtual Outline outline(Size, Subscriptions&);
         Rect outline_rect(Size, bool rectangle);
 
     private:

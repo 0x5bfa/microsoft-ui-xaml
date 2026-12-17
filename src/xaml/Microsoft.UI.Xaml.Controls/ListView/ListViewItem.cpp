@@ -2,6 +2,21 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_LISTVIEWDRAG)
+    void ListViewItem::OnPointerPressed(Input::PointerRoutedEventArgs const& e)
+    {
+        SelectorItem::OnPointerPressed(e);
+        if (auto view = selector.get().try_as<Controls::ListViewBase>(); view && pressed)
+            get_self<ListViewBase>(view)->watch_press(view.IndexFromContainer(self()), e);
+    }
+#elif defined(WINUI_XAML_FROM_LISTVIEWSELECTION)
+    void ListViewItem::OnKeyDown(Input::KeyRoutedEventArgs const& args)
+    {
+        if (auto view = selector.get().try_as<Controls::ListViewBase>())
+            get_self<ListViewBase>(view)->OnKeyDown(args);
+    }
+#else
 #include "xaml/Microsoft.UI.Xaml.Controls/ListView/ListViewItem.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/GridView/GridViewItem.h"
 #include "xaml/Microsoft.UI.Xaml.Controls.Primitives/ListViewItemPresenter/ListViewItemPresenter.h"
@@ -111,23 +126,31 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         paint_item(*this, surface, bounds, opacity);
     }
 
-    GridViewItem::Visual GridViewItem::default_content()
+#define WINUI_XAML_LISTVIEWITEM
+#include "xaml/Microsoft.UI.Xaml.Controls/GridView/GridViewItem.cpp"
+#undef WINUI_XAML_LISTVIEWITEM
+
+    ListViewItem::Settings ListViewItem::TemplateSettings()
     {
-        auto owner = selector.get().try_as<Controls::ListViewBase>();
-        auto pad = resource(L"GridViewItemPadding");
-        auto value = pad ? unbox_value_or<Xaml::Thickness>(*pad, {}) : Xaml::Thickness{ 12, 8, 12, 8 };
-        if (owner && owner.SelectionMode() == Mode::Multiple && owner.IsMultiSelectCheckBoxEnabled()) value.Left += 24;
-        update(PaddingDescriptor, Source::Inherited, box_value(value));
-        return SelectorItem::default_content();
+        if (!settings.get()) settings.set(make_self<SettingsImpl>().as<Settings>());
+        return settings.get();
     }
 
-    void GridViewItem::update_state(bool transitions) { item_states(*this, transitions); }
-
-    void GridViewItem::paint(Surface& surface, Rect const& bounds, double opacity)
+    void ListViewItem::drag_count(int32_t count)
     {
-        SelectorItem::paint(surface, bounds, opacity);
-        paint_item(*this, surface, bounds, opacity);
+        get_self<SettingsImpl>(TemplateSettings())->update(SettingsImpl::DragItemsCountDescriptor,
+            Source::Inherited, box_value(count));
+        update_state(true);
     }
+
+    ListViewItem::Peer ListViewItem::OnCreateAutomationPeer()
+    {
+        return Automation::Peers::ListViewItemAutomationPeer(self().as<Controls::ListViewItem>());
+    }
+
+    bool ListViewItem::pointer_over() const { return pointerOver; }
+
+    bool ListViewItem::is_pressed() const { return pressed; }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
@@ -191,39 +214,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         }
     }
 
-    Xaml::Thickness ListViewItemPresenter::inset()
-    {
-        auto p = ListViewItemPresenterPadding();
-        auto m = ContentMargin();
-        return { p.Left + m.Left, p.Top + m.Top, p.Right + m.Right, p.Bottom + m.Bottom };
-    }
+#define WINUI_XAML_LISTVIEWITEM
+#include "xaml/Microsoft.UI.Xaml.Controls.Primitives/ListViewItemPresenter/ListViewItemPresenter.cpp"
+#undef WINUI_XAML_LISTVIEWITEM
 
-    void ListViewItemPresenter::paint(Surface& surface, Rect const& bounds, double opacity)
-    {
-        ContentPresenter::paint(surface, bounds, opacity);
-        for (auto current = visual_parent(); current; current = node(current).visual_parent())
-            if (auto row = current.try_as<Controls::ListViewItem>())
-            {
-                draw_item(*this, *get_self<Controls::implementation::ListViewItem>(row), surface, bounds, opacity);
-                break;
-            }
-    }
-
-    Xaml::Thickness GridViewItemPresenter::inset()
-    {
-        auto p = GridViewItemPresenterPadding();
-        auto m = ContentMargin();
-        return { p.Left + m.Left, p.Top + m.Top, p.Right + m.Right, p.Bottom + m.Bottom };
-    }
-
-    void GridViewItemPresenter::paint(Surface& surface, Rect const& bounds, double opacity)
-    {
-        ContentPresenter::paint(surface, bounds, opacity);
-        for (auto current = visual_parent(); current; current = node(current).visual_parent())
-            if (auto row = current.try_as<Controls::GridViewItem>())
-            {
-                draw_item(*this, *get_self<Controls::implementation::GridViewItem>(row), surface, bounds, opacity);
-                break;
-            }
-    }
+#define WINUI_XAML_LISTVIEWITEM
+#include "xaml/Microsoft.UI.Xaml.Controls.Primitives/GridViewItemPresenter/GridViewItemPresenter.cpp"
+#undef WINUI_XAML_LISTVIEWITEM
 }
+
+#endif

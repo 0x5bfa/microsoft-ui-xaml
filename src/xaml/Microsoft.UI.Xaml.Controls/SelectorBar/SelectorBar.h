@@ -15,12 +15,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         SelectorBar();
         ~SelectorBar();
         Visual default_content() override;
-        Xaml::Thickness inset() override { return {}; }
+        Xaml::Thickness inset() override;
         void OnApplyTemplate() override;
         void OnGotFocus(Xaml::RoutedEventArgs const&) override;
         void replacing(Property const&, Object const&, Object const&) override;
         void replaced(Property const&, Object const&, Object const&) override;
-        View items_view() { return view.get(); }
+        View items_view();
     private:
         uint32_t index_of(Item const&);
         void detach();

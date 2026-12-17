@@ -201,15 +201,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 if (auto result = sender.GetResults()) owner->SelectedTime(result);
         });
     }
+
+    int32_t TimePicker::DefaultMinuteIncrement() { return 1; }
+
+    TimePicker::Value TimePicker::DefaultTime() { return Value{ -1 }; }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    hstring TimePickerAutomationPeer::GetNameCore()
-    {
-        if (auto name = FrameworkElementAutomationPeer::GetNameCore(); !name.empty()) return name;
-        if (auto picker = Owner().try_as<Controls::TimePicker>())
-            if (auto header = picker.Header()) return mux::runtime::item_text(header);
-        return mux::runtime::command_string(5272, L"time picker");
-    }
+#define WINUI_XAML_TIMEPICKER
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/TimePickerAutomationPeer/TimePickerAutomationPeer.cpp"
+#undef WINUI_XAML_TIMEPICKER
 }

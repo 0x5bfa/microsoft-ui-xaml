@@ -15,14 +15,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         DatePicker();
         static Value DefaultMinYear();
         static Value DefaultMaxYear();
-        static hstring DefaultCalendarIdentifier() { return L"GregorianCalendar"; }
-        static hstring DefaultDayFormat() { return L"day"; }
-        static hstring DefaultMonthFormat() { return L"{month.full}"; }
-        static hstring DefaultYearFormat() { return L"year.full"; }
-        static bool DefaultDayVisible() { return true; }
-        static bool DefaultMonthVisible() { return true; }
-        static bool DefaultYearVisible() { return true; }
-        static Controls::Orientation DefaultOrientation() { return Controls::Orientation::Horizontal; }
+        static hstring DefaultCalendarIdentifier();
+        static hstring DefaultDayFormat();
+        static hstring DefaultMonthFormat();
+        static hstring DefaultYearFormat();
+        static bool DefaultDayVisible();
+        static bool DefaultMonthVisible();
+        static bool DefaultYearVisible();
+        static Controls::Orientation DefaultOrientation();
         void loaded(bool, bool) override;
         Visual default_content() override;
         void OnApplyTemplate() override;

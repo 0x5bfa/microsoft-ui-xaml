@@ -15,28 +15,23 @@
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    DatePickerFlyoutPresenter::Peer DatePickerFlyoutPresenter::OnCreateAutomationPeer()
-    {
-        return make_self<Automation::Peers::implementation::DatePickerFlyoutPresenterAutomationPeer>(self().as<Controls::DatePickerFlyoutPresenter>()).as<Peer>();
-    }
+#define WINUI_XAML_PRESENTERPEERS
+#include "xaml/Microsoft.UI.Xaml.Controls/DatePicker/DatePickerFlyoutPresenter.cpp"
+#undef WINUI_XAML_PRESENTERPEERS
 
-    TimePickerFlyoutPresenter::Peer TimePickerFlyoutPresenter::OnCreateAutomationPeer()
-    {
-        return make_self<Automation::Peers::implementation::TimePickerFlyoutPresenterAutomationPeer>(self().as<Controls::TimePickerFlyoutPresenter>()).as<Peer>();
-    }
+#define WINUI_XAML_PRESENTERPEERS
+#include "xaml/Microsoft.UI.Xaml.Controls/TimePicker/TimePickerFlyoutPresenter.cpp"
+#undef WINUI_XAML_PRESENTERPEERS
 
-    ListPickerFlyoutPresenter::Peer ListPickerFlyoutPresenter::OnCreateAutomationPeer()
-    {
-        return make_self<Automation::Peers::implementation::ListPickerFlyoutPresenterAutomationPeer>(self().as<Controls::ListPickerFlyoutPresenter>()).as<Peer>();
-    }
+#define WINUI_XAML_PRESENTERPEERS
+#include "xaml/Microsoft.UI.Xaml.Controls/ListPickerFlyout/ListPickerFlyoutPresenter.cpp"
+#undef WINUI_XAML_PRESENTERPEERS
 
-    PickerFlyoutPresenter::Peer PickerFlyoutPresenter::OnCreateAutomationPeer()
-    {
-        return make_self<Automation::Peers::implementation::PickerFlyoutPresenterAutomationPeer>(self().as<Controls::PickerFlyoutPresenter>()).as<Peer>();
-    }
+#define WINUI_XAML_PRESENTERPEERS
+#include "xaml/Microsoft.UI.Xaml.Controls/PickerFlyout/PickerFlyoutPresenter.cpp"
+#undef WINUI_XAML_PRESENTERPEERS
 
-    PivotItem::Peer PivotItem::OnCreateAutomationPeer()
-    {
-        return make_self<Automation::Peers::implementation::PivotItemAutomationPeer>(self().as<Controls::PivotItem>()).as<Peer>();
-    }
+#define WINUI_XAML_PRESENTERPEERS
+#include "xaml/Microsoft.UI.Xaml.Controls/Pivot/PivotItem.cpp"
+#undef WINUI_XAML_PRESENTERPEERS
 }

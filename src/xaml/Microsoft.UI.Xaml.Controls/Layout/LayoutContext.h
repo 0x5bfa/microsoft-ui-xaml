@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct LayoutContext : generated::LayoutContextT<LayoutContext>
     {
-        Object LayoutState() { return overridable().LayoutStateCore(); }
-        void LayoutState(Object const& value) { overridable().LayoutStateCore(value); }
-        virtual Object LayoutStateCore() { return state.get(); }
-        virtual void LayoutStateCore(Object const& value) { state.set(value); }
+        Object LayoutState();
+        void LayoutState(Object const& value);
+        virtual Object LayoutStateCore();
+        virtual void LayoutStateCore(Object const& value);
         weak_ref<Controls::ItemsRepeater> repeater;
         weak_ref<Controls::Panel> panel;
         mux::runtime::tracker_ref<Object> state{ tracking };

@@ -29,7 +29,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         Size ArrangeOverride(Size const&) override;
         void prepared(Commands const&, Commands const&) override;
         void executed(bool) override;
-        bool hosted_in_flyout() override { return !!owner.get(); }
+        bool hosted_in_flyout() override;
         bool allow_collapse() override;
         bool overflow_button(bool) override;
         Story animation(bool opening);

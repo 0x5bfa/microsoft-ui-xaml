@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct WrapPanel : generated::WrapPanelT<WrapPanel>
     {
-        static Controls::Orientation DefaultOrientation() { return Controls::Orientation::Horizontal; }
+        static Controls::Orientation DefaultOrientation();
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
 

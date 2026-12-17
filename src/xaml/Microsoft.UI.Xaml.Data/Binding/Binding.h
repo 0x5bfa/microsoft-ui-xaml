@@ -11,48 +11,45 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
 {
     struct Binding : BindingT<Binding, BindingBase>
     {
-        Xaml::PropertyPath Path() { return m_Path.get(); }
-        void Path(Xaml::PropertyPath const& value) { check_mutable(); m_Path.set(value); }
+        Xaml::PropertyPath Path();
+        void Path(Xaml::PropertyPath const& value);
         mux::runtime::tracker_ref<Xaml::PropertyPath> m_Path{ tracking };
-        Data::BindingMode Mode() { return m_Mode; }
-        void Mode(Data::BindingMode const& value) { check_mutable(); m_Mode = value; }
+        Data::BindingMode Mode();
+        void Mode(Data::BindingMode const& value);
         Data::BindingMode m_Mode{ Data::BindingMode::OneWay };
         hstring themeSource;
-        IInspectable Source() { return m_Source.get(); }
-        void Source(IInspectable const& value) { check_mutable(); m_Source.set(value); hasSource = true; }
+        IInspectable Source();
+        void Source(IInspectable const& value);
         mux::runtime::tracker_ref<IInspectable> m_Source{ tracking };
-        Data::RelativeSource RelativeSource() { return m_RelativeSource.get(); }
-        void RelativeSource(Data::RelativeSource const& value) { check_mutable(); m_RelativeSource.set(value); }
+        Data::RelativeSource RelativeSource();
+        void RelativeSource(Data::RelativeSource const& value);
         mux::runtime::tracker_ref<Data::RelativeSource> m_RelativeSource{ tracking };
-        hstring ElementName() { return m_ElementName; }
-        void ElementName(hstring const& value) { check_mutable(); m_ElementName = value; }
+        hstring ElementName();
+        void ElementName(hstring const& value);
         hstring m_ElementName{};
-        Data::IValueConverter Converter() { return m_Converter.get(); }
-        void Converter(Data::IValueConverter const& value) { check_mutable(); m_Converter.set(value); }
+        Data::IValueConverter Converter();
+        void Converter(Data::IValueConverter const& value);
         mux::runtime::tracker_ref<Data::IValueConverter> m_Converter{ tracking };
-        IInspectable ConverterParameter() { return m_ConverterParameter.get(); }
-        void ConverterParameter(IInspectable const& value) { check_mutable(); m_ConverterParameter.set(value); }
+        IInspectable ConverterParameter();
+        void ConverterParameter(IInspectable const& value);
         mux::runtime::tracker_ref<IInspectable> m_ConverterParameter{ tracking };
-        hstring ConverterLanguage() { return m_ConverterLanguage; }
-        void ConverterLanguage(hstring const& value) { check_mutable(); m_ConverterLanguage = value; }
+        hstring ConverterLanguage();
+        void ConverterLanguage(hstring const& value);
         hstring m_ConverterLanguage{};
-        IInspectable FallbackValue() { return m_FallbackValue.get(); }
-        void FallbackValue(IInspectable const& value) { check_mutable(); m_FallbackValue.set(value); hasFallbackValue = true; }
+        IInspectable FallbackValue();
+        void FallbackValue(IInspectable const& value);
         mux::runtime::tracker_ref<IInspectable> m_FallbackValue{ tracking };
-        IInspectable TargetNullValue() { return m_TargetNullValue.get(); }
-        void TargetNullValue(IInspectable const& value) { check_mutable(); m_TargetNullValue.set(value); hasTargetNullValue = true; }
+        IInspectable TargetNullValue();
+        void TargetNullValue(IInspectable const& value);
         mux::runtime::tracker_ref<IInspectable> m_TargetNullValue{ tracking };
-        Data::UpdateSourceTrigger UpdateSourceTrigger() { return m_UpdateSourceTrigger; }
-        void UpdateSourceTrigger(Data::UpdateSourceTrigger const& value) { check_mutable(); m_UpdateSourceTrigger = value; }
+        Data::UpdateSourceTrigger UpdateSourceTrigger();
+        void UpdateSourceTrigger(Data::UpdateSourceTrigger const& value);
         Data::UpdateSourceTrigger m_UpdateSourceTrigger{};
         bool hasSource{}, hasFallbackValue{}, hasTargetNullValue{};
-        void freeze() noexcept { frozen = true; }
+        void freeze() noexcept;
 
     private:
-        void check_mutable() const
-        {
-            if (frozen) throw hresult_error(E_FAIL, L"A binding cannot be changed after it has been used.");
-        }
+        void check_mutable() const;
         bool frozen{};
     };
 }

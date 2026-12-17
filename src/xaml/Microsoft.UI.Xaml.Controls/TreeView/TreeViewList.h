@@ -14,12 +14,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Tree = Controls::TreeView;
         TreeViewList();
         weak_ref<Tree> tree;
-        bool IsItemItsOwnContainerOverride(Object const& value) override { return !!value.try_as<RowItem>(); }
+        bool IsItemItsOwnContainerOverride(Object const& value) override;
         Container GetContainerForItemOverride() override;
         void PrepareContainerForItemOverride(Container const&, Object const&) override;
         void ClearContainerForItemOverride(Container const&, Object const&) override;
         Peer OnCreateAutomationPeer() override;
-        void sync(Indices indices) { apply_selection(std::move(indices)); }
+        void sync(Indices indices);
         void OnPointerMoved(Input::PointerRoutedEventArgs const&) override;
         void OnPointerReleased(Input::PointerRoutedEventArgs const&) override;
         void OnDragOver(Xaml::DragEventArgs const&) override;

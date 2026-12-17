@@ -17,7 +17,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         ~VirtualizingPanel();
         Controls::ItemContainerGenerator ItemContainerGenerator();
-        void AddInternalChild(Visual const& value) { Children().Append(value); }
+        void AddInternalChild(Visual const& value);
         void InsertInternalChild(int32_t index, Visual const& value);
         void RemoveInternalChildRange(int32_t index, int32_t range);
         virtual void OnItemsChanged(Object const&, Args const&);
@@ -28,42 +28,42 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         // Both OrientedVirtualizingPanel and CarouselPanel expose the same
         // scrolling contract. Its state belongs to their common items host.
-        bool CanVerticallyScroll() { return layout.canVertical; }
+        bool CanVerticallyScroll();
         void CanVerticallyScroll(bool);
-        bool CanHorizontallyScroll() { return layout.canHorizontal; }
+        bool CanHorizontallyScroll();
         void CanHorizontallyScroll(bool);
-        double ExtentWidth() { return layout.extent.Width; }
-        double ExtentHeight() { return layout.extent.Height; }
-        double ViewportWidth() { return layout.viewport.Width; }
-        double ViewportHeight() { return layout.viewport.Height; }
-        double HorizontalOffset() { return layout.x; }
-        double VerticalOffset() { return layout.y; }
+        double ExtentWidth();
+        double ExtentHeight();
+        double ViewportWidth();
+        double ViewportHeight();
+        double HorizontalOffset();
+        double VerticalOffset();
         Object ScrollOwner();
         void ScrollOwner(Object const&);
-        void SetHorizontalOffset(double value) { layout.set_offset(*this, true, value); }
-        void SetVerticalOffset(double value) { layout.set_offset(*this, false, value); }
-        void LineUp() { SetVerticalOffset(VerticalOffset() - 16); }
-        void LineDown() { SetVerticalOffset(VerticalOffset() + 16); }
-        void LineLeft() { SetHorizontalOffset(HorizontalOffset() - 16); }
-        void LineRight() { SetHorizontalOffset(HorizontalOffset() + 16); }
-        void PageUp() { SetVerticalOffset(VerticalOffset() - ViewportHeight()); }
-        void PageDown() { SetVerticalOffset(VerticalOffset() + ViewportHeight()); }
-        void PageLeft() { SetHorizontalOffset(HorizontalOffset() - ViewportWidth()); }
-        void PageRight() { SetHorizontalOffset(HorizontalOffset() + ViewportWidth()); }
-        void MouseWheelUp() { SetVerticalOffset(VerticalOffset() - 48); }
-        void MouseWheelDown() { SetVerticalOffset(VerticalOffset() + 48); }
-        void MouseWheelLeft() { SetHorizontalOffset(HorizontalOffset() - 48); }
-        void MouseWheelRight() { SetHorizontalOffset(HorizontalOffset() + 48); }
+        void SetHorizontalOffset(double value);
+        void SetVerticalOffset(double value);
+        void LineUp();
+        void LineDown();
+        void LineLeft();
+        void LineRight();
+        void PageUp();
+        void PageDown();
+        void PageLeft();
+        void PageRight();
+        void MouseWheelUp();
+        void MouseWheelDown();
+        void MouseWheelLeft();
+        void MouseWheelRight();
         Rect MakeVisible(Visual const&, Rect const&);
 
-        bool AreHorizontalSnapPointsRegular() { return axis() == Axis::Horizontal && regular(); }
-        bool AreVerticalSnapPointsRegular() { return axis() == Axis::Vertical && regular(); }
+        bool AreHorizontalSnapPointsRegular();
+        bool AreVerticalSnapPointsRegular();
         Points GetIrregularSnapPoints(Axis, Alignment);
         float GetRegularSnapPoints(Axis, Alignment, float& offset);
 
     protected:
-        virtual Axis axis() { return Axis::Vertical; }
-        virtual bool regular() { return true; }
+        virtual Axis axis();
+        virtual bool regular();
         virtual ItemLayout::Options options();
         void notify_snap_points();
         ItemLayout layout{ tracking };

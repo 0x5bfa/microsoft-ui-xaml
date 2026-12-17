@@ -386,16 +386,7 @@ namespace mux::runtime::markup
 
 namespace winrt::Microsoft::UI::Xaml::Markup::implementation
 {
-    XamlBindingHelper::Object XamlBindingHelper::ConvertValue(mux::runtime::TypeName const& type, Object const& value)
-    {
-        try
-        {
-            if (auto result = mux::runtime::markup::convert(type.Name, value)) return result;
-        }
-        catch (hresult_error const& error)
-        {
-            if (error.code() == E_OUTOFMEMORY) throw;
-        }
-        throw hresult_invalid_argument(L"Cannot convert value to type " + type.Name + L".");
-    }
+#define WINUI_XAML_FROM_CONVERSION
+#include "xaml/Microsoft.UI.Xaml.Markup/XamlBindingHelper/XamlBindingHelper.cpp"
+#undef WINUI_XAML_FROM_CONVERSION
 }

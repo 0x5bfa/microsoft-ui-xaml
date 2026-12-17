@@ -11,8 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct GravityConnectedAnimationConfiguration : GravityConnectedAnimationConfigurationT<GravityConnectedAnimationConfiguration, ConnectedAnimationConfiguration>
     {
-        bool IsShadowEnabled() { return shadow; }
-        void IsShadowEnabled(bool value) { shadow = value; }
+        bool IsShadowEnabled();
+        void IsShadowEnabled(bool value);
         bool shadow{ true };
     };
 }

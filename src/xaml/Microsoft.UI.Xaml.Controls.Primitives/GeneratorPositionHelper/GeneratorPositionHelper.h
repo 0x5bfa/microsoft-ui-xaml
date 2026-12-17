@@ -9,9 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct GeneratorPositionHelper : GeneratorPositionHelperT<GeneratorPositionHelper>
     {
-        static Primitives::GeneratorPosition FromIndexAndOffset(int32_t index, int32_t offset)
-        {
-            return { index, offset };
-        }
+        static Primitives::GeneratorPosition FromIndexAndOffset(int32_t index, int32_t offset);
     };
 }

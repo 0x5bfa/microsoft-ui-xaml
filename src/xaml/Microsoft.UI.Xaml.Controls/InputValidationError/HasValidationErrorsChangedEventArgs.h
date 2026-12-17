@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct HasValidationErrorsChangedEventArgs : HasValidationErrorsChangedEventArgsT<HasValidationErrorsChangedEventArgs>
     {
-        explicit HasValidationErrorsChangedEventArgs(bool value) : value(value) {}
-        bool NewValue() const { return value; }
+        explicit HasValidationErrorsChangedEventArgs(bool value);
+        bool NewValue() const;
     private:
         bool const value;
     };

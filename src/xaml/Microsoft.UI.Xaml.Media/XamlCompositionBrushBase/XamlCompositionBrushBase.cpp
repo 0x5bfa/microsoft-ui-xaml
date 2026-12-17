@@ -53,4 +53,19 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
             throw;
         }
     }
+
+    UI::Composition::CompositionBrush XamlCompositionBrushBase::CompositionBrush() { return brush.get(); }
+
+    void XamlCompositionBrushBase::CompositionBrush(UI::Composition::CompositionBrush const& value)
+    {
+        if (value == brush.get()) return;
+        brush.set(value);
+        invalidated(false);
+    }
+
+    void XamlCompositionBrushBase::OnConnected() {}
+
+    void XamlCompositionBrushBase::OnDisconnected() {}
+
+    void XamlCompositionBrushBase::connection_changed(Xaml::UIElement const&, bool) {}
 }

@@ -27,7 +27,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         // the generated per-leaf IFrameworkElementOverridesT<D> forwarder shadows an OnApplyTemplate declared on an
         // intermediate impl (e.g. StencilButton), so only this base's OnApplyTemplate is dispatched for a concrete
         // leaf; this plain C++ virtual reaches the derived logic via ordinary vtable dispatch.
-        virtual void OnApplyTemplateCore() {}
+        virtual void OnApplyTemplateCore();
 
         // IToggleButtonOverrides - suppress default toggle (container manages tri-state checked value).
         void invoke() override;
@@ -37,7 +37,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void replaced(Property const&, Object const&, Object const&) override;
         void OnPropertyChanged(Xaml::DependencyPropertyChangedEventArgs const& args);
 
-        Controls::InkToolbarMenuKind MenuKind() { return m_menuKind; }
+        Controls::InkToolbarMenuKind MenuKind();
 
         void SetParentInkToolbar(Controls::InkToolbar const& inkToolbar);
         Controls::InkToolbar GetParentInkToolbar();
@@ -55,15 +55,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         // Persistent accessible identity for the button (e.g. "Measuring tools"); the peer prefixes it
         // before the selected tool so the button's purpose is announced, not just the current selection.
-        virtual winrt::hstring GetPersistentToolName() { return {}; }
+        virtual winrt::hstring GetPersistentToolName();
 
     protected:
-        void SetMenuKind(Controls::InkToolbarMenuKind value) { m_menuKind = value; }
+        void SetMenuKind(Controls::InkToolbarMenuKind value);
 
         // Leaf override hooks (UWP IMenuButtonDerived). Empty defaults = lifted localization gap
         // (per-tool localized names/flyout names, same class of delta as ColorNames).
-        virtual winrt::hstring GetLocalizedToolName() { return {}; }
-        virtual winrt::hstring GetFlyoutName() { return {}; }
+        virtual winrt::hstring GetLocalizedToolName();
+        virtual winrt::hstring GetFlyoutName();
 
     private:
         Controls::InkToolbarMenuKind m_menuKind{ Controls::InkToolbarMenuKind::Stencil };

@@ -10,22 +10,12 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct ScrollBarAutomationPeer : generated::ScrollBarAutomationPeerT<ScrollBarAutomationPeer>
     {
-        explicit ScrollBarAutomationPeer(Controls::Primitives::ScrollBar const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::ScrollBar; }
-        hstring GetClassNameCore() override { return L"ScrollBar"; }
-        hstring GetNameCore() override
-        {
-            auto name = RangeBaseAutomationPeer::GetNameCore();
-            if (!name.empty()) return name;
-            return GetOrientationCore() == AutomationOrientation::Horizontal ?
-                mux::runtime::localized_string(5282, L"Horizontal") : mux::runtime::localized_string(5281, L"Vertical");
-        }
-        bool IsContentElementCore() override { return false; }
-        Point GetClickablePointCore() override { return { NAN, NAN }; }
-        AutomationOrientation GetOrientationCore() override
-        {
-            return Range().as<Controls::Primitives::ScrollBar>().Orientation() == Controls::Orientation::Horizontal ?
-                AutomationOrientation::Horizontal : AutomationOrientation::Vertical;
-        }
+        explicit ScrollBarAutomationPeer(Controls::Primitives::ScrollBar const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
+        hstring GetNameCore() override;
+        bool IsContentElementCore() override;
+        Point GetClickablePointCore() override;
+        AutomationOrientation GetOrientationCore() override;
     };
 }

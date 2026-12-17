@@ -10,6 +10,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct TextChangedEventArgs : TextChangedEventArgsT<TextChangedEventArgs, Xaml::implementation::RoutedEventArgs>
     {
-        explicit TextChangedEventArgs(mux::runtime::Object const& sender) { original.set(sender); }
+        explicit TextChangedEventArgs(mux::runtime::Object const& sender);
     };
 }

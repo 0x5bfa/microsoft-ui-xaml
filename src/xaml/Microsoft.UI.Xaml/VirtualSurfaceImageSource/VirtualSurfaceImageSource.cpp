@@ -356,4 +356,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         return S_OK;
     }
     catch (...) { return to_hresult(); }
+
+    bool VirtualSurfaceImageSource::ready() const { return !tiles.empty(); }
 }

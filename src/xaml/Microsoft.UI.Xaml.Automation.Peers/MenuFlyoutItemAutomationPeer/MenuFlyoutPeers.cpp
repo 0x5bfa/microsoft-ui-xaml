@@ -48,123 +48,19 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         return AutomationPeer::accelerator_key_override(item.KeyboardAcceleratorTextOverride());
     }
 
-    hstring MenuFlyoutItemAutomationPeer::GetNameCore() { return item_name(Owner(), FrameworkElementAutomationPeer::GetNameCore()); }
-    hstring MenuFlyoutItemAutomationPeer::GetAcceleratorKeyCore()
-    {
-        return accelerator(Owner(), FrameworkElementAutomationPeer::GetAcceleratorKeyCore());
-    }
+#define WINUI_XAML_MENUFLYOUTPEERS
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/MenuFlyoutItemAutomationPeer/MenuFlyoutItemAutomationPeer.cpp"
+#undef WINUI_XAML_MENUFLYOUTPEERS
 
-    int32_t MenuFlyoutItemAutomationPeer::GetPositionInSetCore() { return menu_index(Owner(), true); }
-    int32_t MenuFlyoutItemAutomationPeer::GetSizeOfSetCore() { return menu_index(Owner(), false); }
-
-    void MenuFlyoutItemAutomationPeer::Invoke()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        Node::node(Owner()).invoke();
-    }
-
-    hstring ToggleMenuFlyoutItemAutomationPeer::GetNameCore() { return item_name(Owner(), FrameworkElementAutomationPeer::GetNameCore()); }
-    hstring ToggleMenuFlyoutItemAutomationPeer::GetAcceleratorKeyCore()
-    {
-        return accelerator(Owner(), FrameworkElementAutomationPeer::GetAcceleratorKeyCore());
-    }
-
-    int32_t ToggleMenuFlyoutItemAutomationPeer::GetPositionInSetCore() { return menu_index(Owner(), true); }
-    int32_t ToggleMenuFlyoutItemAutomationPeer::GetSizeOfSetCore() { return menu_index(Owner(), false); }
-
-    void ToggleMenuFlyoutItemAutomationPeer::Toggle()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        Node::node(Owner()).invoke();
-    }
-
-    Automation::ToggleState ToggleMenuFlyoutItemAutomationPeer::ToggleState()
-    {
-        return Owner().as<Controls::ToggleMenuFlyoutItem>().IsChecked() ?
-            Automation::ToggleState::On : Automation::ToggleState::Off;
-    }
+#define WINUI_XAML_MENUFLYOUTPEERS
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/ToggleMenuFlyoutItemAutomationPeer/ToggleMenuFlyoutItemAutomationPeer.cpp"
+#undef WINUI_XAML_MENUFLYOUTPEERS
 
     using SplitItem = Controls::implementation::SplitMenuFlyoutItem;
 
-    hstring SplitMenuFlyoutItemAutomationPeer::GetNameCore()
-    {
-        return item_name(Owner(), FrameworkElementAutomationPeer::GetNameCore());
-    }
-
-    hstring SplitMenuFlyoutItemAutomationPeer::GetAcceleratorKeyCore()
-    {
-        return accelerator(Owner(), FrameworkElementAutomationPeer::GetAcceleratorKeyCore());
-    }
-
-    int32_t SplitMenuFlyoutItemAutomationPeer::GetPositionInSetCore() { return menu_index(Owner(), true); }
-    int32_t SplitMenuFlyoutItemAutomationPeer::GetSizeOfSetCore() { return menu_index(Owner(), false); }
-
-    SplitMenuFlyoutItemAutomationPeer::Peer SplitMenuFlyoutItemAutomationPeer::primary_peer()
-    {
-        if (auto item = Owner().try_as<Controls::SplitMenuFlyoutItem>())
-            if (auto button = get_self<SplitItem>(item)->primary_button()) return CreatePeerForElement(button);
-        return nullptr;
-    }
-
-    bool SplitMenuFlyoutItemAutomationPeer::HasKeyboardFocusCore()
-    {
-        auto button = primary_peer();
-        return button && button.HasKeyboardFocus();
-    }
-
-    bool SplitMenuFlyoutItemAutomationPeer::IsKeyboardFocusableCore()
-    {
-        auto button = primary_peer();
-        return button && button.IsKeyboardFocusable();
-    }
-
-    SplitMenuFlyoutItemAutomationPeer::Peer SplitMenuFlyoutItemAutomationPeer::GetPeerFromPointCore(Point const& point)
-    {
-        if (auto button = primary_peer())
-        {
-            button.SetFocus();
-            return button;
-        }
-        return FrameworkElementAutomationPeer::GetPeerFromPointCore(point);
-    }
-
-    SplitMenuFlyoutItemAutomationPeer::Rect SplitMenuFlyoutItemAutomationPeer::GetBoundingRectangleCore()
-    {
-        if (auto button = primary_peer()) return button.GetBoundingRectangle();
-        return FrameworkElementAutomationPeer::GetBoundingRectangleCore();
-    }
-
-    collections::IVector<SplitMenuFlyoutItemAutomationPeer::Peer> SplitMenuFlyoutItemAutomationPeer::GetChildrenCore()
-    {
-        auto children = single_threaded_vector<Peer>();
-        auto primary = primary_peer();
-        for (auto const& child : FrameworkElementAutomationPeer::GetChildrenCore())
-            if (child != primary) children.Append(child);
-        return children;
-    }
-
-    void SplitMenuFlyoutItemAutomationPeer::Invoke()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        Node::node(Owner()).invoke();
-    }
-
-    void SplitMenuFlyoutItemAutomationPeer::Expand()
-    {
-        if (auto item = Owner().try_as<Controls::SplitMenuFlyoutItem>()) get_self<SplitItem>(item)->expand();
-    }
-
-    void SplitMenuFlyoutItemAutomationPeer::Collapse()
-    {
-        if (auto item = Owner().try_as<Controls::SplitMenuFlyoutItem>()) get_self<SplitItem>(item)->collapse();
-    }
-
-    Automation::ExpandCollapseState SplitMenuFlyoutItemAutomationPeer::ExpandCollapseState()
-    {
-        auto item = Owner().try_as<Controls::SplitMenuFlyoutItem>();
-        return item && get_self<SplitItem>(item)->expanded() ?
-            Automation::ExpandCollapseState::Expanded : Automation::ExpandCollapseState::Collapsed;
-    }
+#define WINUI_XAML_MENUFLYOUTPEERS
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/SplitMenuFlyoutItemAutomationPeer/SplitMenuFlyoutItemAutomationPeer.cpp"
+#undef WINUI_XAML_MENUFLYOUTPEERS
 
     // The submenu peer has no public runtime class or activation factory.
     struct MenuFlyoutSubItemAutomationPeer : implements<MenuFlyoutSubItemAutomationPeer,
@@ -203,9 +99,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    MenuFlyoutSubItem::Peer MenuFlyoutSubItem::OnCreateAutomationPeer()
-    {
-        return make_self<Automation::Peers::implementation::MenuFlyoutSubItemAutomationPeer>(
-            self().as<Controls::MenuFlyoutSubItem>()).as<Peer>();
-    }
+#define WINUI_XAML_FROM_MENUFLYOUTPEERS
+#include "xaml/Microsoft.UI.Xaml.Controls/MenuFlyout/MenuFlyoutSubItem.cpp"
+#undef WINUI_XAML_FROM_MENUFLYOUTPEERS
 }

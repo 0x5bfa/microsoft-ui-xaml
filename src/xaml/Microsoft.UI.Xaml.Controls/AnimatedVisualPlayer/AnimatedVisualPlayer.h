@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct AnimatedVisualPlayer : generated::AnimatedVisualPlayerT<AnimatedVisualPlayer>
     {
-        static bool DefaultAutoPlay() { return true; }
-        static double DefaultPlaybackRate() { return 1; }
-        static Media::Stretch DefaultStretch() { return Media::Stretch::Uniform; }
+        static bool DefaultAutoPlay();
+        static double DefaultPlaybackRate();
+        static Media::Stretch DefaultStretch();
         using Action = winrt::Windows::Foundation::IAsyncAction;
 
         ~AnimatedVisualPlayer();
@@ -24,7 +24,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Size MeasureOverride(Size const&) override;
         void paint(Surface&, Rect const&, double) override;
         void loaded(bool, bool) override;
-        Visuals children() override { return fallback.get() ? Visuals{ fallback.get() } : Visuals{}; }
+        Visuals children() override;
         Peer OnCreateAutomationPeer() override;
         void replaced(Property const&, Object const&, Object const&) override;
     private:

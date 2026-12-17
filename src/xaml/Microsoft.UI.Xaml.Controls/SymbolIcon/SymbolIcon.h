@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct SymbolIcon : generated::SymbolIconT<SymbolIcon>
     {
         SymbolIcon() = default;
-        explicit SymbolIcon(Controls::Symbol symbol) { Symbol(symbol); }
+        explicit SymbolIcon(Controls::Symbol symbol);
         void prepare() override;
         mux::runtime::tracker_ref<Media::FontFamily> family{ tracking };
     };

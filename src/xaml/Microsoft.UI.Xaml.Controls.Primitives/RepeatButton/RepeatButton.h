@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     struct RepeatButton : generated::RepeatButtonT<RepeatButton>
     {
         RepeatButton();
-        static int32_t DefaultDelay() { return 500; }
-        static int32_t DefaultInterval() { return 33; }
+        static int32_t DefaultDelay();
+        static int32_t DefaultInterval();
         Object initial(Property const&) override;
         void replacing(Property const&, Object const&, Object const&) override;
         void replaced(Property const&, Object const&, Object const&) override;

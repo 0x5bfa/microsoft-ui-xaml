@@ -13,17 +13,9 @@ namespace winrt::Microsoft::UI::Xaml::Markup::implementation
         using Property = Xaml::DependencyProperty;
         using Base = generated::XamlBindingHelperT<XamlBindingHelper>;
 
-        static Markup::IDataTemplateComponent GetDataTemplateComponent(Xaml::DependencyObject const& element)
-        {
-            if (!element) throw hresult_invalid_argument();
-            return Base::GetDataTemplateComponent(element);
-        }
+        static Markup::IDataTemplateComponent GetDataTemplateComponent(Xaml::DependencyObject const& element);
 
-        static void SetDataTemplateComponent(Xaml::DependencyObject const& element, Markup::IDataTemplateComponent const& value)
-        {
-            if (!element) throw hresult_invalid_argument();
-            Base::SetDataTemplateComponent(element, value);
-        }
+        static void SetDataTemplateComponent(Xaml::DependencyObject const& element, Markup::IDataTemplateComponent const& value);
 
         static void SuspendRendering(Xaml::UIElement const& target);
         static void ResumeRendering(Xaml::UIElement const& target);

@@ -12,12 +12,8 @@ namespace winrt::Microsoft::UI::Private::Media::implementation
     {
         using Theme = UI::Xaml::ApplicationTheme;
         using XamlLightType = UI::Xaml::Media::XamlLight;
-        static hstring id(Theme theme)
-        {
-            return theme == Theme::Light ? L"Microsoft.UI.Xaml.Media.RevealBorderLight_LightTheme" :
-                L"Microsoft.UI.Xaml.Media.RevealBorderLight_DarkTheme";
-        }
-        hstring GetId() override { return id(theme); }
+        static hstring id(Theme theme);
+        hstring GetId() override;
         void OnConnected(Element const&) override;
         void OnDisconnected(Element const&) override;
         static void attach(Element const&, bool);

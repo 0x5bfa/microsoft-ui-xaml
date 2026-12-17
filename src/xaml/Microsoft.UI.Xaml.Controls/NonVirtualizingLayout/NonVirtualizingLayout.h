@@ -10,9 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct NonVirtualizingLayout : generated::NonVirtualizingLayoutT<NonVirtualizingLayout>
     {
         using TypedContext = Controls::NonVirtualizingLayoutContext;
-        virtual void InitializeForContextCore(TypedContext const&) {}
-        virtual void UninitializeForContextCore(TypedContext const& context) { context.LayoutState(nullptr); }
-        virtual Size MeasureOverride(TypedContext const&, Size const&) { return {}; }
-        virtual Size ArrangeOverride(TypedContext const&, Size const& finalSize) { return finalSize; }
+        virtual void InitializeForContextCore(TypedContext const&);
+        virtual void UninitializeForContextCore(TypedContext const& context);
+        virtual Size MeasureOverride(TypedContext const&, Size const&);
+        virtual Size ArrangeOverride(TypedContext const&, Size const& finalSize);
     };
 }

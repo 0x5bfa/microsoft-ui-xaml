@@ -10,9 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct WebView2AutomationPeer : generated::WebView2AutomationPeerT<WebView2AutomationPeer, IAutomationPeerHwndInterop>
     {
-        explicit WebView2AutomationPeer(Controls::WebView2 const& value) { owner = value; }
-        hstring GetClassNameCore() override { return hstring(name_of<Controls::WebView2>()); }
-        Type GetAutomationControlTypeCore() override { return Type::Pane; }
+        explicit WebView2AutomationPeer(Controls::WebView2 const& value);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
         HRESULT STDMETHODCALLTYPE GetRawElementProviderSimple(::IRawElementProviderSimple**) noexcept override;
         HRESULT STDMETHODCALLTYPE IsCorrectPeerForHwnd(HWND, bool*) noexcept override;
     };

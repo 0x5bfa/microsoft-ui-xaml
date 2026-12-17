@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct BitmapIconSource : generated::BitmapIconSourceT<BitmapIconSource>
     {
-        static bool DefaultShowAsMonochrome() { return true; }
-        Controls::IconElement CreateIconElementCore() override { return Controls::BitmapIcon(); }
+        static bool DefaultShowAsMonochrome();
+        Controls::IconElement CreateIconElementCore() override;
         Identifier GetIconElementPropertyCore(Identifier const&) override;
     };
 }

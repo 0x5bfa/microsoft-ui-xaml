@@ -25,7 +25,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         };
         static winrt::Windows::Foundation::Rect viewport(Xaml::implementation::UIElement*, winrt::Windows::Foundation::Rect const&);
         std::vector<Tile> snapshot(winrt::Windows::Foundation::Rect const&) const;
-        bool ready() const { return !tiles.empty(); }
+        bool ready() const;
 
     private:
         struct Interop final : Legacy<surfaces::Virtual>

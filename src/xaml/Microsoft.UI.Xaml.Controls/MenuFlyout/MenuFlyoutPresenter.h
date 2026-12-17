@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct MenuFlyoutPresenter : generated::MenuFlyoutPresenterT<MenuFlyoutPresenter>
     {
         using Point = winrt::Windows::Foundation::Point;
-        static bool DefaultIsDefaultShadowEnabled() { return true; }
+        static bool DefaultIsDefaultShadowEnabled();
         Object initial(Property const&) override;
         Visual default_content() override;
         Peer OnCreateAutomationPeer() override;
@@ -24,7 +24,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnGotFocus(Xaml::RoutedEventArgs const&) override;
         bool close_split();
         weak_ref<Controls::SplitMenuFlyoutItem> activeSplit;
-        bool narrow() const { return !touch; }
+        bool narrow() const;
         bool checks{}, icons{}, shortcuts{}, touch{};
         weak_ref<Controls::MenuFlyout> menu;
         weak_ref<Controls::MenuFlyoutSubItem> expanded;

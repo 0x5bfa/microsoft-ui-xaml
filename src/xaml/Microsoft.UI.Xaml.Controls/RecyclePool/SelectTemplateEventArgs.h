@@ -9,15 +9,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct SelectTemplateEventArgs : mux::runtime::Tracked<SelectTemplateEventArgs, SelectTemplateEventArgsT<SelectTemplateEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        SelectTemplateEventArgs(IInspectable const& data, Xaml::UIElement const& parent)
-        {
-            context.set(data);
-            owner.set(parent);
-        }
-        IInspectable DataContext() { return context.get(); }
-        Xaml::UIElement Owner() { return owner.get(); }
-        hstring TemplateKey() { return key; }
-        void TemplateKey(hstring const& value) { key = value; }
+        SelectTemplateEventArgs(IInspectable const& data, Xaml::UIElement const& parent);
+        IInspectable DataContext();
+        Xaml::UIElement Owner();
+        hstring TemplateKey();
+        void TemplateKey(hstring const& value);
     private:
         hstring key;
         mux::runtime::tracker_ref<IInspectable> context{ tracking };

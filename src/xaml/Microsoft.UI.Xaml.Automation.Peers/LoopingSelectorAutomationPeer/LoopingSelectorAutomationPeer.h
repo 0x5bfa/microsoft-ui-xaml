@@ -9,16 +9,16 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct LoopingSelectorAutomationPeer : generated::LoopingSelectorAutomationPeerT<LoopingSelectorAutomationPeer>
     {
-        explicit LoopingSelectorAutomationPeer(Controls::Primitives::LoopingSelector const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::List; }
+        explicit LoopingSelectorAutomationPeer(Controls::Primitives::LoopingSelector const& value);
+        Type GetAutomationControlTypeCore() override;
         Object GetPatternCore(Pattern const&) override;
-        bool CanSelectMultiple() { return false; }
-        bool IsSelectionRequired() { return true; }
+        bool CanSelectMultiple();
+        bool IsSelectionRequired();
         com_array<Provider> GetSelection();
-        bool HorizontallyScrollable() { return false; }
+        bool HorizontallyScrollable();
         bool VerticallyScrollable();
-        double HorizontalScrollPercent() { return -1; }
-        double HorizontalViewSize() { return 100; }
+        double HorizontalScrollPercent();
+        double HorizontalViewSize();
         double VerticalViewSize();
         double VerticalScrollPercent();
         void Scroll(Automation::ScrollAmount, Automation::ScrollAmount);

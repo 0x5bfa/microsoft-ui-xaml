@@ -8,13 +8,9 @@
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
-    TransformCollection::TransformCollection()
-    {
-        validate = [this](auto const&, auto const& next)
-        {
-            mux::runtime::validate_group<Media::TransformGroup, Media::TransformCollection>(next, get_strong().as<Media::TransformCollection>(), nullptr);
-        };
-    }
+#define WINUI_XAML_TRANSFORMGROUP
+#include "xaml/Microsoft.UI.Xaml.Media/TransformCollection/TransformCollection.cpp"
+#undef WINUI_XAML_TRANSFORMGROUP
 
     void TransformGroup::replacing(Property const& key, Object const& old, Object const& next)
     {
@@ -40,5 +36,12 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
     {
         auto m = matrix();
         return { m._11, m._12, m._21, m._22, m._31, m._32 };
+    }
+
+    TransformGroup::Object TransformGroup::initial(Property const& key)
+    {
+        if (&key != &ChildrenDescriptor) return Transform::initial(key);
+        if (!list.get()) list.set(Media::TransformCollection());
+        return list.get();
     }
 }

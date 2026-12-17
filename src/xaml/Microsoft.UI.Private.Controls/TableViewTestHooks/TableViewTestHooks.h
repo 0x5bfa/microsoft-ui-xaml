@@ -15,9 +15,9 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
         static bool UpdateColumnReorderDrag(Object const&, double);
         static bool CompleteColumnReorderDrag(Object const&, double);
         static bool IsColumnReorderDragging(Object const&);
-        static event_token RowCellRebuilt(Handler const& handler) { return rebuilt.add(handler); }
-        static void RowCellRebuilt(event_token const& token) { rebuilt.remove(token); }
-        static void notify(Object const& row) { rebuilt(row, nullptr); }
+        static event_token RowCellRebuilt(Handler const& handler);
+        static void RowCellRebuilt(event_token const& token);
+        static void notify(Object const& row);
     private:
         inline static event<Handler> rebuilt;
     };

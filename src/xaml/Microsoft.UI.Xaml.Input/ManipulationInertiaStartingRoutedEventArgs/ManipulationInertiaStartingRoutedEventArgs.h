@@ -11,13 +11,13 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     struct ManipulationInertiaStartingRoutedEventArgs : ManipulationMotionArgs<
         ManipulationInertiaStartingRoutedEventArgsT<ManipulationInertiaStartingRoutedEventArgs, Xaml::implementation::RoutedEventArgs>>
     {
-        UI::Input::ManipulationDelta Delta() { return sample.delta; }
-        Input::InertiaExpansionBehavior ExpansionBehavior() { return expansion.get(); }
-        void ExpansionBehavior(Input::InertiaExpansionBehavior const& value) { expansion.set(value); }
-        Input::InertiaRotationBehavior RotationBehavior() { return rotation.get(); }
-        void RotationBehavior(Input::InertiaRotationBehavior const& value) { rotation.set(value); }
-        Input::InertiaTranslationBehavior TranslationBehavior() { return translation.get(); }
-        void TranslationBehavior(Input::InertiaTranslationBehavior const& value) { translation.set(value); }
+        UI::Input::ManipulationDelta Delta();
+        Input::InertiaExpansionBehavior ExpansionBehavior();
+        void ExpansionBehavior(Input::InertiaExpansionBehavior const& value);
+        Input::InertiaRotationBehavior RotationBehavior();
+        void RotationBehavior(Input::InertiaRotationBehavior const& value);
+        Input::InertiaTranslationBehavior TranslationBehavior();
+        void TranslationBehavior(Input::InertiaTranslationBehavior const& value);
 
     private:
         mux::runtime::tracker_ref<Input::InertiaExpansionBehavior> expansion{ tracking };

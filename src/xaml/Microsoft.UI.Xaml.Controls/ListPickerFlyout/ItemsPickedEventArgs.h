@@ -11,14 +11,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct ItemsPickedEventArgs : generated::ItemsPickedEventArgsT<ItemsPickedEventArgs>
     {
         using List = winrt::Windows::Foundation::Collections::IVector<Object>;
-        List AddedItems() { return items(added); }
-        List RemovedItems() { return items(removed); }
+        List AddedItems();
+        List RemovedItems();
     private:
-        List items(mux::runtime::tracker_ref<List>& slot)
-        {
-            if (!slot.get()) slot.set(make<mux::runtime::ObjectVector<Object>>());
-            return slot.get();
-        }
+        List items(mux::runtime::tracker_ref<List>& slot);
         mux::runtime::tracker_ref<List> added{ tracking }, removed{ tracking };
     };
 }

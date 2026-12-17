@@ -50,52 +50,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return result;
     }
 
-    Controls::RecyclePool RecyclingElementFactory::RecyclePool()
+#define WINUI_XAML_RECYCLEPOOL
+#include "xaml/Microsoft.UI.Xaml.Controls/RecyclingElementFactory/RecyclingElementFactory.cpp"
+#undef WINUI_XAML_RECYCLEPOOL
+
+    void RecyclePool::PutElement(Element const& element, hstring const& key, Element const& owner)
     {
-        if (!pool.get()) pool.set(Controls::RecyclePool{});
-        return pool.get();
+        overridable().PutElementCore(element, key, owner);
     }
 
-    RecyclingElementFactory::Map RecyclingElementFactory::Templates()
+    RecyclePool::Element RecyclePool::TryGetElement(hstring const& key, Element const& owner)
     {
-        if (!templates.get()) templates.set(single_threaded_map<hstring, Xaml::DataTemplate>());
-        return templates.get();
-    }
-
-    hstring RecyclingElementFactory::OnSelectTemplateKeyCore(Object const& data, Xaml::UIElement const& owner)
-    {
-        auto args = make<SelectTemplateEventArgs>(data, owner);
-        using Handler = winrt::Windows::Foundation::TypedEventHandler<Controls::RecyclingElementFactory,
-            Controls::SelectTemplateEventArgs>;
-        raise<Handler>(L"Microsoft.UI.Xaml.Controls.RecyclingElementFactory.SelectTemplateKey",
-            get_strong().as<Controls::RecyclingElementFactory>(), args);
-        return args.TemplateKey();
-    }
-
-    Xaml::UIElement RecyclingElementFactory::GetElementCore(Xaml::ElementFactoryGetArgs const& args)
-    {
-        auto choices = Templates();
-        auto key = choices.Size() == 1 ? choices.First().Current().Key() :
-            overridable().OnSelectTemplateKeyCore(args.Data(), args.Parent());
-        if (key.empty() || !choices.HasKey(key)) throw hresult_error(E_FAIL, L"Unknown template key.");
-        auto parent = args.Parent().try_as<Controls::Panel>();
-        auto child = RecyclePool().TryGetElement(key, parent);
-        if (!child) child = choices.Lookup(key).LoadContent().as<Xaml::UIElement>();
-        if (!child) throw hresult_error(E_FAIL);
-        if (auto element = child.try_as<Xaml::FrameworkElement>()) element.DataContext(args.Data());
-        std::erase_if(keys, [](auto const& pair) { return !pair.first.get(); });
-        keys.emplace_back(child, key);
-        return child;
-    }
-
-    void RecyclingElementFactory::RecycleElementCore(Xaml::ElementFactoryRecycleArgs const& args)
-    {
-        auto child = args.Element();
-        auto match = std::find_if(keys.begin(), keys.end(), [&](auto const& pair) { return pair.first.get() == child; });
-        if (match == keys.end()) throw hresult_invalid_argument();
-        auto key = match->second;
-        keys.erase(match);
-        Xaml::implementation::DataTemplate::recycle(args);
-        RecyclePool().PutElement(child, key, args.Parent().try_as<Controls::Panel>());
+        return overridable().TryGetElementCore(key, owner);
     }
 }

@@ -10,9 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Markup::implementation
     struct MarkupExtension : mux::runtime::Tracked<MarkupExtension,
         MarkupExtensionT<MarkupExtension, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        IInspectable ProvideValue() { return nullptr; }
+        IInspectable ProvideValue();
 
         // Extensions written before IXamlServiceProvider override only the parameterless method.
-        IInspectable ProvideValue(Xaml::IXamlServiceProvider const&) { return overridable().ProvideValue(); }
+        IInspectable ProvideValue(Xaml::IXamlServiceProvider const&);
     };
 }

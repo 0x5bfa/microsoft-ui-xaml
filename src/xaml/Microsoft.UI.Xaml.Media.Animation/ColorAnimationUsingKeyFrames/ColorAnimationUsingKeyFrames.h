@@ -9,11 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct ColorAnimationUsingKeyFrames : generated::ColorAnimationUsingKeyFramesT<ColorAnimationUsingKeyFrames>
     {
-        Animation::ColorKeyFrameCollection KeyFrames()
-        {
-            if (!frames.get()) frames.set(Animation::ColorKeyFrameCollection());
-            return frames.get();
-        }
+        Animation::ColorKeyFrameCollection KeyFrames();
         double natural() override;
         Object sample(double seconds, double, Object const& base) override;
     private:

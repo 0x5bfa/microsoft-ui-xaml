@@ -183,4 +183,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto factor = args.Cumulative().Scale;
         if (factor < .95f || factor > 1.05f) args.Handled(select(factor > 1));
     }
+
+    bool SemanticZoom::DefaultIsZoomedInViewActive() { return true; }
+
+    bool SemanticZoom::DefaultCanChangeViews() { return true; }
+
+    bool SemanticZoom::DefaultIsZoomOutButtonEnabled() { return true; }
 }

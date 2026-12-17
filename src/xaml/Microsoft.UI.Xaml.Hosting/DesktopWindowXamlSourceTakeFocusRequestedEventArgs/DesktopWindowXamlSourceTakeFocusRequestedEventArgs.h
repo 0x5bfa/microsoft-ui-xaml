@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
     struct DesktopWindowXamlSourceTakeFocusRequestedEventArgs : DesktopWindowXamlSourceTakeFocusRequestedEventArgsT<DesktopWindowXamlSourceTakeFocusRequestedEventArgs>
     {
         using Navigation = Hosting::XamlSourceFocusNavigationRequest;
-        explicit DesktopWindowXamlSourceTakeFocusRequestedEventArgs(Navigation const& value) : request(value) {}
-        Navigation Request() { return request; }
+        explicit DesktopWindowXamlSourceTakeFocusRequestedEventArgs(Navigation const& value);
+        Navigation Request();
         Navigation request;
     };
 }

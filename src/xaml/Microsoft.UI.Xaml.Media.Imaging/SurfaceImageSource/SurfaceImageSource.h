@@ -50,7 +50,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         HRESULT begin(RECT const&, REFIID, void**, POINT*, bool d2d) noexcept;
         HRESULT end(bool d2d) noexcept;
         HRESULT suspend(bool pause) noexcept;
-        bool on_ui_thread() const { return thread == GetCurrentThreadId(); }
+        bool on_ui_thread() const;
 
         template<class Interface> struct Legacy : surfaces::Adapter<SurfaceImageSource, Interface>
         {

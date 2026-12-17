@@ -30,47 +30,21 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
             }
         };
         inline static Timing offsets{ 5, 50, 1000 }, zoom{ 250, 50, 1000 };
-        static Flag IsAnimationsEnabledOverride() { return animations; }
-        static void IsAnimationsEnabledOverride(Flag const& value) { animations = value; }
-        static bool AreAnchorNotificationsRaised() { return reportAnchor; }
-        static void AreAnchorNotificationsRaised(bool value) { reportAnchor = value; }
-        static bool AreInteractionSourcesNotificationsRaised() { return reportInteractionSources; }
-        static void AreInteractionSourcesNotificationsRaised(bool value) { reportInteractionSources = value; }
-        static bool AreExpressionAnimationStatusNotificationsRaised() { return reportExpressionAnimationStatus; }
-        static void AreExpressionAnimationStatusNotificationsRaised(bool value) { reportExpressionAnimationStatus = value; }
-        static void GetOffsetsChangeVelocityParameters(int32_t& unit, int32_t& minimum, int32_t& maximum)
-        {
-            auto value = offsets;
-            unit = value.unit;
-            minimum = value.minimum;
-            maximum = value.maximum;
-        }
-        static void SetOffsetsChangeVelocityParameters(int32_t unit, int32_t minimum, int32_t maximum)
-        {
-            if (minimum < 0 || minimum > maximum) throw hresult_invalid_argument();
-            offsets = { unit, minimum, maximum };
-        }
-        static void GetZoomFactorChangeVelocityParameters(int32_t& unit, int32_t& minimum, int32_t& maximum)
-        {
-            auto value = zoom;
-            unit = value.unit;
-            minimum = value.minimum;
-            maximum = value.maximum;
-        }
-        static void SetZoomFactorChangeVelocityParameters(int32_t unit, int32_t minimum, int32_t maximum)
-        {
-            if (minimum < 0 || minimum > maximum) throw hresult_invalid_argument();
-            zoom = { unit, minimum, maximum };
-        }
-        static void GetContentLayoutOffsetX(View const& view, float& offset)
-        {
-            offset = view ? get_self<Presenter>(view)->layoutOffset.x : 0;
-        }
+        static Flag IsAnimationsEnabledOverride();
+        static void IsAnimationsEnabledOverride(Flag const& value);
+        static bool AreAnchorNotificationsRaised();
+        static void AreAnchorNotificationsRaised(bool value);
+        static bool AreInteractionSourcesNotificationsRaised();
+        static void AreInteractionSourcesNotificationsRaised(bool value);
+        static bool AreExpressionAnimationStatusNotificationsRaised();
+        static void AreExpressionAnimationStatusNotificationsRaised(bool value);
+        static void GetOffsetsChangeVelocityParameters(int32_t& unit, int32_t& minimum, int32_t& maximum);
+        static void SetOffsetsChangeVelocityParameters(int32_t unit, int32_t minimum, int32_t maximum);
+        static void GetZoomFactorChangeVelocityParameters(int32_t& unit, int32_t& minimum, int32_t& maximum);
+        static void SetZoomFactorChangeVelocityParameters(int32_t unit, int32_t minimum, int32_t maximum);
+        static void GetContentLayoutOffsetX(View const& view, float& offset);
         static void SetContentLayoutOffsetX(View const& view, float offset);
-        static void GetContentLayoutOffsetY(View const& view, float& offset)
-        {
-            offset = view ? get_self<Presenter>(view)->layoutOffset.y : 0;
-        }
+        static void GetContentLayoutOffsetY(View const& view, float& offset);
         static void SetContentLayoutOffsetY(View const& view, float offset);
         static hstring GetTransformExpressionAnimationExpression(View const& view);
         static void SetTransformExpressionAnimationExpression(View const& view, hstring const& expression);
@@ -98,24 +72,24 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
         static Color GetSnapPointVisualizationColor(Snap const&);
         static void SetSnapPointVisualizationColor(Snap const&, Color const&);
         using AnchorEvaluatedHandler = Handler<Controls::ScrollPresenterTestHooksAnchorEvaluatedEventArgs>;
-        static event_token AnchorEvaluated(AnchorEvaluatedHandler const& handler) { return onAnchorEvaluated.add(handler); }
-        static void AnchorEvaluated(event_token const& token) noexcept { onAnchorEvaluated.remove(token); }
+        static event_token AnchorEvaluated(AnchorEvaluatedHandler const& handler);
+        static void AnchorEvaluated(event_token const& token) noexcept;
         inline static event<AnchorEvaluatedHandler> onAnchorEvaluated;
         using InteractionSourcesChangedHandler = Handler<Controls::ScrollPresenterTestHooksInteractionSourcesChangedEventArgs>;
-        static event_token InteractionSourcesChanged(InteractionSourcesChangedHandler const& handler) { return onInteractionSourcesChanged.add(handler); }
-        static void InteractionSourcesChanged(event_token const& token) noexcept { onInteractionSourcesChanged.remove(token); }
+        static event_token InteractionSourcesChanged(InteractionSourcesChangedHandler const& handler);
+        static void InteractionSourcesChanged(event_token const& token) noexcept;
         inline static event<InteractionSourcesChangedHandler> onInteractionSourcesChanged;
         using ExpressionAnimationStatusChangedHandler = Handler<Controls::ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgs>;
-        static event_token ExpressionAnimationStatusChanged(ExpressionAnimationStatusChangedHandler const& handler) { return onExpressionAnimationStatusChanged.add(handler); }
-        static void ExpressionAnimationStatusChanged(event_token const& token) noexcept { onExpressionAnimationStatusChanged.remove(token); }
+        static event_token ExpressionAnimationStatusChanged(ExpressionAnimationStatusChangedHandler const& handler);
+        static void ExpressionAnimationStatusChanged(event_token const& token) noexcept;
         inline static event<ExpressionAnimationStatusChangedHandler> onExpressionAnimationStatusChanged;
         using ContentLayoutOffsetXChangedHandler = Handler<winrt::Windows::Foundation::IInspectable>;
-        static event_token ContentLayoutOffsetXChanged(ContentLayoutOffsetXChangedHandler const& handler) { return onContentLayoutOffsetXChanged.add(handler); }
-        static void ContentLayoutOffsetXChanged(event_token const& token) noexcept { onContentLayoutOffsetXChanged.remove(token); }
+        static event_token ContentLayoutOffsetXChanged(ContentLayoutOffsetXChangedHandler const& handler);
+        static void ContentLayoutOffsetXChanged(event_token const& token) noexcept;
         inline static event<ContentLayoutOffsetXChangedHandler> onContentLayoutOffsetXChanged;
         using ContentLayoutOffsetYChangedHandler = Handler<winrt::Windows::Foundation::IInspectable>;
-        static event_token ContentLayoutOffsetYChanged(ContentLayoutOffsetYChangedHandler const& handler) { return onContentLayoutOffsetYChanged.add(handler); }
-        static void ContentLayoutOffsetYChanged(event_token const& token) noexcept { onContentLayoutOffsetYChanged.remove(token); }
+        static event_token ContentLayoutOffsetYChanged(ContentLayoutOffsetYChangedHandler const& handler);
+        static void ContentLayoutOffsetYChanged(event_token const& token) noexcept;
         inline static event<ContentLayoutOffsetYChangedHandler> onContentLayoutOffsetYChanged;
         static void anchor(View const&, Xaml::UIElement const&, double, double);
         static void sources(View const&);

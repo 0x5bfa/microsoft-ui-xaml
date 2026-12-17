@@ -14,36 +14,36 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using Offset = winrt::Windows::Foundation::IReference<double>;
         using Zoom = winrt::Windows::Foundation::IReference<float>;
-        static float DefaultZoomFactor() { return 1.f; }
-        static float DefaultMinZoomFactor() { return .1f; }
-        static float DefaultMaxZoomFactor() { return 10.f; }
-        static auto DefaultVerticalScrollMode() { return Controls::ScrollMode::Enabled; }
-        static auto DefaultHorizontalScrollMode() { return Controls::ScrollMode::Enabled; }
-        static auto DefaultVerticalScrollBarVisibility() { return Controls::ScrollBarVisibility::Visible; }
-        static auto DefaultComputedVerticalScrollBarVisibility() { return Xaml::Visibility::Visible; }
-        static auto DefaultComputedHorizontalScrollBarVisibility() { return Xaml::Visibility::Visible; }
-        static bool DefaultIsHorizontalRailEnabled() { return true; }
-        static bool DefaultIsVerticalRailEnabled() { return true; }
-        static bool DefaultIsHorizontalScrollChainingEnabled() { return true; }
-        static bool DefaultIsVerticalScrollChainingEnabled() { return true; }
-        static bool DefaultIsZoomChainingEnabled() { return true; }
-        static auto DefaultHorizontalSnapPointsType() { return SnapPointsType::Optional; }
-        static auto DefaultVerticalSnapPointsType() { return SnapPointsType::Optional; }
-        static auto DefaultZoomSnapPointsType() { return SnapPointsType::Optional; }
-        static bool DefaultIsScrollInertiaEnabled() { return true; }
-        static bool DefaultIsZoomInertiaEnabled() { return true; }
-        static bool DefaultBringIntoViewOnFocusChange() { return true; }
-        static auto DefaultZoomMode() { return Controls::ZoomMode::Enabled; }
+        static float DefaultZoomFactor();
+        static float DefaultMinZoomFactor();
+        static float DefaultMaxZoomFactor();
+        static Controls::ScrollMode DefaultVerticalScrollMode();
+        static Controls::ScrollMode DefaultHorizontalScrollMode();
+        static Controls::ScrollBarVisibility DefaultVerticalScrollBarVisibility();
+        static Xaml::Visibility DefaultComputedVerticalScrollBarVisibility();
+        static Xaml::Visibility DefaultComputedHorizontalScrollBarVisibility();
+        static bool DefaultIsHorizontalRailEnabled();
+        static bool DefaultIsVerticalRailEnabled();
+        static bool DefaultIsHorizontalScrollChainingEnabled();
+        static bool DefaultIsVerticalScrollChainingEnabled();
+        static bool DefaultIsZoomChainingEnabled();
+        static SnapPointsType DefaultHorizontalSnapPointsType();
+        static SnapPointsType DefaultVerticalSnapPointsType();
+        static SnapPointsType DefaultZoomSnapPointsType();
+        static bool DefaultIsScrollInertiaEnabled();
+        static bool DefaultIsZoomInertiaEnabled();
+        static bool DefaultBringIntoViewOnFocusChange();
+        static Controls::ZoomMode DefaultZoomMode();
         ~ScrollViewer();
         void changing_root(bool) override;
         Peer OnCreateAutomationPeer() override;
         Object initial(Property const&) override;
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
         bool ChangeView(Offset const&, Offset const&, Zoom const&, bool = false);
-        void ScrollToHorizontalOffset(double x) { ChangeView(x, nullptr, nullptr, true); }
-        void ScrollToVerticalOffset(double y) { ChangeView(nullptr, y, nullptr, true); }
-        void ZoomToFactor(float scale) { ChangeView(nullptr, nullptr, scale, true); }
-        void InvalidateScrollInfo() { InvalidateMeasure(); }
+        void ScrollToHorizontalOffset(double x);
+        void ScrollToVerticalOffset(double y);
+        void ZoomToFactor(float scale);
+        void InvalidateScrollInfo();
         void OnApplyTemplate() override;
         void OnBringIntoViewRequested(Xaml::BringIntoViewRequestedEventArgs const&) override;
         Size MeasureOverride(Size const&) override;

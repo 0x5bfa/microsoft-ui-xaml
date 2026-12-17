@@ -18,7 +18,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             RadioGroupPrevious
         };
 
-        InkToolbarFlyoutItem() { initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::InkToolbarFlyoutItem>()))); }
+        InkToolbarFlyoutItem();
 
         // IFrameworkElementOverrides / IUIElementOverrides
         void OnApplyTemplate() override;
@@ -48,7 +48,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnInvoked();
 
         // Cross-item access (UWP read m_radioGroupName via static_cast; lift uses get_self + this getter).
-        winrt::hstring RadioGroupName() const { return m_radioGroupName; }
+        winrt::hstring RadioGroupName() const;
 
     private:
         // Event handlers.

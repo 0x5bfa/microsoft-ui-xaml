@@ -11,15 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         RefreshRequestedEventArgsT<RefreshRequestedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         using Deferral = winrt::Windows::Foundation::Deferral;
-        explicit RefreshRequestedEventArgs(Deferral const& value) { completion.set(value); }
+        explicit RefreshRequestedEventArgs(Deferral const& value);
 
-        Deferral GetDeferral()
-        {
-            tracking.check_thread();
-            Deferral result([pin = get_strong()] { pin->complete(); });
-            ++pending;
-            return result;
-        }
+        Deferral GetDeferral();
 
         template<class Sender, class Owner>
         static void dispatch(Owner& owner, std::wstring_view name, Deferral const& callback)
@@ -42,16 +36,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
 
     private:
-        void complete()
-        {
-            tracking.check_thread();
-            if (--pending == 0)
-            {
-                auto callback = completion.get();
-                completion.set(nullptr);
-                if (callback) callback.Complete();
-            }
-        }
+        void complete();
         uint32_t pending{};
         mux::runtime::tracker_ref<Deferral> completion{ tracking };
     };

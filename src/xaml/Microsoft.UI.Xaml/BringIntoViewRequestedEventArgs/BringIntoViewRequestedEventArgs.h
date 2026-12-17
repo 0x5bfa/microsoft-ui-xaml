@@ -10,35 +10,23 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct BringIntoViewRequestedEventArgs : BringIntoViewRequestedEventArgsT<BringIntoViewRequestedEventArgs, RoutedEventArgs>
     {
-        bool AnimationDesired() { return animate; }
-        void AnimationDesired(bool value) { animate = value; }
-        double HorizontalAlignmentRatio() { return horizontal; }
-        double VerticalAlignmentRatio() { return vertical; }
-        double HorizontalOffset() { return x; }
-        double VerticalOffset() { return y; }
-        void HorizontalOffset(double value)
-        {
-            if (!std::isfinite(value)) throw hresult_invalid_argument();
-            x = value;
-        }
-        void VerticalOffset(double value)
-        {
-            if (!std::isfinite(value)) throw hresult_invalid_argument();
-            y = value;
-        }
+        bool AnimationDesired();
+        void AnimationDesired(bool value);
+        double HorizontalAlignmentRatio();
+        double VerticalAlignmentRatio();
+        double HorizontalOffset();
+        double VerticalOffset();
+        void HorizontalOffset(double value);
+        void VerticalOffset(double value);
         bool animate{};
         double horizontal{ NAN }, vertical{ NAN }, x{}, y{};
         using Rect = winrt::Windows::Foundation::Rect;
-        Rect TargetRect() { return rect; }
-        void TargetRect(Rect const& value) { rect = value; }
-        Xaml::UIElement TargetElement() { return target.get(); }
-        void TargetElement(Xaml::UIElement const& value)
-        {
-            if (!value) throw hresult_invalid_argument();
-            target.set(value);
-        }
-        bool Handled() { return handled; }
-        void Handled(bool value) { handled = value; }
+        Rect TargetRect();
+        void TargetRect(Rect const& value);
+        Xaml::UIElement TargetElement();
+        void TargetElement(Xaml::UIElement const& value);
+        bool Handled();
+        void Handled(bool value);
         bool handled{};
         Rect rect{};
         mux::runtime::tracker_ref<Xaml::UIElement> target{ tracking };

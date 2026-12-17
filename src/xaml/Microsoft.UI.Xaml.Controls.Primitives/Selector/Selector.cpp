@@ -2,6 +2,174 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_SELECTORPEERS)
+    Selector::Peer Selector::OnCreateAutomationPeer()
+    {
+        return Automation::Peers::SelectorAutomationPeer(self().as<Primitives::Selector>());
+    }
+
+    void Selector::notify_automation(Controls::SelectionChangedEventArgs const& args)
+    {
+        using namespace Automation::Peers;
+        using Event = AutomationEvents;
+        if (!AutomationPeer::ListenerExists(Event::SelectionPatternOnInvalidated) &&
+            !AutomationPeer::ListenerExists(Event::SelectionItemPatternOnElementSelected) &&
+            !AutomationPeer::ListenerExists(Event::SelectionItemPatternOnElementAddedToSelection) &&
+            !AutomationPeer::ListenerExists(Event::SelectionItemPatternOnElementRemovedFromSelection)) return;
+        auto current = FrameworkElementAutomationPeer::CreatePeerForElement(self()).try_as<SelectorAutomationPeer>();
+        if (current) get_self<Automation::Peers::implementation::SelectorAutomationPeer>(current)->selection_events(args);
+    }
+#elif defined(WINUI_XAML_FROM_SELECTORINPUT)
+    void Selector::PrepareContainerForItemOverride(Container const& container, Object const& item)
+    {
+        ItemsControl::PrepareContainerForItemOverride(container, item);
+        if (auto row = container.try_as<Primitives::SelectorItem>())
+        {
+            auto target = get_self<SelectorItem>(row);
+            target->attach(nullptr);
+            auto index = IndexFromContainer(container);
+            if (index >= 0 && row.IsSelected() != selected(index)) row.IsSelected(selected(index));
+            target->attach(self().as<Primitives::Selector>());
+            target->update_state(false);
+        }
+    }
+
+    void Selector::ClearContainerForItemOverride(Container const& container, Object const& item)
+    {
+        if (auto row = container.try_as<Primitives::SelectorItem>()) get_self<SelectorItem>(row)->attach(nullptr);
+        ItemsControl::ClearContainerForItemOverride(container, item);
+    }
+
+    bool Selector::GetIsSelectionActive(Xaml::DependencyObject const& element)
+    {
+        if (!element) throw hresult_invalid_argument();
+        auto value = element.try_as<Primitives::Selector>();
+        return value && get_self<Selector>(value)->active;
+    }
+
+    void Selector::refresh_containers()
+    {
+        for (auto const& slot : slots)
+            if (slot)
+                if (auto row = slot->container.get().try_as<Primitives::SelectorItem>())
+                    get_self<SelectorItem>(row)->update_state(true);
+    }
+
+    void Selector::selection_active(bool value)
+    {
+        if (std::exchange(active, value) == value) return;
+        update_state(true);
+        refresh_containers();
+    }
+
+    void Selector::OnGotFocus(Xaml::RoutedEventArgs const& e)
+    {
+        auto index = IndexFromContainer(e.OriginalSource().try_as<Container>());
+        if (index >= 0) focusedIndex = index;
+        selection_active(true);
+    }
+
+    void Selector::OnLostFocus(Xaml::RoutedEventArgs const&)
+    {
+        if (auto surface = host())
+            for (auto current = surface->focused.get(); current; current = node(current).visual_parent())
+                if (current == self()) return;
+        selection_active(false);
+    }
+
+    void Selector::activate(int32_t index, bool)
+    {
+        if (index >= 0 && selectable(index)) select_only(index);
+    }
+
+    bool Selector::selectable(int32_t index)
+    {
+        if (index < 0 || uint32_t(index) >= Items().Size()) return false;
+        auto item = ContainerFromIndex(index).try_as<Controls::Control>();
+        if (!item) item = Items().GetAt(index).try_as<Primitives::SelectorItem>();
+        return !item || (item.IsEnabled() && item.Visibility() == Xaml::Visibility::Visible);
+    }
+
+    void Selector::selection_changed(int32_t, int32_t current)
+    {
+        if (current < 0) return;
+        focusedIndex = current;
+        scroll_to(current);
+    }
+
+    void Selector::focus_item(int32_t index, Xaml::FocusState state)
+    {
+        if (!selectable(index)) return;
+        focusedIndex = index;
+        scroll_to(index);
+        if (auto target = ContainerFromIndex(index).try_as<Visual>()) target.Focus(state);
+    }
+
+    void Selector::scroll_to(int32_t index)
+    {
+        auto row = ContainerFromIndex(index).try_as<Visual>();
+        if (!row) return;
+        for (auto parent = node(row).visual_parent(); parent; parent = node(parent).visual_parent())
+        {
+            auto viewer = parent.try_as<Controls::ScrollViewer>();
+            if (!viewer) continue;
+            auto bounds = node(row).absolute();
+            auto viewport = node(viewer).absolute();
+            auto offset = [](double start, double size, double extent)
+            {
+                if (start < 0 || size > extent) return start;
+                return std::max(0., start + size - extent);
+            };
+            auto x = offset(bounds.X - viewport.X, bounds.Width, viewer.ViewportWidth());
+            auto y = offset(bounds.Y - viewport.Y, bounds.Height, viewer.ViewportHeight());
+            if (x || y) viewer.ChangeView(viewer.HorizontalOffset() + x, viewer.VerticalOffset() + y, nullptr, true);
+            break;
+        }
+    }
+
+    int32_t Selector::navigate(Key key, int32_t current)
+    {
+        auto count = int32_t(Items().Size());
+        if (!count) return -1;
+        int32_t step = 1, target = current;
+        switch (key)
+        {
+        case Key::Home: target = 0; break;
+        case Key::End: target = count - 1; step = -1; break;
+        case Key::GamepadLeftTrigger: case Key::GamepadLeftShoulder: case Key::PageUp:
+        case Key::GamepadRightTrigger: case Key::GamepadRightShoulder: case Key::PageDown:
+        {
+            bool back = key == Key::PageUp || key == Key::GamepadLeftTrigger || key == Key::GamepadLeftShoulder;
+            auto row = ContainerFromIndex(std::max(current, 0)).try_as<Visual>();
+            float height = row ? row.RenderSize().Height : 0;
+            float page = RenderSize().Height;
+            if (row)
+                for (auto ancestor = node(row).visual_parent(); ancestor; ancestor = node(ancestor).visual_parent())
+                    if (auto viewer = ancestor.try_as<Controls::ScrollViewer>())
+                    {
+                        page = float(viewer.ViewportHeight());
+                        break;
+                    }
+            step = back ? -1 : 1;
+            target = std::clamp(current + step * (height > 0 ? std::max(1, int32_t(page / height) - 1) : 1), 0, count - 1);
+            break;
+        }
+        case Key::Left: case Key::Right: case Key::Up: case Key::Down:
+            if (key == Key::Up || (key != Key::Down && (key == Key::Left) !=
+                (FlowDirection() == Xaml::FlowDirection::RightToLeft))) step = -1;
+            target = current < 0 ? (step > 0 ? 0 : count - 1) : current + step;
+            break;
+        default: return -1;
+        }
+        while (target >= 0 && target < count)
+        {
+            if (selectable(target)) return target;
+            target += step;
+        }
+        return -1;
+    }
+#else
 #include "xaml/Microsoft.UI.Xaml.Controls.Primitives/Selector/Selector.h"
 #include "xaml/Microsoft.UI.Xaml.Controls.Primitives/SelectorItem/SelectorItem.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/ItemCollection/ItemCollection.h"
@@ -390,4 +558,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         }
         apply_selection(std::move(next));
     }
+
+    int32_t Selector::DefaultSelectedIndex() { return -1; }
+
+    bool Selector::multiple() { return false; }
+
+    bool Selector::highlighted(int32_t, bool isSelected) { return isSelected; }
+
+    Selector::Indices const& Selector::selected_indices() const { return indices; }
+
+    bool Selector::allow_custom() { return false; }
 }
+#endif

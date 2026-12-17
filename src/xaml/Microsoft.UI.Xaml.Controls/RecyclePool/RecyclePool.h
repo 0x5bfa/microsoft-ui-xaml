@@ -11,14 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         generated::RecyclePoolT<RecyclePool, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         using Element = Xaml::UIElement;
-        void PutElement(Element const& element, hstring const& key, Element const& owner = nullptr)
-        {
-            overridable().PutElementCore(element, key, owner);
-        }
-        Element TryGetElement(hstring const& key, Element const& owner = nullptr)
-        {
-            return overridable().TryGetElementCore(key, owner);
-        }
+        void PutElement(Element const& element, hstring const& key, Element const& owner = nullptr);
+        Element TryGetElement(hstring const& key, Element const& owner = nullptr);
         void PutElementCore(Element const&, hstring const&, Element const&);
         Element TryGetElementCore(hstring const&, Element const&);
     private:

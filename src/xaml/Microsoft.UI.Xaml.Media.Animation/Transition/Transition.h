@@ -30,11 +30,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::factory_implementation
         Animation::ITransitionFactory, Animation::ITransitionFactoryPrivate>
     {
         using Object = winrt::Windows::Foundation::IInspectable;
-        hstring GetRuntimeClassName() const override { return L"Microsoft.UI.Xaml.Media.Animation.Transition"; }
-        Object ActivateInstance() const { return make<implementation::Transition>(); }
-        Animation::Transition CreateInstance(Object const& outer, Object& inner)
-        {
-            return winrt::impl::composable_factory<implementation::Transition>::CreateInstance<Animation::Transition>(outer, inner);
-        }
+        hstring GetRuntimeClassName() const override;
+        Object ActivateInstance() const;
+        Animation::Transition CreateInstance(Object const& outer, Object& inner);
     };
 }

@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct PivotItemAutomationPeer : generated::PivotItemAutomationPeerT<PivotItemAutomationPeer>
     {
-        explicit PivotItemAutomationPeer(Controls::PivotItem const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::TabItem; }
-        hstring GetClassNameCore() override { return L"PivotItem"; }
+        explicit PivotItemAutomationPeer(Controls::PivotItem const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
     };
 }

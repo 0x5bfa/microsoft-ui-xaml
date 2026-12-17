@@ -11,7 +11,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct FlowLayout : generated::FlowLayoutT<FlowLayout>, IFlowLayoutAlgorithmDelegates, OrientationBasedMeasures
     {
         FlowLayout();
-        static auto DefaultOrientation() { return Controls::Orientation::Horizontal; }
+        static Controls::Orientation DefaultOrientation();
 
         void InitializeForContextCore(
             Controls::VirtualizingLayoutContext const& context) override;
@@ -109,11 +109,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void Algorithm_OnLayoutRoundFactorChanged(
             const Controls::VirtualizingLayoutContext& /*context*/) override {};
 
-        void Algorithm_SetRealizedRange(int first, int last) override
-        {
-            firstRealized = first;
-            lastRealized = last;
-        }
+        void Algorithm_SetRealizedRange(int first, int last) override;
         void Algorithm_SetFlowLayoutAnchorInfoDbg(
             int index,
             double offset) override;
@@ -128,29 +124,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             double& avgCountInLine);
 
         winrt::com_ptr<FlowLayoutState> GetAsFlowState(
-            const winrt::Windows::Foundation::IInspectable& state)
-        {
-            if (!state) return nullptr;
-            return winrt::get_self<FlowLayoutState>(state.as<Controls::FlowLayoutState>())->get_strong();
-        }
+            const winrt::Windows::Foundation::IInspectable& state);
 
-        void InvalidateLayout()
-        {
-            InvalidateMeasure();
-        }
+        void InvalidateLayout();
 
         FlowLayoutAlgorithm& GetFlowAlgorithm(
-            const Controls::VirtualizingLayoutContext& context)
-        {
-            return GetAsFlowState(context.LayoutState())->FlowAlgorithm();
-        }
+            const Controls::VirtualizingLayoutContext& context);
 
         bool DoesRealizationWindowOverlapExtent(
             const winrt::Windows::Foundation::Rect& realizationWindow,
-            const winrt::Windows::Foundation::Rect& extent)
-        {
-            return MajorEnd(realizationWindow) >= MajorStart(extent) && MajorStart(realizationWindow) <= MajorEnd(extent);
-        }
+            const winrt::Windows::Foundation::Rect& extent);
 
         void UpdateIndexBasedLayoutOrientation(
             const Controls::Orientation& orientation);

@@ -265,19 +265,7 @@ namespace mux::runtime
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
-    bool UIElement::TryStartDirectManipulation(Input::Pointer const& value)
-    {
-        return mux::runtime::try_start(value);
-    }
-
-    bool UIElement::CancelDirectManipulations()
-    {
-        tracking.check_thread();
-        return mux::runtime::cancel(self());
-    }
-
-    void UIElement::RegisterAsScrollPort(Xaml::UIElement const& element)
-    {
-        mux::runtime::register_scroll_port(element);
-    }
+#define WINUI_XAML_FROM_MANIPULATION
+#include "xaml/Microsoft.UI.Xaml/UIElement/UIElement.cpp"
+#undef WINUI_XAML_FROM_MANIPULATION
 }

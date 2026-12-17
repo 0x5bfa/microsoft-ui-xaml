@@ -17,27 +17,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         }
     }
 
-    weak_ref<UIElementWeakCollection::Element> UIElementWeakCollection::reference(Element const& item) const
-    {
-        if (!item) throw hresult_invalid_argument();
-        for (auto const& caster : casters) check_receiver(item, caster.get());
-        return make_weak(item);
-    }
-
-    void UIElementWeakCollection::add_caster(Element const& caster)
-    {
-        std::erase_if(casters, [](auto const& item) { return !item.get(); });
-        casters.push_back(make_weak(caster));
-    }
-
-    void UIElementWeakCollection::remove_caster(Element const& caster) noexcept
-    {
-        std::erase_if(casters, [&](auto const& item)
-        {
-            auto owner = item.get();
-            return !owner || owner == caster;
-        });
-    }
+#define WINUI_XAML_SHADOWRECEIVERS
+#include "xaml/Microsoft.UI.Xaml/UIElementWeakCollection/UIElementWeakCollection.cpp"
+#undef WINUI_XAML_SHADOWRECEIVERS
 }
 
 namespace mux::runtime

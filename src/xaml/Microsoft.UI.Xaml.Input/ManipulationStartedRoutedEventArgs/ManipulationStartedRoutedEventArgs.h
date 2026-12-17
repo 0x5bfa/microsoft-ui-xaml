@@ -11,7 +11,7 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     struct ManipulationStartedRoutedEventArgs : ManipulationMotionArgs<
         ManipulationStartedRoutedEventArgsT<ManipulationStartedRoutedEventArgs, Xaml::implementation::RoutedEventArgs>>
     {
-        void Complete() { complete = true; }
+        void Complete();
         bool complete{};
     };
 }

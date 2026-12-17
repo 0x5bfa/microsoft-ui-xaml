@@ -277,4 +277,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         return measure ? Size{ result.Width + w, result.Height + h } : available;
     }
+
+    Controls::BackgroundSizing RelativePanel::sizing() { return BackgroundSizing(); }
+
+    Media::Brush RelativePanel::BorderBrushProtected() { return BorderBrush(); }
+
+    void RelativePanel::BorderBrushProtected(Media::Brush const& value) { BorderBrush(value); }
+
+    Xaml::Thickness RelativePanel::BorderThicknessProtected() { return BorderThickness(); }
+
+    void RelativePanel::BorderThicknessProtected(Xaml::Thickness const& value) { BorderThickness(value); }
+
+    Xaml::CornerRadius RelativePanel::CornerRadiusProtected() { return CornerRadius(); }
+
+    void RelativePanel::CornerRadiusProtected(Xaml::CornerRadius const& value) { CornerRadius(value); }
 }

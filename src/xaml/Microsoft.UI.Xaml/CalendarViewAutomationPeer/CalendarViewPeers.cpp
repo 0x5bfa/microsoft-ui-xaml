@@ -341,64 +341,15 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    CalendarView::Peer CalendarView::OnCreateAutomationPeer()
-    {
-        return make_self<Automation::Peers::implementation::CalendarViewAutomationPeer>(self().as<Controls::CalendarView>()).as<Peer>();
-    }
+#define WINUI_XAML_FROM_CALENDARVIEWPEERS_1
+#include "xaml/Microsoft.UI.Xaml.Controls/CalendarView/CalendarView.cpp"
+#undef WINUI_XAML_FROM_CALENDARVIEWPEERS_1
 
-    CalendarViewDayItem::Peer CalendarViewDayItem::OnCreateAutomationPeer()
-    {
-        return make_self<Automation::Peers::implementation::CalendarViewDayItemAutomationPeer>(self().as<Controls::CalendarViewDayItem>()).as<Peer>();
-    }
+#define WINUI_XAML_FROM_CALENDARVIEWPEERS
+#include "xaml/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewDayItem.cpp"
+#undef WINUI_XAML_FROM_CALENDARVIEWPEERS
 
-    void CalendarView::install_item_peer(Xaml::FrameworkElement const& element, bool header)
-    {
-        using namespace Automation::Peers::implementation;
-        if (header)
-            node(element).peer.set(make_self<FrameworkElementAutomationPeer>(element).as<Peer>());
-        else
-            node(element).peer.set(make_self<CalendarViewItemAutomationPeer>(element, self().as<Controls::CalendarView>()).as<Peer>());
-    }
-
-    CalendarView::Peer CalendarView::row_header(Date date)
-    {
-        if (DisplayMode() == Mode::Decade) return nullptr;
-        auto name = formatted(date, DisplayMode() == Mode::Month ? L"month.full year" : L"year");
-        // The same month/year should have one provider even across adjacent rows.
-        if (auto current = currentHeader.get(); current && current.GetName() == name) return current;
-        if (auto previous = previousHeader.get(); previous && previous.GetName() == name) return previous;
-        auto header = make_self<Automation::Peers::implementation::CalendarViewHeaderAutomationPeer>(
-            self().as<Controls::CalendarView>(), name).as<Peer>();
-        previousHeader.set(currentHeader.get());
-        currentHeader.set(header);
-        return header;
-    }
-
-    void CalendarView::install_scroll_peer(Controls::ScrollViewer const& viewer)
-    {
-        node(viewer).peer.set(make_self<Automation::Peers::implementation::CalendarScrollViewerAutomationPeer>(
-            viewer, self().as<Controls::CalendarView>()).as<Peer>());
-    }
-
-    void CalendarView::selection_automation(Dates const& added, Dates const& removed)
-    {
-        using Event = Automation::Peers::AutomationEvents;
-        using PeerFactory = Automation::Peers::FrameworkElementAutomationPeer;
-        if (!peer.get() && !Peer::ListenerExists(Event::SelectionPatternOnInvalidated) &&
-            !Peer::ListenerExists(Event::SelectionItemPatternOnElementSelected) &&
-            !Peer::ListenerExists(Event::SelectionItemPatternOnElementAddedToSelection) &&
-            !Peer::ListenerExists(Event::SelectionItemPatternOnElementRemovedFromSelection)) return;
-        bool single = added.size() == 1 && SelectedDates().Size() == 1;
-        if (!single && added.size() + removed.size() > 20)
-        {
-            PeerFactory::CreatePeerForElement(self()).RaiseAutomationEvent(Event::SelectionPatternOnInvalidated);
-            return;
-        }
-        for (auto date : added)
-            if (auto item = day_item(date)) PeerFactory::CreatePeerForElement(item).RaiseAutomationEvent(single ?
-                Event::SelectionItemPatternOnElementSelected : Event::SelectionItemPatternOnElementAddedToSelection);
-        for (auto date : removed)
-            if (auto item = day_item(date))
-                PeerFactory::CreatePeerForElement(item).RaiseAutomationEvent(Event::SelectionItemPatternOnElementRemovedFromSelection);
-    }
+#define WINUI_XAML_FROM_CALENDARVIEWPEERS_2
+#include "xaml/Microsoft.UI.Xaml.Controls/CalendarView/CalendarView.cpp"
+#undef WINUI_XAML_FROM_CALENDARVIEWPEERS_2
 }

@@ -16,8 +16,8 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
         static void SetOutputDebugStringLevelForType(hstring const& type, bool info, bool verbose);
         static void SetLoggingLevelForType(hstring const& type, bool info, bool verbose);
         static void SetLoggingLevelForInstance(Object const& sender, bool info, bool verbose);
-        static event_token LoggingMessage(Handler const& handler) { return messages.add(handler); }
-        static void LoggingMessage(event_token const& token) noexcept { messages.remove(token); }
+        static event_token LoggingMessage(Handler const& handler);
+        static void LoggingMessage(event_token const& token) noexcept;
 
         inline static event<Handler> messages;
     };

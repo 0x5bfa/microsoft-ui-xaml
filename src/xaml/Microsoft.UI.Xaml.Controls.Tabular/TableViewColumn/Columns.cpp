@@ -13,102 +13,20 @@
 #ifdef MUX_PRERELEASE
 namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 {
-    void TableViewColumn::DisplayMemberBinding(Data::Binding const& value)
-    {
-        if (value == display.get()) return;
-        display.set(value);
-        NotifyCellContentChanged();
-    }
+#define WINUI_XAML_COLUMNS
+#include "xaml/Microsoft.UI.Xaml.Controls.Tabular/TableViewColumn/TableViewColumn.cpp"
+#undef WINUI_XAML_COLUMNS
 
-    void TableViewColumn::CellToolTipBinding(Data::Binding const& value)
-    {
-        if (value == tip.get()) return;
-        tip.set(value);
-        NotifyCellContentChanged();
-    }
+#define WINUI_XAML_COLUMNS
+#include "xaml/Microsoft.UI.Xaml.Controls.Tabular/TableViewTemplateColumn/TableViewTemplateColumn.cpp"
+#undef WINUI_XAML_COLUMNS
 
-    void TableViewColumn::NotifyCellContentChanged()
-    {
-        if (refresh) refresh();
-    }
+#define WINUI_XAML_COLUMNS
+#include "xaml/Microsoft.UI.Xaml.Controls.Tabular/TableViewCellsPanel/TableViewCellsPanel.cpp"
+#undef WINUI_XAML_COLUMNS
 
-    void TableViewColumn::changed(Property const& key)
-    {
-        if (&key == &WidthDescriptor || &key == &MinWidthDescriptor || &key == &MaxWidthDescriptor)
-        {
-            if (auto owner = table.get()) get_self<TableView>(owner)->update_columns();
-        }
-        else if (&key != &ActualWidthDescriptor && &key != &SortDirectionDescriptor) NotifyCellContentChanged();
-    }
-
-    void TableViewColumn::set_width(double value)
-    {
-        auto minimum = std::max(0., MinWidth());
-        auto maximum = std::max(minimum, MaxWidth());
-        update(ActualWidthDescriptor, Source::Inherited, box_value(std::clamp(value, minimum, maximum)));
-    }
-
-    hstring TableViewColumn::GetSortMemberPathCore()
-    {
-        if (auto path = SortMemberPath(); !path.empty()) return path;
-        auto binding = DisplayMemberBinding();
-        if (binding && !binding.Source() && !binding.RelativeSource() && binding.ElementName().empty())
-            if (auto path = binding.Path()) return path.Path();
-        return {};
-    }
-
-    Xaml::FrameworkElement TableViewColumn::GenerateElementCore(Object const&)
-    {
-        auto binding = DisplayMemberBinding();
-        if (!binding) return nullptr;
-        Controls::TextBlock text;
-        text.VerticalAlignment(Xaml::VerticalAlignment::Center);
-        text.TextTrimming(Xaml::TextTrimming::CharacterEllipsis);
-        text.SetBinding(Controls::TextBlock::TextProperty(), binding);
-        return text;
-    }
-
-    Xaml::FrameworkElement TableViewTemplateColumn::GenerateElementCore(Object const& data)
-    {
-        if (auto templateValue = CellTemplate())
-            return templateValue.LoadContent().try_as<Xaml::FrameworkElement>();
-        return TableViewColumn::GenerateElementCore(data);
-    }
-
-    TableViewCellsPanel::Size TableViewCellsPanel::MeasureOverride(Size const& available)
-    {
-        Size result{};
-        for (auto const& child : children())
-        {
-            child.Measure({ INFINITY, available.Height });
-            result.Width += child.DesiredSize().Width;
-            result.Height = std::max(result.Height, child.DesiredSize().Height);
-        }
-        return result;
-    }
-
-    TableViewCellsPanel::Size TableViewCellsPanel::ArrangeOverride(Size const& size)
-    {
-        bool rtl = FlowDirection() == Xaml::FlowDirection::RightToLeft;
-        float x = rtl ? size.Width : 0;
-        for (auto const& child : children())
-        {
-            auto width = child.DesiredSize().Width;
-            if (rtl) x -= width;
-            child.Arrange({ x, 0, width, size.Height });
-            if (!rtl) x += width;
-        }
-        return size;
-    }
-
-    Xaml::DataTemplate TableViewRowTemplateSelector::SelectTemplateCore(IInspectable const& item)
-    {
-        bool group = !!item.try_as<Tabular::TableViewGroupInfo>();
-        return Xaml::DataTemplate(Xaml::DataTemplateElementFactory([group]() -> Xaml::UIElement
-        {
-            if (group) return Tabular::TableViewGroupHeader{};
-            return Tabular::TableViewRow{};
-        }));
-    }
+#define WINUI_XAML_COLUMNS
+#include "xaml/Microsoft.UI.Xaml.Controls.Tabular/TableViewRowTemplateSelector/TableViewRowTemplateSelector.cpp"
+#undef WINUI_XAML_COLUMNS
 }
 #endif

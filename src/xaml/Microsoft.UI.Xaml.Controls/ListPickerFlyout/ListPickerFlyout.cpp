@@ -225,4 +225,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (std::exchange(indexRequest, false)) complete(box_value(SelectedIndex()));
         else PickerFlyoutBase::dismissed();
     }
+
+    ListPickerFlyout::List ListPickerFlyout::SelectedItems() { return selectionList.get(); }
+
+    int32_t ListPickerFlyout::DefaultSelectedIndex() { return -1; }
+
+    winrt::Windows::Foundation::IAsyncOperation<ListPickerFlyout::Result> ListPickerFlyout::ShowAtAsync(Xaml::FrameworkElement const& target)
+    {
+        return show<Result>(target);
+    }
+
+    bool ListPickerFlyout::ShouldShowConfirmationButtons()
+    {
+        return SelectionMode() == ListPickerFlyoutSelectionMode::Multiple;
+    }
 }

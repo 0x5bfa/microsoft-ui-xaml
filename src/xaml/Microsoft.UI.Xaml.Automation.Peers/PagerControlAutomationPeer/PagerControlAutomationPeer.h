@@ -11,16 +11,12 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     struct PagerControlAutomationPeer : PagerControlAutomationPeerT<PagerControlAutomationPeer,
         FrameworkElementAutomationPeer, Automation::Provider::ISelectionProvider>
     {
-        explicit PagerControlAutomationPeer(Controls::PagerControl const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::Menu; }
-        hstring GetClassNameCore() override { return hstring(name_of<Controls::PagerControl>()); }
-        Object GetPatternCore(Pattern const& pattern) override
-        {
-            if (pattern == Pattern::Selection) return get_strong().as<Automation::Provider::ISelectionProvider>();
-            return FrameworkElementAutomationPeer::GetPatternCore(pattern);
-        }
-        bool CanSelectMultiple() { return false; }
-        bool IsSelectionRequired() { return true; }
+        explicit PagerControlAutomationPeer(Controls::PagerControl const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
+        Object GetPatternCore(Pattern const& pattern) override;
+        bool CanSelectMultiple();
+        bool IsSelectionRequired();
         com_array<Provider> GetSelection();
     };
 }

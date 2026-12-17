@@ -23,14 +23,14 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         Expression GetBindingExpression(Identifier const&);
         void refresh_bindings();
         Object GetValue(Identifier const& dp);
-        Object GetAnimationBaseValue(Identifier const& dp) { return effective(mux::runtime::descriptor(dp), Source::Local); }
+        Object GetAnimationBaseValue(Identifier const& dp);
         Object ReadLocalValue(Identifier const& dp);
         void SetValue(Identifier const& dp, Object const& value);
         void ClearValue(Identifier const& dp);
         int64_t RegisterPropertyChangedCallback(Identifier const& dp, Callback const& callback);
         void UnregisterPropertyChangedCallback(Identifier const& dp, int64_t token);
-        winrt::Windows::UI::Core::CoreDispatcher Dispatcher() { return nullptr; }
-        UI::Dispatching::DispatcherQueue DispatcherQueue() { return tracking.dispatcher(); }
+        winrt::Windows::UI::Core::CoreDispatcher Dispatcher();
+        UI::Dispatching::DispatcherQueue DispatcherQueue();
 
         template<class Handler>
         event_token AddEvent(std::wstring_view name, Handler const& handler, bool handledToo = false)
@@ -61,11 +61,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
             raise_before<Handler>(name, sender, args, m_token);
         }
 
-        bool has_handler(std::wstring_view name) const
-        {
-            return std::any_of(m_events.begin(), m_events.end(),
-                [&](auto const& entry) { return entry.second->name == name; });
-        }
+        bool has_handler(std::wstring_view name) const;
 
         template<class Handler, class Sender, class Args>
         void queue_event(std::wstring_view name, Sender const& sender, Args const& args,
@@ -101,20 +97,15 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 
         using Source = mux::runtime::PropertySource;
         void update(Property const&, Source, std::optional<Object> const&);
-        void initialize(Property const& key, Object const& value)
-        {
-            tracking.check_thread();
-            key.validate(value);
-            m_values.set(key, Source::Inherited, tracking, value);
-        }
-        virtual Object initial(Property const& key) { return mux::runtime::initial_value(key); }
+        void initialize(Property const& key, Object const& value);
+        virtual Object initial(Property const& key);
     protected:
-        virtual void replacing(Property const&, Object const&, Object const&) {}
-        virtual void replaced(Property const&, Object const&, Object const&) {}
+        virtual void replacing(Property const&, Object const&, Object const&);
+        virtual void replaced(Property const&, Object const&, Object const&);
         virtual void local_write(Property const&, bool);
         std::map<Property const*, mux::runtime::tracker_ref<Expression>> bindings;
-        virtual void changed(Property const&) {}
-        virtual void retain_publication() {}
+        virtual void changed(Property const&);
+        virtual void retain_publication();
 
     private:
         struct Subscription

@@ -23,7 +23,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void invoke() override;
         void open();
         virtual void primary_click();
-        virtual bool checked() { return false; }
+        virtual bool checked();
     protected:
         bool hasLoaded{};
     private:

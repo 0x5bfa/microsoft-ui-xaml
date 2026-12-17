@@ -11,11 +11,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         PipsPager();
         ~PipsPager();
-        static int32_t DefaultNumberOfPages() { return -1; }
-        static int32_t DefaultMaxVisiblePips() { return 5; }
-        static auto DefaultOrientation() { return Controls::Orientation::Horizontal; }
-        static auto DefaultPreviousButtonVisibility() { return PipsPagerButtonVisibility::Collapsed; }
-        static auto DefaultNextButtonVisibility() { return PipsPagerButtonVisibility::Collapsed; }
+        static int32_t DefaultNumberOfPages();
+        static int32_t DefaultMaxVisiblePips();
+        static Controls::Orientation DefaultOrientation();
+        static PipsPagerButtonVisibility DefaultPreviousButtonVisibility();
+        static PipsPagerButtonVisibility DefaultNextButtonVisibility();
 
         Visual default_content() override;
         void OnApplyTemplate() override;
@@ -30,8 +30,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Visual GetSelectedItem();
 
     private:
-        bool horizontal() { return Orientation() == Controls::Orientation::Horizontal; }
-        bool wrap() { return WrapMode() == PipsPagerWrapMode::Wrap; }
+        bool horizontal();
+        bool wrap();
         void Disconnect();
         void UpdateLayoutVirtualization();
         void RestoreLayoutVirtualization();

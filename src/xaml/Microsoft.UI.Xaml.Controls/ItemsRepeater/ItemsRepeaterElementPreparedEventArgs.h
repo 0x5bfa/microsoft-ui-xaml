@@ -9,13 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ItemsRepeaterElementPreparedEventArgs : mux::runtime::Tracked<ItemsRepeaterElementPreparedEventArgs, ItemsRepeaterElementPreparedEventArgsT<ItemsRepeaterElementPreparedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        ItemsRepeaterElementPreparedEventArgs(Xaml::UIElement const& element, int32_t valueIndex)
-        {
-            visual.set(element);
-            m_Index = valueIndex;
-        }
-        Xaml::UIElement Element() { return visual.get(); }
-        int32_t Index() { return m_Index; }
+        ItemsRepeaterElementPreparedEventArgs(Xaml::UIElement const& element, int32_t valueIndex);
+        Xaml::UIElement Element();
+        int32_t Index();
     private:
         mux::runtime::tracker_ref<Xaml::UIElement> visual{ tracking };
         int32_t m_Index;

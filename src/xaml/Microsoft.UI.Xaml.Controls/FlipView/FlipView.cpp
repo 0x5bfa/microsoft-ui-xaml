@@ -306,28 +306,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!flip || move_page(SelectedIndex() + direction, Xaml::FocusState::Pointer)) args.Handled(true);
     }
 
-    void FlipViewItem::OnKeyDown(Input::KeyRoutedEventArgs const& args)
-    {
-        if (auto view = selector.get().try_as<Controls::FlipView>())
-            get_self<FlipView>(view)->OnKeyDown(args);
-    }
-
-    void FlipViewItem::OnPointerWheelChanged(Input::PointerRoutedEventArgs const& args)
-    {
-        if (auto view = selector.get().try_as<Controls::FlipView>())
-            get_self<FlipView>(view)->OnPointerWheelChanged(args);
-    }
-
-    void FlipViewItem::OnPointerPressed(Input::PointerRoutedEventArgs const& args)
-    {
-        if (args.Pointer().PointerDeviceType() == UI::Input::PointerDeviceType::Touch)
-        {
-            if (auto view = selector.get().try_as<Controls::FlipView>(); view && IsEnabled())
-                get_self<FlipView>(view)->OnPointerPressed(args);
-            return;
-        }
-        SelectorItem::OnPointerPressed(args);
-    }
+#define WINUI_XAML_FLIPVIEW
+#include "xaml/Microsoft.UI.Xaml.Controls/FlipView/FlipViewItem.cpp"
+#undef WINUI_XAML_FLIPVIEW
 
     void FlipView::OnPointerEntered(Input::PointerRoutedEventArgs const& args)
     {
@@ -397,4 +378,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (std::abs(distance) >= 24 && move_page(SelectedIndex() + (distance < 0 ? 1 : -1), Xaml::FocusState::Pointer))
             args.Handled(true);
     }
+
+    bool FlipView::DefaultUseTouchAnimationsForAllNavigation() { return true; }
+
+    bool FlipView::IsItemItsOwnContainerOverride(Object const& item) { return !!item.try_as<Controls::FlipViewItem>(); }
+
+    FlipView::Container FlipView::GetContainerForItemOverride() { return Controls::FlipViewItem{}; }
+
+    void FlipView::OnPointerCanceled(Input::PointerRoutedEventArgs const& e) { OnPointerCaptureLost(e); }
 }

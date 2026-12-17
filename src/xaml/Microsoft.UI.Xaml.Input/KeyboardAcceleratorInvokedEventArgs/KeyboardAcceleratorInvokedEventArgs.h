@@ -10,16 +10,12 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     struct KeyboardAcceleratorInvokedEventArgs : mux::runtime::Tracked<KeyboardAcceleratorInvokedEventArgs,
         KeyboardAcceleratorInvokedEventArgsT<KeyboardAcceleratorInvokedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        KeyboardAcceleratorInvokedEventArgs(Xaml::DependencyObject const& element, Input::KeyboardAccelerator const& accelerator)
-        {
-            m_element.set(element);
-            m_accelerator.set(accelerator);
-        }
+        KeyboardAcceleratorInvokedEventArgs(Xaml::DependencyObject const& element, Input::KeyboardAccelerator const& accelerator);
 
-        bool Handled() { return m_handled; }
-        void Handled(bool value) { m_handled = value; }
-        Xaml::DependencyObject Element() { return m_element.get(); }
-        Input::KeyboardAccelerator KeyboardAccelerator() { return m_accelerator.get(); }
+        bool Handled();
+        void Handled(bool value);
+        Xaml::DependencyObject Element();
+        Input::KeyboardAccelerator KeyboardAccelerator();
 
     private:
         bool m_handled{};

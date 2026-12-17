@@ -9,20 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ElementFactory : generated::ElementFactoryT<ElementFactory>
     {
-        Xaml::UIElement GetElement(Xaml::ElementFactoryGetArgs const& args)
-        {
-            if (!args) throw hresult_invalid_argument();
-            return overridable().GetElementCore(args);
-        }
-        void RecycleElement(Xaml::ElementFactoryRecycleArgs const& args)
-        {
-            if (!args) throw hresult_invalid_argument();
-            overridable().RecycleElementCore(args);
-        }
-        virtual Xaml::UIElement GetElementCore(Xaml::ElementFactoryGetArgs const& args)
-        {
-            return args.Data().try_as<Xaml::UIElement>();
-        }
-        virtual void RecycleElementCore(Xaml::ElementFactoryRecycleArgs const&) {}
+        Xaml::UIElement GetElement(Xaml::ElementFactoryGetArgs const& args);
+        void RecycleElement(Xaml::ElementFactoryRecycleArgs const& args);
+        virtual Xaml::UIElement GetElementCore(Xaml::ElementFactoryGetArgs const& args);
+        virtual void RecycleElementCore(Xaml::ElementFactoryRecycleArgs const&);
     };
 }

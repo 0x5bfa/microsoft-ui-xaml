@@ -16,7 +16,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         LinedFlowLayout();
         ~LinedFlowLayout();
         static constexpr std::wstring_view infoEvent = L"Microsoft.UI.Xaml.Controls.LinedFlowLayout.ItemsInfoRequested";
-        Controls::LinedFlowLayout sender() { return get_strong().as<Controls::LinedFlowLayout>(); }
+        Controls::LinedFlowLayout sender();
 
         // Properties' default values.
         static constexpr auto DefaultItemsJustification() { return Controls::LinedFlowLayoutItemsJustification::Start; }
@@ -45,20 +45,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             winrt::Windows::Foundation::IInspectable const& source,
             Interop::NotifyCollectionChangedEventArgs const& args) override;
 
-        void SetDesiredAspectRatios(winrt::array_view<double const> const& values)
-        {
-            m_itemsInfoDesiredAspectRatiosForFastPath = { values.begin(), values.end() };
-        }
+        void SetDesiredAspectRatios(winrt::array_view<double const> const& values);
 
-        void SetMinWidths(winrt::array_view<double const> const& values)
-        {
-            m_itemsInfoMinWidthsForFastPath = { values.begin(), values.end() };
-        }
+        void SetMinWidths(winrt::array_view<double const> const& values);
 
-        void SetMaxWidths(winrt::array_view<double const> const& values)
-        {
-            m_itemsInfoMaxWidthsForFastPath = { values.begin(), values.end() };
-        }
+        void SetMaxWidths(winrt::array_view<double const> const& values);
 
         int RequestedRangeStartIndex();
         int RequestedRangeLength();
@@ -70,131 +61,50 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         void changed(Property const& key) override;
 
-        int FirstRealizedItemIndexDbg() const
-        {
-            if (!m_wasInitializedForContext)
-            {
-                return -1;
-            }
+        int FirstRealizedItemIndexDbg() const;;
 
-            return m_elementManager.GetFirstRealizedDataIndex();
-        };
+        int LastRealizedItemIndexDbg() const;;
 
-        int LastRealizedItemIndexDbg() const
-        {
-            if (!m_wasInitializedForContext)
-            {
-                return -1;
-            }
+        int FirstFrozenItemIndexDbg() const;;
 
-            const int realizedElementCount = m_elementManager.GetRealizedElementCount();
-            return realizedElementCount == 0 ? -1 : m_elementManager.GetFirstRealizedDataIndex() + realizedElementCount - 1;
-        };
+        int LastFrozenItemIndexDbg() const;;
 
-        int FirstFrozenItemIndexDbg() const
-        {
-            return m_firstFrozenItemIndex;
-        };
+        double AverageItemAspectRatioDbg() const;;
 
-        int LastFrozenItemIndexDbg() const
-        {
-            return m_lastFrozenItemIndex;
-        };
-
-        double AverageItemAspectRatioDbg() const
-        {
-            return m_averageItemAspectRatioDbg;
-        };
-
-        double ForcedAverageItemAspectRatioDbg() const
-        {
-            return m_forcedAverageItemAspectRatioDbg;
-        };
+        double ForcedAverageItemAspectRatioDbg() const;;
 
         void ForcedAverageItemAspectRatioDbg(
-            double forcedAverageItemAspectRatio)
-        {
-            if (m_forcedAverageItemAspectRatioDbg != forcedAverageItemAspectRatio)
-            {
-                m_forcedAverageItemAspectRatioDbg = forcedAverageItemAspectRatio;
-                InvalidateLayout();
-            }
-        };
+            double forcedAverageItemAspectRatio);;
 
-        double ForcedAverageItemsPerLineDividerDbg() const
-        {
-            return m_forcedAverageItemsPerLineDividerDbg;
-        };
+        double ForcedAverageItemsPerLineDividerDbg() const;;
 
         void ForcedAverageItemsPerLineDividerDbg(
-            double forcedAverageItemsPerLineDivider)
-        {
-            if (m_forcedAverageItemsPerLineDividerDbg != forcedAverageItemsPerLineDivider)
-            {
-                m_forcedAverageItemsPerLineDividerDbg = forcedAverageItemsPerLineDivider;
-                InvalidateLayout();
-            }
-        };
+            double forcedAverageItemsPerLineDivider);;
 
-        double ForcedWrapMultiplierDbg() const
-        {
-            return m_forcedWrapMultiplierDbg;
-        };
+        double ForcedWrapMultiplierDbg() const;;
 
         // Allows to change LinedFlowLayout::GetItemWidthMultiplierThreshold()'s return value for testing purposes.
         void ForcedWrapMultiplierDbg(
-            double forcedWrapMultiplier)
-        {
-            if (m_forcedWrapMultiplierDbg != forcedWrapMultiplier)
-            {
-                m_forcedWrapMultiplierDbg = forcedWrapMultiplier;
-                InvalidateLayout();
-            }
-        };
+            double forcedWrapMultiplier);;
 
-        bool IsFastPathSupportedDbg() const
-        {
-            return m_isFastPathSupportedDbg;
-        };
+        bool IsFastPathSupportedDbg() const;;
 
         // Allows the fall path layout to be turned off for testing purposes.
         // This allows for instance to provide sizing information for an entire
         // small source collection and still exercise the regular path.
         void IsFastPathSupportedDbg(
-            bool isFastPathSupported)
-        {
-            if (m_isFastPathSupportedDbg != isFastPathSupported)
-            {
-                m_isFastPathSupportedDbg = isFastPathSupported;
-
-                if (UsesFastPathLayout())
-                {
-                    ResetItemsInfo();
-                }
-
-                InvalidateLayout();
-            }
-        };
+            bool isFastPathSupported);;
 
         void InvalidateLayout(
             bool forceRelayout = true,
             bool resetItemsInfo = false,
             bool invalidateMeasure = true);
 
-        double RawAverageItemsPerLineDbg() const
-        {
-            return m_averageItemsPerLine.first;
-        };
+        double RawAverageItemsPerLineDbg() const;;
 
-        double SnappedAverageItemsPerLineDbg() const
-        {
-            return m_averageItemsPerLine.second;
-        };
+        double SnappedAverageItemsPerLineDbg() const;;
 
-        int GetLineIndexDbg(int itemIndex) const
-        {
-            return GetLineIndex(itemIndex, UsesFastPathLayout());
-        }
+        int GetLineIndexDbg(int itemIndex) const;
 
         void ClearItemAspectRatios();
         void UnlockItems();

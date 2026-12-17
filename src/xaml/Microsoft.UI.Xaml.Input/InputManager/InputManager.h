@@ -11,15 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     struct InputManager
     {
         using Manager = Hosting::implementation::WindowsXamlManager;
-        static LastInputDeviceType GetLastInputDeviceType()
-        {
-            if (auto current = Manager::GetForCurrentThread()) return get_self<Manager>(current)->lastInput;
-            return LastInputDeviceType::None;
-        }
+        static LastInputDeviceType GetLastInputDeviceType();
 
-        static void record(LastInputDeviceType type)
-        {
-            if (auto current = Manager::GetForCurrentThread()) get_self<Manager>(current)->lastInput = type;
-        }
+        static void record(LastInputDeviceType type);
     };
 }

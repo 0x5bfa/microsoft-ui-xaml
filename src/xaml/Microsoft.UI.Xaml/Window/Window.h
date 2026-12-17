@@ -35,10 +35,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         bool Visible();
         Visual Content();
         void Content(Visual const&);
-        Core CoreWindow() { tracking.check_thread(); return core; }
+        Core CoreWindow();
         UI::Composition::Compositor Compositor();
         winrt::Windows::UI::Core::CoreDispatcher Dispatcher();
-        Queue DispatcherQueue() { tracking.check_thread(); return queue; }
+        Queue DispatcherQueue();
         hstring Title();
         void Title(hstring const&);
         bool ExtendsContentIntoTitleBar();
@@ -55,27 +55,27 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         void Width(double);
         double Height();
         void Height(double);
-        double MinWidth() { return limit(MinX); }
-        void MinWidth(double value) { limit(MinX, value); }
-        double MinHeight() { return limit(MinY); }
-        void MinHeight(double value) { limit(MinY, value); }
-        double MaxWidth() { return limit(MaxX); }
-        void MaxWidth(double value) { limit(MaxX, value); }
-        double MaxHeight() { return limit(MaxY); }
-        void MaxHeight(double value) { limit(MaxY, value); }
-        hstring PlacementId() { tracking.check_thread(); return placement; }
+        double MinWidth();
+        void MinWidth(double value);
+        double MinHeight();
+        void MinHeight(double value);
+        double MaxWidth();
+        void MaxWidth(double value);
+        double MaxHeight();
+        void MaxHeight(double value);
+        hstring PlacementId();
         void PlacementId(hstring const&);
 
         template<typename Args>
         using Handler = winrt::Windows::Foundation::TypedEventHandler<mux::runtime::Object, Args>;
-        event_token Activated(Handler<Xaml::WindowActivatedEventArgs> const& value) { return activated.add(tracking, value); }
-        void Activated(event_token const& token) noexcept { activated.remove(token); }
-        event_token Closed(Handler<Xaml::WindowEventArgs> const& value) { return closedEvent.add(tracking, value); }
-        void Closed(event_token const& token) noexcept { closedEvent.remove(token); }
-        event_token SizeChanged(Handler<Xaml::WindowSizeChangedEventArgs> const& value) { return resized.add(tracking, value); }
-        void SizeChanged(event_token const& token) noexcept { resized.remove(token); }
-        event_token VisibilityChanged(Handler<Xaml::WindowVisibilityChangedEventArgs> const& value) { return visibility.add(tracking, value); }
-        void VisibilityChanged(event_token const& token) noexcept { visibility.remove(token); }
+        event_token Activated(Handler<Xaml::WindowActivatedEventArgs> const& value);
+        void Activated(event_token const& token) noexcept;
+        event_token Closed(Handler<Xaml::WindowEventArgs> const& value);
+        void Closed(event_token const& token) noexcept;
+        event_token SizeChanged(Handler<Xaml::WindowSizeChangedEventArgs> const& value);
+        void SizeChanged(event_token const& token) noexcept;
+        event_token VisibilityChanged(Handler<Xaml::WindowVisibilityChangedEventArgs> const& value);
+        void VisibilityChanged(event_token const& token) noexcept;
 
         void attach_view();
         void shutdown() noexcept;

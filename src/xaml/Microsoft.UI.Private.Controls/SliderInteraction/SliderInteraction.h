@@ -22,8 +22,8 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
         void OnPointerCanceled(UI::Xaml::UIElement const&, UI::Xaml::Input::PointerRoutedEventArgs const&) override;
         void OnPointerCaptureLost(UI::Xaml::UIElement const&, UI::Xaml::Input::PointerRoutedEventArgs const&) override;
         using Notification = UI::Xaml::Data::PropertyChangedEventHandler;
-        event_token PropertyChanged(Notification const& handler) { return changes.add(handler); }
-        void PropertyChanged(event_token token) noexcept { changes.remove(token); }
+        event_token PropertyChanged(Notification const& handler);
+        void PropertyChanged(event_token token) noexcept;
         mux::runtime::CollectionEvent<Notification> changes{ tracking };
         UI::Xaml::Controls::Orientation Orientation();
         void Orientation(UI::Xaml::Controls::Orientation const&);

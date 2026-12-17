@@ -10,10 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     struct SelectorItemAutomationPeer : generated::SelectorItemAutomationPeerT<SelectorItemAutomationPeer>
     {
         SelectorItemAutomationPeer() = default;
-        SelectorItemAutomationPeer(Object const& item, Peers::SelectorAutomationPeer const& parent)
-        {
-            initialize_item(item, parent);
-        }
+        SelectorItemAutomationPeer(Object const& item, Peers::SelectorAutomationPeer const& parent);
         Object GetPatternCore(Pattern const&) override;
         bool IsEnabledCore() override;
         int32_t GetPositionInSetCore() override;

@@ -11,6 +11,6 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     struct ScrollViewerAutomationPeer : ScrollProvider<generated::ScrollViewerAutomationPeerT<ScrollViewerAutomationPeer>, Controls::ScrollViewer>
     {
         using ScrollProvider::ScrollProvider;
-        hstring GetClassNameCore() override { return L"ScrollViewer"; }
+        hstring GetClassNameCore() override;
     };
 }

@@ -10,10 +10,9 @@
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    RichEditBox::Peer RichEditBox::OnCreateAutomationPeer()
-    {
-        return Automation::Peers::RichEditBoxAutomationPeer(self().as<Controls::RichEditBox>());
-    }
+#define WINUI_XAML_FROM_RICHEDITBOXAUTOMATIONPEER
+#include "xaml/Microsoft.UI.Xaml.Controls/RichEditBox/RichEditBox.cpp"
+#undef WINUI_XAML_FROM_RICHEDITBOXAUTOMATIONPEER
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
@@ -112,4 +111,16 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     RichPeer::Range RichPeer::GetCaretRange(bool& active) { return view_peer().as<TextProvider2>().GetCaretRange(active); }
     RichPeer::Range RichPeer::GetActiveComposition() { return view_peer().as<EditProvider>().GetActiveComposition(); }
     RichPeer::Range RichPeer::GetConversionTarget() { return view_peer().as<EditProvider>().GetConversionTarget(); }
+
+    RichEditBoxAutomationPeer::RichEditBoxAutomationPeer(Controls::RichEditBox const& value)
+    {
+        if (!value) throw hresult_invalid_argument();
+        owner = value;
+    }
+
+    hstring RichEditBoxAutomationPeer::GetClassNameCore() { return L"RichEditBox"; }
+
+    RichEditBoxAutomationPeer::Type RichEditBoxAutomationPeer::GetAutomationControlTypeCore() { return Type::Edit; }
+
+    Automation::SupportedTextSelection RichEditBoxAutomationPeer::SupportedTextSelection() { return Automation::SupportedTextSelection::Single; }
 }

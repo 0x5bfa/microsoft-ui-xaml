@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
 {
     struct Hyperlink : generated::HyperlinkT<Hyperlink>
     {
-        static Documents::UnderlineStyle DefaultUnderlineStyle() { return Documents::UnderlineStyle::Single; }
-        static bool DefaultIsTabStop() { return true; }
-        static Media::Brush DefaultForeground() { return Media::SolidColorBrush({ 255, 0, 103, 192 }); }
+        static Documents::UnderlineStyle DefaultUnderlineStyle();
+        static bool DefaultIsTabStop();
+        static Media::Brush DefaultForeground();
         bool Focus(Xaml::FocusState);
         void set_focus(Xaml::FocusState);
         void invoke();

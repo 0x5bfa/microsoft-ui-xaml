@@ -2,3 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Media.Animation.QuarticEase.factory.g.inl"
+
+namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
+{
+    double QuarticEase::curve(double t) { return t * t * t * t; }
+}

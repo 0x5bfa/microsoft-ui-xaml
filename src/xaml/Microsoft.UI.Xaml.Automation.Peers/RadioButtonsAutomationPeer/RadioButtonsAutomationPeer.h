@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct RadioButtonsAutomationPeer : generated::RadioButtonsAutomationPeerT<RadioButtonsAutomationPeer>
     {
-        explicit RadioButtonsAutomationPeer(Controls::RadioButtons const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::Group; }
-        hstring GetClassNameCore() override { return hstring(name_of<Controls::RadioButtons>()); }
+        explicit RadioButtonsAutomationPeer(Controls::RadioButtons const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
         hstring GetNameCore() override;
     };
 }

@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct SplineDoubleKeyFrame : generated::SplineDoubleKeyFrameT<SplineDoubleKeyFrame>
     {
-        SplineDoubleKeyFrame() { initialize(KeySplineDescriptor, Animation::KeySpline()); }
+        SplineDoubleKeyFrame();
     };
 }

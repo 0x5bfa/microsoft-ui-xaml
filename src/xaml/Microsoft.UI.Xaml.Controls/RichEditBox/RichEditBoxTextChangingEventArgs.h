@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct RichEditBoxTextChangingEventArgs : RichEditBoxTextChangingEventArgsT<RichEditBoxTextChangingEventArgs>
     {
-        explicit RichEditBoxTextChangingEventArgs(bool changing) : changing(changing) {}
-        bool IsContentChanging() const { return changing; }
+        explicit RichEditBoxTextChangingEventArgs(bool changing);
+        bool IsContentChanging() const;
     private:
         bool const changing;
     };

@@ -2,6 +2,20 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_ITEMPEERS)
+    ItemsControl::Peer ItemsControl::OnCreateAutomationPeer()
+    {
+        return Automation::Peers::ItemsControlAutomationPeer(self().as<Controls::ItemsControl>());
+    }
+#elif defined(WINUI_XAML_FROM_ITEMCONTAINERGENERATOR)
+    Controls::ItemContainerGenerator ItemsControl::ItemContainerGenerator()
+    {
+        if (!generator.get())
+            generator.set(make<implementation::ItemContainerGenerator>(self().as<Controls::ItemsControl>()));
+        return generator.get();
+    }
+#else
 #include "xaml/Microsoft.UI.Xaml.Controls/ItemCollection/ItemCollection.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/ItemsPanelTemplate/ItemsPanelTemplate.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/Control/Control.h"
@@ -279,4 +293,23 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto owner = child ? GetItemsOwner(node(child).visual_parent()) : nullptr;
         return owner && owner.IndexFromContainer(container) >= 0 ? owner : nullptr;
     }
+
+    Controls::Panel ItemsControl::ItemsPanelRoot() { return panel.get(); }
+
+    bool ItemsControl::IsItemItsOwnContainerOverride(Object const& item) { return !!item.try_as<Visual>(); }
+
+    ItemsControl::Container ItemsControl::GetContainerForItemOverride() { return Controls::ContentPresenter{}; }
+
+    void ItemsControl::OnItemsChanged(Object const&) {}
+
+    void ItemsControl::OnItemContainerStyleChanged(Xaml::Style const&, Xaml::Style const&) {}
+
+    void ItemsControl::OnItemContainerStyleSelectorChanged(Controls::StyleSelector const&, Controls::StyleSelector const&) {}
+
+    void ItemsControl::OnItemTemplateChanged(Xaml::DataTemplate const&, Xaml::DataTemplate const&) {}
+
+    void ItemsControl::OnItemTemplateSelectorChanged(Controls::DataTemplateSelector const&, Controls::DataTemplateSelector const&) {}
+
+    void ItemsControl::OnGroupStyleSelectorChanged(Controls::GroupStyleSelector const&, Controls::GroupStyleSelector const&) {}
 }
+#endif

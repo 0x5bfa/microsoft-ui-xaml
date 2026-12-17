@@ -9,11 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ComboBoxItem : generated::ComboBoxItemT<ComboBoxItem>
     {
-        Peer OnCreateAutomationPeer() override
-        {
-            return Automation::Peers::ComboBoxItemAutomationPeer(self().as<Controls::ComboBoxItem>());
-        }
-        Controls::ComboBox parent_combo() { return selector.get().try_as<Controls::ComboBox>(); }
+        Peer OnCreateAutomationPeer() override;
+        Controls::ComboBox parent_combo();
         void update_state(bool) override;
         void OnPointerEntered(Input::PointerRoutedEventArgs const&) override;
     private:

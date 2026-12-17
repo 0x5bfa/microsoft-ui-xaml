@@ -14,15 +14,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using PlaybackSource = winrt::Windows::Media::Playback::IMediaPlaybackSource;
         using Transport = Controls::MediaTransportControls;
         using Store = Xaml::implementation::DependencyObject::Source;
-        static Media::Stretch DefaultStretch() { return Media::Stretch::Uniform; }
+        static Media::Stretch DefaultStretch();
 
         MediaPlayerElement();
         bool AutoPlay();
-        void AutoPlay(bool value) { SetValue(AutoPlayProperty(), box_value(value)); }
+        void AutoPlay(bool value);
         PlaybackSource Source();
-        void Source(PlaybackSource const& value) { SetValue(SourceProperty(), value); }
+        void Source(PlaybackSource const& value);
         void SetMediaPlayer(Player const&);
-        Transport TransportControls() { tracking.check_thread(); return transport.get(); }
+        Transport TransportControls();
         void TransportControls(Transport const&);
 
         Object initial(Property const&) override;

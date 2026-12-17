@@ -9,16 +9,13 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct ToggleMenuFlyoutItemAutomationPeer : generated::ToggleMenuFlyoutItemAutomationPeerT<ToggleMenuFlyoutItemAutomationPeer>
     {
-        explicit ToggleMenuFlyoutItemAutomationPeer(Controls::ToggleMenuFlyoutItem const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::MenuItem; }
+        explicit ToggleMenuFlyoutItemAutomationPeer(Controls::ToggleMenuFlyoutItem const& value);
+        Type GetAutomationControlTypeCore() override;
         hstring GetNameCore() override;
         hstring GetAcceleratorKeyCore() override;
         int32_t GetPositionInSetCore() override;
         int32_t GetSizeOfSetCore() override;
-        Object GetPatternCore(Pattern const& pattern) override
-        {
-            return pattern == Pattern::Toggle ? get_strong().as<Object>() : FrameworkElementAutomationPeer::GetPatternCore(pattern);
-        }
+        Object GetPatternCore(Pattern const& pattern) override;
         Automation::ToggleState ToggleState();
         void Toggle();
     };

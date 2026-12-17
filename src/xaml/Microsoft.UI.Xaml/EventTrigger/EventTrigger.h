@@ -10,13 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct EventTrigger : generated::EventTriggerT<EventTrigger>
     {
-        Xaml::RoutedEvent RoutedEvent() { return eventId; }
-        void RoutedEvent(Xaml::RoutedEvent const& value) { eventId = value; }
-        Xaml::TriggerActionCollection Actions()
-        {
-            if (!actions.get()) actions.set(make<TriggerActionCollection>());
-            return actions.get();
-        }
+        Xaml::RoutedEvent RoutedEvent();
+        void RoutedEvent(Xaml::RoutedEvent const& value);
+        Xaml::TriggerActionCollection Actions();
         Xaml::RoutedEvent eventId{ nullptr };
         mux::runtime::tracker_ref<Xaml::TriggerActionCollection> actions{ tracking };
     };

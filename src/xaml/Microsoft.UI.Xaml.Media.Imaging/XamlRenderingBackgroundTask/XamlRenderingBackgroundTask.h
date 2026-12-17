@@ -18,12 +18,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
 
         // The desktop WinUI contract exposes IBackgroundTask through QI,
         // but rejects activation by a background task host before dispatch.
-        void Run(Instance const&)
-        {
-            throw hresult_error(E_UNEXPECTED, L"XamlRenderingBackgroundTask is not available yet in WinUI 3.");
-        }
+        void Run(Instance const&);
 
         // The base override deliberately does nothing. Derived tasks own OnRun.
-        virtual void OnRun(Instance const&) {}
+        virtual void OnRun(Instance const&);
     };
 }

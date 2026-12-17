@@ -13,12 +13,7 @@ namespace winrt::Microsoft::UI::Xaml::Resources::implementation
         static Resources::CustomXamlResourceLoader Current();
         static void Current(Resources::CustomXamlResourceLoader const& value);
 
-        IInspectable GetResource(hstring const&, hstring const&, hstring const&, hstring const&)
-        {
-            tracking.check_thread();
-            // Only an application override supplies resources. The base contract returns E_NOTIMPL.
-            throw hresult_not_implemented();
-        }
+        IInspectable GetResource(hstring const&, hstring const&, hstring const&, hstring const&);
     };
 }
 

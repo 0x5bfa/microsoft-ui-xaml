@@ -179,4 +179,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             }
         }
     }
+
+    FlowLayoutAlgorithm& UniformGridLayoutState::FlowAlgorithm() { return m_flowAlgorithm; }
+
+    double UniformGridLayoutState::EffectiveItemWidth() const { return m_effectiveItemWidth; }
+
+    double UniformGridLayoutState::EffectiveItemHeight() const { return m_effectiveItemHeight; }
 }

@@ -25,7 +25,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         static float DetermineStrokeWidth(Controls::InkToolbarPenButton const& penButton);
 
         // UWP IPenButtonDerived (implemented by concrete leaf pen buttons).
-        virtual bool SupportsDynamicStrokeWidthChange() { return true; }
+        virtual bool SupportsDynamicStrokeWidthChange();
         virtual winrt::Windows::UI::Input::Inking::InkDrawingAttributes CreateInkDrawingAttributes();
         virtual std::vector<winrt::Windows::UI::Color> GetColors();
 

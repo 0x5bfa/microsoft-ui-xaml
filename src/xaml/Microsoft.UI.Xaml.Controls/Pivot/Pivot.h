@@ -10,10 +10,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct Pivot : generated::PivotT<Pivot>
     {
         Peer OnCreateAutomationPeer() override;
-        static bool DefaultIsHeaderItemsCarouselEnabled() { return true; }
-        static int32_t DefaultSelectedIndex() { return -1; }
-        bool IsItemItsOwnContainerOverride(Object const& item) override { return !!item.try_as<Controls::PivotItem>(); }
-        Container GetContainerForItemOverride() override { return Controls::PivotItem{}; }
+        static bool DefaultIsHeaderItemsCarouselEnabled();
+        static int32_t DefaultSelectedIndex();
+        bool IsItemItsOwnContainerOverride(Object const& item) override;
+        Container GetContainerForItemOverride() override;
         void replaced(Property const&, Object const&, Object const&) override;
         Visual default_content() override;
         void refresh_items() override;

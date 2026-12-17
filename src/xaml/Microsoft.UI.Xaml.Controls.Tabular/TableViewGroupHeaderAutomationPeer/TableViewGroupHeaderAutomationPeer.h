@@ -9,22 +9,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 {
     struct TableViewGroupHeaderAutomationPeer : generated::TableViewGroupHeaderAutomationPeerT<TableViewGroupHeaderAutomationPeer>
     {
-        explicit TableViewGroupHeaderAutomationPeer(Tabular::TableViewGroupHeader const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::Group; }
-        Object GetPatternCore(Pattern const& kind) override
-        {
-            if (kind == Pattern::GridItem) return get_strong().as<Automation::Provider::IGridItemProvider>();
-            if (kind == Pattern::ExpandCollapse) return get_strong().as<Automation::Provider::IExpandCollapseProvider>();
-            return FrameworkElementAutomationPeer::GetPatternCore(kind);
-        }
+        explicit TableViewGroupHeaderAutomationPeer(Tabular::TableViewGroupHeader const& value);
+        Type GetAutomationControlTypeCore() override;
+        Object GetPatternCore(Pattern const& kind) override;
         int32_t Row();
-        int32_t Column() { return 0; }
+        int32_t Column();
         int32_t ColumnSpan();
-        int32_t RowSpan() { return 1; }
+        int32_t RowSpan();
         Provider ContainingGrid();
         Automation::ExpandCollapseState ExpandCollapseState();
-        void Expand() { change(true); }
-        void Collapse() { change(false); }
+        void Expand();
+        void Collapse();
         void change(bool);
         hstring GetNameCore() override;
     };

@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct ThicknessHelper : ThicknessHelperT<ThicknessHelper>
     {
-        static Xaml::Thickness FromLengths(double l, double t, double r, double b) { return { l, t, r, b }; }
-        static Xaml::Thickness FromUniformLength(double value) { return { value, value, value, value }; }
+        static Xaml::Thickness FromLengths(double l, double t, double r, double b);
+        static Xaml::Thickness FromUniformLength(double value);
     };
 }

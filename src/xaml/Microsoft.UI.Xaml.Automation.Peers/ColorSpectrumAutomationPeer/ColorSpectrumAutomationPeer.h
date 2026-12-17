@@ -14,18 +14,18 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         using Spectrum = Controls::Primitives::ColorSpectrum;
         using Color = winrt::Windows::UI::Color;
         using Hsva = winrt::Windows::Foundation::Numerics::float4;
-        explicit ColorSpectrumAutomationPeer(Spectrum const& value) { owner = value; }
+        explicit ColorSpectrumAutomationPeer(Spectrum const& value);
 
         Object GetPatternCore(Pattern const&) override;
-        Type GetAutomationControlTypeCore() override { return Type::Slider; }
+        Type GetAutomationControlTypeCore() override;
         hstring GetLocalizedControlTypeCore() override;
         hstring GetNameCore() override;
-        hstring GetClassNameCore() override { return hstring(name_of<Spectrum>()); }
+        hstring GetClassNameCore() override;
         hstring GetHelpTextCore() override;
         Rect GetBoundingRectangleCore() override;
         Point GetClickablePointCore() override;
 
-        bool IsReadOnly() { return false; }
+        bool IsReadOnly();
         hstring Value();
         using FrameworkElementAutomationPeer::SetValue;
         void SetValue(hstring const& value);

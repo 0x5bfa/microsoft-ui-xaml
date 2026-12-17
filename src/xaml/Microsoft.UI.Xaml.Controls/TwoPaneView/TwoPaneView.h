@@ -10,12 +10,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct TwoPaneView : generated::TwoPaneViewT<TwoPaneView>
     {
         TwoPaneView();
-        static double DefaultMinWideModeWidth() { return 641; }
-        static double DefaultMinTallModeHeight() { return 641; }
-        static Xaml::GridLength DefaultPane1Length() { return { 1, GridUnitType::Auto }; }
-        static Xaml::GridLength DefaultPane2Length() { return { 1, GridUnitType::Star }; }
-        static auto DefaultWideModeConfiguration() { return TwoPaneViewWideModeConfiguration::LeftRight; }
-        static auto DefaultTallModeConfiguration() { return TwoPaneViewTallModeConfiguration::TopBottom; }
+        static double DefaultMinWideModeWidth();
+        static double DefaultMinTallModeHeight();
+        static Xaml::GridLength DefaultPane1Length();
+        static Xaml::GridLength DefaultPane2Length();
+        static TwoPaneViewWideModeConfiguration DefaultWideModeConfiguration();
+        static TwoPaneViewTallModeConfiguration DefaultTallModeConfiguration();
 
         Visual default_content() override;
         void OnApplyTemplate() override;

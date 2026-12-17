@@ -14,84 +14,30 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Kind = Controls::InputValidationKind;
         using Target = Controls::IInputValidationControl;
 
-        Mode InputValidationMode() const { tracking.check_thread(); return mode; }
-        Kind InputValidationKind() const { tracking.check_thread(); return kind; }
-        void InputValidationMode(Mode value)
-        {
-            tracking.check_thread();
-            if (std::exchange(mode, value) != value) refresh();
-        }
-        void InputValidationKind(Kind value)
-        {
-            tracking.check_thread();
-            if (std::exchange(kind, value) != value) refresh();
-        }
+        Mode InputValidationMode() const;
+        Kind InputValidationKind() const;
+        void InputValidationMode(Mode value);
+        void InputValidationKind(Kind value);
 
-        bool CanValidate(Target const& target)
-        {
-            check(target);
-            return overridable().CanValidateCore(target);
-        }
-        void Validate(Target const& target)
-        {
-            check(target);
-            overridable().ValidateCore(target);
-        }
+        bool CanValidate(Target const& target);
+        void Validate(Target const& target);
 
-        bool CanValidateCore(Target const& target)
-        {
-            check(target);
-            // Continuous validation starts after the first error. Only Auto
-            // defers the decision to the control's own validation mode.
-            return target.HasValidationErrors() && (mode != Mode::Auto || target.InputValidationMode() != Mode::Disabled);
-        }
+        bool CanValidateCore(Target const& target);
 
-        void ValidateCore(Target const& target)
-        {
-            // The base command supplies no application-specific validation
-            // rule. Derived commands populate ValidationErrors in this override.
-            check(target);
-        }
+        void ValidateCore(Target const& target);
 
         // A command may be shared by multiple controls. Keep its listeners
         // weak and recheck the binding after reentrant visual-state changes.
-        void attach(Target const& target)
-        {
-            check(target);
-            detach(target);
-            targets.emplace_back(target);
-            update(target);
-        }
+        void attach(Target const& target);
 
-        void detach(Target const& target)
-        {
-            tracking.check_thread();
-            std::erase_if(targets, [&](auto const& weak)
-            {
-                auto current = weak.get();
-                return !current || current == target;
-            });
-        }
+        void detach(Target const& target);
 
         void update(Target const& target) const;
 
     private:
-        void check(Target const& target) const
-        {
-            tracking.check_thread();
-            if (!target) throw hresult_invalid_argument();
-        }
+        void check(Target const& target) const;
 
-        void refresh()
-        {
-            auto command = get_strong().as<Controls::InputValidationCommand>();
-            auto snapshot = targets;
-            for (auto const& weak : snapshot)
-                if (auto current = weak.get())
-                    if (auto source = current.try_as<Controls::IInputValidationControl2>(); source && source.ValidationCommand() == command)
-                        update(current);
-            std::erase_if(targets, [](auto const& weak) { return !weak.get(); });
-        }
+        void refresh();
 
         Mode mode{ Mode::Default };
         Kind kind{ Kind::Auto };

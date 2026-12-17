@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct SemanticZoom : generated::SemanticZoomT<SemanticZoom>
     {
-        static bool DefaultIsZoomedInViewActive() { return true; }
-        static bool DefaultCanChangeViews() { return true; }
-        static bool DefaultIsZoomOutButtonEnabled() { return true; }
+        static bool DefaultIsZoomedInViewActive();
+        static bool DefaultCanChangeViews();
+        static bool DefaultIsZoomOutButtonEnabled();
         Visual default_content() override;
         Peer OnCreateAutomationPeer() override;
         void ToggleActiveView();

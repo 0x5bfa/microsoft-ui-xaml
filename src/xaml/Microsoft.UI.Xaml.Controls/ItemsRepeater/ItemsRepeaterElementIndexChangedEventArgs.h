@@ -9,15 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ItemsRepeaterElementIndexChangedEventArgs : mux::runtime::Tracked<ItemsRepeaterElementIndexChangedEventArgs, ItemsRepeaterElementIndexChangedEventArgsT<ItemsRepeaterElementIndexChangedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        ItemsRepeaterElementIndexChangedEventArgs(Xaml::UIElement const& element, int32_t valueOldIndex, int32_t valueNewIndex)
-        {
-            visual.set(element);
-            m_OldIndex = valueOldIndex;
-            m_NewIndex = valueNewIndex;
-        }
-        Xaml::UIElement Element() { return visual.get(); }
-        int32_t OldIndex() { return m_OldIndex; }
-        int32_t NewIndex() { return m_NewIndex; }
+        ItemsRepeaterElementIndexChangedEventArgs(Xaml::UIElement const& element, int32_t valueOldIndex, int32_t valueNewIndex);
+        Xaml::UIElement Element();
+        int32_t OldIndex();
+        int32_t NewIndex();
     private:
         mux::runtime::tracker_ref<Xaml::UIElement> visual{ tracking };
         int32_t m_OldIndex;

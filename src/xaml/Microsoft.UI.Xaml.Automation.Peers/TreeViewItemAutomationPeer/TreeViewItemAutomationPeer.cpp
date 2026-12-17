@@ -60,17 +60,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         weak_ref<Controls::TreeViewList> list;
     };
 
-    AutomationPeer::Object TreeViewListAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        if (auto list = Owner().try_as<Controls::TreeViewList>())
-        {
-            if (pattern == Pattern::DropTarget) return make<TreeDropTarget>(list);
-            if (pattern == Pattern::Selection)
-                if (auto tree = get_self<Controls::implementation::TreeViewList>(list)->tree.get();
-                    tree && tree.SelectionMode() == Controls::TreeViewSelectionMode::Multiple) return make<TreeSelection>();
-        }
-        return ListViewAutomationPeer::GetPatternCore(pattern);
-    }
+#define WINUI_XAML_TREEVIEWITEMAUTOMATIONPEER
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/TreeViewListAutomationPeer/TreeViewListAutomationPeer.cpp"
+#undef WINUI_XAML_TREEVIEWITEMAUTOMATIONPEER
 
     Controls::TreeView TreeViewItemAutomationPeer::tree()
     {
@@ -152,38 +144,15 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         if (auto control = tree()) get_self<Controls::implementation::TreeView>(control)->select(node(), false);
     }
 
-    Peers::TreeViewItemAutomationPeer TreeViewItemDataAutomationPeer::row_peer()
-    {
-        if (auto parent = ItemsControlAutomationPeer())
-            if (auto list = parent.Owner().try_as<Controls::TreeViewList>())
-                if (auto row = list.ContainerFromItem(Item()).try_as<Controls::TreeViewItem>())
-                    if (auto peer = Peers::FrameworkElementAutomationPeer::CreatePeerForElement(row).try_as<Peers::TreeViewItemAutomationPeer>())
-                        return peer;
-        throw hresult_error(HRESULT(0x80040200));
-    }
+#define WINUI_XAML_TREEVIEWITEMAUTOMATIONPEER
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/TreeViewItemDataAutomationPeer/TreeViewItemDataAutomationPeer.cpp"
+#undef WINUI_XAML_TREEVIEWITEMAUTOMATIONPEER
 
-    Controls::TreeViewNode TreeViewItemDataAutomationPeer::node()
-    {
-        if (auto parent = ItemsControlAutomationPeer())
-            if (auto list = parent.Owner().try_as<Controls::TreeViewList>())
-                if (auto control = get_self<Controls::implementation::TreeViewList>(list)->tree.get())
-                    return get_self<Controls::implementation::TreeView>(control)->find(Item());
-        return nullptr;
-    }
+    TreeViewItemAutomationPeer::TreeViewItemAutomationPeer(Controls::TreeViewItem const& value) : Base(value) {}
 
-    AutomationPeer::Object TreeViewItemDataAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        if (pattern == Pattern::ExpandCollapse) return get_strong().as<Automation::Provider::IExpandCollapseProvider>();
-        if (pattern == Pattern::SelectionItem || pattern == Pattern::Invoke)
-            if (auto row = owner.get())
-                if (auto peer = Peers::FrameworkElementAutomationPeer::CreatePeerForElement(row)) return peer.GetPattern(pattern);
-        return ItemAutomationPeer::GetPatternCore(pattern);
-    }
+    TreeViewItemAutomationPeer::Type TreeViewItemAutomationPeer::GetAutomationControlTypeCore() { return Type::TreeItem; }
 
-    int32_t TreeViewItemDataAutomationPeer::GetPositionInSetCore() { return position(node()); }
-    int32_t TreeViewItemDataAutomationPeer::GetSizeOfSetCore() { return size_of_set(node()); }
-    int32_t TreeViewItemDataAutomationPeer::GetLevelCore() { return level(node()); }
-    Automation::ExpandCollapseState TreeViewItemDataAutomationPeer::ExpandCollapseState() { return row_peer().ExpandCollapseState(); }
-    void TreeViewItemDataAutomationPeer::Expand() { row_peer().Expand(); }
-    void TreeViewItemDataAutomationPeer::Collapse() { row_peer().Collapse(); }
+    hstring TreeViewItemAutomationPeer::GetClassNameCore() { return L"Microsoft.UI.Xaml.Controls.TreeViewItem"; }
+
+    void TreeViewItemAutomationPeer::AddToSelection() { Select(); }
 }

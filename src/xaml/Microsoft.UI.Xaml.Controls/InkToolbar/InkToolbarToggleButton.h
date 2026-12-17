@@ -16,11 +16,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Visual default_content() override;
         void OnApplyTemplate() override;
 
-        Controls::InkToolbarToggle ToggleKind() { return m_toggleKind; }
+        Controls::InkToolbarToggle ToggleKind();
 
         // Internal (not projected): lets the InkToolbar register a built-in toggle (e.g. the ruler)
         // with a specific ToggleKind so GetToggleButton(kind) can resolve it.
-        void SetToggleKind(Controls::InkToolbarToggle value) { m_toggleKind = value; }
+        void SetToggleKind(Controls::InkToolbarToggle value);
 
         // Update the button orientation based on the preferred flyout direction.
         void SetButtonDirection(Controls::InkToolbarButtonFlyoutPlacement direction);
@@ -29,7 +29,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         // Leaf-derived override hook (UWP IToggleButtonDerived::GetLocalizedToggleName): supplies a
         // localized name used for tooltip + automation name. Empty => none. NOTE: per-toggle localized
         // strings are a lifted resource gap (same class of delta as ColorNames) - default empty for now.
-        virtual winrt::hstring GetLocalizedToggleName() { return {}; }
+        virtual winrt::hstring GetLocalizedToggleName();
 
     private:
         void UpdateStates(bool useTransitions);

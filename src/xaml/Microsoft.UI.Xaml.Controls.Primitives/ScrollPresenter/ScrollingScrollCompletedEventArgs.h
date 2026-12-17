@@ -12,9 +12,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using Result = UI::Private::Controls::ScrollPresenterViewChangeResult;
         Result result;
-        explicit ScrollingScrollCompletedEventArgs(int32_t correlation, Result status = Result::Completed) :
-            result(status), id(correlation) {}
-        int32_t CorrelationId() { return id; }
+        explicit ScrollingScrollCompletedEventArgs(int32_t correlation, Result status = Result::Completed);
+        int32_t CorrelationId();
 
     private:
         int32_t id;

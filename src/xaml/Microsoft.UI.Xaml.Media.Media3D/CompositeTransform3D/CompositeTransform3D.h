@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::Media3D::implementation
 {
     struct CompositeTransform3D : generated::CompositeTransform3DT<CompositeTransform3D>
     {
-        static double DefaultScaleX() { return 1; }
-        static double DefaultScaleY() { return 1; }
-        static double DefaultScaleZ() { return 1; }
+        static double DefaultScaleX();
+        static double DefaultScaleY();
+        static double DefaultScaleZ();
     };
 }

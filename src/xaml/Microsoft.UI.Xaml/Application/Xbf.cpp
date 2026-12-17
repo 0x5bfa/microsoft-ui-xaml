@@ -1638,68 +1638,15 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         }
     }
 
-    void FrameworkElement::DeferTree(Xaml::DependencyObject const& value)
-    {
-        auto element = value.try_as<Xaml::FrameworkElement>();
-        if (!element) throw hresult_invalid_argument();
-        auto owner = get_self<FrameworkElement>(element);
-        owner->tracking.check_thread();
-        auto action = std::exchange(owner->defer, {});
-        if (!action) throw hresult_invalid_argument();
-        try { action(); }
-        catch (...) { owner->defer = std::move(action); throw; }
-    }
+#define WINUI_XAML_XBF
+#include "xaml/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.cpp"
+#undef WINUI_XAML_XBF
 
-    mux::runtime::Object Setter::resolved_value()
-    {
-        if (!themeKey.empty()) return fallback.get();
-        return mux::runtime::converted_value(mux::runtime::descriptor(Property()).xbfProperty, Value());
-    }
+#define WINUI_XAML_XBF
+#include "xaml/Microsoft.UI.Xaml/Setter/Setter.cpp"
+#undef WINUI_XAML_XBF
 
-    void Application::LoadComponent(IInspectable const& component, Uri const& uri,
-        Controls::Primitives::ComponentResourceLocation location)
-    {
-        if (!component || !uri || uri.SchemeName() != L"ms-appx" || !uri.Host().empty())
-            throw hresult_invalid_argument();
-        std::wstring path(uri.Path());
-        if (path.empty() || path.front() != L'/' || !path.ends_with(L".xaml") ||
-            path.find(L"..") != path.npos || path.find_first_of(L"\\:%") != path.npos ||
-            path.find(L"//") != path.npos) throw hresult_invalid_argument();
-        auto loader = std::make_shared<mux::runtime::Xbf>();
-        loader->baseUri = uri;
-        if (location == Controls::Primitives::ComponentResourceLocation::Nested)
-            if (auto end = path.find(L'/', 1); end != path.npos)
-                loader->resourceBase = L"ms-resource://" + hstring(path.substr(0, end)) + L"/Resources/";
-
-        auto xbfPath = path.substr(0, path.size() - 5) + L".xbf";
-        auto load = [&](std::span<uint8_t const> bytes)
-        {
-            mux::runtime::XamlLoadTrace trace(uri);
-            loader->load(component, { bytes });
-        };
-        if (auto candidate = find_xbf(xbfPath))
-        {
-            if (candidate.Kind() == mrt::ResourceCandidateKind::EmbeddedData)
-            {
-                auto bytes = candidate.ValueAsBytes();
-                if (bytes.size() > maxXbfSize) throw hresult_invalid_argument();
-                load({ bytes.data(), bytes.size() });
-                return;
-            }
-            if (candidate.Kind() == mrt::ResourceCandidateKind::FilePath)
-            {
-                auto bytes = read_xbf(std::wstring(candidate.ValueAsString()));
-                load(bytes);
-                return;
-            }
-        }
-
-        wchar_t buffer[32768];
-        auto length = GetModuleFileNameW(nullptr, buffer, ARRAYSIZE(buffer));
-        if (!length || length >= ARRAYSIZE(buffer)) throw_last_error();
-        std::wstring file(buffer, length);
-        file.resize(file.find_last_of(L'\\'));
-        auto bytes = read_xbf(file + xbfPath);
-        load(bytes);
-    }
+#define WINUI_XAML_XBF
+#include "xaml/Microsoft.UI.Xaml/Application/Application.cpp"
+#undef WINUI_XAML_XBF
 }

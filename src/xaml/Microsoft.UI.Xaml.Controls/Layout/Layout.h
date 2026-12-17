@@ -16,22 +16,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void UninitializeForContext(Context const&);
         Size Measure(Context const&, Size const&);
         Size Arrange(Context const&, Size const&);
-        hstring LayoutId() const { return layoutId; }
-        void LayoutId(hstring const& value) { layoutId = value; }
+        hstring LayoutId() const;
+        void LayoutId(hstring const& value);
         int32_t logItemIndex{ -1 }, firstRealized{ -1 }, lastRealized{ -1 };
         Controls::FlowLayoutAnchorInfo anchorInfo{ -1, -1. };
         std::optional<Order> forcedOrder;
         void SetLayoutAnchorInfoDbg(int index, double offset);
-        Order IndexBasedLayoutOrientation() { return forcedOrder.value_or(order); }
-        void SetIndexBasedLayoutOrientation(Order value) { order = value; }
+        Order IndexBasedLayoutOrientation();
+        void SetIndexBasedLayoutOrientation(Order value);
         void InvalidateMeasure();
         void InvalidateArrange();
-        virtual Controls::ItemCollectionTransitionProvider CreateDefaultItemTransitionProvider() { return nullptr; }
-        void changed(Property const& key) override
-        {
-            DependencyObject::changed(key);
-            InvalidateMeasure();
-        }
+        virtual Controls::ItemCollectionTransitionProvider CreateDefaultItemTransitionProvider();
+        void changed(Property const& key) override;
     private:
         hstring layoutId;
         Order order{ Order::None };

@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::AnimatedVisuals::implementation
 {
     struct AnimatedChevronDownSmallVisualSource : mux::animated::Source<AnimatedChevronDownSmallVisualSourceT<AnimatedChevronDownSmallVisualSource>>
     {
-        AnimatedChevronDownSmallVisualSource() : Source({ 0xFF, 0x06, 0x08, 0x08 }) {}
+        AnimatedChevronDownSmallVisualSource();
         mux::animated::Animated TryCreateAnimatedVisual(mux::animated::Compositor const&,
             winrt::Windows::Foundation::IInspectable&);
         mux::animated::Markers Markers();

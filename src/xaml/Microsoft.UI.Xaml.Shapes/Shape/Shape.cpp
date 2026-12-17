@@ -307,4 +307,12 @@ namespace winrt::Microsoft::UI::Xaml::Shapes::implementation
         render(surface, rect, opacity);
         if (mask) mask->update(RenderSize(), layoutScale, [this](auto& frame, auto area, double alpha) { render(frame, area, alpha); });
     }
+
+    double Shape::DefaultStrokeThickness() { return 1.; }
+
+    double Shape::DefaultStrokeMiterLimit() { return 10.; }
+
+    bool Shape::uses_layout_size() const { return false; }
+
+    Shape::Outline Shape::outline(Size, Subscriptions&) { return {}; }
 }

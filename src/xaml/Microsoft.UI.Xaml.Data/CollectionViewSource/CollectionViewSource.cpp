@@ -330,4 +330,8 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         if (batch) failure.attempt([&] { batch.Close(); });
         failure.check();
     }
+
+    void CollectionViewSource::Culture(hstring const& value) { views::validate_culture(value); Base::Culture(value); }
+
+    Data::CollectionViewComparer CollectionViewSource::CustomSort() { return custom.get(); }
 }

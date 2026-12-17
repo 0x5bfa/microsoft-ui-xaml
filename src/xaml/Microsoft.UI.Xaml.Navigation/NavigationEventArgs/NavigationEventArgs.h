@@ -13,21 +13,15 @@ namespace winrt::Microsoft::UI::Xaml::Navigation::implementation
         using Transition = Media::Animation::NavigationTransitionInfo;
         using Resource = winrt::Windows::Foundation::Uri;
 
-        NavigationEventArgs(Navigation::PageStackEntry const& entry, Navigation::NavigationMode mode, mux::runtime::Object const& content) :
-            type(entry.SourcePageType()), mode(mode)
-        {
-            parameter.set(entry.Parameter());
-            transition.set(entry.NavigationTransitionInfo());
-            page.set(content);
-        }
+        NavigationEventArgs(Navigation::PageStackEntry const& entry, Navigation::NavigationMode mode, mux::runtime::Object const& content);
 
-        mux::runtime::TypeName SourcePageType() { tracking.check_thread(); return type; }
-        Navigation::NavigationMode NavigationMode() { tracking.check_thread(); return mode; }
-        mux::runtime::Object Parameter() { tracking.check_thread(); return parameter.get(); }
-        Transition NavigationTransitionInfo() { tracking.check_thread(); return transition.get(); }
-        mux::runtime::Object Content() { tracking.check_thread(); return page.get(); }
-        Resource Uri() { tracking.check_thread(); return uri.get(); }
-        void Uri(Resource const& value) { tracking.check_thread(); uri.set(value); }
+        mux::runtime::TypeName SourcePageType();
+        Navigation::NavigationMode NavigationMode();
+        mux::runtime::Object Parameter();
+        Transition NavigationTransitionInfo();
+        mux::runtime::Object Content();
+        Resource Uri();
+        void Uri(Resource const& value);
 
     private:
         mux::runtime::TypeName type;

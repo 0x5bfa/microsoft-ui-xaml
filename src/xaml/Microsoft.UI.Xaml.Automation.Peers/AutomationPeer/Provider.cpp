@@ -4,12 +4,32 @@
 #include "Runtime.h"
 #include "PatternProviders.h"
 #include "TextProviders.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/AnnotationPatternIdentifiers/AnnotationPatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/DockPatternIdentifiers/DockPatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/DragPatternIdentifiers/DragPatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/DropTargetPatternIdentifiers/DropTargetPatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/ExpandCollapsePatternIdentifiers/ExpandCollapsePatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/GridItemPatternIdentifiers/GridItemPatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/GridPatternIdentifiers/GridPatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/MultipleViewPatternIdentifiers/MultipleViewPatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/RangeValuePatternIdentifiers/RangeValuePatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/ScrollPatternIdentifiers/ScrollPatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/SelectionItemPatternIdentifiers/SelectionItemPatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/SelectionPatternIdentifiers/SelectionPatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/SpreadsheetItemPatternIdentifiers/SpreadsheetItemPatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/StylesPatternIdentifiers/StylesPatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/TableItemPatternIdentifiers/TableItemPatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/TablePatternIdentifiers/TablePatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/TogglePatternIdentifiers/TogglePatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/TransformPattern2Identifiers/TransformPattern2Identifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/TransformPatternIdentifiers/TransformPatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/ValuePatternIdentifiers/ValuePatternIdentifiers.h"
+#include "xaml/Microsoft.UI.Xaml.Automation/WindowPatternIdentifiers/WindowPatternIdentifiers.h"
 #include "xaml/Microsoft.UI.Xaml.Automation.Peers/WebView2AutomationPeer/HwndInterop.h"
 #include <array>
 #include <cmath>
 #include <commctrl.h>
 #include <unordered_set>
-#include "WinUI.automation.g.inl"
 
 namespace mux::runtime
 {
@@ -812,201 +832,9 @@ namespace mux::runtime
 
 namespace winrt::Microsoft::UI::Xaml::Automation::implementation
 {
-    Automation::AutomationProperty AutomationElementIdentifiers::AcceleratorKeyProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_AcceleratorKeyPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::AccessKeyProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_AccessKeyPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::AutomationIdProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_AutomationIdPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::BoundingRectangleProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_BoundingRectanglePropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::ClassNameProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_ClassNamePropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::ClickablePointProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_ClickablePointPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::ControlTypeProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_ControlTypePropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::HasKeyboardFocusProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_HasKeyboardFocusPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::HelpTextProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_HelpTextPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::IsContentElementProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_IsContentElementPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::IsControlElementProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_IsControlElementPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::IsEnabledProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_IsEnabledPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::IsKeyboardFocusableProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_IsKeyboardFocusablePropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::IsOffscreenProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_IsOffscreenPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::IsPasswordProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_IsPasswordPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::IsRequiredForFormProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_IsRequiredForFormPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::ItemStatusProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_ItemStatusPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::ItemTypeProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_ItemTypePropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::LabeledByProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_LabeledByPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::LocalizedControlTypeProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_LocalizedControlTypePropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::NameProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_NamePropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::OrientationProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_OrientationPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::LiveSettingProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_LiveSettingPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::ControlledPeersProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_ControllerForPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::PositionInSetProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_PositionInSetPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::SizeOfSetProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_SizeOfSetPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::LevelProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_LevelPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::AnnotationsProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_AnnotationObjectsPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::LandmarkTypeProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_LandmarkTypePropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::LocalizedLandmarkTypeProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_LocalizedLandmarkTypePropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::IsPeripheralProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_IsPeripheralPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::IsDataValidForFormProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_IsDataValidForFormPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::FullDescriptionProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_FullDescriptionPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::DescribedByProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_DescribedByPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::FlowsToProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_FlowsToPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::FlowsFromProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_FlowsFromPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::CultureProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_CulturePropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::HeadingLevelProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_HeadingLevelPropertyId);
-        return value;
-    }
-    Automation::AutomationProperty AutomationElementIdentifiers::IsDialogProperty()
-    {
-        static auto value = make<AutomationProperty>(UIA_IsDialogPropertyId);
-        return value;
-    }
+#define WINUI_XAML_PROVIDER
+#include "xaml/Microsoft.UI.Xaml.Automation/AutomationElementIdentifiers/AutomationElementIdentifiers.cpp"
+#undef WINUI_XAML_PROVIDER
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
@@ -1052,94 +880,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         return events[uint32_t(event)];
     }
 
-    bool AutomationPeer::ListenerExists(AutomationEvents const& event)
-    {
-        return automation_event(event) && UiaClientsAreListening();
-    }
-
-    void AutomationPeer::RaiseAutomationEvent(AutomationEvents const& event)
-    {
-        if (auto provider = event_provider(get_strong().as<Peer>()))
-            check_hresult(UiaRaiseAutomationEvent(provider.get(), automation_event(event)));
-    }
-
-    void AutomationPeer::InvalidatePeer()
-    {
-        RaiseAutomationEvent(AutomationEvents::LayoutInvalidated);
-    }
-
-    void AutomationPeer::RaisePropertyChangedEvent(Automation::AutomationProperty const& property,
-        Object const& oldValue, Object const& newValue)
-    {
-        if (!property) throw hresult_invalid_argument();
-        std::shared_ptr<AutomationConnection> live;
-        if (auto provider = event_provider(get_strong().as<Peer>(), &live))
-        {
-            Variant before, after;
-            event_value(*live, before, oldValue);
-            event_value(*live, after, newValue);
-            auto id = get_self<Automation::implementation::AutomationProperty>(property)->id;
-            check_hresult(UiaRaiseAutomationPropertyChangedEvent(provider.get(), id, before, after));
-        }
-    }
-
-    void AutomationPeer::RaiseStructureChangedEvent(AutomationStructureChangeType const& change, Peer const& child)
-    {
-        if (uint32_t(change) > uint32_t(AutomationStructureChangeType::ChildrenReordered))
-            throw hresult_error(E_UNEXPECTED);
-        auto removed = change == AutomationStructureChangeType::ChildRemoved;
-        if (removed && !child) throw hresult_error(E_POINTER);
-
-        auto provider = event_provider(get_strong().as<Peer>());
-        if (!provider) return;
-        auto type = ::StructureChangeType(change);
-        if (removed)
-        {
-            int ids[]{ UiaAppendRuntimeId, runtime_id(child) };
-            check_hresult(UiaRaiseStructureChangedEvent(provider.get(), type, ids, static_cast<int>(std::size(ids))));
-        }
-        else check_hresult(UiaRaiseStructureChangedEvent(provider.get(), type, nullptr, 0));
-    }
-
-    void AutomationPeer::RaiseTextEditTextChangedEvent(Automation::AutomationTextEditChangeType const& change,
-        collections::IVectorView<hstring> const& data)
-    {
-        if (auto provider = event_provider(get_strong().as<Peer>()))
-        {
-            Array values(VT_BSTR, data.Size());
-            LONG i{};
-            for (auto const& text : data)
-            {
-                Variant value;
-                value.set(text);
-                values.put(i++, value.bstrVal);
-            }
-            check_hresult(UiaRaiseTextEditTextChangedEvent(provider.get(), ::TextEditChangeType(change), values.value));
-        }
-    }
-
-    void AutomationPeer::RaiseNotificationEvent(AutomationNotificationKind const& kind,
-        AutomationNotificationProcessing const& processing, hstring const& display, hstring const& activity)
-    {
-        if (auto provider = event_provider(get_strong().as<Peer>()))
-        {
-            Variant text, id;
-            text.set(display);
-            id.set(activity);
-            check_hresult(UiaRaiseNotificationEvent(provider.get(), ::NotificationKind(kind),
-                ::NotificationProcessing(processing), text.bstrVal, id.bstrVal));
-        }
-    }
-
-    void AutomationPeer::ShowContextMenuCore()
-    {
-        auto value = owner.get();
-        if (!value) throw hresult_error(UIA_E_ELEMENTNOTAVAILABLE);
-        if (auto flyout = value.ContextFlyout()) flyout.ShowAt(value.as<Xaml::FrameworkElement>());
-        else if (auto host = Node::node(value).host(); host && host->window)
-        {
-            auto hwnd = host->window;
-            PostMessageW(hwnd, WM_CONTEXTMENU, reinterpret_cast<WPARAM>(hwnd), LPARAM(-1));
-        }
-    }
+#define WINUI_XAML_PROVIDER
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/AutomationPeer/AutomationPeer.cpp"
+#undef WINUI_XAML_PROVIDER
 }

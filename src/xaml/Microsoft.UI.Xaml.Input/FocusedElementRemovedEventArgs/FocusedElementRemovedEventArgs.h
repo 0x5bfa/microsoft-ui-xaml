@@ -11,15 +11,11 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
         FocusedElementRemovedEventArgsT<FocusedElementRemovedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         using Target = Xaml::DependencyObject;
-        FocusedElementRemovedEventArgs(Target const& old, Target const& proposed)
-        {
-            previous.set(old);
-            next.set(proposed);
-        }
+        FocusedElementRemovedEventArgs(Target const& old, Target const& proposed);
 
-        Target OldFocusedElement() { return previous.get(); }
-        Target NewFocusedElement() { return next.get(); }
-        void NewFocusedElement(Target const& value) { next.set(value); }
+        Target OldFocusedElement();
+        Target NewFocusedElement();
+        void NewFocusedElement(Target const& value);
 
     private:
         mux::runtime::tracker_ref<Target> previous{ tracking }, next{ tracking };

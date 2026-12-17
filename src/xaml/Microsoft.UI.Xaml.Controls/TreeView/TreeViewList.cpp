@@ -240,4 +240,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         else impl->end_drag(args);
     }
+
+    bool TreeViewList::IsItemItsOwnContainerOverride(Object const& value) { return !!value.try_as<RowItem>(); }
+
+    void TreeViewList::sync(Indices indices) { apply_selection(std::move(indices)); }
 }

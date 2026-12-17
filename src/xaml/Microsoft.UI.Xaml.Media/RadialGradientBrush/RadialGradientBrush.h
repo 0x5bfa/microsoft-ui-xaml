@@ -10,11 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
     struct RadialGradientBrush : generated::RadialGradientBrushT<RadialGradientBrush>
     {
         using Stops = winrt::Windows::Foundation::Collections::IObservableVector<Media::GradientStop>;
-        Stops GradientStops()
-        {
-            if (!stops.get()) stops.set(single_threaded_observable_vector<Media::GradientStop>());
-            return stops.get();
-        }
+        Stops GradientStops();
 
         mux::runtime::tracker_ref<Stops> stops{ tracking };
     };

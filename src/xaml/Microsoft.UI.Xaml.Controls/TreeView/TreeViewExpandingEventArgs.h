@@ -10,9 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct TreeViewExpandingEventArgs : mux::runtime::Tracked<TreeViewExpandingEventArgs,
         TreeViewExpandingEventArgsT<TreeViewExpandingEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        explicit TreeViewExpandingEventArgs(Controls::TreeViewNode const& value) { node.set(value); }
-        Controls::TreeViewNode Node() { return node.get(); }
-        IInspectable Item() { return Node().Content(); }
+        explicit TreeViewExpandingEventArgs(Controls::TreeViewNode const& value);
+        Controls::TreeViewNode Node();
+        IInspectable Item();
     private:
         mux::runtime::tracker_ref<Controls::TreeViewNode> node{ tracking };
     };

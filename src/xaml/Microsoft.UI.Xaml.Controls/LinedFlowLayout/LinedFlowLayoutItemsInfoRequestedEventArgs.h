@@ -16,10 +16,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             int itemsRangeStartIndex,
             int itemsRangeRequestedLength);
 
-        int32_t ItemsRangeStartIndex() { return m_itemsRangeStartIndex; }
-        int32_t ItemsRangeRequestedLength() { return m_itemsRangeRequestedLength; }
-        double MinWidth() { return m_minWidth; }
-        double MaxWidth() { return m_maxWidth; }
+        int32_t ItemsRangeStartIndex();
+        int32_t ItemsRangeRequestedLength();
+        double MinWidth();
+        double MaxWidth();
         void ItemsRangeStartIndex(int32_t value);
         void MinWidth(double value);
         void MaxWidth(double value);
@@ -27,8 +27,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void SetMinWidths(winrt::array_view<double const> const& values);
         void SetMaxWidths(winrt::array_view<double const> const& values);
 
-        int ItemsRangeLength() { return m_itemsRangeLength; }
-        void ResetLinedFlowLayout() { m_linedFlowLayout.set(nullptr); };
+        int ItemsRangeLength();
+        void ResetLinedFlowLayout();;
 
     private:
         void SetItemsRangeEstablishedLength(int value);

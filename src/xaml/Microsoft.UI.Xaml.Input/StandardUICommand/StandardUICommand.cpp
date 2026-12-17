@@ -146,4 +146,6 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
         m_previousKey = key;
         m_previousModifiers = modifiers;
     }
+
+    StandardUICommand::StandardUICommand(Input::StandardUICommandKind const& kind) { Kind(kind); }
 }

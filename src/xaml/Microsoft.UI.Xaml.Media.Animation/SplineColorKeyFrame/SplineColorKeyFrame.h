@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct SplineColorKeyFrame : generated::SplineColorKeyFrameT<SplineColorKeyFrame>
     {
-        SplineColorKeyFrame() { initialize(KeySplineDescriptor, Animation::KeySpline()); }
+        SplineColorKeyFrame();
     };
 }

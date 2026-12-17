@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct LoopingSelectorItemAutomationPeer : generated::LoopingSelectorItemAutomationPeerT<LoopingSelectorItemAutomationPeer>
     {
-        explicit LoopingSelectorItemAutomationPeer(Controls::Primitives::LoopingSelectorItem const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::ListItem; }
+        explicit LoopingSelectorItemAutomationPeer(Controls::Primitives::LoopingSelectorItem const& value);
+        Type GetAutomationControlTypeCore() override;
         hstring GetNameCore() override;
         Controls::Primitives::LoopingSelector control();
         int32_t index();
@@ -20,6 +20,6 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         void Select();
         void AddToSelection();
         void RemoveFromSelection();
-        void ScrollIntoView() { Select(); }
+        void ScrollIntoView();
     };
 }

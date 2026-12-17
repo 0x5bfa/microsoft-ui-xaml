@@ -12,11 +12,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         ProgressBar();
         Visual default_content() override;
         // The root of the built-in template already paints the chrome and applies padding.
-        Xaml::Thickness inset() override { return {}; }
-        void paint(Surface& surface, Rect const& area, double opacity) override
-        {
-            if (!visual.get()) Control::paint(surface, area, opacity);
-        }
+        Xaml::Thickness inset() override;
+        void paint(Surface& surface, Rect const& area, double opacity) override;
         Peer OnCreateAutomationPeer() override;
         void OnApplyTemplate() override;
         void replaced(Property const&, Object const&, Object const&) override;

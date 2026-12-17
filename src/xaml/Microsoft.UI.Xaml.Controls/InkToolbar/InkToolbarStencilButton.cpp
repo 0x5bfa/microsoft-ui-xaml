@@ -423,4 +423,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             OnPropertyChanged(make<Xaml::implementation::DependencyPropertyChangedEventArgs>(
                 ::mux::runtime::property(key), old, value));
     }
+
+    bool InkToolbarStencilButton::DefaultIsRulerItemVisible() { return true; }
+
+    bool InkToolbarStencilButton::DefaultIsProtractorItemVisible() { return true; }
+
+    InkToolbarStencilButton::InkToolbarStencilButton()
+    {
+        SetMenuKind(Controls::InkToolbarMenuKind::Stencil);
+        initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::InkToolbarStencilButton>())));
+    }
+
+    bool InkToolbarStencilButton::HasL3() { return NumberOfStencils() > 1 && InkToolbarMenuButton::HasL3(); }
 }

@@ -19,7 +19,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         UI::Content::ContentIsland ContentIsland();
         BackdropValue SystemBackdrop();
         void SystemBackdrop(Media::SystemBackdrop const&);
-        void SystemBackdrop(SystemBrush const& brush) { ContentIsland().SystemBackdrop(brush); }
+        void SystemBackdrop(SystemBrush const& brush);
         bool ShouldConstrainPopupsToWorkArea();
         void ShouldConstrainPopupsToWorkArea(bool);
         void Close();

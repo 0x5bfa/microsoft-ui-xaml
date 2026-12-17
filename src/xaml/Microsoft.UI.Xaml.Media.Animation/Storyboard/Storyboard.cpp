@@ -642,4 +642,21 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         tracking.check_thread();
         return GetCurrentState() == ClockState::Stopped ? Span{} : std::chrono::round<Span>(Seconds(active->position));
     }
+
+    void Storyboard::Begin() { begin(nullptr); }
+
+    void Storyboard::set_xaml_name(std::wstring_view name) noexcept
+    {
+        mux::runtime::name_profiled_storyboard(this, name);
+    }
+
+    void Storyboard::SeekAlignedToLastTick(Span const& offset) { Seek(offset); }
+
+    void Storyboard::SetTarget(Item const& item, Target const& target) { timeline(item).target = target; }
+
+    Timeline& Storyboard::timeline(Item const& item)
+    {
+        if (!item) throw hresult_invalid_argument();
+        return *get_self<Timeline>(item);
+    }
 }

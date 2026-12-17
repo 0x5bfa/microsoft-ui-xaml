@@ -10,10 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct PagerControlSelectedIndexChangedEventArgs :
         PagerControlSelectedIndexChangedEventArgsT<PagerControlSelectedIndexChangedEventArgs>
     {
-        PagerControlSelectedIndexChangedEventArgs(int32_t previous, int32_t current) :
-            m_previous(previous), m_current(current) {}
-        int32_t NewPageIndex() const noexcept { return m_current; }
-        int32_t PreviousPageIndex() const noexcept { return m_previous; }
+        PagerControlSelectedIndexChangedEventArgs(int32_t previous, int32_t current);
+        int32_t NewPageIndex() const noexcept;
+        int32_t PreviousPageIndex() const noexcept;
 
     private:
         int32_t const m_previous, m_current;

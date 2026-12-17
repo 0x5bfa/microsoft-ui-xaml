@@ -37,4 +37,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         for (auto const& entry : realized) result.Append(entry.second);
         return result;
     }
+
+    RepeaterAutomationPeer::RepeaterAutomationPeer(Controls::ItemsRepeater const& value) { owner = value; }
+
+    RepeaterAutomationPeer::Type RepeaterAutomationPeer::GetAutomationControlTypeCore() { return Type::Group; }
 }

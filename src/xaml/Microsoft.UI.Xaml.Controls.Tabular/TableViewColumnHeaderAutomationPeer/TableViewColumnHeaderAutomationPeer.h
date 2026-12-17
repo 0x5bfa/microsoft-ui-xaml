@@ -9,13 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 {
     struct TableViewColumnHeaderAutomationPeer : generated::TableViewColumnHeaderAutomationPeerT<TableViewColumnHeaderAutomationPeer>
     {
-        explicit TableViewColumnHeaderAutomationPeer(Tabular::TableViewColumnHeader const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::HeaderItem; }
-        Object GetPatternCore(Pattern const& kind) override
-        {
-            if (kind == Pattern::Invoke) return get_strong().as<Automation::Provider::IInvokeProvider>();
-            return FrameworkElementAutomationPeer::GetPatternCore(kind);
-        }
+        explicit TableViewColumnHeaderAutomationPeer(Tabular::TableViewColumnHeader const& value);
+        Type GetAutomationControlTypeCore() override;
+        Object GetPatternCore(Pattern const& kind) override;
         void Invoke();
         hstring GetHelpTextCore() override;
         hstring GetNameCore() override;

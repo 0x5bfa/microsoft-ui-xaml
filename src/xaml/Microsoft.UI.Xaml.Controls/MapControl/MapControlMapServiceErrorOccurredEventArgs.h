@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct MapControlMapServiceErrorOccurredEventArgs :
         MapControlMapServiceErrorOccurredEventArgsT<MapControlMapServiceErrorOccurredEventArgs>
     {
-        explicit MapControlMapServiceErrorOccurredEventArgs(hstring const& value) : diagnostic(value) {}
-        hstring DiagnosticMessage() const { return diagnostic; }
+        explicit MapControlMapServiceErrorOccurredEventArgs(hstring const& value);
+        hstring DiagnosticMessage() const;
 
     private:
         hstring diagnostic;

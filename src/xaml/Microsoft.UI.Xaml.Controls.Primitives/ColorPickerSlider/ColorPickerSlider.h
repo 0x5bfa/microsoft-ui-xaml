@@ -11,7 +11,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     struct ColorPickerSlider : generated::ColorPickerSliderT<ColorPickerSlider>
     {
         ColorPickerSlider();
-        static Controls::ColorPickerHsvChannel DefaultColorChannel() { return Controls::ColorPickerHsvChannel::Value; }
+        static Controls::ColorPickerHsvChannel DefaultColorChannel();
         Peer OnCreateAutomationPeer() override;
         void OnApplyTemplate() override;
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;

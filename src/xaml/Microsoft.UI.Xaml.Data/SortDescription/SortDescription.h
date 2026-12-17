@@ -14,33 +14,17 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
         using Base::PropertyName;
 
         SortDescription() = default;
-        SortDescription(hstring const& name, Data::CollectionViewSortDirection direction)
-        {
-            PropertyName(name);
-            Direction(direction);
-        }
+        SortDescription(hstring const& name, Data::CollectionViewSortDirection direction);
 
-        void seal() { m_sealed = true; }
-        void PropertyName(hstring const& name) { writable(); Base::PropertyName(name); }
-        void Direction(Data::CollectionViewSortDirection const& value) { writable(); Base::Direction(value); }
+        void seal();
+        void PropertyName(hstring const& name);
+        void Direction(Data::CollectionViewSortDirection const& value);
 
     private:
         bool m_sealed{};
 
-        void writable() const
-        {
-            if (m_sealed) throw hresult_illegal_method_call(L"A SortDescription in a collection is sealed.");
-        }
+        void writable() const;
 
-        void replacing(Property const& key, Object const&, Object const& value) override
-        {
-            writable();
-            if (&key == &DirectionDescriptor)
-            {
-                auto direction = unbox_value<Data::CollectionViewSortDirection>(value);
-                if (direction != Data::CollectionViewSortDirection::Ascending &&
-                    direction != Data::CollectionViewSortDirection::Descending) throw hresult_invalid_argument();
-            }
-        }
+        void replacing(Property const& key, Object const&, Object const& value) override;
     };
 }

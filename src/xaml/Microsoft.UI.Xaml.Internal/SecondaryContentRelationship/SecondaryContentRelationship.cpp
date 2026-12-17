@@ -148,4 +148,6 @@ namespace winrt::Microsoft::UI::Xaml::Internal::implementation
             try { if (auto source = viewer.get()) source.UnregisterPropertyChangedCallback(offset_property(), *subscription); }
             catch (...) {}
     }
+
+    void SecondaryContentRelationship::PrepareForCurveUpdate() { Remove(); }
 }

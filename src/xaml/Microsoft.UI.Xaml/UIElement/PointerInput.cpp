@@ -504,42 +504,14 @@ namespace mux::runtime
 
 namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {
-    UI::Input::PointerPoint PointerRoutedEventArgs::GetCurrentPoint(Xaml::UIElement const& element)
-    {
-        return mux::runtime::relative(samples.front(), element);
-    }
-
-    winrt::Windows::Foundation::Collections::IVector<UI::Input::PointerPoint>
-        PointerRoutedEventArgs::GetIntermediatePoints(Xaml::UIElement const& element)
-    {
-        auto result = single_threaded_vector<UI::Input::PointerPoint>();
-        for (auto const& sample : samples) result.Append(mux::runtime::relative(sample, element));
-        return result;
-    }
+#define WINUI_XAML_POINTERINPUT
+#include "xaml/Microsoft.UI.Xaml.Input/PointerRoutedEventArgs/PointerRoutedEventArgs.cpp"
+#undef WINUI_XAML_POINTERINPUT
 }
 
 namespace winrt::Microsoft::UI::Xaml::implementation
 {
-    void UIElement::ProtectedCursor(UI::Input::InputCursor const& value)
-    {
-        cursor = value;
-        if (auto owner = host())
-            for (auto& [id, state] : owner->pointers)
-                if (state->over.get() == self()) owner->cursor(cursor);
-    }
-
-    bool UIElement::CapturePointer(Input::Pointer const& value)
-    {
-        return host() && host()->capture(self(), value);
-    }
-
-    void UIElement::ReleasePointerCapture(Input::Pointer const& value)
-    {
-        if (host() && value) host()->release_capture(self(), value);
-    }
-
-    void UIElement::ReleasePointerCaptures()
-    {
-        if (host()) host()->release_capture(self());
-    }
+#define WINUI_XAML_FROM_POINTERINPUT
+#include "xaml/Microsoft.UI.Xaml/UIElement/UIElement.cpp"
+#undef WINUI_XAML_FROM_POINTERINPUT
 }

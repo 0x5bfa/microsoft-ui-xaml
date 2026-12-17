@@ -12,9 +12,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         Peer OnCreateAutomationPeer() override;
         using Observable = winrt::Windows::Foundation::Collections::IObservableVector<Object>;
         ~LoopingSelector();
-        static int32_t DefaultSelectedIndex() { return -1; }
-        static bool DefaultShouldLoop() { return true; }
-        static int32_t DefaultItemHeight() { return 44; }
+        static int32_t DefaultSelectedIndex();
+        static bool DefaultShouldLoop();
+        static int32_t DefaultItemHeight();
         Visual default_content() override;
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
         void OnPointerWheelChanged(Input::PointerRoutedEventArgs const&) override;

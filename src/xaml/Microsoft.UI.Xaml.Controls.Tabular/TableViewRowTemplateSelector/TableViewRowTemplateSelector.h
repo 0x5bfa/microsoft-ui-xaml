@@ -10,10 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
     struct TableViewRowTemplateSelector : generated::TableViewRowTemplateSelectorT<TableViewRowTemplateSelector>
     {
         Xaml::DataTemplate SelectTemplateCore(IInspectable const& item) override;
-        Xaml::DataTemplate SelectTemplateCore(IInspectable const& item, Xaml::DependencyObject const&) override
-        {
-            return SelectTemplateCore(item);
-        }
+        Xaml::DataTemplate SelectTemplateCore(IInspectable const& item, Xaml::DependencyObject const&) override;
         weak_ref<Tabular::TableView> table;
     };
 }

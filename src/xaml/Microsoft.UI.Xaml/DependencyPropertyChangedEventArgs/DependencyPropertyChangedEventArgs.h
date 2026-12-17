@@ -10,11 +10,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     struct DependencyPropertyChangedEventArgs : DependencyPropertyChangedEventArgsT<DependencyPropertyChangedEventArgs>
     {
         using Value = mux::runtime::Object;
-        DependencyPropertyChangedEventArgs(Xaml::DependencyProperty const& dp, Value const& old, Value const& next) :
-            dp(dp), old(old), next(next) {}
-        Xaml::DependencyProperty Property() { return dp; }
-        Value OldValue() { return old; }
-        Value NewValue() { return next; }
+        DependencyPropertyChangedEventArgs(Xaml::DependencyProperty const& dp, Value const& old, Value const& next);
+        Xaml::DependencyProperty Property();
+        Value OldValue();
+        Value NewValue();
         Xaml::DependencyProperty dp;
         Value old, next;
     };

@@ -13,14 +13,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using PointerSource = UI::Input::InputPointerSource;
         using Kinds = UI::Input::InputPointerSourceDeviceKinds;
-        static float DefaultCompositionScaleX() { return 1; }
-        static float DefaultCompositionScaleY() { return 1; }
-        float CompositionScaleX() { return composition_scale().Width; }
-        float CompositionScaleY() { return composition_scale().Height; }
+        static float DefaultCompositionScaleX();
+        static float DefaultCompositionScaleY();
+        float CompositionScaleX();
+        float CompositionScaleY();
         PointerSource CreateCoreIndependentInputSource(Kinds const&);
         ~SwapChainPanel();
         void paint(Surface&, Rect const&, double) override;
-        void changing_root(bool) override { drawn = false; }
+        void changing_root(bool) override;
         void replaced(Property const&, Object const&, Object const&) override;
         int32_t query_interface_tearoff(guid const&, void**) const noexcept override;
 

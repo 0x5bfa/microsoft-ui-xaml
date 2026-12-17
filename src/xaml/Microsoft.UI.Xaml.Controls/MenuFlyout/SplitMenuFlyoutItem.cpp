@@ -460,4 +460,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         else MenuFlyoutItem::OnKeyUp(args);
     }
+
+    SplitMenuFlyoutItem::ButtonPart SplitMenuFlyoutItem::primary_button() { return primary.button.get(); }
 }

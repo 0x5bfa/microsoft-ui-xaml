@@ -12,7 +12,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct InkToolbarPenConfigurationControl : generated::InkToolbarPenConfigurationControlT<InkToolbarPenConfigurationControl>
     {
-        InkToolbarPenConfigurationControl() { initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::InkToolbarPenConfigurationControl>()))); }
+        InkToolbarPenConfigurationControl();
         ~InkToolbarPenConfigurationControl();
 
         // IFrameworkElementOverrides

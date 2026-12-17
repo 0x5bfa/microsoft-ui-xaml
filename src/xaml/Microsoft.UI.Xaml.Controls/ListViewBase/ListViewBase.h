@@ -25,20 +25,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Package = winrt::Windows::ApplicationModel::DataTransfer::DataPackage;
         using Point = winrt::Windows::Foundation::Point;
 
-        static Mode DefaultSelectionMode() { return Mode::Single; }
-        static bool DefaultIsSwipeEnabled() { return true; }
-        static bool DefaultIsZoomedInView() { return true; }
-        static bool DefaultIsMultiSelectCheckBoxEnabled() { return true; }
-        static bool DefaultShowsScrollingPlaceholders() { return true; }
-        static double DefaultDataFetchSize() { return 3; }
-        static auto DefaultIncrementalLoadingTrigger() { return Controls::IncrementalLoadingTrigger::Edge; }
-        Vector SelectedItems() { return selected_items().as<Vector>(); }
+        static Mode DefaultSelectionMode();
+        static bool DefaultIsSwipeEnabled();
+        static bool DefaultIsZoomedInView();
+        static bool DefaultIsMultiSelectCheckBoxEnabled();
+        static bool DefaultShowsScrollingPlaceholders();
+        static double DefaultDataFetchSize();
+        static Controls::IncrementalLoadingTrigger DefaultIncrementalLoadingTrigger();
+        Vector SelectedItems();
         Ranges SelectedRanges();
         void SelectAll();
-        void SelectRange(Range const& range) { change_range(range, true, false); }
-        void DeselectRange(Range const& range) { change_range(range, false, false); }
+        void SelectRange(Range const& range);
+        void DeselectRange(Range const& range);
         bool multiple() override;
-        bool highlighted(int32_t, bool chosen) override { return chosen && SelectionMode() != Mode::None; }
+        bool highlighted(int32_t, bool chosen) override;
         void activate(int32_t, bool pointer) override;
         void selection_changed(int32_t, int32_t) override;
         void OnGotFocus(Xaml::RoutedEventArgs const&) override;
@@ -54,10 +54,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
         Peer OnCreateAutomationPeer() override;
-        virtual HeaderRow new_header() { return Controls::ListViewHeaderItem{}; }
-        virtual Controls::Panel new_panel() { return Controls::ItemsStackPanel{}; }
-        void SetDesiredContainerUpdateDuration(Time const& duration) { budget = duration; }
-        void ScrollIntoView(Object const& item) { ScrollIntoView(item, Alignment::Default); }
+        virtual HeaderRow new_header();
+        virtual Controls::Panel new_panel();
+        void SetDesiredContainerUpdateDuration(Time const& duration);
+        void ScrollIntoView(Object const& item);
         void ScrollIntoView(Object const&, Alignment);
         Load LoadMoreItemsAsync();
         Animation PrepareConnectedAnimation(hstring const&, Object const&, hstring const&);
@@ -69,7 +69,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void StartViewChangeTo(Location const&, Location const&);
         void CompleteViewChangeFrom(Location const&, Location const&);
         void CompleteViewChangeTo(Location const&, Location const&);
-        bool IsDragSource() { return !!dragItems.get(); }
+        bool IsDragSource();
         void OnPointerMoved(Input::PointerRoutedEventArgs const&) override;
         void OnPointerReleased(Input::PointerRoutedEventArgs const&) override;
         void OnPointerCanceled(Input::PointerRoutedEventArgs const&) override;
@@ -80,8 +80,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool grabbed(int32_t);
         hstring drop_effect();
         bool horizontal();
-        Controls::ScrollViewer scroll_host() { return viewer.get(); }
-        Controls::ItemsPresenter items_presenter() { return presenter.get(); }
+        Controls::ScrollViewer scroll_host();
+        Controls::ItemsPresenter items_presenter();
         Visual location(Object const&);
         void align(Visual const&, double offset);
         int32_t first_visible();

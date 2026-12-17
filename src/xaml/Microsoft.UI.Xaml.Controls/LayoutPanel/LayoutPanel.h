@@ -14,12 +14,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
         Xaml::Thickness inset() override;
-        Media::Brush BorderBrushProtected() override { return BorderBrush(); }
-        void BorderBrushProtected(Media::Brush const& value) override { BorderBrush(value); }
-        Xaml::Thickness BorderThicknessProtected() override { return BorderThickness(); }
-        void BorderThicknessProtected(Xaml::Thickness const& value) override { BorderThickness(value); }
-        Xaml::CornerRadius CornerRadiusProtected() override { return CornerRadius(); }
-        void CornerRadiusProtected(Xaml::CornerRadius const& value) override { CornerRadius(value); }
+        Media::Brush BorderBrushProtected() override;
+        void BorderBrushProtected(Media::Brush const& value) override;
+        Xaml::Thickness BorderThicknessProtected() override;
+        void BorderThicknessProtected(Xaml::Thickness const& value) override;
+        Xaml::CornerRadius CornerRadiusProtected() override;
+        void CornerRadiusProtected(Xaml::CornerRadius const& value) override;
     private:
         mux::runtime::tracker_ref<Controls::LayoutContext> context{ tracking };
         event_token measureToken{}, arrangeToken{};

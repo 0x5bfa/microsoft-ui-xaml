@@ -11,8 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         HubSectionHeaderClickEventArgsT<HubSectionHeaderClickEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         HubSectionHeaderClickEventArgs() = default;
-        explicit HubSectionHeaderClickEventArgs(Controls::HubSection const& section) { m_section.set(section); }
-        Controls::HubSection Section() { return m_section.get(); }
+        explicit HubSectionHeaderClickEventArgs(Controls::HubSection const& section);
+        Controls::HubSection Section();
 
     private:
         mux::runtime::tracker_ref<Controls::HubSection> m_section{ tracking };

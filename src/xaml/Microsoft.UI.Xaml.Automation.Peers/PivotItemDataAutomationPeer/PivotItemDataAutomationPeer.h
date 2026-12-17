@@ -9,19 +9,16 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct PivotItemDataAutomationPeer : generated::PivotItemDataAutomationPeerT<PivotItemDataAutomationPeer>
     {
-        PivotItemDataAutomationPeer(Object const& item, Peers::PivotAutomationPeer const& parent)
-        {
-            initialize_item(item, parent);
-        }
-        Type GetAutomationControlTypeCore() override { return Type::TabItem; }
+        PivotItemDataAutomationPeer(Object const& item, Peers::PivotAutomationPeer const& parent);
+        Type GetAutomationControlTypeCore() override;
         hstring GetNameCore() override;
-        void Realize() override { Select(); ItemAutomationPeer::Realize(); }
+        void Realize() override;
         Object GetPatternCore(Pattern const&) override;
         bool IsSelected();
         Provider SelectionContainer();
         void Select();
         void AddToSelection();
         void RemoveFromSelection();
-        void ScrollIntoView() { Select(); }
+        void ScrollIntoView();
     };
 }

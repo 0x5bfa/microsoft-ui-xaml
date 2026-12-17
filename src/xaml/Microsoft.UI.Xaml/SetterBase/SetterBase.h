@@ -11,8 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct SetterBase : SetterBaseT<SetterBase, DependencyObject>
     {
-        bool IsSealed() { return sealed; }
-        void check() { if (sealed) throw hresult_illegal_method_call(); }
+        bool IsSealed();
+        void check();
         bool sealed{};
     };
 }

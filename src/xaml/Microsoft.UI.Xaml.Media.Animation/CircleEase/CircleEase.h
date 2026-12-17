@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct CircleEase : generated::CircleEaseT<CircleEase>
     {
-        double curve(double t) override { return 1 - std::sqrt(std::max(0., 1 - t * t)); }
+        double curve(double t) override;
     };
 }

@@ -10,10 +10,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct AnnotatedScrollBarDetailLabelRequestedEventArgs : mux::runtime::Tracked<AnnotatedScrollBarDetailLabelRequestedEventArgs,
         AnnotatedScrollBarDetailLabelRequestedEventArgsT<AnnotatedScrollBarDetailLabelRequestedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        explicit AnnotatedScrollBarDetailLabelRequestedEventArgs(double offset) : position(offset) {}
-        IInspectable Content() { return content.get(); }
-        void Content(IInspectable const& value) { content.set(value); }
-        double ScrollOffset() { return position; }
+        explicit AnnotatedScrollBarDetailLabelRequestedEventArgs(double offset);
+        IInspectable Content();
+        void Content(IInspectable const& value);
+        double ScrollOffset();
 
     private:
         mux::runtime::tracker_ref<IInspectable> content{ tracking };

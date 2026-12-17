@@ -603,13 +603,7 @@ namespace
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    hstring PersonPicture::InitialsFor(ContactInfo const& contact)
-    {
-        return InitialsGenerator::InitialsFromContactObject(contact);
-    }
-
-    hstring PersonPicture::InitialsFor(hstring const& name)
-    {
-        return InitialsGenerator::InitialsFromDisplayName(name);
-    }
+#define WINUI_XAML_FROM_INITIALSGENERATOR
+#include "xaml/Microsoft.UI.Xaml.Controls/PersonPicture/PersonPicture.cpp"
+#undef WINUI_XAML_FROM_INITIALSGENERATOR
 }

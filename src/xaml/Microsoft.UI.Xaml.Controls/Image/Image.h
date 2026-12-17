@@ -13,7 +13,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct Image : generated::ImageT<Image>
     {
         Peer OnCreateAutomationPeer() override;
-        static Media::Stretch DefaultStretch() { return Media::Stretch::Uniform; }
+        static Media::Stretch DefaultStretch();
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
         void paint(Surface&, Rect const&, double) override;

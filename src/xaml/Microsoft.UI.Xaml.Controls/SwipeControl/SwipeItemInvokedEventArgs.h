@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct SwipeItemInvokedEventArgs : mux::runtime::Tracked<SwipeItemInvokedEventArgs,
         SwipeItemInvokedEventArgsT<SwipeItemInvokedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        explicit SwipeItemInvokedEventArgs(Controls::SwipeControl const& owner) { control.set(owner); }
-        Controls::SwipeControl SwipeControl() { return control.get(); }
+        explicit SwipeItemInvokedEventArgs(Controls::SwipeControl const& owner);
+        Controls::SwipeControl SwipeControl();
 
     private:
         mux::runtime::tracker_ref<Controls::SwipeControl> control{ tracking };

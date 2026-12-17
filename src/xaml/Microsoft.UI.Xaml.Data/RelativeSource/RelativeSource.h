@@ -11,8 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::Data::implementation
 {
     struct RelativeSource : RelativeSourceT<RelativeSource, Xaml::implementation::DependencyObject>
     {
-        Data::RelativeSourceMode Mode() { return mode; }
-        void Mode(Data::RelativeSourceMode value) { mode = value; }
+        Data::RelativeSourceMode Mode();
+        void Mode(Data::RelativeSourceMode value);
         Data::RelativeSourceMode mode{};
     };
 }

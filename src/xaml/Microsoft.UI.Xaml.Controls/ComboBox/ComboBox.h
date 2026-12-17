@@ -17,19 +17,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Popup = Primitives::Popup;
         using Settings = Primitives::ComboBoxTemplateSettings;
 
-        static double DefaultMaxDropDownHeight() { return INFINITY; }
-        static bool DefaultIsTextSearchEnabled() { return true; }
-        bool IsSelectionBoxHighlighted() { return highlightedBox; }
-        Object SelectionBoxItem() { return selectionContent.get(); }
-        Xaml::DataTemplate SelectionBoxItemTemplate() { return selectionTemplate.get(); }
+        static double DefaultMaxDropDownHeight();
+        static bool DefaultIsTextSearchEnabled();
+        bool IsSelectionBoxHighlighted();
+        Object SelectionBoxItem();
+        Xaml::DataTemplate SelectionBoxItemTemplate();
         Settings TemplateSettings();
         virtual void OnDropDownOpened(Object const&);
         virtual void OnDropDownClosed(Object const&);
 
         Peer OnCreateAutomationPeer() override;
-        bool IsItemItsOwnContainerOverride(Object const& item) override { return !!item.try_as<Controls::ComboBoxItem>(); }
-        Container GetContainerForItemOverride() override { return Controls::ComboBoxItem{}; }
-        bool allow_custom() override { return IsEditable(); }
+        bool IsItemItsOwnContainerOverride(Object const& item) override;
+        Container GetContainerForItemOverride() override;
+        bool allow_custom() override;
         bool highlighted(int32_t index, bool isSelected) override;
         void activate(int32_t index, bool pointer) override;
         void selection_changed(int32_t, int32_t) override;
@@ -49,11 +49,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnPointerPressed(PointerArgs const&) override;
         void OnPointerReleased(PointerArgs const&) override;
         void OnPointerCaptureLost(PointerArgs const&) override;
-        void OnPointerCanceled(PointerArgs const& e) override { OnPointerCaptureLost(e); }
+        void OnPointerCanceled(PointerArgs const& e) override;
         void OnPointerWheelChanged(PointerArgs const&) override;
-        Controls::ContentPresenter presenter() { return content.get(); }
-        Controls::TextBox editable_text() { return editor.get(); }
-        Visual light_dismiss() { return dismissLayer.get(); }
+        Controls::ContentPresenter presenter();
+        Controls::TextBox editable_text();
+        Visual light_dismiss();
     private:
         void drop_down(bool);
         void notify_drop_down(bool);

@@ -9,18 +9,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 {
     struct TableViewColumn : generated::TableViewColumnT<TableViewColumn>
     {
-        static Xaml::GridLength DefaultWidth() { return { 120, Xaml::GridUnitType::Pixel }; }
-        Data::Binding DisplayMemberBinding() { return display.get(); }
+        static Xaml::GridLength DefaultWidth();
+        Data::Binding DisplayMemberBinding();
         void DisplayMemberBinding(Data::Binding const& value);
-        Data::Binding CellToolTipBinding() { return tip.get(); }
+        Data::Binding CellToolTipBinding();
         void CellToolTipBinding(Data::Binding const& value);
-        Tabular::ITableViewSortComparer CustomSortComparer() { return comparer.get(); }
-        void CustomSortComparer(Tabular::ITableViewSortComparer const& value)
-        {
-            if (value == comparer.get()) return;
-            comparer.set(value);
-            NotifyCellContentChanged();
-        }
+        Tabular::ITableViewSortComparer CustomSortComparer();
+        void CustomSortComparer(Tabular::ITableViewSortComparer const& value);
         virtual hstring GetSortMemberPathCore();
         virtual Xaml::FrameworkElement GenerateElementCore(Object const&);
         void NotifyCellContentChanged();

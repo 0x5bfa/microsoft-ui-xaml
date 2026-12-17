@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct ContentThemeTransition : generated::ContentThemeTransitionT<ContentThemeTransition>
     {
-        static double DefaultHorizontalOffset() { return 40; }
+        static double DefaultHorizontalOffset();
     };
 }

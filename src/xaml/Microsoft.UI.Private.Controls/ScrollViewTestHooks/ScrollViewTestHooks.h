@@ -11,18 +11,7 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
     struct ScrollViewTestHooks : ScrollViewTestHooksT<ScrollViewTestHooks>
     {
         using Flag = winrt::Windows::Foundation::IReference<bool>;
-        static Flag GetAutoHideScrollControllers(Xaml::Controls::ScrollView const& view)
-        {
-            return view ? get_self<Xaml::Controls::implementation::ScrollView>(view)->autoHide : nullptr;
-        }
-        static void SetAutoHideScrollControllers(Xaml::Controls::ScrollView const& view, Flag const& value)
-        {
-            if (view)
-            {
-                auto control = get_self<Xaml::Controls::implementation::ScrollView>(view);
-                control->autoHide = value;
-                control->update_state(false);
-            }
-        }
+        static Flag GetAutoHideScrollControllers(Xaml::Controls::ScrollView const& view);
+        static void SetAutoHideScrollControllers(Xaml::Controls::ScrollView const& view, Flag const& value);
     };
 }

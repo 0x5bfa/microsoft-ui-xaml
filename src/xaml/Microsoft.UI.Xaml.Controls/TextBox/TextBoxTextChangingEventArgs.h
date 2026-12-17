@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct TextBoxTextChangingEventArgs : TextBoxTextChangingEventArgsT<TextBoxTextChangingEventArgs>
     {
-        explicit TextBoxTextChangingEventArgs(bool changing) : changing(changing) {}
-        bool IsContentChanging() const { return changing; }
+        explicit TextBoxTextChangingEventArgs(bool changing);
+        bool IsContentChanging() const;
     private:
         bool const changing;
     };

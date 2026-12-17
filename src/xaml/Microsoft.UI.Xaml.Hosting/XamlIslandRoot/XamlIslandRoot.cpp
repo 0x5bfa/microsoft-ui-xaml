@@ -68,25 +68,9 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         islands.erase(host);
     }
 
-    void DesktopWindowXamlSource::connect_navigation()
-    {
-        navigation = focus.NavigateFocusRequested([weak = get_weak()](auto const&, UI::Input::FocusNavigationRequestEventArgs const& args)
-        {
-            auto current = weak.get();
-            if (!current || current->closed || !current->attached) return;
-            auto request = args.Request();
-            auto hint = request.HintRect();
-            auto reason = translate(request.Reason());
-            bool moved{};
-            if (reason == Reason::Restore && current->host->focused.get())
-                moved = current->focus.TrySetFocus();
-            else
-                moved = current->NavigateFocus(make<XamlSourceFocusNavigationRequest>(reason,
-                    hint ? hint.Value() : mux::runtime::Rect{}, request.CorrelationId())).WasFocusMoved();
-            using Result = UI::Input::FocusNavigationResult;
-            args.Result(moved ? Result::Moved : Result::NotMoved);
-        });
-    }
+#define WINUI_XAML_XAMLISLANDROOT
+#include "xaml/Microsoft.UI.Xaml.Hosting/DesktopWindowXamlSource/DesktopWindowXamlSource.cpp"
+#undef WINUI_XAML_XAMLISLANDROOT
 
     void XamlIslandRoot::Content(Xaml::UIElement const& value)
     {
@@ -141,4 +125,6 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         source->check_open();
         return source->attached && (source->focus.HasFocus() || source->focus.TrySetFocus());
     }
+
+    Xaml::UIElement XamlIslandRoot::Content() { return source->Content(); }
 }

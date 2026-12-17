@@ -9,12 +9,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct AnnotatedScrollBarScrollingEventArgs : AnnotatedScrollBarScrollingEventArgsT<AnnotatedScrollBarScrollingEventArgs>
     {
-        AnnotatedScrollBarScrollingEventArgs(double offset, AnnotatedScrollBarScrollingEventKind eventKind) :
-            position(offset), kind(eventKind) {}
-        double ScrollOffset() { return position; }
-        AnnotatedScrollBarScrollingEventKind ScrollingEventKind() { return kind; }
-        bool Cancel() { return canceled; }
-        void Cancel(bool value) { canceled = value; }
+        AnnotatedScrollBarScrollingEventArgs(double offset, AnnotatedScrollBarScrollingEventKind eventKind);
+        double ScrollOffset();
+        AnnotatedScrollBarScrollingEventKind ScrollingEventKind();
+        bool Cancel();
+        void Cancel(bool value);
 
     private:
         double position;

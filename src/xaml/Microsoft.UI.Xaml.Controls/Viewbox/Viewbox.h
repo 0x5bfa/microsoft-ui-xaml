@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct Viewbox : generated::ViewboxT<Viewbox>
     {
-        static Media::Stretch DefaultStretch() { return Media::Stretch::Uniform; }
-        static Controls::StretchDirection DefaultStretchDirection() { return Controls::StretchDirection::Both; }
+        static Media::Stretch DefaultStretch();
+        static Controls::StretchDirection DefaultStretchDirection();
 
         Visual Child();
         void Child(Visual const&);

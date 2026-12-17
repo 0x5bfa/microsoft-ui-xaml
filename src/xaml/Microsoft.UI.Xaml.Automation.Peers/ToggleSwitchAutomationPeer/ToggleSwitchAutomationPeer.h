@@ -9,14 +9,11 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct ToggleSwitchAutomationPeer : generated::ToggleSwitchAutomationPeerT<ToggleSwitchAutomationPeer>
     {
-        explicit ToggleSwitchAutomationPeer(Controls::ToggleSwitch const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::Button; }
-        hstring GetClassNameCore() override { return L"ToggleSwitch"; }
+        explicit ToggleSwitchAutomationPeer(Controls::ToggleSwitch const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
         hstring GetLocalizedControlTypeCore() override;
-        Object GetPatternCore(Pattern const& pattern) override
-        {
-            return pattern == Pattern::Toggle ? get_strong().as<Object>() : FrameworkElementAutomationPeer::GetPatternCore(pattern);
-        }
+        Object GetPatternCore(Pattern const& pattern) override;
         Point GetClickablePointCore() override;
         hstring GetNameCore() override;
         Automation::ToggleState ToggleState();

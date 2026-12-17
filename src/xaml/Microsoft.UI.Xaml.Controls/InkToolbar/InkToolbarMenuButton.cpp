@@ -225,4 +225,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (Content()) return ContentControl::default_content();
         return ink::Glyph(L"\uECC6", true);
     }
+
+    void InkToolbarMenuButton::OnApplyTemplateCore() {}
+
+    Controls::InkToolbarMenuKind InkToolbarMenuButton::MenuKind() { return m_menuKind; }
+
+    winrt::hstring InkToolbarMenuButton::GetPersistentToolName() { return {}; }
+
+    void InkToolbarMenuButton::SetMenuKind(Controls::InkToolbarMenuKind value) { m_menuKind = value; }
+
+    winrt::hstring InkToolbarMenuButton::GetLocalizedToolName() { return {}; }
+
+    winrt::hstring InkToolbarMenuButton::GetFlyoutName() { return {}; }
 }

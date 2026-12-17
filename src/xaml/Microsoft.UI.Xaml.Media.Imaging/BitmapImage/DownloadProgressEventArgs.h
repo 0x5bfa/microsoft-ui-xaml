@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
 {
     struct DownloadProgressEventArgs : mux::runtime::Tracked<DownloadProgressEventArgs, DownloadProgressEventArgsT<DownloadProgressEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        int32_t Progress() const { return percent; }
-        void Progress(int32_t value) { percent = value; }
+        int32_t Progress() const;
+        void Progress(int32_t value);
         int32_t percent{};
     };
 }

@@ -9,39 +9,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct TeachingTipClosingEventArgs : TeachingTipClosingEventArgsT<TeachingTipClosingEventArgs>
     {
-        TeachingTipClosingEventArgs(TeachingTipCloseReason reason, std::function<void(bool)> complete)
-            : m_reason(reason), m_complete(std::move(complete)) {}
+        TeachingTipClosingEventArgs(TeachingTipCloseReason reason, std::function<void(bool)> complete);
 
-        TeachingTipCloseReason Reason() const noexcept { return m_reason; }
-        bool Cancel() const noexcept { return m_cancel; }
-        void Cancel(bool value) noexcept { m_cancel = value; }
+        TeachingTipCloseReason Reason() const noexcept;
+        bool Cancel() const noexcept;
+        void Cancel(bool value) noexcept;
 
-        winrt::Windows::Foundation::Deferral GetDeferral()
-        {
-            CheckThread();
-            if (!m_outstanding) throw hresult_illegal_method_call();
-            winrt::Windows::Foundation::Deferral deferral([args = get_strong()] { args->Complete(); });
-            ++m_outstanding;
-            return deferral;
-        }
+        winrt::Windows::Foundation::Deferral GetDeferral();
 
         // The first outstanding reference belongs to the event dispatch itself.
-        void Complete()
-        {
-            CheckThread();
-            if (!m_outstanding) throw hresult_illegal_method_call();
-            if (--m_outstanding == 0 && m_complete)
-            {
-                auto callback = std::move(m_complete);
-                callback(m_cancel);
-            }
-        }
+        void Complete();
 
     private:
-        void CheckThread() const
-        {
-            if (GetCurrentThreadId() != m_thread) throw hresult_wrong_thread();
-        }
+        void CheckThread() const;
 
         TeachingTipCloseReason const m_reason;
         std::function<void(bool)> m_complete;

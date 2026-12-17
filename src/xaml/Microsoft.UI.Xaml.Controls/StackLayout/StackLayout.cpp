@@ -381,4 +381,36 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         SetIndexBasedLayoutOrientation(orientation == Controls::Orientation::Horizontal ?
             Controls::IndexBasedLayoutOrientation::LeftToRight : Controls::IndexBasedLayoutOrientation::TopToBottom);
     }
+
+    Controls::Orientation StackLayout::DefaultOrientation() { return Controls::Orientation::Vertical; }
+
+    bool StackLayout::DefaultIsVirtualizationEnabled() { return true; }
+
+    void StackLayout::Algorithm_OnLineArranged(
+            int /*startIndex*/,
+            int /*countInLine*/,
+            double /*lineSize*/,
+            const Controls::VirtualizingLayoutContext& /*context*/) {}
+
+    void StackLayout::Algorithm_SetRealizedRange(int first, int last)
+    {
+        firstRealized = first;
+        lastRealized = last;
+    }
+
+    winrt::com_ptr<StackLayoutState> StackLayout::GetAsStackState(const winrt::Windows::Foundation::IInspectable& state)
+    {
+        if (!state) return nullptr;
+        return winrt::get_self<StackLayoutState>(state.as<Controls::StackLayoutState>())->get_strong();
+    }
+
+    void StackLayout::InvalidateLayout()
+    {
+        Layout::InvalidateMeasure();
+    }
+
+    FlowLayoutAlgorithm& StackLayout::GetFlowAlgorithm(const Controls::VirtualizingLayoutContext& context)
+    {
+        return GetAsStackState(context.LayoutState())->FlowAlgorithm();
+    }
 }

@@ -2,6 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_CALENDARVIEWPEERS)
+    CalendarViewDayItem::Peer CalendarViewDayItem::OnCreateAutomationPeer()
+    {
+        return make_self<Automation::Peers::implementation::CalendarViewDayItemAutomationPeer>(self().as<Controls::CalendarViewDayItem>()).as<Peer>();
+    }
+#else
 #include "xaml/Microsoft.UI.Xaml.Controls/CalendarView/CalendarView.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewDayItem.h"
 
@@ -208,3 +215,4 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     void CalendarViewDayItem::OnPointerReleased(Input::PointerRoutedEventArgs const&) { pressed = false; refresh(); }
     void CalendarViewDayItem::OnPointerCanceled(Input::PointerRoutedEventArgs const&) { pressed = over = false; refresh(); }
 }
+#endif

@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct RefreshInteractionRatioChangedEventArgs : RefreshInteractionRatioChangedEventArgsT<RefreshInteractionRatioChangedEventArgs>
     {
-        explicit RefreshInteractionRatioChangedEventArgs(double value) : ratio(value) {}
-        double InteractionRatio() const { return ratio; }
+        explicit RefreshInteractionRatioChangedEventArgs(double value);
+        double InteractionRatio() const;
 
     private:
         double ratio;

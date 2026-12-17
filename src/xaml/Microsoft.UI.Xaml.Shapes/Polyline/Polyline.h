@@ -9,19 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Shapes::implementation
 {
     struct Polyline : generated::PolylineT<Polyline>
     {
-        Object initial(Property const& key) override
-        {
-            if (&key != &PointsDescriptor) return Shape::initial(key);
-            if (!points.get()) points.set(Media::PointCollection());
-            return points.get();
-        }
+        Object initial(Property const& key) override;
 
-        Outline outline(Size, Subscriptions& changes) override
-        {
-            auto list = Points();
-            changes.watch(list);
-            return mux::runtime::geometry::polygon(list, false, FillRule());
-        }
+        Outline outline(Size, Subscriptions& changes) override;
 
         mux::runtime::tracker_ref<Media::PointCollection> points{ tracking };
     };

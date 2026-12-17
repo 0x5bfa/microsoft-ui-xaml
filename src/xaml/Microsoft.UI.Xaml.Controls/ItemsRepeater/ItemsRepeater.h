@@ -14,16 +14,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Options = Controls::ElementRealizationOptions;
         ItemsRepeater();
         ~ItemsRepeater();
-        static double DefaultHorizontalCacheLength() { return 2; }
-        static double DefaultVerticalCacheLength() { return 2; }
+        static double DefaultHorizontalCacheLength();
+        static double DefaultVerticalCacheLength();
         int32_t GetElementIndex(Visual const&);
         Visual TryGetElement(int32_t);
         Visual GetOrCreateElement(int32_t);
-        Controls::ItemsSourceView ItemsSourceView() { return source.get(); }
-        Peer OnCreateAutomationPeer() override
-        {
-            return Automation::Peers::RepeaterAutomationPeer(self().as<Controls::ItemsRepeater>());
-        }
+        Controls::ItemsSourceView ItemsSourceView();
+        Peer OnCreateAutomationPeer() override;
         Visuals children() override;
         void changing_root(bool) override;
         void OnBringIntoViewRequested(Xaml::BringIntoViewRequestedEventArgs const&) override;

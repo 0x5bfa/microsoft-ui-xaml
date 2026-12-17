@@ -9,12 +9,12 @@ namespace winrt::Microsoft::UI::Xaml::Settings::implementation
 {
     struct XamlOptionalChanges : XamlOptionalChangesT<XamlOptionalChanges>
     {
-        static bool EnableChange(XamlChangeId id) { return update(id, true); }
-        static bool DisableChange(XamlChangeId id) { return update(id, false); }
-        static bool IsChangeEnabled(XamlChangeId id) { return (state.load() & mask(id)) != 0; }
-        static bool IsLocked() { return (state.load() & locked) != 0; }
-        static bool Lock() { return (state.fetch_or(locked) & locked) == 0; }
-        static void reset_for_tests() { state.store(0); }
+        static bool EnableChange(XamlChangeId id);
+        static bool DisableChange(XamlChangeId id);
+        static bool IsChangeEnabled(XamlChangeId id);
+        static bool IsLocked();
+        static bool Lock();
+        static void reset_for_tests();
 
     private:
         // Lock and updates share one atomic word so initialization and opt-in cannot race.
@@ -38,18 +38,6 @@ namespace winrt::Microsoft::UI::Xaml::Settings::implementation
             }
         }
 
-        static bool update(XamlChangeId id, bool enable)
-        {
-            auto bit = mask(id);
-            auto before = state.load();
-            for (;;)
-            {
-                if (before & locked)
-                    throw hresult_error(E_ILLEGAL_STATE_CHANGE, L"Set XAML optional changes before Application.Start or WindowsXamlManager.InitializeForCurrentThread.");
-                if (!bit) return false;
-                auto after = enable ? before | bit : before & ~bit;
-                if (state.compare_exchange_weak(before, after)) return true;
-            }
-        }
+        static bool update(XamlChangeId id, bool enable);
     };
 }

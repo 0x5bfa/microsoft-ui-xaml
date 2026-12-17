@@ -9,11 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct PointAnimationUsingKeyFrames : generated::PointAnimationUsingKeyFramesT<PointAnimationUsingKeyFrames>
     {
-        Animation::PointKeyFrameCollection KeyFrames()
-        {
-            if (!frames.get()) frames.set(Animation::PointKeyFrameCollection());
-            return frames.get();
-        }
+        Animation::PointKeyFrameCollection KeyFrames();
         double natural() override;
         Object sample(double seconds, double, Object const& base) override;
     private:

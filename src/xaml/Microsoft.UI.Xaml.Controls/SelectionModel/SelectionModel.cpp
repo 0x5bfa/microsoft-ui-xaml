@@ -845,4 +845,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         OnSelectionChanged();
     }
+
+    event_token SelectionModel::SelectionChanged(Changed const& handler) { return changed.add(handler); }
+
+    void SelectionModel::SelectionChanged(event_token token) noexcept { changed.remove(token); }
+
+    bool SelectionModel::SelectionInvalidatedDueToCollectionChange() const
+    {
+        return m_selectionInvalidatedDueToCollectionChange;
+    }
+
+    std::shared_ptr<SelectionNode> SelectionModel::SharedLeafNode() { return m_leafNode; }
 }

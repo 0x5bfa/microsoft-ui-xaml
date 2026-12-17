@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct ToggleButtonAutomationPeer : generated::ToggleButtonAutomationPeerT<ToggleButtonAutomationPeer>
     {
-        explicit ToggleButtonAutomationPeer(Controls::Primitives::ToggleButton const& value) { owner = value; }
+        explicit ToggleButtonAutomationPeer(Controls::Primitives::ToggleButton const& value);
         Object GetPatternCore(Pattern const&) override;
         Automation::ToggleState ToggleState();
         void Toggle();

@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct MatrixTransform : generated::MatrixTransformT<MatrixTransform>
     {
-        static Media::Matrix DefaultMatrix() { return { 1, 0, 0, 1, 0, 0 }; }
+        static Media::Matrix DefaultMatrix();
         Affine matrix() override;
     };
 }

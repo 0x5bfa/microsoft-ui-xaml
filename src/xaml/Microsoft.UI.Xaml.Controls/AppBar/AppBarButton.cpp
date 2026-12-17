@@ -239,29 +239,34 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::AppBarButton>())));
     }
 
-    AppBarToggleButton::AppBarToggleButton()
-    {
-        initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::AppBarToggleButton>())));
-    }
+#define WINUI_XAML_APPBARBUTTON_1
+#include "xaml/Microsoft.UI.Xaml.Controls/AppBar/AppBarToggleButton.cpp"
+#undef WINUI_XAML_APPBARBUTTON_1
 
     Object AppBarButton::initial(Property const& key) { return button_default(*this, key); }
-    Object AppBarToggleButton::initial(Property const& key) { return button_default(*this, key); }
+#define WINUI_XAML_APPBARBUTTON_2
+#include "xaml/Microsoft.UI.Xaml.Controls/AppBar/AppBarToggleButton.cpp"
+#undef WINUI_XAML_APPBARBUTTON_2
     Xaml::UIElement AppBarButton::default_content() { return button_content(*this); }
-    Xaml::UIElement AppBarToggleButton::default_content() { return button_content(*this); }
+#define WINUI_XAML_APPBARBUTTON_3
+#include "xaml/Microsoft.UI.Xaml.Controls/AppBar/AppBarToggleButton.cpp"
+#undef WINUI_XAML_APPBARBUTTON_3
     void AppBarButton::update_state(bool transitions) { button_state(*this, transitions); }
-    void AppBarToggleButton::update_state(bool transitions) { button_state(*this, transitions); }
+#define WINUI_XAML_APPBARBUTTON_4
+#include "xaml/Microsoft.UI.Xaml.Controls/AppBar/AppBarToggleButton.cpp"
+#undef WINUI_XAML_APPBARBUTTON_4
     double AppBarButton::accelerator_width() { return measure_shortcut(*this); }
-    double AppBarToggleButton::accelerator_width() { return measure_shortcut(*this); }
+#define WINUI_XAML_APPBARBUTTON_5
+#include "xaml/Microsoft.UI.Xaml.Controls/AppBar/AppBarToggleButton.cpp"
+#undef WINUI_XAML_APPBARBUTTON_5
     void AppBarButton::configure(Position position, bool icons, bool toggles, double width,
         std::optional<bool> flyoutLabels)
     {
         configure_item(*this, position, icons, toggles, width, flyoutLabels);
     }
-    void AppBarToggleButton::configure(Position position, bool icons, bool toggles, double width,
-        std::optional<bool> flyoutLabels)
-    {
-        configure_item(*this, position, icons, toggles, width, flyoutLabels);
-    }
+#define WINUI_XAML_APPBARBUTTON_6
+#include "xaml/Microsoft.UI.Xaml.Controls/AppBar/AppBarToggleButton.cpp"
+#undef WINUI_XAML_APPBARBUTTON_6
 
     void AppBarButton::replaced(Property const& key, Object const& old, Object const& next)
     {
@@ -291,18 +296,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         update_state(true);
     }
 
-    void AppBarToggleButton::replaced(Property const& key, Object const& old, Object const& next)
-    {
-        Toggle::replaced(key, old, next);
-        button_change(*this, key, old, next);
-        if (&key != &IsCheckedDescriptor) return;
-        update_state(true);
-        if (auto current = peer.get())
-        {
-            auto state = [](Object const& value) { return box_value(value ? int32_t(unbox_value<bool>(value)) : 2); };
-            current.RaisePropertyChangedEvent(Automation::TogglePatternIdentifiers::ToggleStateProperty(), state(old), state(next));
-        }
-    }
+#define WINUI_XAML_APPBARBUTTON_7
+#include "xaml/Microsoft.UI.Xaml.Controls/AppBar/AppBarToggleButton.cpp"
+#undef WINUI_XAML_APPBARBUTTON_7
 
     void AppBarButton::invoke()
     {
@@ -311,12 +307,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Button::invoke();
     }
 
-    void AppBarToggleButton::invoke()
-    {
-        if (!enabled()) return;
-        if (auto close = execute) close();
-        Toggle::invoke();
-    }
+#define WINUI_XAML_APPBARBUTTON_8
+#include "xaml/Microsoft.UI.Xaml.Controls/AppBar/AppBarToggleButton.cpp"
+#undef WINUI_XAML_APPBARBUTTON_8
 
     void AppBarButton::clicked()
     {
@@ -352,46 +345,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
     }
 
-    Object AppBarSeparator::initial(Property const& key)
-    {
-        if (&key == &IsTabStopDescriptor) return box_value(false);
-        return Control::initial(key);
-    }
-
-    Xaml::UIElement AppBarSeparator::default_content()
-    {
-        Controls::Border line;
-        line.Background(Media::SolidColorBrush({ 96, 128, 128, 128 }));
-        return line;
-    }
-
-    void AppBarSeparator::replaced(Property const& key, Object const& old, Object const& next)
-    {
-        Control::replaced(key, old, next);
-        if (&key == &IsCompactDescriptor || &key == &IsInOverflowDescriptor) update_state(true);
-    }
-
-    void AppBarSeparator::update_state(bool transitions)
-    {
-        if (!applied) return;
-        if (Template()) go_to_state(IsInOverflow() ? L"Overflow" : IsCompact() ? L"Compact" : L"FullSize", transitions);
-        else if (auto line = visual.get().try_as<Controls::Border>())
-        {
-            line.Width(IsInOverflow() ? NAN : 1.);
-            line.Height(IsInOverflow() ? 1. : 24.);
-            line.Margin(IsInOverflow() ? Xaml::Thickness{ 0, 4, 0, 4 } : Xaml::Thickness{ 8, 12, 8, 12 });
-        }
-    }
+#define WINUI_XAML_APPBARBUTTON
+#include "xaml/Microsoft.UI.Xaml.Controls/AppBar/AppBarSeparator.cpp"
+#undef WINUI_XAML_APPBARBUTTON
 
     AppBarButton::Peer AppBarButton::OnCreateAutomationPeer()
     {
         return Automation::Peers::AppBarButtonAutomationPeer(self().as<Controls::AppBarButton>());
     }
 
-    AppBarToggleButton::Peer AppBarToggleButton::OnCreateAutomationPeer()
-    {
-        return Automation::Peers::AppBarToggleButtonAutomationPeer(self().as<Controls::AppBarToggleButton>());
-    }
+#define WINUI_XAML_APPBARBUTTON_9
+#include "xaml/Microsoft.UI.Xaml.Controls/AppBar/AppBarToggleButton.cpp"
+#undef WINUI_XAML_APPBARBUTTON_9
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
@@ -417,76 +382,38 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         }
     }
 
-    hstring AppBarButtonAutomationPeer::GetNameCore()
-    {
-        auto item = Owner().try_as<Controls::AppBarButton>();
-        if (!item) return {};
-        auto name = Automation::AutomationProperties::GetName(item);
-        return name.empty() ? item.Label() : name;
-    }
+#define WINUI_XAML_APPBARBUTTON_1
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/AppBarButtonAutomationPeer/AppBarButtonAutomationPeer.cpp"
+#undef WINUI_XAML_APPBARBUTTON_1
 
-    hstring AppBarToggleButtonAutomationPeer::GetNameCore()
-    {
-        auto item = Owner().try_as<Controls::AppBarToggleButton>();
-        if (!item) return {};
-        auto name = Automation::AutomationProperties::GetName(item);
-        return name.empty() ? item.Label() : name;
-    }
+#define WINUI_XAML_APPBARBUTTON_1
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/AppBarToggleButtonAutomationPeer/AppBarToggleButtonAutomationPeer.cpp"
+#undef WINUI_XAML_APPBARBUTTON_1
 
-    hstring AppBarButtonAutomationPeer::GetLocalizedControlTypeCore()
-    {
-        auto item = Owner();
-        auto type = item ? Automation::AutomationProperties::GetLocalizedControlType(item) : hstring{};
-        if (!type.empty()) return type;
-        return Controls::implementation::bar_resource(L"UIA_AP_APPBAR_BUTTON", L"app bar button");
-    }
+#define WINUI_XAML_APPBARBUTTON_2
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/AppBarButtonAutomationPeer/AppBarButtonAutomationPeer.cpp"
+#undef WINUI_XAML_APPBARBUTTON_2
 
-    hstring AppBarToggleButtonAutomationPeer::GetLocalizedControlTypeCore()
-    {
-        auto item = Owner();
-        auto type = item ? Automation::AutomationProperties::GetLocalizedControlType(item) : hstring{};
-        if (!type.empty()) return type;
-        return Controls::implementation::bar_resource(L"UIA_AP_APPBAR_TOGGLEBUTTON", L"app bar toggle button");
-    }
+#define WINUI_XAML_APPBARBUTTON_2
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/AppBarToggleButtonAutomationPeer/AppBarToggleButtonAutomationPeer.cpp"
+#undef WINUI_XAML_APPBARBUTTON_2
 
-    hstring AppBarButtonAutomationPeer::GetAcceleratorKeyCore()
-    {
-        auto item = Owner().try_as<Controls::AppBarButton>();
-        return item ? accelerator(ButtonAutomationPeer::GetAcceleratorKeyCore(), item.KeyboardAcceleratorTextOverride()) : hstring{};
-    }
+#define WINUI_XAML_APPBARBUTTON_3
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/AppBarButtonAutomationPeer/AppBarButtonAutomationPeer.cpp"
+#undef WINUI_XAML_APPBARBUTTON_3
 
-    hstring AppBarToggleButtonAutomationPeer::GetAcceleratorKeyCore()
-    {
-        auto item = Owner().try_as<Controls::AppBarToggleButton>();
-        return item ? accelerator(ToggleButtonAutomationPeer::GetAcceleratorKeyCore(), item.KeyboardAcceleratorTextOverride()) : hstring{};
-    }
+#define WINUI_XAML_APPBARBUTTON_3
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/AppBarToggleButtonAutomationPeer/AppBarToggleButtonAutomationPeer.cpp"
+#undef WINUI_XAML_APPBARBUTTON_3
 
-    bool AppBarButtonAutomationPeer::IsKeyboardFocusableCore() { return command_focusable(Owner().try_as<Controls::Control>()); }
-    bool AppBarToggleButtonAutomationPeer::IsKeyboardFocusableCore() { return command_focusable(Owner().try_as<Controls::Control>()); }
+#define WINUI_XAML_APPBARBUTTON_4
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/AppBarButtonAutomationPeer/AppBarButtonAutomationPeer.cpp"
+#undef WINUI_XAML_APPBARBUTTON_4
+#define WINUI_XAML_APPBARBUTTON_4
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/AppBarToggleButtonAutomationPeer/AppBarToggleButtonAutomationPeer.cpp"
+#undef WINUI_XAML_APPBARBUTTON_4
 
-    AutomationPeer::Object AppBarButtonAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        if (pattern != Pattern::ExpandCollapse) return ButtonAutomationPeer::GetPatternCore(pattern);
-        auto item = Owner().try_as<Controls::AppBarButton>();
-        return item && item.Flyout() ? get_strong().as<Object>() : nullptr;
-    }
-
-    Automation::ExpandCollapseState AppBarButtonAutomationPeer::ExpandCollapseState()
-    {
-        auto item = Owner().try_as<Controls::AppBarButton>();
-        return item && item.Flyout() && item.Flyout().IsOpen() ?
-            Automation::ExpandCollapseState::Expanded : Automation::ExpandCollapseState::Collapsed;
-    }
-
-    void AppBarButtonAutomationPeer::Expand()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        if (auto item = Owner().try_as<Controls::AppBarButton>()) get_self<Controls::implementation::AppBarButton>(item)->clicked();
-    }
-
-    void AppBarButtonAutomationPeer::Collapse()
-    {
-        if (auto item = Owner().try_as<Controls::AppBarButton>())
-            if (auto flyout = item.Flyout()) flyout.Hide();
-    }
+#define WINUI_XAML_APPBARBUTTON_5
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/AppBarButtonAutomationPeer/AppBarButtonAutomationPeer.cpp"
+#undef WINUI_XAML_APPBARBUTTON_5
 }

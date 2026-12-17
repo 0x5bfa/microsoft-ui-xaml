@@ -10,11 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct ThemeShadow : generated::ThemeShadowT<ThemeShadow>
     {
-        Xaml::UIElementWeakCollection Receivers()
-        {
-            if (!receivers.get()) receivers.set(make<Xaml::implementation::UIElementWeakCollection>());
-            return receivers.get();
-        }
+        Xaml::UIElementWeakCollection Receivers();
         mux::runtime::tracker_ref<Xaml::UIElementWeakCollection> receivers{ tracking };
     };
 }

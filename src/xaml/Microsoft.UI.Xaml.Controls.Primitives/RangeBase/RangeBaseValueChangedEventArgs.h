@@ -11,9 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct RangeBaseValueChangedEventArgs : RangeBaseValueChangedEventArgsT<RangeBaseValueChangedEventArgs, Xaml::implementation::RoutedEventArgs>
     {
-        RangeBaseValueChangedEventArgs(double before, double after) : oldValue(before), newValue(after) {}
-        double OldValue() { return oldValue; }
-        double NewValue() { return newValue; }
+        RangeBaseValueChangedEventArgs(double before, double after);
+        double OldValue();
+        double NewValue();
         double oldValue, newValue;
     };
 }

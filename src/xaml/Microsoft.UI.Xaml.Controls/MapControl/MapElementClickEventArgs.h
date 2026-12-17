@@ -11,12 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         MapElementClickEventArgsT<MapElementClickEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         using Point = winrt::Windows::Devices::Geolocation::Geopoint;
-        MapElementClickEventArgs(Point const& point, Controls::MapElement const& item) : location(point)
-        {
-            element.set(item);
-        }
-        Point Location() const { return location; }
-        Controls::MapElement Element() const { return element.get(); }
+        MapElementClickEventArgs(Point const& point, Controls::MapElement const& item);
+        Point Location() const;
+        Controls::MapElement Element() const;
 
     private:
         Point location;

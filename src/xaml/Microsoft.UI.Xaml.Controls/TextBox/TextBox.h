@@ -16,24 +16,24 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Point = winrt::Windows::Foundation::Point;
         using Strings = winrt::Windows::Foundation::Collections::IVectorView<hstring>;
         using PointerArgs = Input::PointerRoutedEventArgs;
-        static auto DefaultTextWrapping() { return Xaml::TextWrapping::NoWrap; }
-        static auto DefaultTextAlignment() { return Xaml::TextAlignment::Left; }
-        static auto DefaultHorizontalTextAlignment() { return Xaml::TextAlignment::Left; }
-        static auto DefaultTextReadingOrder() { return Xaml::TextReadingOrder::DetectFromContent; }
-        static bool DefaultIsSpellCheckEnabled() { return true; }
-        static bool DefaultIsTextPredictionEnabled() { return true; }
-        static bool DefaultIsColorFontEnabled() { return true; }
+        static Xaml::TextWrapping DefaultTextWrapping();
+        static Xaml::TextAlignment DefaultTextAlignment();
+        static Xaml::TextAlignment DefaultHorizontalTextAlignment();
+        static Xaml::TextReadingOrder DefaultTextReadingOrder();
+        static bool DefaultIsSpellCheckEnabled();
+        static bool DefaultIsTextPredictionEnabled();
+        static bool DefaultIsColorFontEnabled();
 
         using ValidationBase::Text;
         void Text(hstring const&);
         hstring SelectedText();
         void SelectedText(hstring const&);
-        int32_t SelectionStart() { tracking.check_thread(); return std::min(anchor, caret); }
-        int32_t SelectionLength() { tracking.check_thread(); return std::abs(caret - anchor); }
-        void SelectionStart(int32_t value) { Select(value, SelectionLength()); }
-        void SelectionLength(int32_t value) { Select(SelectionStart(), value); }
+        int32_t SelectionStart();
+        int32_t SelectionLength();
+        void SelectionStart(int32_t value);
+        void SelectionLength(int32_t value);
         void Select(int32_t, int32_t);
-        void SelectAll() { Select(0, int32_t(Text().size())); }
+        void SelectAll();
         Rect GetRectFromCharacterIndex(int32_t, bool);
         winrt::Windows::Foundation::IAsyncOperation<Strings> GetLinguisticAlternativesAsync();
         void Undo();
@@ -63,7 +63,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnPointerMoved(PointerArgs const&) override;
         void OnPointerReleased(PointerArgs const&) override;
         void OnPointerCaptureLost(PointerArgs const&) override;
-        void OnPointerCanceled(PointerArgs const& args) override { OnPointerCaptureLost(args); }
+        void OnPointerCanceled(PointerArgs const& args) override;
         void OnDoubleTapped(Input::DoubleTappedRoutedEventArgs const&) override;
         void OnRightTapped(Input::RightTappedRoutedEventArgs const&) override;
         int32_t hit(Point);
@@ -71,7 +71,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Peer OnCreateAutomationPeer() override;
         void scroll_range(int32_t, bool);
         void context_menu(Point);
-        int32_t insertion_point() const { return caret; }
+        int32_t insertion_point() const;
         std::optional<std::pair<int32_t, int32_t>> composition_range(bool target);
 
         // PasswordBox owns the value. The editor, clipboard commands and history see only the mask.
@@ -94,7 +94,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             bool dirty{ true };
         };
         std::shared_ptr<RichInput> richInput;
-        void refresh_rich_text() { if (richInput) { richInput->dirty = true; refresh(); } }
+        void refresh_rich_text();
         void reveal_password(bool);
         void paint(Surface&, Rect const&, double) override;
 

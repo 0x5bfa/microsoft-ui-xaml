@@ -9,14 +9,11 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct BreadcrumbBarItemAutomationPeer : generated::BreadcrumbBarItemAutomationPeerT<BreadcrumbBarItemAutomationPeer>
     {
-        explicit BreadcrumbBarItemAutomationPeer(Controls::BreadcrumbBarItem const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::Button; }
-        hstring GetClassNameCore() override { return hstring(name_of<Controls::BreadcrumbBarItem>()); }
+        explicit BreadcrumbBarItemAutomationPeer(Controls::BreadcrumbBarItem const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
         hstring GetLocalizedControlTypeCore() override;
-        Object GetPatternCore(Pattern const& pattern) override
-        {
-            return pattern == Pattern::Invoke ? get_strong().as<Object>() : FrameworkElementAutomationPeer::GetPatternCore(pattern);
-        }
+        Object GetPatternCore(Pattern const& pattern) override;
         void Invoke();
     };
 }

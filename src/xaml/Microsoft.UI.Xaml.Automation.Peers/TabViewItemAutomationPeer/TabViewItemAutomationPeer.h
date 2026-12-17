@@ -13,14 +13,14 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     {
         using Base = TabViewItemAutomationPeerT<TabViewItemAutomationPeer, ListViewItemAutomationPeer,
             Automation::Provider::ISelectionItemProvider, Automation::Provider::IDragProvider>;
-        explicit TabViewItemAutomationPeer(Controls::TabViewItem const& value) : Base(value) {}
-        hstring GetClassNameCore() override { return L"Microsoft.UI.Xaml.Controls.TabViewItem"; }
-        Type GetAutomationControlTypeCore() override { return Type::TabItem; }
+        explicit TabViewItemAutomationPeer(Controls::TabViewItem const& value);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
         Object GetPatternCore(Pattern const&) override;
         hstring GetNameCore() override;
         bool IsSelected();
         Provider SelectionContainer();
-        void AddToSelection() { Select(); }
+        void AddToSelection();
         void Select();
         void RemoveFromSelection();
         bool IsGrabbed();

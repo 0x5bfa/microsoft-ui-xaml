@@ -10,11 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct InkToolbarCustomToolButton : generated::InkToolbarCustomToolButtonT<InkToolbarCustomToolButton>
     {
-        InkToolbarCustomToolButton()
-        {
-            SetToolKind(Controls::InkToolbarTool::CustomTool);
-            initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::InkToolbarCustomToolButton>())));
-        }
+        InkToolbarCustomToolButton();
 
     };
 }

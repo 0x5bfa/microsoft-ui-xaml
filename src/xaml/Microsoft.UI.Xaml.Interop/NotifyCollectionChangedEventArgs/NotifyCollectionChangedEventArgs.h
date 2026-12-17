@@ -12,16 +12,12 @@ namespace winrt::Microsoft::UI::Xaml::Interop::implementation
     {
         using List = Interop::IBindableVector;
         NotifyCollectionChangedEventArgs(Interop::NotifyCollectionChangedAction action, List const& added, List const& removed,
-            int32_t newIndex, int32_t oldIndex) : action(action), current(newIndex), previous(oldIndex)
-        {
-            next.set(added);
-            old.set(removed);
-        }
-        Interop::NotifyCollectionChangedAction Action() { return action; }
-        List NewItems() { return next.get(); }
-        List OldItems() { return old.get(); }
-        int32_t NewStartingIndex() { return current; }
-        int32_t OldStartingIndex() { return previous; }
+            int32_t newIndex, int32_t oldIndex);
+        Interop::NotifyCollectionChangedAction Action();
+        List NewItems();
+        List OldItems();
+        int32_t NewStartingIndex();
+        int32_t OldStartingIndex();
     private:
         Interop::NotifyCollectionChangedAction action;
         int32_t current, previous;

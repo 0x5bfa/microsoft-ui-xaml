@@ -18,18 +18,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Mode = Controls::TreeViewSelectionMode;
         using State = TreeViewNode::Selection;
         using Container = Xaml::DependencyObject;
-        static Mode DefaultSelectionMode() { return Mode::Single; }
-        static bool DefaultCanDragItems() { return true; }
-        static bool DefaultCanReorderItems() { return true; }
+        static Mode DefaultSelectionMode();
+        static bool DefaultCanDragItems();
+        static bool DefaultCanReorderItems();
 
         TreeView();
-        Nodes RootNodes() { return origin().Children(); }
+        Nodes RootNodes();
         Nodes SelectedNodes();
         Items SelectedItems();
         Node SelectedNode();
         void SelectedNode(Node const&);
-        void Expand(Node const& node) { if (node) node.IsExpanded(true); }
-        void Collapse(Node const& node) { if (node) node.IsExpanded(false); }
+        void Expand(Node const& node);
+        void Collapse(Node const& node);
         void SelectAll();
         Node NodeFromContainer(Container const&);
         Container ContainerFromNode(Node const&);

@@ -207,12 +207,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                     break;
                 }
     }
+
+    Xaml::Thickness SelectorBar::inset() { return {}; }
+
+    SelectorBar::View SelectorBar::items_view() { return view.get(); }
 }
 
 namespace winrt::Microsoft::UI::Private::Controls::implementation
 {
-    Xaml::Controls::ItemsView SelectorBarTestHooks::GetItemsViewPart(Xaml::Controls::SelectorBar const& bar)
-    {
-        return bar ? get_self<Xaml::Controls::implementation::SelectorBar>(bar)->items_view() : nullptr;
-    }
+#define WINUI_XAML_SELECTORBAR
+#include "xaml/Microsoft.UI.Private.Controls/SelectorBarTestHooks/SelectorBarTestHooks.cpp"
+#undef WINUI_XAML_SELECTORBAR
 }

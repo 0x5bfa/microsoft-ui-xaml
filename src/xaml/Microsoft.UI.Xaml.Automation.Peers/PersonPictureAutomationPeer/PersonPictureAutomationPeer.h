@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct PersonPictureAutomationPeer : generated::PersonPictureAutomationPeerT<PersonPictureAutomationPeer>
     {
-        explicit PersonPictureAutomationPeer(Controls::PersonPicture const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::Text; }
-        hstring GetClassNameCore() override { return hstring(name_of<Controls::PersonPicture>()); }
+        explicit PersonPictureAutomationPeer(Controls::PersonPicture const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
     };
 }

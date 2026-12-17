@@ -220,4 +220,26 @@ namespace winrt::Microsoft::UI::Xaml::Media::Media3D::implementation
 
         return true;
     }
+
+    Matrix3D Matrix3DHelper::Identity() { return { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 }; }
+
+    bool Matrix3DHelper::GetIsIdentity(Matrix3D const& value) { return value == Identity(); }
+
+    Matrix3D Matrix3DHelper::FromElements(double m11, double m12, double m13, double m14,
+            double m21, double m22, double m23, double m24, double m31, double m32, double m33, double m34,
+            double dx, double dy, double dz, double m44)
+    {
+        return { m11, m12, m13, m14, m21, m22, m23, m24, m31, m32, m33, m34, dx, dy, dz, m44 };
+    }
+
+    bool Matrix3DHelper::GetHasInverse(Matrix3D const& value) { return !is_zero(GetDeterminant(value)); }
+
+    Matrix3D Matrix3DHelper::Invert(Matrix3D const& value)
+    {
+        Matrix3D result{};
+        if (!InvertCore(value, result)) throw hresult_error(E_FAIL);
+        return result;
+    }
+
+    bool Matrix3DHelper::is_zero(double value) { return std::abs(value) < 10.0 * 1.1102230246251567e-016; }
 }

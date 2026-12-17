@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct CommonNavigationTransitionInfo : generated::CommonNavigationTransitionInfoT<CommonNavigationTransitionInfo>
     {
-        hstring GetNavigationStateCore() override { return IsStaggeringEnabled() ? L"1" : L"0"; }
-        void SetNavigationStateCore(hstring const& value) override { IsStaggeringEnabled(value == L"1"); }
+        hstring GetNavigationStateCore() override;
+        void SetNavigationStateCore(hstring const& value) override;
     };
 }

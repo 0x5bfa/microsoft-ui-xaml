@@ -191,4 +191,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         }
         args.Handled(true);
     }
+
+    Controls::Orientation ScrollBar::DefaultOrientation() { return Controls::Orientation::Vertical; }
 }

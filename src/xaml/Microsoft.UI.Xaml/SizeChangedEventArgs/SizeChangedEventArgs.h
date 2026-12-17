@@ -12,9 +12,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     struct SizeChangedEventArgs : SizeChangedEventArgsT<SizeChangedEventArgs, RoutedEventArgs>
     {
         using Size = winrt::Windows::Foundation::Size;
-        SizeChangedEventArgs(Size before, Size after) : previous(before), next(after) {}
-        Size PreviousSize() { return previous; }
-        Size NewSize() { return next; }
+        SizeChangedEventArgs(Size before, Size after);
+        Size PreviousSize();
+        Size NewSize();
         Size previous, next;
     };
 }

@@ -16,31 +16,25 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct ScrollPresenter : generated::ScrollPresenterT<ScrollPresenter>
     {
-        static auto DefaultContentOrientation() { return ScrollingContentOrientation::Both; }
-        static auto DefaultHorizontalScrollChainMode() { return ScrollingChainMode::Auto; }
-        static auto DefaultVerticalScrollChainMode() { return ScrollingChainMode::Auto; }
-        static auto DefaultHorizontalScrollRailMode() { return ScrollingRailMode::Enabled; }
-        static auto DefaultVerticalScrollRailMode() { return ScrollingRailMode::Enabled; }
-        static auto DefaultZoomChainMode() { return ScrollingChainMode::Auto; }
-        static auto DefaultIgnoredInputKinds() { return ScrollingInputKinds::None; }
-        static double DefaultHorizontalAnchorRatio() { return 0.; }
-        static double DefaultVerticalAnchorRatio() { return 0.; }
-        static bool DefaultCanContentRenderOutsideBounds() { return false; }
-        static auto DefaultHorizontalScrollMode() { return ScrollingScrollMode::Auto; }
-        static auto DefaultVerticalScrollMode() { return ScrollingScrollMode::Auto; }
-        static auto DefaultComputedHorizontalScrollMode() { return ScrollingScrollMode::Disabled; }
-        static auto DefaultComputedVerticalScrollMode() { return ScrollingScrollMode::Disabled; }
-        static auto DefaultZoomMode() { return ScrollingZoomMode::Disabled; }
-        static double DefaultMinZoomFactor() { return .1; }
-        static double DefaultMaxZoomFactor() { return 10.; }
-        static void ValidateZoomFactoryBoundary(double value)
-        {
-            if (!std::isfinite(value)) throw hresult_invalid_argument(L"Zoom-factor boundary must be finite.");
-        }
-        static void ValidateAnchorRatio(double value)
-        {
-            if (value < 0 || value > 1) throw hresult_invalid_argument(L"Anchor ratio must be NaN or between 0 and 1.");
-        }
+        static ScrollingContentOrientation DefaultContentOrientation();
+        static ScrollingChainMode DefaultHorizontalScrollChainMode();
+        static ScrollingChainMode DefaultVerticalScrollChainMode();
+        static ScrollingRailMode DefaultHorizontalScrollRailMode();
+        static ScrollingRailMode DefaultVerticalScrollRailMode();
+        static ScrollingChainMode DefaultZoomChainMode();
+        static ScrollingInputKinds DefaultIgnoredInputKinds();
+        static double DefaultHorizontalAnchorRatio();
+        static double DefaultVerticalAnchorRatio();
+        static bool DefaultCanContentRenderOutsideBounds();
+        static ScrollingScrollMode DefaultHorizontalScrollMode();
+        static ScrollingScrollMode DefaultVerticalScrollMode();
+        static ScrollingScrollMode DefaultComputedHorizontalScrollMode();
+        static ScrollingScrollMode DefaultComputedVerticalScrollMode();
+        static ScrollingZoomMode DefaultZoomMode();
+        static double DefaultMinZoomFactor();
+        static double DefaultMaxZoomFactor();
+        static void ValidateZoomFactoryBoundary(double value);
+        static void ValidateAnchorRatio(double value);
         using Controller = Primitives::IScrollController;
         using Panning = Primitives::IScrollControllerPanningInfo;
         using Sources = UI::Composition::CompositionPropertySet;
@@ -62,24 +56,24 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         void class_PointerWheelChanged(Input::PointerRoutedEventArgs const&) override;
         void class_KeyDown(Input::KeyRoutedEventArgs const&) override;
 
-        double HorizontalOffset() { return x; }
-        double VerticalOffset() { return y; }
-        float ZoomFactor() { return zoom; }
-        double ExtentWidth() { return extent.Width; }
-        double ExtentHeight() { return extent.Height; }
-        double ViewportWidth() { return viewport.Width; }
-        double ViewportHeight() { return viewport.Height; }
-        double ScrollableWidth() { return std::max(0., ExtentWidth() * zoom - ViewportWidth()); }
-        double ScrollableHeight() { return std::max(0., ExtentHeight() * zoom - ViewportHeight()); }
-        Interaction State() { return state; }
+        double HorizontalOffset();
+        double VerticalOffset();
+        float ZoomFactor();
+        double ExtentWidth();
+        double ExtentHeight();
+        double ViewportWidth();
+        double ViewportHeight();
+        double ScrollableWidth();
+        double ScrollableHeight();
+        Interaction State();
         Sources ExpressionAnimationSources();
-        ScrollPoints HorizontalSnapPoints() { return horizontalPoints; }
-        ScrollPoints VerticalSnapPoints() { return verticalPoints; }
-        ZoomPoints ZoomSnapPoints() { return zoomPoints; }
-        Controller HorizontalScrollController() { return horizontal.controller.get(); }
-        Controller VerticalScrollController() { return vertical.controller.get(); }
-        void HorizontalScrollController(Controller const& value) { attach(horizontal, value, true); }
-        void VerticalScrollController(Controller const& value) { attach(vertical, value, false); }
+        ScrollPoints HorizontalSnapPoints();
+        ScrollPoints VerticalSnapPoints();
+        ZoomPoints ZoomSnapPoints();
+        Controller HorizontalScrollController();
+        Controller VerticalScrollController();
+        void HorizontalScrollController(Controller const& value);
+        void VerticalScrollController(Controller const& value);
 
         using Point = winrt::Windows::Foundation::Numerics::float2;
         using Center = winrt::Windows::Foundation::IReference<Point>;
@@ -127,7 +121,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
             weak_ref<Controller> source;
         };
         using Presenter = Primitives::ScrollPresenter;
-        Presenter presenter() { return self().as<Presenter>(); }
+        Presenter presenter();
         template<class Args> void emit(std::wstring_view name, Args const& args)
         {
             raise<winrt::Windows::Foundation::TypedEventHandler<Presenter, Args>>(name, presenter(), args);
@@ -141,7 +135,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         void apply(double, double, float);
         void transition(Interaction);
         void finish(int32_t request, bool through, Result result = Result::Completed);
-        int32_t next_id() { return correlation = correlation == INT32_MAX ? 0 : correlation + 1; }
+        int32_t next_id();
         int32_t scroll(double, double, ScrollingScrollOptions const&, Controller const&, int32_t id);
         int32_t velocity(Point const&, Center const&, Controller const&);
         void bring(Xaml::BringIntoViewRequestedEventArgs const&);

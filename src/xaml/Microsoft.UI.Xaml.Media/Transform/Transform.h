@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
     struct Transform : generated::TransformT<Transform>
     {
         using Affine = mux::runtime::Affine;
-        virtual Affine matrix() { return Affine::Identity(); }
+        virtual Affine matrix();
         static Media::MatrixTransform project(Affine const&);
         Media::GeneralTransform InverseCore() override;
         bool TryTransformCore(Point const&, Point&) override;

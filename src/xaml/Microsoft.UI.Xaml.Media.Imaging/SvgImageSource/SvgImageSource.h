@@ -13,9 +13,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         using Stream = winrt::Windows::Storage::Streams::IRandomAccessStream;
         using Operation = winrt::Windows::Foundation::IAsyncOperation<Imaging::SvgImageSourceLoadStatus>;
         SvgImageSource() = default;
-        explicit SvgImageSource(Uri const& uri) { UriSource(uri); }
-        static double DefaultRasterizePixelWidth() { return NAN; }
-        static double DefaultRasterizePixelHeight() { return NAN; }
+        explicit SvgImageSource(Uri const& uri);
+        static double DefaultRasterizePixelWidth();
+        static double DefaultRasterizePixelHeight();
         Operation SetSourceAsync(Stream const&);
         void replaced(Property const&, Object const&, Object const&) override;
     private:

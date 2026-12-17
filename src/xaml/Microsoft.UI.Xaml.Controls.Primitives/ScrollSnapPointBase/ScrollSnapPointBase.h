@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct ScrollSnapPointBase : ScrollSnapPointBaseT<ScrollSnapPointBase, SnapPointBase>
     {
-        ScrollSnapPointsAlignment Alignment() { return alignment; }
+        ScrollSnapPointsAlignment Alignment();
 
     protected:
         ScrollSnapPointsAlignment alignment{ ScrollSnapPointsAlignment::Near };

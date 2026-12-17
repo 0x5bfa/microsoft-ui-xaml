@@ -172,4 +172,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
             &key == &ColorDescriptor || (&key == &FallbackColorDescriptor && fallback)) update();
         Brush::changed(key);
     }
+
+    winrt::Windows::UI::Color RevealBrush::DefaultColor() { return { 0, 255, 255, 255 }; }
 }

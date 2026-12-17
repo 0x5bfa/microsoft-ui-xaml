@@ -16,13 +16,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using SliderPart = Controls::Slider;
         using Timer = UI::Dispatching::DispatcherQueueTimer;
 
-        static bool DefaultIsVolumeEnabled() { return true; }
-        static bool DefaultIsVolumeButtonVisible() { return true; }
-        static bool DefaultIsZoomEnabled() { return true; }
-        static bool DefaultIsZoomButtonVisible() { return true; }
-        static bool DefaultIsSeekBarVisible() { return true; }
-        static bool DefaultIsSeekEnabled() { return true; }
-        static bool DefaultShowAndHideAutomatically() { return true; }
+        static bool DefaultIsVolumeEnabled();
+        static bool DefaultIsVolumeButtonVisible();
+        static bool DefaultIsZoomEnabled();
+        static bool DefaultIsZoomButtonVisible();
+        static bool DefaultIsSeekBarVisible();
+        static bool DefaultIsSeekEnabled();
+        static bool DefaultShowAndHideAutomatically();
 
         MediaTransportControls();
         ~MediaTransportControls();

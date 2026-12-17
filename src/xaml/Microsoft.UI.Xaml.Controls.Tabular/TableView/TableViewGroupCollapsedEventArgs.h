@@ -9,13 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 {
     struct TableViewGroupCollapsedEventArgs : mux::runtime::Tracked<TableViewGroupCollapsedEventArgs, TableViewGroupCollapsedEventArgsT<TableViewGroupCollapsedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        TableViewGroupCollapsedEventArgs(IInspectable const& key, IInspectable const& group)
-        {
-            m_key.set(key);
-            m_group.set(group);
-        }
-        IInspectable GroupKey() { return m_key.get(); }
-        IInspectable Group() { return m_group.get(); }
+        TableViewGroupCollapsedEventArgs(IInspectable const& key, IInspectable const& group);
+        IInspectable GroupKey();
+        IInspectable Group();
     private:
         mux::runtime::tracker_ref<IInspectable> m_key{ tracking }, m_group{ tracking };
     };

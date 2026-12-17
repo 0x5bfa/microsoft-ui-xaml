@@ -10,6 +10,6 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     struct InputScopeName : generated::InputScopeNameT<InputScopeName>
     {
         InputScopeName() = default;
-        explicit InputScopeName(Input::InputScopeNameValue value) { NameValue(value); }
+        explicit InputScopeName(Input::InputScopeNameValue value);
     };
 }

@@ -11,8 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct ToolTipTemplateSettings : ToolTipTemplateSettingsT<ToolTipTemplateSettings, Xaml::implementation::DependencyObject>
     {
-        double FromHorizontalOffset() { return horizontal; }
-        double FromVerticalOffset() { return vertical; }
+        double FromHorizontalOffset();
+        double FromVerticalOffset();
         double horizontal{}, vertical{};
     };
 }

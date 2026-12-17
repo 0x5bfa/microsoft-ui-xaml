@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct WindowVisibilityChangedEventArgs : WindowVisibilityChangedEventArgsT<WindowVisibilityChangedEventArgs>
     {
-        explicit WindowVisibilityChangedEventArgs(bool const& value) : visible(value) {}
-        bool Visible() const { return visible; }
-        bool Handled() const { return handled; }
-        void Handled(bool value) { handled = value; }
+        explicit WindowVisibilityChangedEventArgs(bool const& value);
+        bool Visible() const;
+        bool Handled() const;
+        void Handled(bool value);
 
     private:
         bool visible;

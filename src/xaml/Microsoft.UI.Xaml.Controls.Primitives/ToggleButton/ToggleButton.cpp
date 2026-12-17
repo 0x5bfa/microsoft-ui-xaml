@@ -55,21 +55,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     using Node = Xaml::implementation::UIElement;
 
-    AutomationPeer::Object ToggleButtonAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        return pattern == Pattern::Toggle ? get_strong().as<Object>() : nullptr;
-    }
-
-    Automation::ToggleState ToggleButtonAutomationPeer::ToggleState()
-    {
-        auto checked = Owner().as<Controls::Primitives::ToggleButton>().IsChecked();
-        return !checked ? Automation::ToggleState::Indeterminate :
-            checked.Value() ? Automation::ToggleState::On : Automation::ToggleState::Off;
-    }
-
-    void ToggleButtonAutomationPeer::Toggle()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        Node::node(Owner()).invoke();
-    }
+#define WINUI_XAML_TOGGLEBUTTON
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/ToggleButtonAutomationPeer/ToggleButtonAutomationPeer.cpp"
+#undef WINUI_XAML_TOGGLEBUTTON
 }

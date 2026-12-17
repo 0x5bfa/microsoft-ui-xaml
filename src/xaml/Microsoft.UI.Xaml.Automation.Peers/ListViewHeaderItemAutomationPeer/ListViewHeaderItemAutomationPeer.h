@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct ListViewHeaderItemAutomationPeer : generated::ListViewHeaderItemAutomationPeerT<ListViewHeaderItemAutomationPeer>
     {
-        explicit ListViewHeaderItemAutomationPeer(Controls::ListViewHeaderItem const& value) { owner = value; }
-        hstring GetClassNameCore() override { return L"ListViewHeaderItem"; }
+        explicit ListViewHeaderItemAutomationPeer(Controls::ListViewHeaderItem const& value);
+        hstring GetClassNameCore() override;
     };
 }

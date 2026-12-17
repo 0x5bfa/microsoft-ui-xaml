@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct PopOutThemeAnimation : generated::PopOutThemeAnimationT<PopOutThemeAnimation>
     {
-        double natural() override { return 0.167; }
+        double natural() override;
     };
 }

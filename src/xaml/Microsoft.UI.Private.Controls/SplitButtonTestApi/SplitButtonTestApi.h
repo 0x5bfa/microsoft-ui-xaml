@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
 {
     struct SplitButtonTestApi : SplitButtonTestApiT<SplitButtonTestApi>
     {
-        static bool SimulateTouch() { return simulateTouch; }
-        static void SimulateTouch(bool value) { simulateTouch = value; }
+        static bool SimulateTouch();
+        static void SimulateTouch(bool value);
 
     private:
         inline static thread_local bool simulateTouch{};

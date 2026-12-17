@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct FlyoutBase : generated::FlyoutBaseT<FlyoutBase>
     {
-        static bool DefaultAllowFocusOnInteraction() { return true; }
-        Xaml::XamlRoot XamlRoot() { return root.get(); }
-        void XamlRoot(Xaml::XamlRoot const& value) { root = value; }
+        static bool DefaultAllowFocusOnInteraction();
+        Xaml::XamlRoot XamlRoot();
+        void XamlRoot(Xaml::XamlRoot const& value);
         void ShowAt(Xaml::FrameworkElement const&);
         void ShowAt(Xaml::DependencyObject const& target, Primitives::FlyoutShowOptions const&);
         std::optional<winrt::Windows::Foundation::Point> position;
@@ -19,15 +19,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         std::optional<Primitives::FlyoutPlacementMode> placement;
         Primitives::FlyoutShowMode mode{};
         static void ShowAttachedFlyout(Xaml::FrameworkElement const&);
-        static bool DefaultShouldConstrainToRootBounds() { return true; }
-        bool IsConstrainedToRootBounds() { return ShouldConstrainToRootBounds(); }
+        static bool DefaultShouldConstrainToRootBounds();
+        bool IsConstrainedToRootBounds();
         virtual Controls::Control CreatePresenter();
         void TryInvokeKeyboardAccelerator(Input::ProcessKeyboardAcceleratorEventArgs const&);
         virtual void OnProcessKeyboardAccelerators(Input::ProcessKeyboardAcceleratorEventArgs const&);
-        void Hide() { close(false); }
+        void Hide();
         void close(bool force);
-        virtual void dismissed() {}
-        virtual bool confirm() { return false; }
+        virtual void dismissed();
+        virtual bool confirm();
         hstring xamlName;
         weak_ref<Controls::Control> presenter;
     private:

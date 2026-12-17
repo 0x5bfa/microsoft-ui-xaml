@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ScrollViewerView : ScrollViewerViewT<ScrollViewerView>
     {
-        ScrollViewerView(double horizontal, double vertical, float zoom) : x(horizontal), y(vertical), factor(zoom) {}
-        double HorizontalOffset() { return x; }
-        double VerticalOffset() { return y; }
-        float ZoomFactor() { return factor; }
+        ScrollViewerView(double horizontal, double vertical, float zoom);
+        double HorizontalOffset();
+        double VerticalOffset();
+        float ZoomFactor();
 
     private:
         double x, y;

@@ -32,4 +32,32 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         auto& handlers = get_self<DebugSettings>(settings)->m_XamlResourceReferenceFailed;
         if (handlers) handlers(nullptr, make<XamlResourceReferenceFailedEventArgs>(message));
     }
+
+    bool DebugSettings::EnableFrameRateCounter() { return m_EnableFrameRateCounter; }
+
+    void DebugSettings::EnableFrameRateCounter(bool value) { m_EnableFrameRateCounter = value; }
+
+    bool DebugSettings::IsBindingTracingEnabled() { return m_IsBindingTracingEnabled; }
+
+    void DebugSettings::IsBindingTracingEnabled(bool value) { m_IsBindingTracingEnabled = value; }
+
+    bool DebugSettings::IsTextPerformanceVisualizationEnabled() { return m_IsTextPerformanceVisualizationEnabled; }
+
+    void DebugSettings::IsTextPerformanceVisualizationEnabled(bool value) { m_IsTextPerformanceVisualizationEnabled = value; }
+
+    bool DebugSettings::FailFastOnErrors() { return m_FailFastOnErrors; }
+
+    void DebugSettings::FailFastOnErrors(bool value) { m_FailFastOnErrors = value; }
+
+    bool DebugSettings::IsXamlResourceReferenceTracingEnabled() { return m_IsXamlResourceReferenceTracingEnabled; }
+
+    void DebugSettings::IsXamlResourceReferenceTracingEnabled(bool value) { m_IsXamlResourceReferenceTracingEnabled = value; }
+
+    Xaml::LayoutCycleTracingLevel DebugSettings::LayoutCycleTracingLevel() { return m_LayoutCycleTracingLevel; }
+
+    void DebugSettings::LayoutCycleTracingLevel(Xaml::LayoutCycleTracingLevel const& value) { m_LayoutCycleTracingLevel = value; }
+
+    Xaml::LayoutCycleDebugBreakLevel DebugSettings::LayoutCycleDebugBreakLevel() { return m_LayoutCycleDebugBreakLevel; }
+
+    void DebugSettings::LayoutCycleDebugBreakLevel(Xaml::LayoutCycleDebugBreakLevel const& value) { m_LayoutCycleDebugBreakLevel = value; }
 }

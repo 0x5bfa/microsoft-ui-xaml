@@ -10,11 +10,11 @@ namespace winrt::Microsoft::UI::Xaml::Automation::implementation
 {
     struct AutomationProperties : generated::AutomationPropertiesT<AutomationProperties>
     {
-        static Peers::AccessibilityView DefaultAccessibilityView() { return Peers::AccessibilityView::Content; }
-        static Peers::AutomationControlType DefaultAutomationControlType() { return Peers::AutomationControlType::Custom; }
-        static int32_t DefaultPositionInSet() { return -1; }
-        static int32_t DefaultSizeOfSet() { return -1; }
-        static int32_t DefaultLevel() { return -1; }
-        static bool DefaultIsDataValidForForm() { return true; }
+        static Peers::AccessibilityView DefaultAccessibilityView();
+        static Peers::AutomationControlType DefaultAutomationControlType();
+        static int32_t DefaultPositionInSet();
+        static int32_t DefaultSizeOfSet();
+        static int32_t DefaultLevel();
+        static bool DefaultIsDataValidForForm();
     };
 }

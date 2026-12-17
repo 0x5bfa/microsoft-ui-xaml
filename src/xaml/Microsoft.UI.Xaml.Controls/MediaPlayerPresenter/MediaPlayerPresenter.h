@@ -11,7 +11,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct MediaPlayerPresenter : generated::MediaPlayerPresenterT<MediaPlayerPresenter>
     {
-        static Media::Stretch DefaultStretch() { return Media::Stretch::Uniform; }
+        static Media::Stretch DefaultStretch();
         ~MediaPlayerPresenter();
         weak_ref<Element> owner;
         Size MeasureOverride(Size const&) override;

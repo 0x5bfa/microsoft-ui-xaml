@@ -12,17 +12,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Result = winrt::Windows::Foundation::Collections::IVectorView<Object>;
         using List = winrt::Windows::Foundation::Collections::IVector<Object>;
         ListPickerFlyout();
-        List SelectedItems() { return selectionList.get(); }
-        static int32_t DefaultSelectedIndex() { return -1; }
-        winrt::Windows::Foundation::IAsyncOperation<Result> ShowAtAsync(Xaml::FrameworkElement const& target)
-        {
-            return show<Result>(target);
-        }
+        List SelectedItems();
+        static int32_t DefaultSelectedIndex();
+        winrt::Windows::Foundation::IAsyncOperation<Result> ShowAtAsync(Xaml::FrameworkElement const& target);
         winrt::Windows::Foundation::IAsyncOperation<int32_t> show_index(Controls::ComboBox const& owner);
-        bool ShouldShowConfirmationButtons() override
-        {
-            return SelectionMode() == ListPickerFlyoutSelectionMode::Multiple;
-        }
+        bool ShouldShowConfirmationButtons() override;
         Controls::Control CreatePresenter() override;
         void OnConfirmed() override;
         void replaced(Property const&, Object const&, Object const&) override;

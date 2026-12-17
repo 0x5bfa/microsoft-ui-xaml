@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct TextControlCuttingToClipboardEventArgs : TextControlCuttingToClipboardEventArgsT<TextControlCuttingToClipboardEventArgs>
     {
-        bool Handled() const { return flag; }
-        void Handled(bool value) { flag = value; }
+        bool Handled() const;
+        void Handled(bool value);
     private:
         bool flag{};
     };

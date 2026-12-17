@@ -186,4 +186,18 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
             changes.notify(get_strong().as<Controls::ButtonInteraction>(), UI::Xaml::Data::PropertyChangedEventArgs(L"IsPressing"));
         }
     }
+
+    event_token ButtonInteraction::PropertyChanged(Notification const& handler) { return changes.add(handler); }
+
+    void ButtonInteraction::PropertyChanged(event_token token) noexcept { changes.remove(token); }
+
+    ButtonInteraction::Mode ButtonInteraction::InvokeMode() { return m_invokeMode; }
+
+    bool ButtonInteraction::IsHovering() { return m_isHovering; }
+
+    bool ButtonInteraction::IsPressing() { return m_isPressing; }
+
+    event_token ButtonInteraction::Invoked(InvokedHandler const& handler) { return invoked.add(handler); }
+
+    void ButtonInteraction::Invoked(event_token token) noexcept { invoked.remove(token); }
 }

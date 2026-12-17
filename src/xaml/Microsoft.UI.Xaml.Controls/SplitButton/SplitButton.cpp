@@ -79,52 +79,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
     }
 
-    DropDownButton::DropDownButton()
-    {
-        initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::DropDownButton>())));
-        initialize(DefaultStyleResourceUriDescriptor, bar_style_uri());
-    }
-
-    DropDownButton::Peer DropDownButton::OnCreateAutomationPeer()
-    {
-        return Automation::Peers::DropDownButtonAutomationPeer(self().as<Controls::DropDownButton>());
-    }
-
-    DropDownButton::Visual DropDownButton::default_content()
-    {
-        auto grid = button_grid();
-        Controls::ContentPresenter content;
-        content.Name(L"ContentPresenter");
-        content.VerticalAlignment(Xaml::VerticalAlignment::Center);
-        template_binding(content, Controls::ContentPresenter::ContentTemplateProperty(), ContentTemplateProperty());
-        template_binding(content, Controls::ContentPresenter::ContentTemplateSelectorProperty(), ContentTemplateSelectorProperty());
-        template_binding(content, Controls::ContentPresenter::ContentProperty(), ContentProperty());
-        grid.Children().Append(content);
-        auto icon = chevron();
-        icon.Margin({ 12, 0, 2, 0 });
-        Controls::Grid::SetColumn(icon, 1);
-        grid.Children().Append(icon);
-        return grid;
-    }
-
-    void DropDownButton::replaced(Property const& key, Object const& old, Object const& next)
-    {
-        if (content_changed(*this, key, old, next)) return;
-        Button::replaced(key, old, next);
-        if (&key != &FlyoutDescriptor) return;
-        opened.revoke();
-        closed.revoke();
-        if (auto value = Flyout())
-        {
-            auto changed = [weak = get_weak()](auto const&, auto const&)
-            {
-                if (auto owner = weak.get())
-                    if (auto flyout = owner->Flyout()) expanded(owner->peer.get(), flyout.IsOpen());
-            };
-            opened = value.Opened(auto_revoke, changed);
-            closed = value.Closed(auto_revoke, changed);
-        }
-    }
+#define WINUI_XAML_SPLITBUTTON
+#include "xaml/Microsoft.UI.Xaml.Controls/DropDownButton/DropDownButton.cpp"
+#undef WINUI_XAML_SPLITBUTTON
 
     SplitButton::SplitButton()
     {
@@ -408,35 +365,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         update_state(true);
     }
 
-    ToggleSplitButton::ToggleSplitButton()
-    {
-        initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::ToggleSplitButton>())));
-    }
+#define WINUI_XAML_SPLITBUTTON
+#include "xaml/Microsoft.UI.Xaml.Controls/SplitButton/ToggleSplitButton.cpp"
+#undef WINUI_XAML_SPLITBUTTON
 
-    ToggleSplitButton::Peer ToggleSplitButton::OnCreateAutomationPeer()
-    {
-        return Automation::Peers::ToggleSplitButtonAutomationPeer(self().as<Controls::ToggleSplitButton>());
-    }
-
-    void ToggleSplitButton::primary_click()
-    {
-        IsChecked(!IsChecked());
-        SplitButton::primary_click();
-    }
-
-    void ToggleSplitButton::replaced(Property const& key, Object const& old, Object const& next)
-    {
-        SplitButton::replaced(key, old, next);
-        if (&key != &IsCheckedDescriptor) return;
-        if (hasLoaded)
-        {
-            using Handler = TypedEventHandler<Controls::ToggleSplitButton, Controls::ToggleSplitButtonIsCheckedChangedEventArgs>;
-            raise<Handler>(L"Microsoft.UI.Xaml.Controls.ToggleSplitButton.IsCheckedChanged",
-                self().as<Controls::ToggleSplitButton>(), make<ToggleSplitButtonIsCheckedChangedEventArgs>());
-            if (auto current = peer.get())
-                current.RaisePropertyChangedEvent(Automation::TogglePatternIdentifiers::ToggleStateProperty(),
-                    box_value(int32_t(unbox_value<bool>(old))), box_value(int32_t(unbox_value<bool>(next))));
-        }
-        update_state(true);
-    }
+    bool SplitButton::checked() { return false; }
 }

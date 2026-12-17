@@ -11,6 +11,6 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     struct ManipulationCompletedRoutedEventArgs : ManipulationMotionArgs<
         ManipulationCompletedRoutedEventArgsT<ManipulationCompletedRoutedEventArgs, Xaml::implementation::RoutedEventArgs>>
     {
-        bool IsInertial() { return sample.inertial; }
+        bool IsInertial();
     };
 }

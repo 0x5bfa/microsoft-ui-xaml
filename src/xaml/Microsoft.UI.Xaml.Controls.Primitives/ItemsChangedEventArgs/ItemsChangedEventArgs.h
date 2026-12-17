@@ -10,13 +10,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
     struct ItemsChangedEventArgs : ItemsChangedEventArgsT<ItemsChangedEventArgs>
     {
         using PositionType = Primitives::GeneratorPosition;
-        ItemsChangedEventArgs(int32_t action, PositionType position, int32_t count, int32_t realized)
-            : action(action), position(position), count(count), realized(realized) {}
-        int32_t Action() { return action; }
-        PositionType Position() { return position; }
-        PositionType OldPosition() { return { -1, 0 }; }
-        int32_t ItemCount() { return count; }
-        int32_t ItemUICount() { return realized; }
+        ItemsChangedEventArgs(int32_t action, PositionType position, int32_t count, int32_t realized);
+        int32_t Action();
+        PositionType Position();
+        PositionType OldPosition();
+        int32_t ItemCount();
+        int32_t ItemUICount();
     private:
         int32_t action;
         PositionType position;

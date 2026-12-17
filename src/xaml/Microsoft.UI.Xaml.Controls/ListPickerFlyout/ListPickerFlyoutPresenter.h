@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct ListPickerFlyoutPresenter : generated::ListPickerFlyoutPresenterT<ListPickerFlyoutPresenter>
     {
         Peer OnCreateAutomationPeer() override;
-        Visual default_content() override { return panel.get(); }
+        Visual default_content() override;
         mux::runtime::tracker_ref<Visual> panel{ tracking };
     };
 }

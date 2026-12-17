@@ -2,6 +2,115 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_SCROLLVIEWERINPUT)
+    ScrollViewer::~ScrollViewer()
+    {
+        release_input();
+    }
+
+    void ScrollViewer::changing_root(bool connected)
+    {
+        ContentControl::changing_root(connected);
+        if (connected) return;
+        bool active = manipulating();
+        bool intermediate = active || timer || dragStart[0] || dragStart[1];
+        release_input();
+        if (intermediate)
+        {
+            auto view = self().as<Controls::ScrollViewer>();
+            using Changed = Controls::ScrollViewerViewChangedEventArgs;
+            raise<winrt::Windows::Foundation::EventHandler<Changed>>(L"Microsoft.UI.Xaml.Controls.ScrollViewer.ViewChanged",
+                view, make<ScrollViewerViewChangedEventArgs>(false));
+            if (active)
+                raise<winrt::Windows::Foundation::EventHandler<Object>>(
+                    L"Microsoft.UI.Xaml.Controls.ScrollViewer.DirectManipulationCompleted", view, Object{ nullptr });
+        }
+    }
+
+    void ScrollViewer::release_input() noexcept
+    {
+        // Tracker callbacks can outlive their island. Disconnect the old owner
+        // before another root can provide a visual for the same ScrollViewer.
+        if (interaction) get_self<Interaction>(interaction)->detach();
+        try
+        {
+            if (timer) timer.Stop();
+            if (tracker) tracker.InteractionSources().RemoveAll();
+        }
+        catch (hresult_error const&) { /* The island may already be closed. */ }
+        timer = nullptr;
+        input = nullptr;
+        tracker = nullptr;
+        interaction = nullptr;
+        directOrigin = nullptr;
+        boundsData = nullptr;
+        dragStart[0].reset();
+        dragStart[1].reset();
+    }
+
+    void ScrollViewer::sync_input()
+    {
+        if (!tracker)
+        {
+            auto site = host();
+            if (!site || !site->composition || !Content()) return;
+            auto visual = GetVisualInternal();
+            auto compositor = visual.Compositor();
+            auto controller = make_self<Interaction>(get_weak());
+            auto value = InteractionTracker::CreateWithOwner(compositor, controller.as<IInteractionTrackerOwner>());
+            auto source = VisualInteractionSource::Create(visual);
+            source.ManipulationRedirectionMode(VisualInteractionSourceRedirectionMode::CapableTouchpadOnly);
+            value.InteractionSources().Add(source);
+            auto data = compositor.CreatePropertySet();
+            data.InsertVector2(L"Extent", {});
+            data.InsertVector2(L"Viewport", {});
+            auto expression = compositor.CreateExpressionAnimation(
+                L"Vector3(Max(0.0, data.Extent.X * this.Target.Scale - data.Viewport.X), "
+                L"Max(0.0, data.Extent.Y * this.Target.Scale - data.Viewport.Y), 0.0)");
+            expression.SetReferenceParameter(L"data", data);
+            value.StartAnimation(L"MaxPosition", expression);
+            input = source;
+            boundsData = data;
+            interaction = controller.as<IInteractionTrackerOwner>();
+            tracker = value;
+        }
+
+        boundsData.InsertVector2(L"Extent", { float(ExtentWidth() / ZoomFactor()), float(ExtentHeight() / ZoomFactor()) });
+        boundsData.InsertVector2(L"Viewport", { float(ViewportWidth()), float(ViewportHeight()) });
+        if (MinZoomFactor() > tracker.MaxScale()) tracker.MaxScale(MaxZoomFactor());
+        if (MinZoomFactor() != tracker.MinScale()) tracker.MinScale(MinZoomFactor());
+        if (MaxZoomFactor() != tracker.MaxScale()) tracker.MaxScale(MaxZoomFactor());
+
+        using Mode = InteractionSourceMode;
+        using Chain = InteractionChainingMode;
+        auto enabled = IsEnabled() && Content();
+        auto scroll = IsScrollInertiaEnabled() ? Mode::EnabledWithInertia : Mode::EnabledWithoutInertia;
+        auto zoom = IsZoomInertiaEnabled() ? Mode::EnabledWithInertia : Mode::EnabledWithoutInertia;
+        input.IsPositionXRailsEnabled(IsHorizontalRailEnabled());
+        input.IsPositionYRailsEnabled(IsVerticalRailEnabled());
+        input.PositionXChainingMode(IsHorizontalScrollChainingEnabled() ? Chain::Auto : Chain::Never);
+        input.PositionYChainingMode(IsVerticalScrollChainingEnabled() ? Chain::Auto : Chain::Never);
+        input.ScaleChainingMode(IsZoomChainingEnabled() ? Chain::Auto : Chain::Never);
+        input.PositionXSourceMode(enabled && HorizontalScrollMode() != ScrollMode::Disabled &&
+            HorizontalScrollBarVisibility() != ScrollBarVisibility::Disabled ? scroll : Mode::Disabled);
+        input.PositionYSourceMode(enabled && VerticalScrollMode() != ScrollMode::Disabled &&
+            VerticalScrollBarVisibility() != ScrollBarVisibility::Disabled ? scroll : Mode::Disabled);
+        input.ScaleSourceMode(enabled && ZoomMode() == Controls::ZoomMode::Enabled ? zoom : Mode::Disabled);
+
+        // Do not send layout changes caused by the gesture back to the tracker.
+        if (manipulating()) return;
+        auto offset = tracker.Position();
+        if (ZoomFactor() != tracker.Scale()) tracker.TryUpdateScale(ZoomFactor(), {});
+        if (offset.x != float(HorizontalOffset()) || offset.y != float(VerticalOffset()))
+            tracker.TryUpdatePosition({ float(HorizontalOffset()), float(VerticalOffset()), 0 });
+    }
+
+    bool ScrollViewer::manipulating()
+    {
+        return directOrigin || (interaction && get_self<Interaction>(interaction)->origin);
+    }
+#else
 #include "xaml/Microsoft.UI.Xaml.Controls/ItemsRepeater/AnchorRequestedEventArgs.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerView.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/ScrollViewer/ScrollViewerViewChangingEventArgs.h"
@@ -501,52 +610,64 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return result;
     }
 
-    ScrollContentPresenter::Size ScrollContentPresenter::MeasureOverride(Size const& size)
-    {
-        if (auto view = owner.get())
-            return get_self<ScrollViewer>(view)->measure_content(Content().try_as<Visual>(), size, horizontal, vertical);
-        return ContentPresenter::MeasureOverride(size);
-    }
+#define WINUI_XAML_SCROLLVIEWER
+#include "xaml/Microsoft.UI.Xaml.Controls/ScrollContentPresenter/ScrollContentPresenter.cpp"
+#undef WINUI_XAML_SCROLLVIEWER
 
-    ScrollContentPresenter::Size ScrollContentPresenter::ArrangeOverride(Size const& size)
-    {
-        if (auto view = owner.get())
-            return get_self<ScrollViewer>(view)->arrange_content(Content().try_as<Visual>(), size);
-        return ContentPresenter::ArrangeOverride(size);
-    }
+    float ScrollViewer::DefaultZoomFactor() { return 1.f; }
 
-    ScrollContentPresenter::Rect ScrollContentPresenter::MakeVisible(Visual const& visual, Rect const& rectangle)
-    {
-        if (!visual) throw hresult_invalid_argument();
-        auto rect = visual.TransformToVisual(self()).TransformBounds(rectangle);
-        if (auto view = owner.get())
-        {
-            auto dx = rect.X < 0 ? rect.X : std::max(0.f, rect.X + rect.Width - bounds.Width);
-            auto dy = rect.Y < 0 ? rect.Y : std::max(0.f, rect.Y + rect.Height - bounds.Height);
-            auto x = HorizontalOffset(), y = VerticalOffset();
-            view.ChangeView(x + dx, y + dy, nullptr, true);
-            rect.X -= float(HorizontalOffset() - x);
-            rect.Y -= float(VerticalOffset() - y);
-        }
-        return rect;
-    }
+    float ScrollViewer::DefaultMinZoomFactor() { return .1f; }
+
+    float ScrollViewer::DefaultMaxZoomFactor() { return 10.f; }
+
+    Controls::ScrollMode ScrollViewer::DefaultVerticalScrollMode() { return Controls::ScrollMode::Enabled; }
+
+    Controls::ScrollMode ScrollViewer::DefaultHorizontalScrollMode() { return Controls::ScrollMode::Enabled; }
+
+    Controls::ScrollBarVisibility ScrollViewer::DefaultVerticalScrollBarVisibility() { return Controls::ScrollBarVisibility::Visible; }
+
+    Xaml::Visibility ScrollViewer::DefaultComputedVerticalScrollBarVisibility() { return Xaml::Visibility::Visible; }
+
+    Xaml::Visibility ScrollViewer::DefaultComputedHorizontalScrollBarVisibility() { return Xaml::Visibility::Visible; }
+
+    bool ScrollViewer::DefaultIsHorizontalRailEnabled() { return true; }
+
+    bool ScrollViewer::DefaultIsVerticalRailEnabled() { return true; }
+
+    bool ScrollViewer::DefaultIsHorizontalScrollChainingEnabled() { return true; }
+
+    bool ScrollViewer::DefaultIsVerticalScrollChainingEnabled() { return true; }
+
+    bool ScrollViewer::DefaultIsZoomChainingEnabled() { return true; }
+
+    SnapPointsType ScrollViewer::DefaultHorizontalSnapPointsType() { return SnapPointsType::Optional; }
+
+    SnapPointsType ScrollViewer::DefaultVerticalSnapPointsType() { return SnapPointsType::Optional; }
+
+    SnapPointsType ScrollViewer::DefaultZoomSnapPointsType() { return SnapPointsType::Optional; }
+
+    bool ScrollViewer::DefaultIsScrollInertiaEnabled() { return true; }
+
+    bool ScrollViewer::DefaultIsZoomInertiaEnabled() { return true; }
+
+    bool ScrollViewer::DefaultBringIntoViewOnFocusChange() { return true; }
+
+    Controls::ZoomMode ScrollViewer::DefaultZoomMode() { return Controls::ZoomMode::Enabled; }
+
+    void ScrollViewer::ScrollToHorizontalOffset(double x) { ChangeView(x, nullptr, nullptr, true); }
+
+    void ScrollViewer::ScrollToVerticalOffset(double y) { ChangeView(nullptr, y, nullptr, true); }
+
+    void ScrollViewer::ZoomToFactor(float scale) { ChangeView(nullptr, nullptr, scale, true); }
+
+    void ScrollViewer::InvalidateScrollInfo() { InvalidateMeasure(); }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
-    void RangeBase::replaced(Property const& key, Object const& old, Object const& value)
-    {
-        Control::replaced(key, old, value);
-        if (&key == &MinimumDescriptor) overridable().OnMinimumChanged(unbox_value<double>(old), Minimum());
-        if (&key == &MaximumDescriptor) overridable().OnMaximumChanged(unbox_value<double>(old), Maximum());
-        if (&key == &ValueDescriptor)
-        {
-            auto from = unbox_value<double>(old), to = unbox_value<double>(value);
-            overridable().OnValueChanged(from, to);
-            auto args = make_self<RangeBaseValueChangedEventArgs>(from, to);
-            args->original.set(self());
-            raise<Primitives::RangeBaseValueChangedEventHandler>(L"Microsoft.UI.Xaml.Controls.Primitives.RangeBase.ValueChanged",
-                self().as<Primitives::RangeBase>(), args.as<Primitives::RangeBaseValueChangedEventArgs>());
-        }
-    }
+#define WINUI_XAML_SCROLLVIEWER
+#include "xaml/Microsoft.UI.Xaml.Controls.Primitives/RangeBase/RangeBase.cpp"
+#undef WINUI_XAML_SCROLLVIEWER
 }
+
+#endif

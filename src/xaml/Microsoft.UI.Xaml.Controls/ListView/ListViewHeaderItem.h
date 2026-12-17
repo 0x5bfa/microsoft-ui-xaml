@@ -9,9 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ListViewHeaderItem : generated::ListViewHeaderItemT<ListViewHeaderItem>
     {
-        Peer OnCreateAutomationPeer() override
-        {
-            return Automation::Peers::ListViewHeaderItemAutomationPeer(self().as<Controls::ListViewHeaderItem>());
-        }
+        Peer OnCreateAutomationPeer() override;
     };
 }

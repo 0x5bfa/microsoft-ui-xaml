@@ -2,6 +2,112 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_MEDIACAPTIONS)
+    void MediaPlayerElement::observe_captions()
+    {
+        auto generation = ++revision;
+        captions.reset();
+        auto grid = captionHost.get();
+        if (!grid) return;
+        grid.Children().Clear();
+        auto player = MediaPlayer();
+        if (!live || !player) return;
+        auto notify = [weak = get_weak(), queue = DispatcherQueue(), generation](media::Playback::Change change)
+        {
+            if (!queue || change == media::Playback::Change::Looping) return;
+            queue.TryEnqueue([weak, generation, change]
+            {
+                auto owner = weak.get();
+                if (!owner || owner->revision != generation) return;
+                if (change == media::Playback::Change::Source) owner->observe_captions();
+                else owner->update_captions(owner->RenderSize(), true);
+            });
+        };
+        auto state = std::make_shared<Captions>(player, notify);
+        if (!state->session) return;
+        captions = state;
+        if (!state->item) return;
+        state->tracks = state->item.TimedMetadataTracksChanged(auto_revoke,
+            [notify](auto const&, auto const&) { notify(media::Playback::Change::Source); });
+        auto redraw = [notify](auto const&, auto const&) { notify(media::Playback::Change::Video); };
+        auto tracks = state->item.TimedMetadataTracks();
+        state->mode = tracks.PresentationModeChanged(auto_revoke, redraw);
+        for (auto const& track : tracks)
+        {
+            using Kind = core::TimedMetadataKind;
+            auto kind = track.TimedMetadataKind();
+            if (kind == Kind::Caption || kind == Kind::Subtitle || kind == Kind::ImageSubtitle)
+                state->handlers.push_back(std::make_unique<CueEvents>(track, CueEvents::Handler(redraw)));
+        }
+        if (!state->handlers.empty())
+        {
+            state->settings = Settings::PropertiesChanged(auto_revoke, redraw);
+            update_captions(RenderSize(), true);
+        }
+    }
+
+    void MediaPlayerElement::update_captions(Size const& size, bool force)
+    {
+        auto view = captionHost.get();
+        auto state = captions;
+        if (!state || state->handlers.empty() || !view) return;
+        Size natural{};
+        try { natural = { float(state->session.NaturalVideoWidth()), float(state->session.NaturalVideoHeight()) }; }
+        catch (hresult_error const&) { view.Children().Clear(); return; }
+        if (natural.Width <= 0 || natural.Height <= 0) natural = size;
+        auto rect = media::video_layout(size, natural, Stretch()).destination;
+        if (auto controls = transport.get(); controls && AreTransportControlsEnabled())
+        {
+            float overlap = std::max(0.f, float(get_self<MediaTransportControls>(controls)->panel_height()) - rect.Y);
+            rect.Height = std::max(0.f, rect.Height - overlap);
+        }
+        if (!force && state->previous == rect && state->natural == natural) return;
+        state->previous = rect;
+        state->natural = natural;
+        view.Children().Clear();
+        if (rect.Height <= 0 || rect.Width <= 0) return;
+
+        CaptionArea area{ natural, rect };
+        Controls::Grid layer;
+        layer.IsHitTestVisible(false);
+        layer.HorizontalAlignment(Xaml::HorizontalAlignment::Left);
+        layer.VerticalAlignment(Xaml::VerticalAlignment::Top);
+        layer.Margin({ rect.X, rect.Y, 0, 0 });
+        layer.Width(rect.Width);
+        layer.Height(rect.Height);
+        CaptionArea::clip(layer);
+        auto tracks = state->item.TimedMetadataTracks();
+        std::map<hstring, Controls::StackPanel> regions;
+        for (uint32_t i = 0; i < tracks.Size(); ++i)
+        {
+            if (tracks.GetPresentationMode(i) != media::playback::TimedMetadataTrackPresentationMode::PlatformPresented) continue;
+            for (auto const& cue : tracks.GetAt(i).ActiveCues())
+            {
+                if (auto text = cue.try_as<core::TimedTextCue>())
+                {
+                    auto region = text.CueRegion();
+                    auto name = region ? region.Name() : hstring{};
+                    if (!regions.contains(name)) regions.emplace(name, area.region(layer, region));
+                    area.add_lines(regions.at(name), text);
+                }
+                else if (auto image = cue.try_as<core::ImageCue>())
+                {
+                    auto bitmap = image.SoftwareBitmap();
+                    if (!bitmap) continue;
+                    Controls::Image element;
+                    Media::Imaging::SoftwareBitmapSource source;
+                    element.Source(source);
+                    element.Stretch(Media::Stretch::Fill);
+                    area.place(element, image.Position(), image.Extent());
+                    layer.Children().Append(element);
+                    (void)source.SetBitmapAsync(bitmap);
+                }
+            }
+        }
+        if (state == captions && layer.Children().Size()) view.Children().Append(layer);
+    }
+#else
 #include "xaml/Microsoft.UI.Xaml.Controls/MediaPlayerElement/MediaPlayerElement.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/MediaPlayerPresenter/MediaPlayerPresenter.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/MediaTransportControls/MediaTransportControls.h"
@@ -260,4 +366,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             get_self<MediaTransportControls>(controls)->toggle();
         }
     }
+
+    Media::Stretch MediaPlayerElement::DefaultStretch() { return Media::Stretch::Uniform; }
+
+    void MediaPlayerElement::AutoPlay(bool value) { SetValue(AutoPlayProperty(), box_value(value)); }
+
+    void MediaPlayerElement::Source(PlaybackSource const& value) { SetValue(SourceProperty(), value); }
+
+    MediaPlayerElement::Transport MediaPlayerElement::TransportControls() { tracking.check_thread(); return transport.get(); }
 }
+#endif

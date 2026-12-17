@@ -97,34 +97,9 @@ namespace mux::runtime
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
-    ImageSource::Frame ImageSource::allocate(int64_t width, int64_t height)
-    {
-        if (width <= 0 || height <= 0 || width > 16384 || height > 16384)
-            throw hresult_invalid_argument();
-        uint32_t bytes = uint32_t(width * height * 4);
-        winrt::Windows::Storage::Streams::Buffer buffer(bytes);
-        buffer.Length(bytes);
-        std::memset(buffer.data(), 0, bytes);
-        return { uint32_t(width), uint32_t(height), buffer };
-    }
-
-    void ImageSource::watch(Controls::Image const& image, bool subscribe)
-    {
-        std::erase_if(views, [&](auto const& weak)
-        {
-            auto view = weak.get();
-            return !view || view == image;
-        });
-        if (subscribe) views.emplace_back(image);
-    }
-
-    void ImageSource::invalidate()
-    {
-        auto snapshot = views;
-        for (auto const& weak : snapshot)
-            if (auto image = weak.get()) image.InvalidateMeasure();
-        frameChanged();
-    }
+#define WINUI_XAML_BITMAPSOURCE
+#include "xaml/Microsoft.UI.Xaml.Media/ImageSource/ImageSource.cpp"
+#undef WINUI_XAML_BITMAPSOURCE
 }
 
 namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation

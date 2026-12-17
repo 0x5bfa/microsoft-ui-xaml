@@ -90,6 +90,10 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
         else state.instances.insert_or_assign(identity.get(), std::move(entry));
         state.update();
     }
+
+    event_token MUXControlsTestHooks::LoggingMessage(Handler const& handler) { return messages.add(handler); }
+
+    void MUXControlsTestHooks::LoggingMessage(event_token const& token) noexcept { messages.remove(token); }
 }
 
 namespace mux::runtime

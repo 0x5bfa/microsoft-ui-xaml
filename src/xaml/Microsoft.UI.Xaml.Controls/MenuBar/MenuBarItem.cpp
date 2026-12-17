@@ -2,6 +2,21 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_MENUBAR)
+    Object MenuBarItem::initial(Property const& key)
+    {
+        if (&key != &ItemsDescriptor) return Control::initial(key);
+        auto list = make_self<MenuVector<Controls::MenuFlyoutItemBase>>();
+        list->changed = [weak = get_weak()](auto const&, auto const&)
+        {
+            if (auto item = weak.get()) item->refresh();
+        };
+        auto result = list.as<vectors::IVector<Controls::MenuFlyoutItemBase>>();
+        initialize(key, result);
+        return result;
+    }
+#else
 #include "xaml/Microsoft.UI.Xaml.Controls/MenuBar/MenuBar.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/MenuBar/MenuBarItem.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/InfoBar/BarResources.h"
@@ -270,40 +285,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     using Item = Controls::implementation::MenuBarItem;
 
-    hstring MenuBarItemAutomationPeer::GetNameCore()
-    {
-        auto name = FrameworkElementAutomationPeer::GetNameCore();
-        if (name.empty()) if (auto item = Owner().try_as<Controls::MenuBarItem>()) return item.Title();
-        return name;
-    }
-
-    AutomationPeer::Object MenuBarItemAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        if (pattern == Pattern::Invoke || pattern == Pattern::ExpandCollapse) return get_strong().as<Object>();
-        return FrameworkElementAutomationPeer::GetPatternCore(pattern);
-    }
-
-    Automation::ExpandCollapseState MenuBarItemAutomationPeer::ExpandCollapseState()
-    {
-        auto item = Owner().try_as<Controls::MenuBarItem>();
-        return item && get_self<Item>(item)->is_open() ?
-            Automation::ExpandCollapseState::Expanded : Automation::ExpandCollapseState::Collapsed;
-    }
-
-    void MenuBarItemAutomationPeer::Invoke()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        get_self<Item>(Owner().as<Controls::MenuBarItem>())->invoke();
-    }
-
-    void MenuBarItemAutomationPeer::Expand()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        get_self<Item>(Owner().as<Controls::MenuBarItem>())->open();
-    }
-
-    void MenuBarItemAutomationPeer::Collapse()
-    {
-        if (auto item = Owner().try_as<Controls::MenuBarItem>()) get_self<Item>(item)->close();
-    }
+#define WINUI_XAML_MENUBARITEM
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/MenuBarItemAutomationPeer/MenuBarItemAutomationPeer.cpp"
+#undef WINUI_XAML_MENUBARITEM
 }
+#endif

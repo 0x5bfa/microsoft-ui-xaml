@@ -9,12 +9,9 @@
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    Controls::ItemContainerGenerator ItemsControl::ItemContainerGenerator()
-    {
-        if (!generator.get())
-            generator.set(make<implementation::ItemContainerGenerator>(self().as<Controls::ItemsControl>()));
-        return generator.get();
-    }
+#define WINUI_XAML_FROM_ITEMCONTAINERGENERATOR
+#include "xaml/Microsoft.UI.Xaml.Controls/ItemsControl/ItemsControl.cpp"
+#undef WINUI_XAML_FROM_ITEMCONTAINERGENERATOR
 
     ItemContainerGenerator::Position ItemContainerGenerator::GeneratorPositionFromIndex(int32_t index)
     {
@@ -136,5 +133,33 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         auto info = make<Primitives::implementation::ItemsChangedEventArgs>(int32_t(action), position,
             action == Action::Reset ? 0 : 1, ContainerFromIndex(index) ? 1 : 0);
         changed.notify(get_strong().as<Controls::ItemContainerGenerator>(), info);
+    }
+
+    ItemContainerGenerator::ItemContainerGenerator(Controls::ItemsControl const& value) : owner(value) {}
+
+    event_token ItemContainerGenerator::ItemsChanged(Handler const& value) { return changed.add(value); }
+
+    void ItemContainerGenerator::ItemsChanged(event_token const& token) noexcept { changed.remove(token); }
+
+    winrt::Windows::Foundation::IInspectable ItemContainerGenerator::ItemFromContainer(Container const& value) { return source().ItemFromContainer(value); }
+
+    ItemContainerGenerator::Container ItemContainerGenerator::ContainerFromItem(IInspectable const& value) { return source().ContainerFromItem(value); }
+
+    int32_t ItemContainerGenerator::IndexFromContainer(Container const& value) { return source().IndexFromContainer(value); }
+
+    ItemContainerGenerator::Container ItemContainerGenerator::ContainerFromIndex(int32_t index) { return source().ContainerFromIndex(index); }
+
+    Controls::ItemContainerGenerator ItemContainerGenerator::GetItemContainerGeneratorForPanel(Controls::Panel const& panel)
+    {
+        return panel && panel == source().ItemsPanelRoot() ? get_strong().as<Controls::ItemContainerGenerator>() : nullptr;
+    }
+
+    void ItemContainerGenerator::Stop() { step = 0; }
+
+    Controls::ItemsControl ItemContainerGenerator::source()
+    {
+        auto value = owner.get();
+        if (!value) throw hresult_error(RO_E_CLOSED);
+        return value;
     }
 }

@@ -313,4 +313,29 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
             instance->UnlockItems();
         }
     }
+
+    event_token LayoutsTestHooks::LayoutAnchorIndexChanged(LayoutAnchorIndexChangedHandler const& value) { return onLayoutAnchorIndexChanged.add(value); }
+
+    void LayoutsTestHooks::LayoutAnchorIndexChanged(event_token const& token) noexcept { onLayoutAnchorIndexChanged.remove(token); }
+
+    event_token LayoutsTestHooks::LayoutAnchorOffsetChanged(LayoutAnchorOffsetChangedHandler const& value) { return onLayoutAnchorOffsetChanged.add(value); }
+
+    void LayoutsTestHooks::LayoutAnchorOffsetChanged(event_token const& token) noexcept { onLayoutAnchorOffsetChanged.remove(token); }
+
+    event_token LayoutsTestHooks::LinedFlowLayoutSnappedAverageItemsPerLineChanged(LinedFlowLayoutSnappedAverageItemsPerLineChangedHandler const& value) { return onLinedFlowLayoutSnappedAverageItemsPerLineChanged.add(value); }
+
+    void LayoutsTestHooks::LinedFlowLayoutSnappedAverageItemsPerLineChanged(event_token const& token) noexcept { onLinedFlowLayoutSnappedAverageItemsPerLineChanged.remove(token); }
+
+    event_token LayoutsTestHooks::LinedFlowLayoutInvalidated(LinedFlowLayoutInvalidatedHandler const& value) { return onLinedFlowLayoutInvalidated.add(value); }
+
+    void LayoutsTestHooks::LinedFlowLayoutInvalidated(event_token const& token) noexcept { onLinedFlowLayoutInvalidated.remove(token); }
+
+    event_token LayoutsTestHooks::LinedFlowLayoutItemLocked(LinedFlowLayoutItemLockedHandler const& value) { return onLinedFlowLayoutItemLocked.add(value); }
+
+    void LayoutsTestHooks::LinedFlowLayoutItemLocked(event_token const& token) noexcept { onLinedFlowLayoutItemLocked.remove(token); }
+
+    void LayoutsTestHooks::NotifyLinedFlowLayoutSnappedAverageItemsPerLineChanged(Object const& sender)
+    {
+        onLinedFlowLayoutSnappedAverageItemsPerLineChanged(sender, nullptr);
+    }
 }

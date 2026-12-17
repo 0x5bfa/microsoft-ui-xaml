@@ -396,45 +396,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
         ContentControl::paint(surface, rect, opacity);
     }
+
+    bool AppBar::hosted_in_flyout() { return false; }
+
+    bool AppBar::uses_content_height() { return false; }
+
+    float AppBar::expansion_height() { return contentHeight; }
+
+    void AppBar::toggle_expansion() { IsOpen(!IsOpen()); }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    AutomationPeer::Object AppBarAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        if (pattern == Pattern::Toggle || pattern == Pattern::ExpandCollapse ||
-            (pattern == Pattern::Window && Owner() && Owner().as<Controls::AppBar>().IsOpen()))
-            return get_strong().as<Object>();
-        return FrameworkElementAutomationPeer::GetPatternCore(pattern);
-    }
-
-    Automation::ExpandCollapseState AppBarAutomationPeer::ExpandCollapseState()
-    {
-        return Owner().as<Controls::AppBar>().IsOpen() ? Automation::ExpandCollapseState::Expanded :
-            Automation::ExpandCollapseState::Collapsed;
-    }
-
-    Automation::ToggleState AppBarAutomationPeer::ToggleState()
-    {
-        return Owner().as<Controls::AppBar>().IsOpen() ? Automation::ToggleState::On : Automation::ToggleState::Off;
-    }
-
-    void AppBarAutomationPeer::Toggle()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        auto bar = Owner().as<Controls::AppBar>();
-        bar.IsOpen(!bar.IsOpen());
-    }
-
-    void AppBarAutomationPeer::Expand()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        Owner().as<Controls::AppBar>().IsOpen(true);
-    }
-
-    void AppBarAutomationPeer::Collapse()
-    {
-        if (!IsEnabled()) throw hresult_error(HRESULT(0x80040200));
-        Owner().as<Controls::AppBar>().IsOpen(false);
-    }
+#define WINUI_XAML_APPBAR
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/AppBarAutomationPeer/AppBarAutomationPeer.cpp"
+#undef WINUI_XAML_APPBAR
 }

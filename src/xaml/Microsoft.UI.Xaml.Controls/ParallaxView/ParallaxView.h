@@ -11,15 +11,15 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         ParallaxView();
         ~ParallaxView();
-        static auto DefaultHorizontalSourceOffsetKind() { return ParallaxSourceOffsetKind::Relative; }
-        static auto DefaultVerticalSourceOffsetKind() { return ParallaxSourceOffsetKind::Relative; }
-        static bool DefaultIsHorizontalShiftClamped() { return true; }
-        static bool DefaultIsVerticalShiftClamped() { return true; }
-        static double DefaultMaxHorizontalShiftRatio() { return 1.; }
-        static double DefaultMaxVerticalShiftRatio() { return 1.; }
+        static ParallaxSourceOffsetKind DefaultHorizontalSourceOffsetKind();
+        static ParallaxSourceOffsetKind DefaultVerticalSourceOffsetKind();
+        static bool DefaultIsHorizontalShiftClamped();
+        static bool DefaultIsVerticalShiftClamped();
+        static double DefaultMaxHorizontalShiftRatio();
+        static double DefaultMaxVerticalShiftRatio();
         void RefreshAutomaticHorizontalOffsets();
         void RefreshAutomaticVerticalOffsets();
-        Visuals children() override { return Child() ? Visuals{ Child() } : Visuals{}; }
+        Visuals children() override;
         void replacing(Property const&, Object const&, Object const&) override;
         void replaced(Property const&, Object const&, Object const&) override;
         void changing_root(bool live) override;

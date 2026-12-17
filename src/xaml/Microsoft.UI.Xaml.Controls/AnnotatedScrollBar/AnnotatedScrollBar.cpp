@@ -306,4 +306,28 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     void AnnotatedScrollBar::OnPointerCaptureLost(PointerArgs const&) { end_drag(); clear_detail(); }
     void AnnotatedScrollBar::OnPointerCanceled(PointerArgs const&) { end_drag(); clear_detail(); }
+
+    weak_ref<AnnotatedScrollBar> AnnotatedScrollBar::get_weak() { return public_weak<AnnotatedScrollBar>(); }
+
+    hstring AnnotatedScrollBar::GetRuntimeClassName() const { return L"Microsoft.UI.Xaml.Controls.AnnotatedScrollBar"; }
+
+    AnnotatedScrollBar::Controller AnnotatedScrollBar::ScrollController() { return get_strong().as<Controller>(); }
+
+    bool AnnotatedScrollBar::controller_enabled() { return IsEnabled(); }
+
+    AnnotatedScrollBar::Panning AnnotatedScrollBar::PanningInfo() { return get_strong().as<Panning>(); }
+
+    bool AnnotatedScrollBar::IsRailEnabled() { return true; }
+
+    Controls::Orientation AnnotatedScrollBar::PanOrientation() { return Controls::Orientation::Vertical; }
+
+    AnnotatedScrollBar::Visual AnnotatedScrollBar::PanningElementAncestor() { return track.get(); }
+
+    event_token AnnotatedScrollBar::Changed(ChangedHandler const& handler) { return changedEvent.add(handler); }
+
+    void AnnotatedScrollBar::Changed(event_token const& token) noexcept { changedEvent.remove(token); }
+
+    event_token AnnotatedScrollBar::PanRequested(PanHandler const& handler) { return panEvent.add(handler); }
+
+    void AnnotatedScrollBar::PanRequested(event_token const& token) noexcept { panEvent.remove(token); }
 }

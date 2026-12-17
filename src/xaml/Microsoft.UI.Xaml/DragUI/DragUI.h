@@ -10,9 +10,6 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct DragUI : mux::runtime::drag::VisualContent<mux::runtime::Tracked<DragUI, DragUIT<DragUI, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>, UI::Input::DragDrop::DragOperation>
     {
-        void SetContentFromDataPackage()
-        {
-            content.DragUIContentMode(UI::Input::DragDrop::DragUIContentMode::Auto);
-        }
+        void SetContentFromDataPackage();
     };
 }

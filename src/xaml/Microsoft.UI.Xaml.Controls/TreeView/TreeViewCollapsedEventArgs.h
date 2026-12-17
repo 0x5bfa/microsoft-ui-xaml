@@ -10,9 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct TreeViewCollapsedEventArgs : mux::runtime::Tracked<TreeViewCollapsedEventArgs,
         TreeViewCollapsedEventArgsT<TreeViewCollapsedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        explicit TreeViewCollapsedEventArgs(Controls::TreeViewNode const& value) { node.set(value); }
-        Controls::TreeViewNode Node() { return node.get(); }
-        IInspectable Item() { return Node().Content(); }
+        explicit TreeViewCollapsedEventArgs(Controls::TreeViewNode const& value);
+        Controls::TreeViewNode Node();
+        IInspectable Item();
     private:
         mux::runtime::tracker_ref<Controls::TreeViewNode> node{ tracking };
     };

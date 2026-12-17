@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct PickerFlyoutBase : generated::PickerFlyoutBaseT<PickerFlyoutBase>
     {
-        virtual void OnConfirmed() { Hide(); }
-        virtual bool ShouldShowConfirmationButtons() { return true; }
+        virtual void OnConfirmed();
+        virtual bool ShouldShowConfirmationButtons();
         bool confirm() override;
         void dismissed() override;
     protected:

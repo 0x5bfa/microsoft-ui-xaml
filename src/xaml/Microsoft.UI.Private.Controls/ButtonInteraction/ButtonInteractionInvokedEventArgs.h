@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
     struct ButtonInteractionInvokedEventArgs : mux::runtime::Tracked<ButtonInteractionInvokedEventArgs, ButtonInteractionInvokedEventArgsT<ButtonInteractionInvokedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         ButtonInteractionInvokedEventArgs() = default;
-        explicit ButtonInteractionInvokedEventArgs(UI::Xaml::UIElement const& value) { target.set(value); }
-        UI::Xaml::UIElement Target() { return target.get(); }
+        explicit ButtonInteractionInvokedEventArgs(UI::Xaml::UIElement const& value);
+        UI::Xaml::UIElement Target();
         mux::runtime::tracker_ref<UI::Xaml::UIElement> target{ tracking };
     };
 }

@@ -12,19 +12,15 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         Automation::Provider::ITextProvider, Automation::Provider::ITextProvider2, Automation::Provider::ITextEditProvider>
     {
         using Range = Automation::Provider::ITextRangeProvider;
-        explicit RichEditBoxAutomationPeer(Controls::RichEditBox const& value)
-        {
-            if (!value) throw hresult_invalid_argument();
-            owner = value;
-        }
-        hstring GetClassNameCore() override { return L"RichEditBox"; }
-        Type GetAutomationControlTypeCore() override { return Type::Edit; }
+        explicit RichEditBoxAutomationPeer(Controls::RichEditBox const& value);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
         Object GetPatternCore(Pattern const&) override;
         hstring GetNameCore() override;
         hstring GetHelpTextCore() override;
         bool HasKeyboardFocusCore() override;
         collections::IIterable<Peer> GetDescribedByCore() override;
-        Automation::SupportedTextSelection SupportedTextSelection() { return Automation::SupportedTextSelection::Single; }
+        Automation::SupportedTextSelection SupportedTextSelection();
         Range DocumentRange();
         com_array<Range> GetSelection();
         com_array<Range> GetVisibleRanges();

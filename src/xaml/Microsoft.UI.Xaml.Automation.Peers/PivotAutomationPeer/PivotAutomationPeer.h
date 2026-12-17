@@ -9,16 +9,16 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct PivotAutomationPeer : generated::PivotAutomationPeerT<PivotAutomationPeer>
     {
-        explicit PivotAutomationPeer(Controls::Pivot const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::Tab; }
+        explicit PivotAutomationPeer(Controls::Pivot const& value);
+        Type GetAutomationControlTypeCore() override;
         Object GetPatternCore(Pattern const&) override;
-        bool CanSelectMultiple() { return false; }
-        bool IsSelectionRequired() { return true; }
+        bool CanSelectMultiple();
+        bool IsSelectionRequired();
         com_array<Provider> GetSelection();
-        bool VerticallyScrollable() { return false; }
+        bool VerticallyScrollable();
         bool HorizontallyScrollable();
-        double VerticalScrollPercent() { return -1; }
-        double VerticalViewSize() { return 100; }
+        double VerticalScrollPercent();
+        double VerticalViewSize();
         double HorizontalViewSize();
         double HorizontalScrollPercent();
         void Scroll(Automation::ScrollAmount, Automation::ScrollAmount);

@@ -114,6 +114,41 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             view.ItemsSource(source);
             view.ApplyTemplate();
         }
+
+        Visuals focus_targets(Controls::ItemsControl const& view, Primitives::ButtonBase const& more)
+        {
+            Visuals list;
+            if (view)
+                for (auto const& item : view.Items())
+                {
+                    auto value = item.try_as<Xaml::UIElement>();
+                    if (!value || item.try_as<Controls::AppBarSeparator>() || value.Visibility() != Xaml::Visibility::Visible) continue;
+                    if (auto control = value.try_as<Controls::Control>(); control && !control.IsEnabled() && !control.AllowFocusWhenDisabled()) continue;
+                    if (item.try_as<Controls::AppBarElementContainer>())
+                        if (auto content = Input::FocusManager::FindFirstFocusableElement(value).try_as<Xaml::UIElement>()) value = content;
+                    list.push_back(value);
+                }
+            if (more && more.Visibility() == Xaml::Visibility::Visible && more.IsEnabled()) list.push_back(more);
+            return list;
+        }
+
+        bool move_to(Xaml::UIElement const& target, Controls::ItemsControl const& view)
+        {
+            if (!target || !target.Focus(Xaml::FocusState::Keyboard)) return false;
+            if (view)
+            {
+                auto impl = get_self<ItemsControl>(view);
+                if (auto scroll = impl->GetTemplateChild(L"ScrollViewer").try_as<Controls::ScrollViewer>())
+                {
+                    auto top = target.TransformToVisual(scroll).TransformPoint({}).Y;
+                    auto bottom = top + target.RenderSize().Height;
+                    if (top < 0) scroll.ChangeView(nullptr, scroll.VerticalOffset() + top, nullptr, true);
+                    else if (bottom > scroll.ViewportHeight())
+                        scroll.ChangeView(nullptr, scroll.VerticalOffset() + bottom - scroll.ViewportHeight(), nullptr, true);
+                }
+            }
+            return true;
+        }
     }
 
     CommandBar::CommandBar()
@@ -674,44 +709,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         AppBar::update_state(transitions);
     }
 
-    namespace
-    {
-        Visuals focus_targets(Controls::ItemsControl const& view, Primitives::ButtonBase const& more)
-        {
-            Visuals list;
-            if (view)
-                for (auto const& item : view.Items())
-                {
-                    auto value = item.try_as<Xaml::UIElement>();
-                    if (!value || item.try_as<Controls::AppBarSeparator>() || value.Visibility() != Xaml::Visibility::Visible) continue;
-                    if (auto control = value.try_as<Controls::Control>(); control && !control.IsEnabled() && !control.AllowFocusWhenDisabled()) continue;
-                    if (item.try_as<Controls::AppBarElementContainer>())
-                        if (auto content = Input::FocusManager::FindFirstFocusableElement(value).try_as<Xaml::UIElement>()) value = content;
-                    list.push_back(value);
-                }
-            if (more && more.Visibility() == Xaml::Visibility::Visible && more.IsEnabled()) list.push_back(more);
-            return list;
-        }
-
-        bool move_to(Xaml::UIElement const& target, Controls::ItemsControl const& view)
-        {
-            if (!target || !target.Focus(Xaml::FocusState::Keyboard)) return false;
-            if (view)
-            {
-                auto impl = get_self<ItemsControl>(view);
-                if (auto scroll = impl->GetTemplateChild(L"ScrollViewer").try_as<Controls::ScrollViewer>())
-                {
-                    auto top = target.TransformToVisual(scroll).TransformPoint({}).Y;
-                    auto bottom = top + target.RenderSize().Height;
-                    if (top < 0) scroll.ChangeView(nullptr, scroll.VerticalOffset() + top, nullptr, true);
-                    else if (bottom > scroll.ViewportHeight())
-                        scroll.ChangeView(nullptr, scroll.VerticalOffset() + bottom - scroll.ViewportHeight(), nullptr, true);
-                }
-            }
-            return true;
-        }
-    }
-
     bool CommandBar::focus_command(bool overflow, bool last)
     {
         auto view = overflow ? secondaryView.get().try_as<Controls::ItemsControl>() : primaryView.get();
@@ -795,50 +792,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             }
     }
 
-    Object CommandBarOverflowPresenter::initial(Property const& key)
-    {
-        if (&key == &IsTabStopDescriptor) return box_value(false);
-        return ItemsControl::initial(key);
-    }
+#define WINUI_XAML_COMMANDBAR
+#include "xaml/Microsoft.UI.Xaml.Controls/CommandBar/CommandBarOverflowPresenter.cpp"
+#undef WINUI_XAML_COMMANDBAR
 
-    Xaml::UIElement CommandBarOverflowPresenter::default_content()
-    {
-        Media::Brush brush{ nullptr };
-        if (auto value = resource(L"CommandBarOverflowPresenterBackground")) brush = value->try_as<Media::Brush>();
-        if (!brush)
-        {
-            using Color = winrt::Windows::UI::Color;
-            brush = Media::SolidColorBrush(ActualTheme() == Xaml::ElementTheme::Dark ?
-                Color{ 255, 32, 32, 32 } : Color{ 255, 255, 255, 255 });
-        }
-        update(BackgroundDescriptor, Source::Inherited, brush);
-        Controls::ScrollViewer scroll;
-        scroll.Name(L"ScrollViewer");
-        scroll.IsTabStop(false);
-        scroll.HorizontalScrollMode(Controls::ScrollMode::Disabled);
-        scroll.VerticalScrollBarVisibility(Controls::ScrollBarVisibility::Auto);
-        scroll.Content(ItemsControl::default_content());
-        scroll.ApplyTemplate();
-        get_self<Xaml::implementation::FrameworkElement>(scroll.as<Element>())->scopeRoot = true;
-        return scroll;
-    }
+    bool CommandBar::DefaultIsDynamicOverflowEnabled() { return true; }
 
-    void CommandBarOverflowPresenter::display_mode(bool full, bool up)
-    {
-        if (fullWidth == full && openUp == up) return;
-        fullWidth = full;
-        openUp = up;
-        update_state(false);
-    }
+    float CommandBar::expansion_height() { return contentHeight + overflowSize.Height; }
 
-    void CommandBarOverflowPresenter::update_state(bool transitions)
-    {
-        go_to_state(!fullWidth ? L"DisplayModeDefault" : openUp ? L"FullWidthOpenUp" : L"FullWidthOpenDown", transitions);
-    }
-
-    void CommandBarOverflowPresenter::OnKeyDown(Input::KeyRoutedEventArgs const& args)
-    {
-        if (auto owner = bar.get(); owner && !args.Handled() && get_self<CommandBar>(owner)->navigate(args.Key(), true))
-            args.Handled(true);
-    }
+    bool CommandBar::allow_collapse() { return true; }
 }

@@ -118,4 +118,33 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         }
         return { 0, 0, size.Width, size.Height };
     }
+
+    void XamlRoot::check_thread() const
+    {
+        if (thread != GetCurrentThreadId()) throw hresult_wrong_thread();
+    }
+
+    XamlRoot::Dimensions XamlRoot::Size() { check_thread(); return size; }
+
+    double XamlRoot::RasterizationScale() { check_thread(); return scale; }
+
+    bool XamlRoot::IsHostVisible()
+    {
+        check_thread();
+        if (!host || host->closing) return false;
+        if (island) return !island.IsClosed() && island.IsConnected() && island.IsSiteVisible();
+        return !host->window || IsWindowVisible(host->window);
+    }
+
+    event_token XamlRoot::Changed(Handler const& handler) { check_thread(); return changed.add(handler); }
+
+    void XamlRoot::Changed(event_token const& token) noexcept { changed.remove(token); }
+
+    UI::Content::ContentIslandEnvironment XamlRoot::ContentIslandEnvironment() { return ContentIsland() ? island.Environment() : nullptr; }
+
+    UI::Content::ContentIsland XamlRoot::ContentIsland()
+    {
+        check_thread();
+        return island && !island.IsClosed() ? island : nullptr;
+    }
 }

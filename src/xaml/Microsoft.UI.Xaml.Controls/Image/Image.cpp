@@ -2,6 +2,57 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_DOCUMENTPEERS)
+    Image::Peer Image::OnCreateAutomationPeer()
+    {
+        return Automation::Peers::ImageAutomationPeer(self().as<Controls::Image>());
+    }
+#elif defined(WINUI_XAML_FROM_IMAGECASTING)
+    casting::CastingSource Image::GetAsCastingSource()
+    {
+        tracking.check_thread();
+        if (!sharing)
+        {
+            auto session = std::make_shared<Sharing::Session>();
+            session->image = get_weak();
+            session->queue = DispatcherQueue();
+            session->source = make_self<Sharing::Controller>(session).as<casting::CastingSource>();
+            sharing = std::make_shared<Sharing>();
+            sharing->session = std::move(session);
+            share_frame();
+        }
+        return sharing->session->source;
+    }
+
+    void Image::share_frame()
+    {
+        if (auto state = sharing)
+        {
+            // An off-tree image may finish decoding without another layout pass.
+            auto bitmap = Source().try_as<Media::Imaging::BitmapImage>();
+            if (state->observed.get() != bitmap)
+            {
+                state->opened.revoke();
+                state->observed = bitmap;
+                if (bitmap)
+                {
+                    state->opened = bitmap.ImageOpened(auto_revoke, [weak = get_weak()](auto const&, auto const&)
+                    {
+                        if (auto owner = weak.get()) owner->share_frame();
+                    });
+                }
+            }
+            auto session = state->session;
+            try { session->publish(frame()); }
+            catch (hresult_error const&)
+            {
+                // A disconnected renderer must not break local image layout.
+                get_self<Sharing::Controller>(session->source)->EventNotify(MF_SHARING_ENGINE_EVENT_ERROR, 0, 0);
+            }
+        }
+    }
+#else
 #include "xaml/hosting/AlphaMask.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/Image/Image.h"
 #include "xaml/Microsoft.UI.Xaml/FrameworkElement/FrameworkElement.h"
@@ -12,13 +63,9 @@
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
-    void ImageSource::notify_failure(hstring const& message)
-    {
-        auto snapshot = views;
-        for (auto const& weak : snapshot)
-            if (auto image = weak.get(); image && image.Source() == get_strong().as<Media::ImageSource>())
-                get_self<Controls::implementation::Image>(image)->failed(message);
-    }
+#define WINUI_XAML_IMAGE
+#include "xaml/Microsoft.UI.Xaml.Media/ImageSource/ImageSource.cpp"
+#undef WINUI_XAML_IMAGE
 }
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
@@ -184,4 +231,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         render(surface, rect, opacity);
         if (mask) mask->update(RenderSize(), layoutScale, [this](auto& frame, auto area, double alpha) { render(frame, area, alpha); });
     }
+
+    Media::Stretch Image::DefaultStretch() { return Media::Stretch::Uniform; }
 }
+#endif

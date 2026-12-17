@@ -11,23 +11,15 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     struct PasswordBoxAutomationPeer : PasswordBoxAutomationPeerT<PasswordBoxAutomationPeer,
         FrameworkElementAutomationPeer, Automation::Provider::IValueProvider>
     {
-        explicit PasswordBoxAutomationPeer(Controls::PasswordBox const& value)
-        {
-            if (!value) throw hresult_invalid_argument();
-            owner = value;
-        }
-        Object GetPatternCore(Pattern const& kind) override
-        {
-            if (kind == Pattern::Value) return get_strong().as<Automation::Provider::IValueProvider>();
-            return FrameworkElementAutomationPeer::GetPatternCore(kind);
-        }
-        hstring GetClassNameCore() override { return L"PasswordBox"; }
-        Type GetAutomationControlTypeCore() override { return Type::Edit; }
-        bool IsPasswordCore() override { return true; }
+        explicit PasswordBoxAutomationPeer(Controls::PasswordBox const& value);
+        Object GetPatternCore(Pattern const& kind) override;
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
+        bool IsPasswordCore() override;
         hstring GetAcceleratorKeyCore() override;
         hstring GetNameCore() override;
         hstring GetHelpTextCore() override;
-        bool IsReadOnly() { return false; }
+        bool IsReadOnly();
         hstring Value();
         using FrameworkElementAutomationPeer::SetValue;
         void SetValue(hstring const&);

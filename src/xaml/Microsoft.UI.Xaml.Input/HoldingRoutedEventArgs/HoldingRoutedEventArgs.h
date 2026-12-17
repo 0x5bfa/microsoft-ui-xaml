@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {
     struct HoldingRoutedEventArgs : GestureArgs<HoldingRoutedEventArgsT<HoldingRoutedEventArgs, Xaml::implementation::RoutedEventArgs>>
     {
-        UI::Input::HoldingState HoldingState() { return state; }
+        UI::Input::HoldingState HoldingState();
         UI::Input::HoldingState state{};
     };
 }

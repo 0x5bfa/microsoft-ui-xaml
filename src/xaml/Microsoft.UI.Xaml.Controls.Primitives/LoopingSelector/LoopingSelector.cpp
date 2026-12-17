@@ -2,6 +2,14 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_LOOPINGSELECTORPEERS)
+    LoopingSelector::Peer LoopingSelector::OnCreateAutomationPeer()
+    {
+        return make_self<Automation::Peers::implementation::LoopingSelectorAutomationPeer>(
+            self().as<Primitives::LoopingSelector>()).as<Peer>();
+    }
+#else
 #include "xaml/Microsoft.UI.Xaml.Controls/Control/Control.h"
 #include "xaml/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelector/LoopingSelector.h"
 #include "xaml/Microsoft.UI.Xaml.Controls.Primitives/LoopingSelectorItem/LoopingSelectorItem.h"
@@ -129,4 +137,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         select(int64_t(SelectedIndex()) + (delta < 0 ? 1 : -1));
         args.Handled(true);
     }
+
+    int32_t LoopingSelector::DefaultSelectedIndex() { return -1; }
+
+    bool LoopingSelector::DefaultShouldLoop() { return true; }
+
+    int32_t LoopingSelector::DefaultItemHeight() { return 44; }
 }
+#endif

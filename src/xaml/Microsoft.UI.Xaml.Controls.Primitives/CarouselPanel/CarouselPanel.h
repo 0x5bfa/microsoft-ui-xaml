@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct CarouselPanel : generated::CarouselPanelT<CarouselPanel>
     {
-        bool regular() override { return false; }
+        bool regular() override;
         Controls::implementation::ItemLayout::Options options() override;
         void changing_root(bool) override;
 

@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
     struct LoadedImageSourceLoadCompletedEventArgs :
         LoadedImageSourceLoadCompletedEventArgsT<LoadedImageSourceLoadCompletedEventArgs>
     {
-        explicit LoadedImageSourceLoadCompletedEventArgs(Media::LoadedImageSourceLoadStatus value) : status(value) {}
-        Media::LoadedImageSourceLoadStatus Status() const { return status; }
+        explicit LoadedImageSourceLoadCompletedEventArgs(Media::LoadedImageSourceLoadStatus value);
+        Media::LoadedImageSourceLoadStatus Status() const;
 
     private:
         Media::LoadedImageSourceLoadStatus status;

@@ -115,18 +115,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         }
     };
 
-    UIElement::~UIElement() = default;
-
-    void UIElement::replaced(Property const& key, Object const&, Object const& next)
-    {
-        brushes.erase(&key);
-        if (key.excludedFromVisualTree || !next) return;
-        if (auto brush = next.try_as<Media::Brush>())
-        {
-            auto entry = std::make_shared<BrushSubscription>();
-            entry->owner = get_weak();
-            entry->observe(brush);
-            brushes.emplace(&key, std::move(entry));
-        }
-    }
+#define WINUI_XAML_FROM_BRUSHSUBSCRIPTION
+#include "xaml/Microsoft.UI.Xaml/UIElement/UIElement.cpp"
+#undef WINUI_XAML_FROM_BRUSHSUBSCRIPTION
 }

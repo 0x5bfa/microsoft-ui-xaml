@@ -203,4 +203,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 pending.Complete();
             }));
     }
+
+    RefreshContainer::Adapter RefreshContainer::RefreshInfoProviderAdapter() { return adapter.get(); }
+
+    RefreshContainer::Direction RefreshContainer::DefaultPullDirection() { return Direction::TopToBottom; }
 }

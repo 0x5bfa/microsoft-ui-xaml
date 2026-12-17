@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
 {
     struct FocusManagerLostFocusEventArgs : mux::runtime::Tracked<FocusManagerLostFocusEventArgs, FocusManagerLostFocusEventArgsT<FocusManagerLostFocusEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        FocusManagerLostFocusEventArgs(Xaml::DependencyObject const& value, guid id) : correlation(id) { element.set(value); }
-        Xaml::DependencyObject OldFocusedElement() { return element.get(); }
-        guid CorrelationId() { return correlation; }
+        FocusManagerLostFocusEventArgs(Xaml::DependencyObject const& value, guid id);
+        Xaml::DependencyObject OldFocusedElement();
+        guid CorrelationId();
         guid correlation;
         mux::runtime::tracker_ref<Xaml::DependencyObject> element{ tracking };
     };

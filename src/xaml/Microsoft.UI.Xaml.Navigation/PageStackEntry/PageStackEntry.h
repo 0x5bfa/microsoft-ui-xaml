@@ -11,17 +11,11 @@ namespace winrt::Microsoft::UI::Xaml::Navigation::implementation
     {
         using Transition = Media::Animation::NavigationTransitionInfo;
 
-        PageStackEntry(mux::runtime::TypeName const& type, Object const& value, Transition const& info)
-        {
-            if (type.Name.empty()) throw hresult_invalid_argument();
-            initialize(SourcePageTypeDescriptor, box_value(type));
-            parameter.set(value);
-            transition.set(info);
-        }
+        PageStackEntry(mux::runtime::TypeName const& type, Object const& value, Transition const& info);
 
-        Object Parameter() { tracking.check_thread(); return parameter.get(); }
-        Transition NavigationTransitionInfo() { tracking.check_thread(); return transition.get(); }
-        void set_transition(Transition const& value) { transition.set(value); }
+        Object Parameter();
+        Transition NavigationTransitionInfo();
+        void set_transition(Transition const& value);
 
         // A page stack entry may occur more than once in either stack of one frame.
         weak_ref<Controls::Frame> owner;

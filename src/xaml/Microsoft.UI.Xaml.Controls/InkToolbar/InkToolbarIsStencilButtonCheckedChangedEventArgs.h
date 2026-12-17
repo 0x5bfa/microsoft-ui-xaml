@@ -14,11 +14,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         InkToolbarIsStencilButtonCheckedChangedEventArgs() = default;
         InkToolbarIsStencilButtonCheckedChangedEventArgs(
             Controls::InkToolbarStencilButton const& button,
-            Controls::InkToolbarStencilKind kind)
-            : m_stencilButton(button), m_stencilKind(kind) {}
+            Controls::InkToolbarStencilKind kind);
 
-        Controls::InkToolbarStencilButton StencilButton() { return m_stencilButton; }
-        Controls::InkToolbarStencilKind StencilKind() { return m_stencilKind; }
+        Controls::InkToolbarStencilButton StencilButton();
+        Controls::InkToolbarStencilKind StencilKind();
 
     private:
         Controls::InkToolbarStencilButton m_stencilButton{ nullptr };

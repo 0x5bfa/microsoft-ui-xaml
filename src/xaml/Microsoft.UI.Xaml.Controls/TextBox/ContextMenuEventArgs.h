@@ -10,11 +10,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ContextMenuEventArgs : ContextMenuEventArgsT<ContextMenuEventArgs, Xaml::implementation::RoutedEventArgs>
     {
-        explicit ContextMenuEventArgs(mux::runtime::Object const& sender, double x, double y) : x(x), y(y) { original.set(sender); }
-        double CursorLeft() const { return x; }
-        double CursorTop() const { return y; }
-        bool Handled() const { return flag; }
-        void Handled(bool value) { flag = value; }
+        explicit ContextMenuEventArgs(mux::runtime::Object const& sender, double x, double y);
+        double CursorLeft() const;
+        double CursorTop() const;
+        bool Handled() const;
+        void Handled(bool value);
     private:
         double const x;
         double const y;

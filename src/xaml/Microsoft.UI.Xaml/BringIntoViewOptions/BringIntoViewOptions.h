@@ -9,29 +9,21 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct BringIntoViewOptions : mux::runtime::Tracked<BringIntoViewOptions, BringIntoViewOptionsT<BringIntoViewOptions, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        bool AnimationDesired() { return animate; }
-        void AnimationDesired(bool value) { animate = value; }
-        double HorizontalAlignmentRatio() { return horizontal; }
-        double VerticalAlignmentRatio() { return vertical; }
-        double HorizontalOffset() { return x; }
-        double VerticalOffset() { return y; }
-        void HorizontalOffset(double value)
-        {
-            if (!std::isfinite(value)) throw hresult_invalid_argument();
-            x = value;
-        }
-        void VerticalOffset(double value)
-        {
-            if (!std::isfinite(value)) throw hresult_invalid_argument();
-            y = value;
-        }
+        bool AnimationDesired();
+        void AnimationDesired(bool value);
+        double HorizontalAlignmentRatio();
+        double VerticalAlignmentRatio();
+        double HorizontalOffset();
+        double VerticalOffset();
+        void HorizontalOffset(double value);
+        void VerticalOffset(double value);
         bool animate{};
         double horizontal{ NAN }, vertical{ NAN }, x{}, y{};
         using Region = winrt::Windows::Foundation::IReference<winrt::Windows::Foundation::Rect>;
-        Region TargetRect() { return rect; }
-        void TargetRect(Region const& value) { rect = value; }
-        void HorizontalAlignmentRatio(double value) { horizontal = std::isnan(value) ? value : std::clamp(value, 0., 1.); }
-        void VerticalAlignmentRatio(double value) { vertical = std::isnan(value) ? value : std::clamp(value, 0., 1.); }
+        Region TargetRect();
+        void TargetRect(Region const& value);
+        void HorizontalAlignmentRatio(double value);
+        void VerticalAlignmentRatio(double value);
         Region rect{ nullptr };
     };
 }

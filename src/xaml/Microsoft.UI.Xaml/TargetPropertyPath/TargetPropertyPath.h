@@ -11,14 +11,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         using Object = mux::runtime::Object;
         TargetPropertyPath() = default;
-        explicit TargetPropertyPath(Xaml::DependencyProperty const& value) : property(value)
-        {
-            if (!value) throw hresult_invalid_argument();
-        }
-        Xaml::PropertyPath Path() { return path.get(); }
-        void Path(Xaml::PropertyPath const& value) { path.set(value); property = nullptr; }
-        Object Target() { return target.get(); }
-        void Target(Object const& value) { target.set(value); }
+        explicit TargetPropertyPath(Xaml::DependencyProperty const& value);
+        Xaml::PropertyPath Path();
+        void Path(Xaml::PropertyPath const& value);
+        Object Target();
+        void Target(Object const& value);
         Xaml::DependencyProperty property{ nullptr };
         mux::runtime::tracker_ref<Xaml::PropertyPath> path{ tracking };
         mux::runtime::tracker_ref<Object> target{ tracking };

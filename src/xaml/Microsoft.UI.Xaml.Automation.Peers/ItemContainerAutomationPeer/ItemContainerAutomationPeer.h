@@ -10,19 +10,15 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     struct ItemContainerAutomationPeer : generated::ItemContainerAutomationPeerT<ItemContainerAutomationPeer>
     {
         ItemContainerAutomationPeer() = default;
-        explicit ItemContainerAutomationPeer(Controls::ItemContainer const& value)
-        {
-            if (!value) throw hresult_invalid_argument();
-            owner = value;
-        }
-        Type GetAutomationControlTypeCore() override { return Type::ListItem; }
-        hstring GetClassNameCore() override { return L"Microsoft.UI.Xaml.Controls.ItemContainer"; }
+        explicit ItemContainerAutomationPeer(Controls::ItemContainer const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
         hstring GetLocalizedControlTypeCore() override;
         hstring GetNameCore() override;
         Object GetPatternCore(Pattern const&) override;
         bool IsSelected();
         Provider SelectionContainer();
-        void AddToSelection() { Select(); }
+        void AddToSelection();
         void RemoveFromSelection();
         void Select();
         void Invoke();

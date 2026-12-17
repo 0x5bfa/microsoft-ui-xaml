@@ -172,33 +172,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return Automation::Peers::MenuBarAutomationPeer(self().as<Controls::MenuBar>());
     }
 
-    Object MenuBarItem::initial(Property const& key)
-    {
-        if (&key != &ItemsDescriptor) return Control::initial(key);
-        auto list = make_self<MenuVector<Controls::MenuFlyoutItemBase>>();
-        list->changed = [weak = get_weak()](auto const&, auto const&)
-        {
-            if (auto item = weak.get()) item->refresh();
-        };
-        auto result = list.as<vectors::IVector<Controls::MenuFlyoutItemBase>>();
-        initialize(key, result);
-        return result;
-    }
+#define WINUI_XAML_FROM_MENUBAR
+#include "xaml/Microsoft.UI.Xaml.Controls/MenuBar/MenuBarItem.cpp"
+#undef WINUI_XAML_FROM_MENUBAR
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    collections::IVector<AutomationPeer::Peer> MenuBarAutomationPeer::GetChildrenCore()
-    {
-        auto result = single_threaded_vector<Peer>();
-        if (auto bar = Owner().try_as<Controls::MenuBar>())
-            for (auto const& item : bar.Items())
-                if (item.Visibility() == Xaml::Visibility::Visible)
-                    if (auto child = FrameworkElementAutomationPeer::CreatePeerForElement(item))
-                    {
-                        child.SetParent(get_strong().as<Peer>());
-                        result.Append(child);
-                    }
-        return result;
-    }
+#define WINUI_XAML_MENUBAR
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/MenuBarAutomationPeer/MenuBarAutomationPeer.cpp"
+#undef WINUI_XAML_MENUBAR
 }

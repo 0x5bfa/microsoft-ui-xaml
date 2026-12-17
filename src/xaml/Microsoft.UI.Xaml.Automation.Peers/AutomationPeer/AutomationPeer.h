@@ -18,49 +18,49 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         using Point = winrt::Windows::Foundation::Point;
         using Provider = Automation::Provider::IRawElementProviderSimple;
 
-        Object GetPattern(Peers::PatternInterface const& patternInterface) { return overridable().GetPatternCore(patternInterface); }
-        hstring GetAcceleratorKey() { return overridable().GetAcceleratorKeyCore(); }
-        hstring GetAccessKey() { return overridable().GetAccessKeyCore(); }
-        Peers::AutomationControlType GetAutomationControlType() { return overridable().GetAutomationControlTypeCore(); }
-        hstring GetAutomationId() { return overridable().GetAutomationIdCore(); }
-        Rect GetBoundingRectangle() { return overridable().GetBoundingRectangleCore(); }
-        collections::IVector<Peer> GetChildren() { return overridable().GetChildrenCore(); }
-        Object Navigate(Peers::AutomationNavigationDirection const& direction) { return overridable().NavigateCore(direction); }
-        hstring GetClassName() { return overridable().GetClassNameCore(); }
-        Point GetClickablePoint() { return overridable().GetClickablePointCore(); }
-        hstring GetHelpText() { return overridable().GetHelpTextCore(); }
-        hstring GetItemStatus() { return overridable().GetItemStatusCore(); }
-        hstring GetItemType() { return overridable().GetItemTypeCore(); }
-        Peer GetLabeledBy() { return overridable().GetLabeledByCore(); }
-        hstring GetLocalizedControlType() { return overridable().GetLocalizedControlTypeCore(); }
-        hstring GetName() { return overridable().GetNameCore(); }
-        Peers::AutomationOrientation GetOrientation() { return overridable().GetOrientationCore(); }
-        bool HasKeyboardFocus() { return overridable().HasKeyboardFocusCore(); }
-        bool IsContentElement() { return overridable().IsContentElementCore(); }
-        bool IsControlElement() { return overridable().IsControlElementCore(); }
-        bool IsEnabled() { return overridable().IsEnabledCore(); }
-        bool IsKeyboardFocusable() { return overridable().IsKeyboardFocusableCore(); }
-        bool IsOffscreen() { return overridable().IsOffscreenCore(); }
-        bool IsPassword() { return overridable().IsPasswordCore(); }
-        bool IsRequiredForForm() { return overridable().IsRequiredForFormCore(); }
-        void SetFocus() { overridable().SetFocusCore(); }
-        Peer GetPeerFromPoint(Point const& point) { return overridable().GetPeerFromPointCore(point); }
-        Object GetElementFromPoint(Point const& pointInWindowCoordinates) { return overridable().GetElementFromPointCore(pointInWindowCoordinates); }
-        Object GetFocusedElement() { return overridable().GetFocusedElementCore(); }
-        Peers::AutomationLiveSetting GetLiveSetting() { return overridable().GetLiveSettingCore(); }
-        collections::IVectorView<Peer> GetControlledPeers() { return overridable().GetControlledPeersCore(); }
-        collections::IVector<Peers::AutomationPeerAnnotation> GetAnnotations() { return overridable().GetAnnotationsCore(); }
-        std::int32_t GetPositionInSet() { return overridable().GetPositionInSetCore(); }
-        std::int32_t GetSizeOfSet() { return overridable().GetSizeOfSetCore(); }
-        std::int32_t GetLevel() { return overridable().GetLevelCore(); }
-        Peers::AutomationLandmarkType GetLandmarkType() { return overridable().GetLandmarkTypeCore(); }
-        hstring GetLocalizedLandmarkType() { return overridable().GetLocalizedLandmarkTypeCore(); }
-        bool IsPeripheral() { return overridable().IsPeripheralCore(); }
-        bool IsDataValidForForm() { return overridable().IsDataValidForFormCore(); }
-        hstring GetFullDescription() { return overridable().GetFullDescriptionCore(); }
-        std::int32_t GetCulture() { return overridable().GetCultureCore(); }
-        Peers::AutomationHeadingLevel GetHeadingLevel() { return overridable().GetHeadingLevelCore(); }
-        bool IsDialog() { return overridable().IsDialogCore(); }
+        Object GetPattern(Peers::PatternInterface const& patternInterface);
+        hstring GetAcceleratorKey();
+        hstring GetAccessKey();
+        Peers::AutomationControlType GetAutomationControlType();
+        hstring GetAutomationId();
+        Rect GetBoundingRectangle();
+        collections::IVector<Peer> GetChildren();
+        Object Navigate(Peers::AutomationNavigationDirection const& direction);
+        hstring GetClassName();
+        Point GetClickablePoint();
+        hstring GetHelpText();
+        hstring GetItemStatus();
+        hstring GetItemType();
+        Peer GetLabeledBy();
+        hstring GetLocalizedControlType();
+        hstring GetName();
+        Peers::AutomationOrientation GetOrientation();
+        bool HasKeyboardFocus();
+        bool IsContentElement();
+        bool IsControlElement();
+        bool IsEnabled();
+        bool IsKeyboardFocusable();
+        bool IsOffscreen();
+        bool IsPassword();
+        bool IsRequiredForForm();
+        void SetFocus();
+        Peer GetPeerFromPoint(Point const& point);
+        Object GetElementFromPoint(Point const& pointInWindowCoordinates);
+        Object GetFocusedElement();
+        Peers::AutomationLiveSetting GetLiveSetting();
+        collections::IVectorView<Peer> GetControlledPeers();
+        collections::IVector<Peers::AutomationPeerAnnotation> GetAnnotations();
+        std::int32_t GetPositionInSet();
+        std::int32_t GetSizeOfSet();
+        std::int32_t GetLevel();
+        Peers::AutomationLandmarkType GetLandmarkType();
+        hstring GetLocalizedLandmarkType();
+        bool IsPeripheral();
+        bool IsDataValidForForm();
+        hstring GetFullDescription();
+        std::int32_t GetCulture();
+        Peers::AutomationHeadingLevel GetHeadingLevel();
+        bool IsDialog();
 
         virtual Object GetPatternCore(Peers::PatternInterface const& patternInterface);
         virtual hstring GetAcceleratorKeyCore();
@@ -117,11 +117,11 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         void RaiseStructureChangedEvent(AutomationStructureChangeType const&, Peer const& child);
         void RaiseNotificationEvent(AutomationNotificationKind const&, AutomationNotificationProcessing const&, hstring const&, hstring const&);
         void InvalidatePeer();
-        void ShowContextMenu() { overridable().ShowContextMenuCore(); }
+        void ShowContextMenu();
         virtual void ShowContextMenuCore();
         Peer GetParent();
         void SetParent(Peer const&);
-        Peer EventsSource() { return eventSource.get(); }
+        Peer EventsSource();
         void EventsSource(Peer const& value);
         Peer PeerFromProvider(Provider const&);
         Provider ProviderFromPeer(Peer const&);

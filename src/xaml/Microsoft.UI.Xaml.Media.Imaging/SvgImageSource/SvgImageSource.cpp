@@ -150,4 +150,10 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
         }
         co_return status;
     }
+
+    SvgImageSource::SvgImageSource(Uri const& uri) { UriSource(uri); }
+
+    double SvgImageSource::DefaultRasterizePixelWidth() { return NAN; }
+
+    double SvgImageSource::DefaultRasterizePixelHeight() { return NAN; }
 }

@@ -265,20 +265,17 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         arc(Background(), 0., 1.);
         arc(Foreground(), start, sweep);
     }
+
+    bool ProgressRing::DefaultIsActive() { return true; }
+
+    bool ProgressRing::DefaultIsIndeterminate() { return true; }
+
+    double ProgressRing::DefaultMaximum() { return 100.; }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    hstring ProgressRingAutomationPeer::GetNameCore()
-    {
-        auto name = FrameworkElementAutomationPeer::GetNameCore();
-        if (auto ring = Owner().try_as<Controls::ProgressRing>(); ring && ring.IsActive() && ring.IsIndeterminate())
-            return Controls::implementation::bar_resource(L"ProgressRingIndeterminateStatus", L"Busy") + L" " + name;
-        return name;
-    }
-
-    hstring ProgressRingAutomationPeer::GetLocalizedControlTypeCore()
-    {
-        return Controls::implementation::bar_resource(L"ProgressRingName", L"ProgressRing");
-    }
+#define WINUI_XAML_PROGRESSRING
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/ProgressRingAutomationPeer/ProgressRingAutomationPeer.cpp"
+#undef WINUI_XAML_PROGRESSRING
 }

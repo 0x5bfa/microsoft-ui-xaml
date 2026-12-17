@@ -15,23 +15,19 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool ApplyTemplate();
         bool GoToElementStateCore(hstring const&, bool) override;
         void apply_validation();
-        void prepare() override
-        {
-            FrameworkElement::prepare();
-            if (Visibility() == Xaml::Visibility::Visible) ApplyTemplate();
-        }
+        void prepare() override;
         Xaml::DependencyObject GetTemplateChild(hstring const&);
-        virtual void update_state(bool) {}
-        virtual Visual default_content() { return nullptr; }
+        virtual void update_state(bool);
+        virtual Visual default_content();
         void template_child(Visual const&);
         void template_binding(Element const&, Identifier const&, Identifier const&);
         void clear_template_bindings();
         std::vector<std::pair<Identifier, int64_t>> templateTokens;
-        Visuals children() override { return visual.get() ? Visuals{ visual.get() } : Visuals{}; }
-        static bool DefaultIsEnabled() { return true; }
+        Visuals children() override;
+        static bool DefaultIsEnabled();
         Object initial(Property const&) override;
         void replaced(Property const&, Object const&, Object const&) override;
-        bool enabled() override { return IsEnabled(); }
+        bool enabled() override;
         void paint(Surface&, Rect const&, double) override;
         Xaml::Thickness inset() override;
         bool applied{};

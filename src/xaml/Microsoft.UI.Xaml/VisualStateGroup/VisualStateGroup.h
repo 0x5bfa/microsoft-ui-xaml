@@ -22,29 +22,13 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         uint64_t revision{};
         mux::runtime::tracker_ref<Xaml::Media::Animation::Storyboard> running{ tracking };
         event_token completion{};
-        void stop()
-        {
-            if (auto story = running.get())
-            {
-                running.set(nullptr);
-                if (completion) story.Completed(std::exchange(completion, event_token{}));
-                story.Stop();
-            }
-        }
+        void stop();
         using TransitionList = winrt::Windows::Foundation::Collections::IVector<Xaml::VisualTransition>;
         using StateList = winrt::Windows::Foundation::Collections::IVector<Xaml::VisualState>;
-        hstring Name() { return name; }
-        TransitionList Transitions()
-        {
-            if (!transitions.get()) transitions.set(make<mux::runtime::ObjectVector<Xaml::VisualTransition>>());
-            return transitions.get();
-        }
-        StateList States()
-        {
-            if (!states.get()) states.set(make<mux::runtime::ObjectVector<Xaml::VisualState>>());
-            return states.get();
-        }
-        Xaml::VisualState CurrentState() { return current.get(); }
+        hstring Name();
+        TransitionList Transitions();
+        StateList States();
+        Xaml::VisualState CurrentState();
         hstring name;
         mux::runtime::tracker_ref<TransitionList> transitions{ tracking };
         mux::runtime::tracker_ref<StateList> states{ tracking };

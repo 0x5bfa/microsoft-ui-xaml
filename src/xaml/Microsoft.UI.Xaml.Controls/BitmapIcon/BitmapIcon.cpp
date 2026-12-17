@@ -24,10 +24,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         image.Source().as<Media::Imaging::BitmapImage>().UriSource(UriSource());
     }
 
-    BitmapIconSource::Identifier BitmapIconSource::GetIconElementPropertyCore(Identifier const& key)
-    {
-        if (key == UriSourceProperty()) return Controls::BitmapIcon::UriSourceProperty();
-        if (key == ShowAsMonochromeProperty()) return Controls::BitmapIcon::ShowAsMonochromeProperty();
-        return IconSource::GetIconElementPropertyCore(key);
-    }
+#define WINUI_XAML_BITMAPICON
+#include "xaml/Microsoft.UI.Xaml.Controls/BitmapIcon/BitmapIconSource.cpp"
+#undef WINUI_XAML_BITMAPICON
+
+    bool BitmapIcon::DefaultShowAsMonochrome() { return true; }
 }

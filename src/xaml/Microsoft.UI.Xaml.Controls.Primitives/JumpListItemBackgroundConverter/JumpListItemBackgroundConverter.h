@@ -10,17 +10,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct JumpListItemBackgroundConverter : generated::JumpListItemBackgroundConverterT<JumpListItemBackgroundConverter>
     {
-        static Media::Brush DefaultEnabled() { return jump_brush(L"JumpListDefaultEnabledBackground"); }
-        static Media::Brush DefaultDisabled() { return jump_brush(L"JumpListDefaultDisabledBackground"); }
+        static Media::Brush DefaultEnabled();
+        static Media::Brush DefaultDisabled();
         using TypeName = winrt::Windows::UI::Xaml::Interop::TypeName;
-        Object Convert(Object const& value, TypeName const&, Object const&, hstring const&)
-        {
-            auto group = value.try_as<Data::ICollectionViewGroup>();
-            return group && group.GroupItems().Size() ? Enabled() : Disabled();
-        }
-        Object ConvertBack(Object const&, TypeName const&, Object const&, hstring const&)
-        {
-            throw hresult_not_implemented();
-        }
+        Object Convert(Object const& value, TypeName const&, Object const&, hstring const&);
+        Object ConvertBack(Object const&, TypeName const&, Object const&, hstring const&);
     };
 }

@@ -123,35 +123,23 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         return nullptr;
     }
 
-    AutomationPeer::Object ListViewItemAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        if (auto result = list_pattern(pattern, Owner())) return result;
-        return FrameworkElementAutomationPeer::GetPatternCore(pattern);
-    }
+#define WINUI_XAML_LISTVIEWBASEAUTOMATIONPEER
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/ListViewItemAutomationPeer/ListViewItemAutomationPeer.cpp"
+#undef WINUI_XAML_LISTVIEWBASEAUTOMATIONPEER
 
-    AutomationPeer::Object ListViewItemDataAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        auto parent = ItemsControlAutomationPeer();
-        auto list = parent ? parent.Owner().try_as<ListViewOwner>() : nullptr;
-        if (list && pattern == Pattern::SelectionItem && list.SelectionMode() == Controls::ListViewSelectionMode::None)
-            return nullptr;
-        if (auto result = list_pattern(pattern, owner.get())) return result;
-        return SelectorItemAutomationPeer::GetPatternCore(pattern);
-    }
+#define WINUI_XAML_LISTVIEWBASEAUTOMATIONPEER
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/ListViewItemDataAutomationPeer/ListViewItemDataAutomationPeer.cpp"
+#undef WINUI_XAML_LISTVIEWBASEAUTOMATIONPEER
 
-    AutomationPeer::Object GridViewItemAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        if (auto result = list_pattern(pattern, Owner())) return result;
-        return FrameworkElementAutomationPeer::GetPatternCore(pattern);
-    }
+#define WINUI_XAML_LISTVIEWBASEAUTOMATIONPEER
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/GridViewItemAutomationPeer/GridViewItemAutomationPeer.cpp"
+#undef WINUI_XAML_LISTVIEWBASEAUTOMATIONPEER
 
-    AutomationPeer::Object GridViewItemDataAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        auto parent = ItemsControlAutomationPeer();
-        auto list = parent ? parent.Owner().try_as<ListViewOwner>() : nullptr;
-        if (list && pattern == Pattern::SelectionItem && list.SelectionMode() == Controls::ListViewSelectionMode::None)
-            return nullptr;
-        if (auto result = list_pattern(pattern, owner.get())) return result;
-        return SelectorItemAutomationPeer::GetPatternCore(pattern);
-    }
+#define WINUI_XAML_LISTVIEWBASEAUTOMATIONPEER
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/GridViewItemDataAutomationPeer/GridViewItemDataAutomationPeer.cpp"
+#undef WINUI_XAML_LISTVIEWBASEAUTOMATIONPEER
+
+    ListViewBaseAutomationPeer::ListViewBaseAutomationPeer(Controls::ListViewBase const& value) { owner = value; }
+
+    com_array<hstring> ListViewBaseAutomationPeer::DropEffects() { return { DropEffect() }; }
 }

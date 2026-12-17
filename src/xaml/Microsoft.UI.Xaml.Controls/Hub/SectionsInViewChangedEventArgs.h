@@ -11,13 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         SectionsInViewChangedEventArgsT<SectionsInViewChangedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         using Sections = winrt::Windows::Foundation::Collections::IVector<Controls::HubSection>;
-        SectionsInViewChangedEventArgs(Sections const& added, Sections const& removed)
-        {
-            m_added.set(added);
-            m_removed.set(removed);
-        }
-        Sections AddedSections() { return m_added.get(); }
-        Sections RemovedSections() { return m_removed.get(); }
+        SectionsInViewChangedEventArgs(Sections const& added, Sections const& removed);
+        Sections AddedSections();
+        Sections RemovedSections();
 
     private:
         mux::runtime::tracker_ref<Sections> m_added{ tracking }, m_removed{ tracking };

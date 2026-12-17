@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct SineEase : generated::SineEaseT<SineEase>
     {
-        double curve(double t) override { return 1 - std::cos(t * pi / 2); }
+        double curve(double t) override;
     };
 }

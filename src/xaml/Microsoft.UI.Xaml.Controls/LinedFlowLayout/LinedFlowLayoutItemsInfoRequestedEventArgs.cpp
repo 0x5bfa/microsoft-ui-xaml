@@ -122,4 +122,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             m_itemsRangeEstablishedLength = value;
         }
     }
+
+    int32_t LinedFlowLayoutItemsInfoRequestedEventArgs::ItemsRangeStartIndex() { return m_itemsRangeStartIndex; }
+
+    int32_t LinedFlowLayoutItemsInfoRequestedEventArgs::ItemsRangeRequestedLength() { return m_itemsRangeRequestedLength; }
+
+    double LinedFlowLayoutItemsInfoRequestedEventArgs::MinWidth() { return m_minWidth; }
+
+    double LinedFlowLayoutItemsInfoRequestedEventArgs::MaxWidth() { return m_maxWidth; }
+
+    int LinedFlowLayoutItemsInfoRequestedEventArgs::ItemsRangeLength() { return m_itemsRangeLength; }
+
+    void LinedFlowLayoutItemsInfoRequestedEventArgs::ResetLinedFlowLayout() { m_linedFlowLayout.set(nullptr); }
 }

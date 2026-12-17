@@ -10,16 +10,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct InputValidationError : mux::runtime::Tracked<InputValidationError,
         InputValidationErrorT<InputValidationError, Data::ICustomPropertyProvider, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        explicit InputValidationError(hstring const& errorMessage) : message(errorMessage) {}
-        hstring ErrorMessage() const { tracking.check_thread(); return message; }
+        explicit InputValidationError(hstring const& errorMessage);
+        hstring ErrorMessage() const;
 
-        mux::runtime::TypeName Type() const
-        {
-            return { L"Microsoft.UI.Xaml.Controls.InputValidationError", winrt::Windows::UI::Xaml::Interop::TypeKind::Metadata };
-        }
+        mux::runtime::TypeName Type() const;
         Data::ICustomProperty GetCustomProperty(hstring const&);
-        Data::ICustomProperty GetIndexedProperty(hstring const&, mux::runtime::TypeName const&) { return nullptr; }
-        hstring GetStringRepresentation() const { return ErrorMessage(); }
+        Data::ICustomProperty GetIndexedProperty(hstring const&, mux::runtime::TypeName const&);
+        hstring GetStringRepresentation() const;
     private:
         hstring const message;
     };

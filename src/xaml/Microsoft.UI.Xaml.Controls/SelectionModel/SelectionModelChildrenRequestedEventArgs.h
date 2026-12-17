@@ -12,30 +12,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         using Object = winrt::Windows::Foundation::IInspectable;
-        SelectionModelChildrenRequestedEventArgs(Object const& item, Controls::IndexPath const& index)
-        {
-            source.set(item);
-            path.set(index);
-        }
-        Object Source()
-        {
-            if (!active) throw hresult_error(E_FAIL, L"Source is available only during ChildrenRequested.");
-            return source.get();
-        }
-        Controls::IndexPath SourceIndex()
-        {
-            if (!active) throw hresult_error(E_FAIL, L"SourceIndex is available only during ChildrenRequested.");
-            return path.get();
-        }
-        Object Children() { return children.get(); }
-        void Children(Object const& value) { children.set(value); }
-        void complete()
-        {
-            active = false;
-            source.set(nullptr);
-            path.set(nullptr);
-            children.set(nullptr);
-        }
+        SelectionModelChildrenRequestedEventArgs(Object const& item, Controls::IndexPath const& index);
+        Object Source();
+        Controls::IndexPath SourceIndex();
+        Object Children();
+        void Children(Object const& value);
+        void complete();
     private:
         bool active{ true };
         mux::runtime::tracker_ref<Object> source{ tracking }, children{ tracking };

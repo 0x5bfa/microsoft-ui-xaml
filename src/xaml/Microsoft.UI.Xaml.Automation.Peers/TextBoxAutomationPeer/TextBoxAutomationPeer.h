@@ -13,13 +13,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         Automation::Provider::ITextProvider2, Automation::Provider::ITextEditProvider>
     {
         using Range = Automation::Provider::ITextRangeProvider;
-        explicit TextBoxAutomationPeer(Controls::TextBox const& value)
-        {
-            if (!value) throw hresult_invalid_argument();
-            owner = value;
-        }
-        hstring GetClassNameCore() override { return L"TextBox"; }
-        Type GetAutomationControlTypeCore() override { return Type::Edit; }
+        explicit TextBoxAutomationPeer(Controls::TextBox const& value);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
         Object GetPatternCore(Pattern const&) override;
         hstring GetNameCore() override;
         hstring GetHelpTextCore() override;
@@ -29,7 +25,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         hstring Value();
         using FrameworkElementAutomationPeer::SetValue;
         void SetValue(hstring const&);
-        Automation::SupportedTextSelection SupportedTextSelection() { return Automation::SupportedTextSelection::Single; }
+        Automation::SupportedTextSelection SupportedTextSelection();
         Range DocumentRange();
         com_array<Range> GetSelection();
         com_array<Range> GetVisibleRanges();

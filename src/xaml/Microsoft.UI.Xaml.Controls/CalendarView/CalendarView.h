@@ -20,24 +20,24 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         CalendarView();
         static Date DefaultMinDate();
         static Date DefaultMaxDate();
-        static hstring DefaultCalendarIdentifier() { return L"GregorianCalendar"; }
-        static bool DefaultIsTodayHighlighted() { return true; }
-        static bool DefaultIsOutOfScopeEnabled() { return true; }
-        static int32_t DefaultNumberOfWeeksInView() { return 6; }
-        static Controls::CalendarViewSelectionMode DefaultSelectionMode() { return Controls::CalendarViewSelectionMode::Single; }
-        static double DefaultDayItemFontSize() { return 14; }
-        static double DefaultMonthYearItemFontSize() { return 14; }
-        static double DefaultFirstOfMonthLabelFontSize() { return 10; }
-        static double DefaultFirstOfYearDecadeLabelFontSize() { return 10; }
-        static FontWeightValue DefaultDayItemFontWeight() { return { 400 }; }
-        static FontWeightValue DefaultMonthYearItemFontWeight() { return { 400 }; }
-        static FontWeightValue DefaultFirstOfMonthLabelFontWeight() { return { 400 }; }
-        static FontWeightValue DefaultFirstOfYearDecadeLabelFontWeight() { return { 400 }; }
-        static FontWeightValue DefaultTodayFontWeight() { return { 600 }; }
-        static Xaml::HorizontalAlignment DefaultHorizontalDayItemAlignment() { return Xaml::HorizontalAlignment::Center; }
-        static Xaml::VerticalAlignment DefaultVerticalDayItemAlignment() { return Xaml::VerticalAlignment::Center; }
-        static Xaml::HorizontalAlignment DefaultHorizontalFirstOfMonthLabelAlignment() { return Xaml::HorizontalAlignment::Center; }
-        static Xaml::Thickness DefaultCalendarItemBorderThickness() { return { 2, 2, 2, 2 }; }
+        static hstring DefaultCalendarIdentifier();
+        static bool DefaultIsTodayHighlighted();
+        static bool DefaultIsOutOfScopeEnabled();
+        static int32_t DefaultNumberOfWeeksInView();
+        static Controls::CalendarViewSelectionMode DefaultSelectionMode();
+        static double DefaultDayItemFontSize();
+        static double DefaultMonthYearItemFontSize();
+        static double DefaultFirstOfMonthLabelFontSize();
+        static double DefaultFirstOfYearDecadeLabelFontSize();
+        static FontWeightValue DefaultDayItemFontWeight();
+        static FontWeightValue DefaultMonthYearItemFontWeight();
+        static FontWeightValue DefaultFirstOfMonthLabelFontWeight();
+        static FontWeightValue DefaultFirstOfYearDecadeLabelFontWeight();
+        static FontWeightValue DefaultTodayFontWeight();
+        static Xaml::HorizontalAlignment DefaultHorizontalDayItemAlignment();
+        static Xaml::VerticalAlignment DefaultVerticalDayItemAlignment();
+        static Xaml::HorizontalAlignment DefaultHorizontalFirstOfMonthLabelAlignment();
+        static Xaml::Thickness DefaultCalendarItemBorderThickness();
 
         void SetDisplayDate(Date const&);
         void SetYearDecadeDisplayDimensions(int32_t columns, int32_t rows);
@@ -73,7 +73,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void on_focus(Date);
         hstring formatted(Date, hstring const&);
         Peer row_header(Date);
-        Controls::ScrollViewer active_viewer() { return viewers[int(DisplayMode())].get(); }
+        Controls::ScrollViewer active_viewer();
 
     private:
         void change_scope(int);

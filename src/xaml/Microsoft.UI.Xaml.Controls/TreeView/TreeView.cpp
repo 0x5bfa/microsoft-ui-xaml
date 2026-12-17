@@ -582,4 +582,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (node.IsExpanded()) node.IsExpanded(false);
         if (move({ node }, parent, forward ? pos + 2 : pos - 1)) focus(node);
     }
+
+    TreeView::Mode TreeView::DefaultSelectionMode() { return Mode::Single; }
+
+    bool TreeView::DefaultCanDragItems() { return true; }
+
+    bool TreeView::DefaultCanReorderItems() { return true; }
+
+    TreeView::Nodes TreeView::RootNodes() { return origin().Children(); }
+
+    void TreeView::Expand(Node const& node) { if (node) node.IsExpanded(true); }
+
+    void TreeView::Collapse(Node const& node) { if (node) node.IsExpanded(false); }
 }

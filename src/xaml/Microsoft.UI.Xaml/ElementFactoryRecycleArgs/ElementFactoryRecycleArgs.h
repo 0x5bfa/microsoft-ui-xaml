@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct ElementFactoryRecycleArgs : mux::runtime::Tracked<ElementFactoryRecycleArgs, ElementFactoryRecycleArgsT<ElementFactoryRecycleArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        Xaml::UIElement Element() { return element.get(); }
-        void Element(Xaml::UIElement const& value) { element.set(value); }
-        Xaml::UIElement Parent() { return parent.get(); }
-        void Parent(Xaml::UIElement const& value) { parent.set(value); }
+        Xaml::UIElement Element();
+        void Element(Xaml::UIElement const& value);
+        Xaml::UIElement Parent();
+        void Parent(Xaml::UIElement const& value);
     private:
         mux::runtime::tracker_ref<Xaml::UIElement> element{ tracking };
         mux::runtime::tracker_ref<Xaml::UIElement> parent{ tracking };

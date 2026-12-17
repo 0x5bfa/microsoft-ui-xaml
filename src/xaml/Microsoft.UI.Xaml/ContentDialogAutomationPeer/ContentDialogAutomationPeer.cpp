@@ -64,61 +64,7 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    ContentDialog::Peer ContentDialog::OnCreateAutomationPeer()
-    {
-        return make_self<Automation::Peers::implementation::ContentDialogAutomationPeer>(self().as<Controls::ContentDialog>()).as<Peer>();
-    }
-
-    hstring ContentDialog::automation_name()
-    {
-        using Properties = Automation::AutomationProperties;
-        auto name = Properties::GetName(self());
-        if (!name.empty()) return name;
-        auto heading = Title();
-        auto value = heading ? heading : Content();
-        if (auto text = value.try_as<Controls::TextBlock>()) name = text.Text();
-        else if (auto control = value.try_as<Controls::ContentControl>()) name = mux::runtime::item_text(control.Content());
-        else name = mux::runtime::item_text(value);
-        if (heading) return name;
-
-        // Match Popup's content fallback: one line, at most twenty words.
-        bool space = true;
-        uint32_t end{}, words{};
-        for (uint32_t i = 0; i < name.size(); ++i)
-        {
-            auto ch = name[i];
-            if (ch == L'\n' || ch == L'\r') return hstring(name.c_str(), i) + L"...";
-            if (std::iswspace(ch))
-            {
-                if (!space) end = i;
-                space = true;
-            }
-            else if (space)
-            {
-                if (++words > 20) return hstring(name.c_str(), end) + L"...";
-                space = false;
-            }
-        }
-        return name;
-    }
-
-    void ContentDialog::update_automation()
-    {
-        using Properties = Automation::AutomationProperties;
-        if (auto layer = popup.get())
-        {
-            Properties::SetName(layer, automation_name());
-            Properties::SetAutomationId(layer, Properties::GetAutomationId(self()));
-            Properties::SetIsDialog(layer, true);
-        }
-        if (auto current = peer.get()) current.InvalidatePeer();
-    }
-
-    void ContentDialog::announce(bool opening)
-    {
-        using Event = Automation::Peers::AutomationEvents;
-        auto id = opening ? Event::WindowOpened : Event::WindowClosed;
-        if (Peer::ListenerExists(id))
-            Automation::Peers::FrameworkElementAutomationPeer::CreatePeerForElement(self()).RaiseAutomationEvent(id);
-    }
+#define WINUI_XAML_FROM_CONTENTDIALOGAUTOMATIONPEER
+#include "xaml/Microsoft.UI.Xaml.Controls/ContentDialog/ContentDialog.cpp"
+#undef WINUI_XAML_FROM_CONTENTDIALOGAUTOMATIONPEER
 }

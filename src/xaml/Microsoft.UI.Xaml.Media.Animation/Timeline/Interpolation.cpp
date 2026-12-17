@@ -87,49 +87,31 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         }
     }
 
-    Timeline::Object DoubleAnimation::sample(double, double progress, Object const& base)
-    {
-        return evaluate<double>(*this, progress, base);
-    }
+#define WINUI_XAML_INTERPOLATION
+#include "xaml/Microsoft.UI.Xaml.Media.Animation/DoubleAnimation/DoubleAnimation.cpp"
+#undef WINUI_XAML_INTERPOLATION
 
-    double DoubleAnimationUsingKeyFrames::natural() { return last_time(KeyFrames()); }
+#define WINUI_XAML_INTERPOLATION
+#include "xaml/Microsoft.UI.Xaml.Media.Animation/DoubleAnimationUsingKeyFrames/DoubleAnimationUsingKeyFrames.cpp"
+#undef WINUI_XAML_INTERPOLATION
 
-    Timeline::Object DoubleAnimationUsingKeyFrames::sample(double seconds, double, Object const& base)
-    {
-        return key_value<Animation::DiscreteDoubleKeyFrame, Animation::EasingDoubleKeyFrame,
-            Animation::SplineDoubleKeyFrame>(KeyFrames(), seconds, base);
-    }
+#define WINUI_XAML_INTERPOLATION
+#include "xaml/Microsoft.UI.Xaml.Media.Animation/PointAnimation/PointAnimation.cpp"
+#undef WINUI_XAML_INTERPOLATION
 
-    Timeline::Object PointAnimation::sample(double, double progress, Object const& base)
-    {
-        return evaluate<Point>(*this, progress, base);
-    }
+#define WINUI_XAML_INTERPOLATION
+#include "xaml/Microsoft.UI.Xaml.Media.Animation/PointAnimationUsingKeyFrames/PointAnimationUsingKeyFrames.cpp"
+#undef WINUI_XAML_INTERPOLATION
 
-    double PointAnimationUsingKeyFrames::natural() { return last_time(KeyFrames()); }
+#define WINUI_XAML_INTERPOLATION
+#include "xaml/Microsoft.UI.Xaml.Media.Animation/ColorAnimation/ColorAnimation.cpp"
+#undef WINUI_XAML_INTERPOLATION
 
-    Timeline::Object PointAnimationUsingKeyFrames::sample(double seconds, double, Object const& base)
-    {
-        return key_value<Animation::DiscretePointKeyFrame, Animation::EasingPointKeyFrame,
-            Animation::SplinePointKeyFrame>(KeyFrames(), seconds, base);
-    }
+#define WINUI_XAML_INTERPOLATION
+#include "xaml/Microsoft.UI.Xaml.Media.Animation/ColorAnimationUsingKeyFrames/ColorAnimationUsingKeyFrames.cpp"
+#undef WINUI_XAML_INTERPOLATION
 
-    Timeline::Object ColorAnimation::sample(double, double progress, Object const& base)
-    {
-        return evaluate<Color>(*this, progress, base);
-    }
-
-    double ColorAnimationUsingKeyFrames::natural() { return last_time(KeyFrames()); }
-
-    Timeline::Object ColorAnimationUsingKeyFrames::sample(double seconds, double, Object const& base)
-    {
-        return key_value<Animation::DiscreteColorKeyFrame, Animation::EasingColorKeyFrame,
-            Animation::SplineColorKeyFrame>(KeyFrames(), seconds, base);
-    }
-
-    double ObjectAnimationUsingKeyFrames::natural() { return last_time(KeyFrames()); }
-
-    Timeline::Object ObjectAnimationUsingKeyFrames::sample(double seconds, double, Object const& base)
-    {
-        return key_value<Animation::DiscreteObjectKeyFrame, void, void>(KeyFrames(), seconds, base);
-    }
+#define WINUI_XAML_INTERPOLATION
+#include "xaml/Microsoft.UI.Xaml.Media.Animation/ObjectAnimationUsingKeyFrames/ObjectAnimationUsingKeyFrames.cpp"
+#undef WINUI_XAML_INTERPOLATION
 }

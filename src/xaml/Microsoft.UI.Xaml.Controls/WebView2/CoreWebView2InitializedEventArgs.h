@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct CoreWebView2InitializedEventArgs : CoreWebView2InitializedEventArgsT<CoreWebView2InitializedEventArgs>
     {
-        explicit CoreWebView2InitializedEventArgs(hresult value) : error(value) {}
-        hresult Exception() const noexcept { return error; }
+        explicit CoreWebView2InitializedEventArgs(hresult value);
+        hresult Exception() const noexcept;
 
     private:
         hresult error;

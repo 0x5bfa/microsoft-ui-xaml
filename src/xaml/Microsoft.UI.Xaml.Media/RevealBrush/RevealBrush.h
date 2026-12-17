@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct RevealBrush : generated::RevealBrushT<RevealBrush>
     {
-        static winrt::Windows::UI::Color DefaultColor() { return { 0, 255, 255, 255 }; }
+        static winrt::Windows::UI::Color DefaultColor();
         void connection_changed(Xaml::UIElement const&, bool) override;
         void OnConnected() override;
         void OnDisconnected() override;

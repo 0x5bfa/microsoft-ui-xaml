@@ -531,6 +531,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         return Automation::Peers::HubAutomationPeer(self().as<Controls::Hub>());
     }
+
+    int32_t Hub::DefaultDefaultSectionIndex() { return -1; }
+
+    Controls::Orientation Hub::DefaultOrientation() { return Controls::Orientation::Horizontal; }
+
+    Hub::Vector Hub::SectionsInView() { return m_visible.get(); }
+
+    Hub::Headers Hub::SectionHeaders() { return m_headers.get(); }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
@@ -551,82 +559,11 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         }
     }
 
-    hstring HubAutomationPeer::GetNameCore()
-    {
-        auto name = FrameworkElementAutomationPeer::GetNameCore();
-        if (name.empty())
-            if (auto hub = Owner().try_as<Controls::Hub>()) name = unbox_value_or<hstring>(hub.Header(), L"");
-        return name;
-    }
+#define WINUI_XAML_HUB
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/HubAutomationPeer/HubAutomationPeer.cpp"
+#undef WINUI_XAML_HUB
 
-    PeersList HubAutomationPeer::GetChildrenCore()
-    {
-        auto result = single_threaded_vector<Peer>();
-        if (auto hub = Owner().try_as<Controls::Hub>())
-        {
-            auto control = get_self<Controls::implementation::Hub>(hub);
-            AppendChildPeers(control->GetTemplateChild(L"HeaderHost").try_as<Xaml::UIElement>(), result);
-            AppendChildPeers(control->GetTemplateChild(L"Panel").try_as<Xaml::UIElement>(), result);
-        }
-        return result;
-    }
-
-    AutomationPeer::Object HubAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        if (pattern == Pattern::Scroll)
-        {
-            if (auto hub = Owner().try_as<Controls::Hub>())
-            {
-                auto control = get_self<Controls::implementation::Hub>(hub);
-                if (auto viewer = control->GetTemplateChild(L"ScrollViewer").try_as<Controls::ScrollViewer>())
-                    if (auto scroll = CreatePeerForElement(viewer))
-                        if (auto provider = scroll.try_as<Automation::Provider::IScrollProvider>())
-                        {
-                            scroll.EventsSource(get_strong().as<Peer>());
-                            return provider;
-                        }
-            }
-            return nullptr;
-        }
-        return FrameworkElementAutomationPeer::GetPatternCore(pattern);
-    }
-
-    hstring HubSectionAutomationPeer::GetNameCore()
-    {
-        auto name = FrameworkElementAutomationPeer::GetNameCore();
-        if (name.empty())
-            if (auto section = Owner().try_as<Controls::HubSection>()) name = unbox_value_or<hstring>(section.Header(), L"");
-        return name;
-    }
-
-    PeersList HubSectionAutomationPeer::GetChildrenCore()
-    {
-        auto result = single_threaded_vector<Peer>();
-        if (auto section = Owner().try_as<Controls::HubSection>())
-        {
-            auto control = get_self<Controls::implementation::HubSection>(section);
-            if (section.IsHeaderInteractive())
-            {
-                for (auto name : { L"HeaderButton", L"SeeMoreButton" })
-                    if (auto button = control->GetTemplateChild(name).try_as<Controls::Button>())
-                        if (auto child = CreatePeerForElement(button)) result.Append(child);
-            }
-            else AppendChildPeers(control->GetTemplateChild(L"HeaderButton").try_as<Xaml::UIElement>(), result);
-            AppendChildPeers(control->GetTemplateChild(L"ContentPresenter").try_as<Xaml::UIElement>(), result);
-        }
-        return result;
-    }
-
-    AutomationPeer::Object HubSectionAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        if (pattern == Pattern::ScrollItem) return get_strong().as<Automation::Provider::IScrollItemProvider>();
-        return FrameworkElementAutomationPeer::GetPatternCore(pattern);
-    }
-
-    void HubSectionAutomationPeer::ScrollIntoView()
-    {
-        if (auto section = Owner().try_as<Controls::HubSection>())
-            if (auto hub = get_self<Controls::implementation::HubSection>(section)->ParentHub())
-                hub.ScrollToSection(section);
-    }
+#define WINUI_XAML_HUB
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/HubSectionAutomationPeer/HubSectionAutomationPeer.cpp"
+#undef WINUI_XAML_HUB
 }

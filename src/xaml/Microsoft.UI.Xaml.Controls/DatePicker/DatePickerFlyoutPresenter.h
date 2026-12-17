@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct DatePickerFlyoutPresenter : generated::DatePickerFlyoutPresenterT<DatePickerFlyoutPresenter>
     {
         Peer OnCreateAutomationPeer() override;
-        static bool DefaultIsDefaultShadowEnabled() { return true; }
-        Visual default_content() override { return panel.get(); }
+        static bool DefaultIsDefaultShadowEnabled();
+        Visual default_content() override;
         mux::runtime::tracker_ref<Visual> panel{ tracking };
     };
 }

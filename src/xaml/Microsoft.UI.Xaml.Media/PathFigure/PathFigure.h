@@ -9,13 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct PathFigure : generated::PathFigureT<PathFigure>
     {
-        static bool DefaultIsFilled() { return true; }
-        Object initial(Property const& key) override
-        {
-            if (&key != &SegmentsDescriptor) return DependencyObject::initial(key);
-            if (!list.get()) list.set(Media::PathSegmentCollection());
-            return list.get();
-        }
+        static bool DefaultIsFilled();
+        Object initial(Property const& key) override;
 
         mux::runtime::tracker_ref<Media::PathSegmentCollection> list{ tracking };
     };

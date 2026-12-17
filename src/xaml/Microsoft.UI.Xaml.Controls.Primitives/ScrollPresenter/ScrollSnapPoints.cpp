@@ -107,117 +107,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         return {};
     }
 
-    double ScrollPresenter::snapped(double offset, int dimension)
-    {
-        auto scale = dimension == 2 ? 1. : double(zoom);
-        if (!scale) return offset;
-        auto target = offset / scale;
-        for (auto const& point : consolidate(*this, dimension))
-        {
-            if (target < point.low || target > point.high) continue;
-            auto value = point.first;
-            if (point.interval)
-                value = std::clamp(value + std::floor((target - value) / point.interval + .5) * point.interval,
-                    point.first, point.last);
-            return value * scale;
-        }
-        return offset;
-    }
-
-    void ScrollPresenter::configure_snap_points()
-    {
-        using namespace UI::Composition::Interactions;
-        auto compositor = tracker.Compositor();
-        auto modifiers = [&](int dimension)
-        {
-            auto result = single_threaded_vector<InteractionTrackerInertiaModifier>();
-            hstring natural = dimension == 2 ? L"T.NaturalRestingScale" :
-                dimension ? L"(T.NaturalRestingPosition.Y / T.Scale)" : L"(T.NaturalRestingPosition.X / T.Scale)";
-            for (auto const& point : consolidate(*this, dimension))
-            {
-                auto modifier = InteractionTrackerInertiaRestingValue::Create(compositor);
-                auto condition = compositor.CreateExpressionAnimation(natural + L" >= lo && " + natural + L" <= hi");
-                condition.SetReferenceParameter(L"T", tracker);
-                condition.SetScalarParameter(L"lo", std::isfinite(point.low) ? float(point.low) : -FLT_MAX);
-                condition.SetScalarParameter(L"hi", std::isfinite(point.high) ? float(point.high) : FLT_MAX);
-                modifier.Condition(condition);
-                hstring expression = L"firstPoint";
-                if (point.interval)
-                    expression = L"Clamp(firstPoint + Floor((" + natural +
-                        L" - firstPoint) / stepSize + 0.5) * stepSize, firstPoint, lastPoint)";
-                if (dimension != 2) expression = expression + L" * T.Scale";
-                auto value = compositor.CreateExpressionAnimation(expression);
-                value.SetScalarParameter(L"firstPoint", float(point.first));
-                if (dimension != 2 || point.interval) value.SetReferenceParameter(L"T", tracker);
-                if (point.interval)
-                {
-                    value.SetScalarParameter(L"stepSize", float(point.interval));
-                    value.SetScalarParameter(L"lastPoint", float(point.last));
-                }
-                modifier.RestingValue(value);
-                result.Append(modifier);
-            }
-            return result;
-        };
-        tracker.ConfigurePositionXInertiaModifiers(modifiers(0));
-        tracker.ConfigurePositionYInertiaModifiers(modifiers(1));
-        tracker.ConfigureScaleInertiaModifiers(modifiers(2));
-        snapDirty = false;
-    }
+#define WINUI_XAML_FROM_SCROLLSNAPPOINTS
+#include "xaml/Microsoft.UI.Xaml.Controls.Primitives/ScrollPresenter/ScrollPresenter.cpp"
+#undef WINUI_XAML_FROM_SCROLLSNAPPOINTS
 }
 
 namespace winrt::Microsoft::UI::Private::Controls::implementation
 {
     namespace presenter_impl = Xaml::Controls::Primitives::implementation;
     using Hooks = ScrollPresenterTestHooks;
-    Hooks::Presenter::ScrollPoints Hooks::GetConsolidatedHorizontalScrollSnapPoints(View const& view)
-    {
-        return presenter_impl::points_for<ScrollPoint>(view, 0);
-    }
-
-    Hooks::Point Hooks::GetHorizontalSnapPointActualApplicableZone(View const& view, ScrollPoint const& point)
-    {
-        auto range = presenter_impl::range_for(view, 0, point);
-        return { float(range.low), float(range.high) };
-    }
-
-    int32_t Hooks::GetHorizontalSnapPointCombinationCount(View const& view, ScrollPoint const& point)
-    {
-        auto range = presenter_impl::range_for(view, 0, point);
-        return range.points.empty() ? 0 : int32_t(range.points.size() - 1);
-    }
-
-    Hooks::Presenter::ScrollPoints Hooks::GetConsolidatedVerticalScrollSnapPoints(View const& view)
-    {
-        return presenter_impl::points_for<ScrollPoint>(view, 1);
-    }
-
-    Hooks::Point Hooks::GetVerticalSnapPointActualApplicableZone(View const& view, ScrollPoint const& point)
-    {
-        auto range = presenter_impl::range_for(view, 1, point);
-        return { float(range.low), float(range.high) };
-    }
-
-    int32_t Hooks::GetVerticalSnapPointCombinationCount(View const& view, ScrollPoint const& point)
-    {
-        auto range = presenter_impl::range_for(view, 1, point);
-        return range.points.empty() ? 0 : int32_t(range.points.size() - 1);
-    }
-
-    Hooks::Presenter::ZoomPoints Hooks::GetConsolidatedZoomSnapPoints(View const& view)
-    {
-        return presenter_impl::points_for<ZoomPoint>(view, 2);
-    }
-
-    Hooks::Point Hooks::GetZoomSnapPointActualApplicableZone(View const& view, ZoomPoint const& point)
-    {
-        auto range = presenter_impl::range_for(view, 2, point);
-        return { float(range.low), float(range.high) };
-    }
-
-    int32_t Hooks::GetZoomSnapPointCombinationCount(View const& view, ZoomPoint const& point)
-    {
-        auto range = presenter_impl::range_for(view, 2, point);
-        return range.points.empty() ? 0 : int32_t(range.points.size() - 1);
-    }
+#define WINUI_XAML_FROM_SCROLLSNAPPOINTS
+#include "xaml/Microsoft.UI.Private.Controls/ScrollPresenterTestHooks/ScrollPresenterTestHooks.cpp"
+#undef WINUI_XAML_FROM_SCROLLSNAPPOINTS
 }

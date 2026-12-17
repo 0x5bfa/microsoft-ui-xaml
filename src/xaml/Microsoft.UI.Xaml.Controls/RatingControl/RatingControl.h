@@ -10,11 +10,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct RatingControl : generated::RatingControlT<RatingControl>
     {
         RatingControl();
-        static int32_t DefaultInitialSetValue() { return 1; }
-        static bool DefaultIsClearEnabled() { return true; }
-        static int32_t DefaultMaxRating() { return 5; }
-        static double DefaultValue() { return -1; }
-        static double DefaultPlaceholderValue() { return -1; }
+        static int32_t DefaultInitialSetValue();
+        static bool DefaultIsClearEnabled();
+        static int32_t DefaultMaxRating();
+        static double DefaultValue();
+        static double DefaultPlaceholderValue();
 
         Peer OnCreateAutomationPeer() override;
         Visual default_content() override;

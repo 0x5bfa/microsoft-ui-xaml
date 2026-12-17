@@ -82,108 +82,7 @@ namespace mux::runtime::geometry
                 observer->listeners.watch(callback);
             }
         };
-    }
 
-    void Subscriptions::watch(media::GradientStopCollection const& stops)
-    {
-        if (!callback || !stops || !lists.insert(get_abi(stops)).second) return;
-        using Stops = media::implementation::GradientStopCollection;
-        CollectionObserver<Stops>::attach(*get_self<Stops>(stops), callback);
-        for (auto const& stop : stops)
-            watch(stop, { media::GradientStop::ColorProperty(), media::GradientStop::OffsetProperty() });
-    }
-
-    void Subscriptions::watch(media::Transform const& transform)
-    {
-        if (!callback || !transform) return;
-        if (auto group = transform.try_as<media::TransformGroup>())
-        {
-            watch(group, { media::TransformGroup::ChildrenProperty() });
-            auto children = group.Children();
-            if (!children || !lists.insert(get_abi(children)).second) return;
-            using Transforms = media::implementation::TransformCollection;
-            CollectionObserver<Transforms>::attach(*get_self<Transforms>(children), callback);
-            for (auto const& child : children) watch(child);
-            return;
-        }
-        for (auto key : properties)
-            if (!key->attached && key->owner.ends_with(L"Transform") && key->applies(transform))
-                watch(transform, { property(*key) });
-    }
-
-    void Subscriptions::watch(media::DoubleCollection const& list)
-    {
-        watch_list<media::implementation::DoubleCollection>(list);
-    }
-
-    void Subscriptions::watch(media::PointCollection const& list)
-    {
-        watch_list<media::implementation::PointCollection>(list);
-    }
-
-    ID2D1Factory* measurement_factory()
-    {
-        static auto factory = []
-        {
-            com_ptr<ID2D1Factory> result;
-            check_hresult(D2D1CreateFactory(D2D1_FACTORY_TYPE_MULTI_THREADED, result.put()));
-            return result;
-        }();
-        return factory.get();
-    }
-
-    Rect bounds_of(Outline const& outline)
-    {
-        if (!outline) return {};
-        D2D1_RECT_F bounds{};
-        check_hresult(outline(measurement_factory())->GetBounds(nullptr, &bounds));
-        if (bounds.right < bounds.left || bounds.bottom < bounds.top) return {};
-        return { bounds.left, bounds.top, bounds.right - bounds.left, bounds.bottom - bounds.top };
-    }
-
-    Outline transformed(Outline outline, Affine const& matrix)
-    {
-        if (!outline || matrix.IsIdentity()) return outline;
-        return [outline = std::move(outline), matrix](ID2D1Factory* factory) -> Native
-        {
-            com_ptr<ID2D1TransformedGeometry> result;
-            check_hresult(factory->CreateTransformedGeometry(outline(factory).get(), &matrix, result.put()));
-            return result;
-        };
-    }
-
-    Outline rectangle(Rect r, float rx, float ry)
-    {
-        auto rect = D2D1::RectF(r.X, r.Y, r.X + std::max(r.Width, 0.f), r.Y + std::max(r.Height, 0.f));
-        return [rect, rx, ry](ID2D1Factory* factory) -> Native
-        {
-            if (rx == 0 || ry == 0)
-            {
-                com_ptr<ID2D1RectangleGeometry> result;
-                check_hresult(factory->CreateRectangleGeometry(rect, result.put()));
-                return result;
-            }
-            com_ptr<ID2D1RoundedRectangleGeometry> result;
-            auto rounded = D2D1::RoundedRect(rect, std::min(std::abs(rx), (rect.right - rect.left) / 2),
-                std::min(std::abs(ry), (rect.bottom - rect.top) / 2));
-            check_hresult(factory->CreateRoundedRectangleGeometry(rounded, result.put()));
-            return result;
-        };
-    }
-
-    Outline ellipse(Point center, float rx, float ry)
-    {
-        auto oval = D2D1::Ellipse({ center.X, center.Y }, std::abs(rx), std::abs(ry));
-        return [oval](ID2D1Factory* factory) -> Native
-        {
-            com_ptr<ID2D1EllipseGeometry> result;
-            check_hresult(factory->CreateEllipseGeometry(oval, result.put()));
-            return result;
-        };
-    }
-
-    namespace
-    {
         D2D1_POINT_2F xy(Point value) { return { value.X, value.Y }; }
 
         D2D1_FILL_MODE mode(media::FillRule rule)
@@ -342,6 +241,104 @@ namespace mux::runtime::geometry
         }
     }
 
+    void Subscriptions::watch(media::GradientStopCollection const& stops)
+    {
+        if (!callback || !stops || !lists.insert(get_abi(stops)).second) return;
+        using Stops = media::implementation::GradientStopCollection;
+        CollectionObserver<Stops>::attach(*get_self<Stops>(stops), callback);
+        for (auto const& stop : stops)
+            watch(stop, { media::GradientStop::ColorProperty(), media::GradientStop::OffsetProperty() });
+    }
+
+    void Subscriptions::watch(media::Transform const& transform)
+    {
+        if (!callback || !transform) return;
+        if (auto group = transform.try_as<media::TransformGroup>())
+        {
+            watch(group, { media::TransformGroup::ChildrenProperty() });
+            auto children = group.Children();
+            if (!children || !lists.insert(get_abi(children)).second) return;
+            using Transforms = media::implementation::TransformCollection;
+            CollectionObserver<Transforms>::attach(*get_self<Transforms>(children), callback);
+            for (auto const& child : children) watch(child);
+            return;
+        }
+        for (auto key : properties)
+            if (!key->attached && key->owner.ends_with(L"Transform") && key->applies(transform))
+                watch(transform, { property(*key) });
+    }
+
+    void Subscriptions::watch(media::DoubleCollection const& list)
+    {
+        watch_list<media::implementation::DoubleCollection>(list);
+    }
+
+    void Subscriptions::watch(media::PointCollection const& list)
+    {
+        watch_list<media::implementation::PointCollection>(list);
+    }
+
+    ID2D1Factory* measurement_factory()
+    {
+        static auto factory = []
+        {
+            com_ptr<ID2D1Factory> result;
+            check_hresult(D2D1CreateFactory(D2D1_FACTORY_TYPE_MULTI_THREADED, result.put()));
+            return result;
+        }();
+        return factory.get();
+    }
+
+    Rect bounds_of(Outline const& outline)
+    {
+        if (!outline) return {};
+        D2D1_RECT_F bounds{};
+        check_hresult(outline(measurement_factory())->GetBounds(nullptr, &bounds));
+        if (bounds.right < bounds.left || bounds.bottom < bounds.top) return {};
+        return { bounds.left, bounds.top, bounds.right - bounds.left, bounds.bottom - bounds.top };
+    }
+
+    Outline transformed(Outline outline, Affine const& matrix)
+    {
+        if (!outline || matrix.IsIdentity()) return outline;
+        return [outline = std::move(outline), matrix](ID2D1Factory* factory) -> Native
+        {
+            com_ptr<ID2D1TransformedGeometry> result;
+            check_hresult(factory->CreateTransformedGeometry(outline(factory).get(), &matrix, result.put()));
+            return result;
+        };
+    }
+
+    Outline rectangle(Rect r, float rx, float ry)
+    {
+        auto rect = D2D1::RectF(r.X, r.Y, r.X + std::max(r.Width, 0.f), r.Y + std::max(r.Height, 0.f));
+        return [rect, rx, ry](ID2D1Factory* factory) -> Native
+        {
+            if (rx == 0 || ry == 0)
+            {
+                com_ptr<ID2D1RectangleGeometry> result;
+                check_hresult(factory->CreateRectangleGeometry(rect, result.put()));
+                return result;
+            }
+            com_ptr<ID2D1RoundedRectangleGeometry> result;
+            auto rounded = D2D1::RoundedRect(rect, std::min(std::abs(rx), (rect.right - rect.left) / 2),
+                std::min(std::abs(ry), (rect.bottom - rect.top) / 2));
+            check_hresult(factory->CreateRoundedRectangleGeometry(rounded, result.put()));
+            return result;
+        };
+    }
+
+    Outline ellipse(Point center, float rx, float ry)
+    {
+        auto oval = D2D1::Ellipse({ center.X, center.Y }, std::abs(rx), std::abs(ry));
+        return [oval](ID2D1Factory* factory) -> Native
+        {
+            com_ptr<ID2D1EllipseGeometry> result;
+            check_hresult(factory->CreateEllipseGeometry(oval, result.put()));
+            return result;
+        };
+    }
+
     Outline snapshot(media::Geometry const& value, Subscriptions& changes)
     {
         using namespace media;
@@ -400,4 +397,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         return mux::runtime::geometry::bounds_of(
             mux::runtime::geometry::snapshot(get_strong().as<Media::Geometry>(), changes));
     }
+
+    Media::Geometry Geometry::Empty() { return Media::PathGeometry(); }
+
+    double Geometry::StandardFlatteningTolerance() { return D2D1_DEFAULT_FLATTENING_TOLERANCE; }
 }

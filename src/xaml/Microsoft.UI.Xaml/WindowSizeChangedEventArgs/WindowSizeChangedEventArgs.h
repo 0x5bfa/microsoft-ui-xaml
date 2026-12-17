@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct WindowSizeChangedEventArgs : WindowSizeChangedEventArgsT<WindowSizeChangedEventArgs>
     {
-        explicit WindowSizeChangedEventArgs(winrt::Windows::Foundation::Size const& value) : size(value) {}
-        winrt::Windows::Foundation::Size Size() const { return size; }
-        bool Handled() const { return handled; }
-        void Handled(bool value) { handled = value; }
+        explicit WindowSizeChangedEventArgs(winrt::Windows::Foundation::Size const& value);
+        winrt::Windows::Foundation::Size Size() const;
+        bool Handled() const;
+        void Handled(bool value);
 
     private:
         winrt::Windows::Foundation::Size size;

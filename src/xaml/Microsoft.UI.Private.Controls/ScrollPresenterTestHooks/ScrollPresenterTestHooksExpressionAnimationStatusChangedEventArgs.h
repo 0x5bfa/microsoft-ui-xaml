@@ -9,10 +9,9 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
 {
     struct ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgs : ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgsT<ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgs>
     {
-        ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgs(bool running, hstring const& property) :
-            started(running), name(property) {}
-        bool IsExpressionAnimationStarted() { return started; }
-        hstring PropertyName() { return name; }
+        ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgs(bool running, hstring const& property);
+        bool IsExpressionAnimationStarted();
+        hstring PropertyName();
 
     private:
         bool started;

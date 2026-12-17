@@ -513,4 +513,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         }
         Base::paint(surface, area, opacity);
     }
+
+    bool CommandBarFlyoutCommandBar::hosted_in_flyout() { return !!owner.get(); }
 }

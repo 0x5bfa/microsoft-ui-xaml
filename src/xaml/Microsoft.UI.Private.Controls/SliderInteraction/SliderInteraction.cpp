@@ -269,4 +269,8 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
             }
         }
     }
+
+    event_token SliderInteraction::PropertyChanged(Notification const& handler) { return changes.add(handler); }
+
+    void SliderInteraction::PropertyChanged(event_token token) noexcept { changes.remove(token); }
 }

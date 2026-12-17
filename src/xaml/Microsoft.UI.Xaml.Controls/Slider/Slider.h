@@ -10,11 +10,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct Slider : generated::SliderT<Slider>
     {
         Slider();
-        static double DefaultStepFrequency() { return 1.; }
-        static Controls::Orientation DefaultOrientation() { return Controls::Orientation::Horizontal; }
-        static Primitives::SliderSnapsTo DefaultSnapsTo() { return Primitives::SliderSnapsTo::StepValues; }
-        static Primitives::TickPlacement DefaultTickPlacement() { return Primitives::TickPlacement::Inline; }
-        static bool DefaultIsThumbToolTipEnabled() { return true; }
+        static double DefaultStepFrequency();
+        static Controls::Orientation DefaultOrientation();
+        static Primitives::SliderSnapsTo DefaultSnapsTo();
+        static Primitives::TickPlacement DefaultTickPlacement();
+        static bool DefaultIsThumbToolTipEnabled();
         Peer OnCreateAutomationPeer() override;
         Visual default_content() override;
         void OnApplyTemplate() override;
@@ -49,8 +49,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             Element::SizeChanged_revoker resized, thumbResized;
         };
         Track m_horizontal, m_vertical;
-        bool vertical() { return Orientation() == Controls::Orientation::Vertical; }
-        Track& track() { return vertical() ? m_vertical : m_horizontal; }
+        bool vertical();
+        Track& track();
         bool reversed();
         double length();
         void attach(Track&, bool);

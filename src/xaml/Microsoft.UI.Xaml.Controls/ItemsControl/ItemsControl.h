@@ -20,7 +20,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Controls::ItemCollection Items();
         Controls::ItemContainerGenerator ItemContainerGenerator();
         Groups GroupStyle();
-        Controls::Panel ItemsPanelRoot() { return panel.get(); }
+        Controls::Panel ItemsPanelRoot();
         Container GroupHeaderContainerFromItemContainer(Container const&);
         Object ItemFromContainer(Container const&);
         Container ContainerFromItem(Object const&);
@@ -28,16 +28,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Container ContainerFromIndex(int32_t);
         static Controls::ItemsControl GetItemsOwner(Container const&);
         static Controls::ItemsControl ItemsControlFromItemContainer(Container const&);
-        virtual bool IsItemItsOwnContainerOverride(Object const& item) { return !!item.try_as<Visual>(); }
-        virtual Container GetContainerForItemOverride() { return Controls::ContentPresenter{}; }
+        virtual bool IsItemItsOwnContainerOverride(Object const& item);
+        virtual Container GetContainerForItemOverride();
         virtual void PrepareContainerForItemOverride(Container const&, Object const&);
         virtual void ClearContainerForItemOverride(Container const&, Object const&);
-        virtual void OnItemsChanged(Object const&) {}
-        virtual void OnItemContainerStyleChanged(Xaml::Style const&, Xaml::Style const&) {}
-        virtual void OnItemContainerStyleSelectorChanged(Controls::StyleSelector const&, Controls::StyleSelector const&) {}
-        virtual void OnItemTemplateChanged(Xaml::DataTemplate const&, Xaml::DataTemplate const&) {}
-        virtual void OnItemTemplateSelectorChanged(Controls::DataTemplateSelector const&, Controls::DataTemplateSelector const&) {}
-        virtual void OnGroupStyleSelectorChanged(Controls::GroupStyleSelector const&, Controls::GroupStyleSelector const&) {}
+        virtual void OnItemsChanged(Object const&);
+        virtual void OnItemContainerStyleChanged(Xaml::Style const&, Xaml::Style const&);
+        virtual void OnItemContainerStyleSelectorChanged(Controls::StyleSelector const&, Controls::StyleSelector const&);
+        virtual void OnItemTemplateChanged(Xaml::DataTemplate const&, Xaml::DataTemplate const&);
+        virtual void OnItemTemplateSelectorChanged(Controls::DataTemplateSelector const&, Controls::DataTemplateSelector const&);
+        virtual void OnGroupStyleSelectorChanged(Controls::GroupStyleSelector const&, Controls::GroupStyleSelector const&);
         void replaced(Property const&, Object const&, Object const&) override;
         Visual default_content() override;
         virtual void refresh_items();

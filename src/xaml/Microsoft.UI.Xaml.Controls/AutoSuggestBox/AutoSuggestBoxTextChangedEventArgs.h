@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct AutoSuggestBoxTextChangedEventArgs : generated::AutoSuggestBoxTextChangedEventArgsT<AutoSuggestBoxTextChangedEventArgs>
     {
         using Change = Controls::AutoSuggestionBoxTextChangeReason;
-        static Change DefaultReason() { return Change::ProgrammaticChange; }
-        bool CheckCurrent() { return !generation.expired(); }
+        static Change DefaultReason();
+        bool CheckCurrent();
         // A new text change replaces the owner's token, invalidating outstanding arguments.
         std::weak_ptr<void> generation;
     };

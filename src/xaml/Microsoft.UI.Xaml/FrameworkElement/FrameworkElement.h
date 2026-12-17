@@ -11,20 +11,20 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         using Element = Xaml::FrameworkElement;
         using Dictionary = Xaml::ResourceDictionary;
-        Element element() { return get_strong().as<Element>(); }
-        static bool DefaultAllowFocusOnInteraction() { return true; }
+        Element element();
+        static bool DefaultAllowFocusOnInteraction();
         static Xaml::ElementTheme DefaultActualTheme();
-        static double DefaultWidth() { return NAN; }
-        static double DefaultHeight() { return NAN; }
-        static double DefaultMaxWidth() { return INFINITY; }
-        static double DefaultMaxHeight() { return INFINITY; }
-        static Xaml::HorizontalAlignment DefaultHorizontalAlignment() { return Xaml::HorizontalAlignment::Stretch; }
-        static Xaml::VerticalAlignment DefaultVerticalAlignment() { return Xaml::VerticalAlignment::Stretch; }
+        static double DefaultWidth();
+        static double DefaultHeight();
+        static double DefaultMaxWidth();
+        static double DefaultMaxHeight();
+        static Xaml::HorizontalAlignment DefaultHorizontalAlignment();
+        static Xaml::VerticalAlignment DefaultVerticalAlignment();
         void context_changed() override;
         Object initial(Property const&) override;
         void loaded(bool live, bool deferred) override;
-        bool IsLoaded() { return !pendingLoad && !!root.get(); }
-        Xaml::DependencyObject Parent() { return root.get() ? visual_parent() : nullptr; }
+        bool IsLoaded();
+        Xaml::DependencyObject Parent();
         Object FindName(hstring const&);
         Object find_in_scope(hstring const&);
         weak_ref<Element> templatedParent;
@@ -39,9 +39,9 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         void resolve_style(bool refresh);
         mux::runtime::tracker_ref<Xaml::Style> implicitStyle{ tracking };
         bool stylePrepared{};
-        winrt::Windows::Foundation::Uri BaseUri() { tracking.check_thread(); return baseUri; }
+        winrt::Windows::Foundation::Uri BaseUri();
         static void DeferTree(Xaml::DependencyObject const&);
-        void InvalidateViewport() { InvalidateArrange(); }
+        void InvalidateViewport();
         std::function<void()> defer;
         winrt::Windows::Foundation::Uri baseUri{ nullptr };
         Xaml::TriggerCollection Triggers();
@@ -66,12 +66,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         void arrange_core(Rect const&) override;
         virtual Size MeasureOverride(Size const&);
         virtual Size ArrangeOverride(Size const&);
-        virtual void OnApplyTemplate() {}
+        virtual void OnApplyTemplate();
         virtual bool GoToElementStateCore(hstring const&, bool);
-        bool go_to_state(hstring const& name, bool transitions) { return overridable().GoToElementStateCore(name, transitions); }
+        bool go_to_state(hstring const& name, bool transitions);
         using Groups = winrt::Windows::Foundation::Collections::IVector<Xaml::VisualStateGroup>;
         mux::runtime::tracker_ref<Groups> groups{ tracking };
-        virtual Xaml::Thickness inset() { return {}; }
+        virtual Xaml::Thickness inset();
         mux::runtime::tracker_ref<Dictionary> resources{ tracking };
         std::set<Property const*> styled;
         std::map<Property const*, hstring> resource_keys;

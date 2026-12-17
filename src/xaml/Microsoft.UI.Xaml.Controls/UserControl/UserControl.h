@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct UserControl : generated::UserControlT<UserControl>
     {
-        Visual default_content() override { return Content(); }
+        Visual default_content() override;
         void replaced(Property const&, Object const&, Object const&) override;
     };
 }

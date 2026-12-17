@@ -10,10 +10,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct InkToolbarCustomToggleButton : generated::InkToolbarCustomToggleButtonT<InkToolbarCustomToggleButton>
     {
-        InkToolbarCustomToggleButton()
-        {
-            SetToggleKind(Controls::InkToolbarToggle::Custom);
-            initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::InkToolbarCustomToggleButton>())));
-        }
+        InkToolbarCustomToggleButton();
     };
 }

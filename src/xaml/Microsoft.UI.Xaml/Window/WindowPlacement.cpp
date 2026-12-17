@@ -93,88 +93,12 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         }
     }
 
-    void Window::PlacementId(hstring const& value)
-    {
-        tracking.check_thread();
-        if (value.size() > MAX_PATH) throw hresult_invalid_argument();
-        placement = value;
-    }
+#define WINUI_XAML_FROM_WINDOWPLACEMENT_1
+#include "xaml/Microsoft.UI.Xaml/Window/Window.cpp"
+#undef WINUI_XAML_FROM_WINDOWPLACEMENT_1
+ // Settings are optional, including on unpackaged hosts.
 
-    bool Window::restore_placement() noexcept try
-    {
-        if (placement.empty()) return false;
-        auto values = settings();
-        auto key = placement_key(placement);
-        if (!values || !values.HasKey(key)) return false;
-        auto value = values.Lookup(key).as<winrt::Windows::Foundation::IPropertyValue>();
-        if (value.Type() != winrt::Windows::Foundation::PropertyType::UInt8Array) return false;
-        com_array<uint8_t> bytes;
-        value.GetUInt8Array(bytes);
-        PlacementRecord record{};
-        auto idBytes = placement.size() * sizeof(wchar_t);
-        if (bytes.size() != sizeof(record) + idBytes) return false;
-        memcpy(&record, bytes.data(), sizeof(record));
-        if (record.version != 1 || record.idLength != placement.size() ||
-            memcmp(bytes.data() + sizeof(record), placement.c_str(), idBytes) ||
-            !valid(record.normalRect) || !valid(record.workArea) || record.dpi < 96 || record.dpi > 9600 ||
-            record.state > State::MinimizedFromSnapped) return false;
-        auto end = std::end(record.deviceName);
-        auto zero = std::find(std::begin(record.deviceName), end, L'\0');
-        if (zero == end || std::any_of(zero, end, [](wchar_t c) { return c != 0; })) return false;
-
-        PlacementEx saved{};
-        saved.normalRect = record.normalRect;
-        saved.workArea = record.workArea;
-        saved.dpi = record.dpi;
-        memcpy(saved.deviceName, record.deviceName, sizeof(saved.deviceName));
-        if (!saved.IsValid()) return false;
-        // Reopen a minimized window at its restore target, including the snap slot.
-        saved.showCmd = record.state == State::Maximized || record.state == State::MinimizedFromMaximized ?
-            SW_MAXIMIZE : SW_NORMAL;
-        bool snapped = record.state == State::Snapped || record.state == State::MinimizedFromSnapped;
-        RECT empty{}, intersection{};
-        if (snapped || !EqualRect(&record.snapRect, &empty))
-        {
-            if (!valid(record.snapRect) || !IntersectRect(&intersection, &record.snapRect, &record.workArea)) return false;
-            saved.arrangeRect = record.snapRect;
-        }
-        saved.flags = PlacementFlags::KeepHidden | PlacementFlags::NoActivate;
-        if (snapped) saved.flags |= PlacementFlags::Arranged;
-        if (GetWindowLongPtrW(handle, GWL_STYLE) & WS_THICKFRAME) saved.flags |= PlacementFlags::AllowSizing;
-        return PlacementEx::SetPlacement(handle, &saved);
-    }
-    catch (...) { return false; } // Settings are optional, including on unpackaged hosts.
-
-    void Window::save_placement() noexcept try
-    {
-        if (placement.empty()) return;
-        auto values = settings();
-        if (!values) return;
-        PlacementEx saved{};
-        if (!PlacementEx::GetPlacement(handle, &saved) || saved.HasFlag(PlacementFlags::FullScreen) ||
-            !saved.IsValid() || !valid(saved.normalRect) || !valid(saved.workArea) || saved.dpi > 9600) return;
-        bool snapped = saved.HasFlag(PlacementFlags::Arranged) || saved.HasFlag(PlacementFlags::RestoreToArranged);
-        RECT intersection{};
-        if (snapped && (!valid(saved.arrangeRect) || !IntersectRect(&intersection, &saved.arrangeRect, &saved.workArea))) return;
-
-        PlacementRecord record{};
-        record.version = 1;
-        GetSystemTimeAsFileTime(&record.savedAt);
-        record.normalRect = saved.normalRect;
-        record.workArea = saved.workArea;
-        if (snapped) record.snapRect = saved.arrangeRect;
-        record.dpi = saved.dpi;
-        if (PlacementEx::IsMinimizeShowCmd(saved.showCmd))
-            record.state = saved.HasFlag(PlacementFlags::RestoreToMaximized) ? State::MinimizedFromMaximized :
-                snapped ? State::MinimizedFromSnapped : State::MinimizedFromNormal;
-        else record.state = saved.showCmd == SW_MAXIMIZE ? State::Maximized : snapped ? State::Snapped : State::Normal;
-        check_hresult(StringCchCopyW(record.deviceName, ARRAYSIZE(record.deviceName), saved.deviceName));
-        record.idLength = placement.size();
-        auto idBytes = record.idLength * sizeof(wchar_t);
-        std::vector<uint8_t> bytes(sizeof(record) + idBytes);
-        memcpy(bytes.data(), &record, sizeof(record));
-        memcpy(bytes.data() + sizeof(record), placement.c_str(), idBytes);
-        values.Insert(placement_key(placement), winrt::Windows::Foundation::PropertyValue::CreateUInt8Array(bytes));
-    }
-    catch (...) { /* A failed settings write must never prevent shutdown. */ }
+#define WINUI_XAML_FROM_WINDOWPLACEMENT_2
+#include "xaml/Microsoft.UI.Xaml/Window/Window.cpp"
+#undef WINUI_XAML_FROM_WINDOWPLACEMENT_2
 }

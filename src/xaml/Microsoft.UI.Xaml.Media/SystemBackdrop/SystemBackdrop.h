@@ -21,10 +21,10 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         void OnTargetDisconnected(Target const&);
         // A derived XAML backdrop can react to changes. Built-in controllers
         // observe the configuration object directly.
-        void OnDefaultSystemBackdropConfigurationChanged(Target const&, Root const&) {}
+        void OnDefaultSystemBackdropConfigurationChanged(Target const&, Root const&);
 
     protected:
-        virtual Controller create_controller() { return nullptr; }
+        virtual Controller create_controller();
         void update_kind(UI::Composition::SystemBackdrops::MicaKind);
 
     private:

@@ -18,7 +18,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void context_changed() override;
         void changing_root(bool) override;
         void invoke() override;
-        void OnToggle() { IsChecked(true); }
+        void OnToggle();
 
     private:
         std::vector<Controls::RadioButton> members();

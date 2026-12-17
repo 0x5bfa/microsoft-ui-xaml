@@ -11,9 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         using Value = winrt::Windows::Foundation::TimeSpan;
         TimePickedEventArgs() = default;
-        TimePickedEventArgs(Value from, Value to) : previous(from), current(to) {}
-        Value OldTime() const { return previous; }
-        Value NewTime() const { return current; }
+        TimePickedEventArgs(Value from, Value to);
+        Value OldTime() const;
+        Value NewTime() const;
     private:
         Value previous{}, current{};
     };

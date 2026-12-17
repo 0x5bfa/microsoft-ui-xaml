@@ -201,4 +201,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (content && content != get_strong().as<Object>()) return mux::runtime::item_text(content);
         return Type().Name;
     }
+
+    weak_ref<TreeViewNode> TreeViewNode::get_weak() { return public_weak<TreeViewNode>(); }
+
+    hstring TreeViewNode::GetRuntimeClassName() const { return L"Microsoft.UI.Xaml.Controls.TreeViewNode"; }
+
+    int32_t TreeViewNode::DefaultDepth() { return -1; }
+
+    TreeViewNode::Node TreeViewNode::Parent() { return parent.get(); }
+
+    bool TreeViewNode::HasUnrealizedChildren() const { return unrealized; }
+
+    Data::ICustomProperty TreeViewNode::GetCustomProperty(hstring const&) { return nullptr; }
+
+    Data::ICustomProperty TreeViewNode::GetIndexedProperty(hstring const&, mux::runtime::TypeName const&) { return nullptr; }
+
+    hstring TreeViewNode::GetStringRepresentation() { return ToString(); }
 }

@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::Imaging::implementation
 {
     struct SvgImageSourceFailedEventArgs : SvgImageSourceFailedEventArgsT<SvgImageSourceFailedEventArgs>
     {
-        explicit SvgImageSourceFailedEventArgs(Imaging::SvgImageSourceLoadStatus value) : status(value) {}
-        Imaging::SvgImageSourceLoadStatus Status() { return status; }
+        explicit SvgImageSourceFailedEventArgs(Imaging::SvgImageSourceLoadStatus value);
+        Imaging::SvgImageSourceLoadStatus Status();
         Imaging::SvgImageSourceLoadStatus status;
     };
 }

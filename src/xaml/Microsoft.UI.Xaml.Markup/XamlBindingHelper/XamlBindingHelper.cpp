@@ -2,6 +2,21 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_CONVERSION)
+    XamlBindingHelper::Object XamlBindingHelper::ConvertValue(mux::runtime::TypeName const& type, Object const& value)
+    {
+        try
+        {
+            if (auto result = mux::runtime::markup::convert(type.Name, value)) return result;
+        }
+        catch (hresult_error const& error)
+        {
+            if (error.code() == E_OUTOFMEMORY) throw;
+        }
+        throw hresult_invalid_argument(L"Cannot convert value to type " + type.Name + L".");
+    }
+#else
 #include "XamlBindingHelper.h"
 #include "Rendering.h"
 
@@ -141,4 +156,17 @@ namespace winrt::Microsoft::UI::Xaml::Markup::implementation
     {
         set(target, dp, value);
     }
+
+    Markup::IDataTemplateComponent XamlBindingHelper::GetDataTemplateComponent(Xaml::DependencyObject const& element)
+    {
+        if (!element) throw hresult_invalid_argument();
+        return Base::GetDataTemplateComponent(element);
+    }
+
+    void XamlBindingHelper::SetDataTemplateComponent(Xaml::DependencyObject const& element, Markup::IDataTemplateComponent const& value)
+    {
+        if (!element) throw hresult_invalid_argument();
+        Base::SetDataTemplateComponent(element, value);
+    }
 }
+#endif

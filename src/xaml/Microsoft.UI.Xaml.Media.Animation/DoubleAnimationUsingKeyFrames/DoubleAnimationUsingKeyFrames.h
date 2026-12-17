@@ -9,11 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct DoubleAnimationUsingKeyFrames : generated::DoubleAnimationUsingKeyFramesT<DoubleAnimationUsingKeyFrames>
     {
-        Animation::DoubleKeyFrameCollection KeyFrames()
-        {
-            if (!frames.get()) frames.set(Animation::DoubleKeyFrameCollection());
-            return frames.get();
-        }
+        Animation::DoubleKeyFrameCollection KeyFrames();
         double natural() override;
         Object sample(double seconds, double, Object const& base) override;
     private:

@@ -10,52 +10,26 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct InkToolbarEraserButton : generated::InkToolbarEraserButtonT<InkToolbarEraserButton>
     {
-        static bool DefaultIsClearAllVisible() { return true; }
-        InkToolbarEraserButton()
-        {
-            SetToolKind(Controls::InkToolbarTool::Eraser);
-            initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::InkToolbarEraserButton>())));
-        }
+        static bool DefaultIsClearAllVisible();
+        InkToolbarEraserButton();
 
-        winrt::hstring GetLocalizedToolName() override
-        {
-            return ink::String(L"InkToolbarEraserButtonName");
-        }
+        winrt::hstring GetLocalizedToolName() override;
 
-        winrt::hstring GetFlyoutName() override
-        {
-            return ink::String(L"InkToolbarEraserFlyoutName");
-        }
+        winrt::hstring GetFlyoutName() override;
 
         // UWP keeps the eraser-flyout selection and item visibilities off the public API (they lived on
         // the internal InkToolbarEraserButtonInternal object). Only IsClearAllVisible is a public DP here;
         // the rest is impl-owned state with the same accessor shape the flyout logic already uses.
         enum class EraserKind { Stroke, PrecisionSmall, PrecisionLarge };
 
-        EraserKind SelectedEraser() const noexcept { return m_selectedEraser; }
-        void SelectedEraser(EraserKind value)
-        {
-            if (m_selectedEraser == value) { return; }
-            auto oldValue = m_selectedEraser;
-            m_selectedEraser = value;
-            OnSelectedEraserChanged(oldValue, value);
-        }
+        EraserKind SelectedEraser() const noexcept;
+        void SelectedEraser(EraserKind value);
 
-        bool IsStrokeEraserVisible() const noexcept { return m_isStrokeEraserVisible; }
-        void IsStrokeEraserVisible(bool value)
-        {
-            if (m_isStrokeEraserVisible == value) { return; }
-            m_isStrokeEraserVisible = value;
-            OnL3ItemsVisibilitiesChanged();
-        }
+        bool IsStrokeEraserVisible() const noexcept;
+        void IsStrokeEraserVisible(bool value);
 
-        bool ArePrecisionErasersVisible() const noexcept { return m_arePrecisionErasersVisible; }
-        void ArePrecisionErasersVisible(bool value)
-        {
-            if (m_arePrecisionErasersVisible == value) { return; }
-            m_arePrecisionErasersVisible = value;
-            OnL3ItemsVisibilitiesChanged();
-        }
+        bool ArePrecisionErasersVisible() const noexcept;
+        void ArePrecisionErasersVisible(bool value);
 
         // Runs from the base InkToolbarToolButton::OnApplyTemplate via the OnApplyTemplateCore hook.
         void OnApplyTemplateCore() override;

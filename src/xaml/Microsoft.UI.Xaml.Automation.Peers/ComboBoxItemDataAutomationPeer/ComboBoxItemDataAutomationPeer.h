@@ -9,17 +9,14 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct ComboBoxItemDataAutomationPeer : generated::ComboBoxItemDataAutomationPeerT<ComboBoxItemDataAutomationPeer>
     {
-        ComboBoxItemDataAutomationPeer(Object const& item, Peers::ComboBoxAutomationPeer const& parent)
-        {
-            initialize_item(item, parent);
-        }
-        hstring GetClassNameCore() override { return L"ComboBoxItem"; }
-        Type GetAutomationControlTypeCore() override { return Type::ListItem; }
+        ComboBoxItemDataAutomationPeer(Object const& item, Peers::ComboBoxAutomationPeer const& parent);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
         bool IsOffscreenCore() override;
         Rect GetBoundingRectangleCore() override;
         collections::IVector<Peer> GetChildrenCore() override;
         void ScrollIntoView();
-        void Realize() override { ScrollIntoView(); }
+        void Realize() override;
         void Select() override;
         void AddToSelection() override;
     private:

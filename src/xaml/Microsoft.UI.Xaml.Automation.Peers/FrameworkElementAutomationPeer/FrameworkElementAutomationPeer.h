@@ -10,9 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     struct FrameworkElementAutomationPeer : generated::FrameworkElementAutomationPeerT<FrameworkElementAutomationPeer>
     {
         FrameworkElementAutomationPeer() = default;
-        explicit FrameworkElementAutomationPeer(Xaml::FrameworkElement const& value) { owner = value; }
+        explicit FrameworkElementAutomationPeer(Xaml::FrameworkElement const& value);
         static Peers::AutomationPeer FromElement(Xaml::UIElement const&);
         static Peers::AutomationPeer CreatePeerForElement(Xaml::UIElement const&);
-        Xaml::UIElement Owner() { return owner.get(); }
+        Xaml::UIElement Owner();
     };
 }

@@ -12,8 +12,8 @@ namespace winrt::Microsoft::UI::Private::Media::implementation
         using Theme = UI::Xaml::ApplicationTheme;
         using Light = UI::Xaml::Media::XamlLight;
         using Spot = UI::Composition::SpotLight;
-        Theme TargetTheme() { return theme; }
-        void TargetTheme(Theme const& value) { theme = value; }
+        Theme TargetTheme();
+        void TargetTheme(Theme const& value);
         Spot BackgroundLight();
         Light BorderLight();
         Light BorderWideLight();
@@ -23,8 +23,8 @@ namespace winrt::Microsoft::UI::Private::Media::implementation
         void BackgroundLightMaxSize(double);
         Spot GetSpotLight(Light const&);
         UI::Composition::ExpressionAnimation GetHoverLightOffsetExpression(Media::RevealHoverLight const&);
-        Media::RevealBorderLight GetAsRevealBorderLight(Light const& value) { return value.as<Media::RevealBorderLight>(); }
-        Media::RevealHoverLight GetAsRevealHoverLight(Light const& value) { return value.as<Media::RevealHoverLight>(); }
+        Media::RevealBorderLight GetAsRevealBorderLight(Light const& value);
+        Media::RevealHoverLight GetAsRevealHoverLight(Light const& value);
         bool BorderLight_ShouldBeOn(Media::RevealBorderLight const&);
         bool HoverLight_ShouldBeOn(Media::RevealHoverLight const&);
         bool HoverLight_IsPressed(Media::RevealHoverLight const&);

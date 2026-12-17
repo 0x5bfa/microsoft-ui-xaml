@@ -54,4 +54,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
             RaisePropertyChangedEvent(Automation::ValuePatternIdentifiers::ValueProperty(),
                 box_value(describe(before, oldValue)), box_value(describe(after, newValue)));
     }
+
+    ColorPickerSliderAutomationPeer::ColorPickerSliderAutomationPeer(Slider const& value) { owner = value; }
+
+    bool ColorPickerSliderAutomationPeer::IsReadOnly() { return !IsEnabledCore(); }
 }

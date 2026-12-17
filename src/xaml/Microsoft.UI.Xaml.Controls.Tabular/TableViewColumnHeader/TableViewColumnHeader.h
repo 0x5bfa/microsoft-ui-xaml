@@ -13,14 +13,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
         using PointerArgs = Xaml::Input::PointerRoutedEventArgs;
         void OnPointerPressed(PointerArgs const&) override;
         void OnPointerMoved(PointerArgs const&) override;
-        void OnPointerReleased(PointerArgs const& args) override { finish(args, true); }
-        void OnPointerCanceled(PointerArgs const& args) override { finish(args, false); }
-        void OnPointerCaptureLost(PointerArgs const& args) override { finish(args, false); }
+        void OnPointerReleased(PointerArgs const& args) override;
+        void OnPointerCanceled(PointerArgs const& args) override;
+        void OnPointerCaptureLost(PointerArgs const& args) override;
         void finish(PointerArgs const&, bool commit);
         uint32_t pointer{};
         double origin{};
         bool suppressTap{};
-        Tabular::TableViewColumn Column() { return column.get(); }
+        Tabular::TableViewColumn Column();
         mux::runtime::tracker_ref<Tabular::TableViewColumn> column{ tracking };
     };
 }

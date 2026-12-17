@@ -9,11 +9,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct VirtualizingStackPanel : generated::VirtualizingStackPanelT<VirtualizingStackPanel>
     {
-        static Axis DefaultOrientation() { return Axis::Vertical; }
-        static Controls::VirtualizationMode DefaultVirtualizationMode() { return Controls::VirtualizationMode::Recycling; }
+        static Axis DefaultOrientation();
+        static Controls::VirtualizationMode DefaultVirtualizationMode();
 
-        Axis axis() override { return Orientation(); }
-        bool regular() override { return AreScrollSnapPointsRegular(); }
+        Axis axis() override;
+        bool regular() override;
         void OnCleanUpVirtualizedItem(Controls::CleanUpVirtualizedItemEventArgs const&);
         ItemLayout::Options options() override;
         Size MeasureOverride(Size const&) override;

@@ -249,15 +249,27 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
                 if (auto result = sender.GetResults()) owner->SelectedDate(result);
         });
     }
+
+    hstring DatePicker::DefaultCalendarIdentifier() { return L"GregorianCalendar"; }
+
+    hstring DatePicker::DefaultDayFormat() { return L"day"; }
+
+    hstring DatePicker::DefaultMonthFormat() { return L"{month.full}"; }
+
+    hstring DatePicker::DefaultYearFormat() { return L"year.full"; }
+
+    bool DatePicker::DefaultDayVisible() { return true; }
+
+    bool DatePicker::DefaultMonthVisible() { return true; }
+
+    bool DatePicker::DefaultYearVisible() { return true; }
+
+    Controls::Orientation DatePicker::DefaultOrientation() { return Controls::Orientation::Horizontal; }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    hstring DatePickerAutomationPeer::GetNameCore()
-    {
-        if (auto name = FrameworkElementAutomationPeer::GetNameCore(); !name.empty()) return name;
-        if (auto picker = Owner().try_as<Controls::DatePicker>())
-            if (auto header = picker.Header()) return mux::runtime::item_text(header);
-        return mux::runtime::command_string(5271, L"date picker");
-    }
+#define WINUI_XAML_DATEPICKER
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/DatePickerAutomationPeer/DatePickerAutomationPeer.cpp"
+#undef WINUI_XAML_DATEPICKER
 }

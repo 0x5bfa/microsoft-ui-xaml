@@ -16,7 +16,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
         CommandBar();
         static List make_list(std::function<void(Commands const&, Commands const&)> changed);
-        static bool DefaultIsDynamicOverflowEnabled() { return true; }
+        static bool DefaultIsDynamicOverflowEnabled();
         Object initial(Property const&) override;
         void replaced(Property const&, Object const&, Object const&) override;
         void changing_root(bool) override;
@@ -37,10 +37,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     protected:
         using Key = mux::runtime::Key;
         bool uses_content_height() override;
-        float expansion_height() override { return contentHeight + overflowSize.Height; }
+        float expansion_height() override;
         void toggle_expansion() override;
         virtual void executed(bool secondary);
-        virtual bool allow_collapse() { return true; }
+        virtual bool allow_collapse();
         virtual bool overflow_button(bool automatic);
         virtual void prepared(Commands const& primary, Commands const& secondary);
         void refresh();

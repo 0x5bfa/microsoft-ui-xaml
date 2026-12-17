@@ -57,4 +57,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (&property == &AreScrollSnapPointsRegularDescriptor || &property == &OrientationDescriptor)
             notify_snap_points();
     }
+
+    VirtualizingStackPanel::Axis VirtualizingStackPanel::DefaultOrientation() { return Axis::Vertical; }
+
+    Controls::VirtualizationMode VirtualizingStackPanel::DefaultVirtualizationMode() { return Controls::VirtualizationMode::Recycling; }
+
+    VirtualizingStackPanel::Axis VirtualizingStackPanel::axis() { return Orientation(); }
+
+    bool VirtualizingStackPanel::regular() { return AreScrollSnapPointsRegular(); }
 }

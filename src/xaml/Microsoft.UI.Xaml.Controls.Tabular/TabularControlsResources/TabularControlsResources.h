@@ -9,9 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 {
     struct TabularControlsResources : generated::TabularControlsResourcesT<TabularControlsResources>
     {
-        TabularControlsResources()
-        {
-            Source(Uri(L"ms-appx:///Microsoft.UI.Xaml.Controls.Tabular/Themes/themeresources.xaml"));
-        }
+        TabularControlsResources();
     };
 }

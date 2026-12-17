@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
 {
     struct ResizeGripperDragDeltaEventArgs : ResizeGripperDragDeltaEventArgsT<ResizeGripperDragDeltaEventArgs>
     {
-        ResizeGripperDragDeltaEventArgs(double delta, double total) : delta(delta), total(total) {}
-        double Delta() { return delta; }
-        double TotalDelta() { return total; }
+        ResizeGripperDragDeltaEventArgs(double delta, double total);
+        double Delta();
+        double TotalDelta();
         double delta, total;
     };
 }

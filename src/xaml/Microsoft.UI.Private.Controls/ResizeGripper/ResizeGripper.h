@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
     struct ResizeGripper : generated::ResizeGripperT<ResizeGripper>
     {
         using PointerArgs = Xaml::Input::PointerRoutedEventArgs;
-        static double DefaultKeyboardIncrement() { return 8; }
+        static double DefaultKeyboardIncrement();
         void BeginDrag();
         bool TryDrag(double);
         void EndDrag(bool);
@@ -19,11 +19,11 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
         void OnPointerPressed(PointerArgs const&) override;
         void OnPointerMoved(PointerArgs const&) override;
         void OnPointerReleased(PointerArgs const&) override;
-        void OnPointerCaptureLost(PointerArgs const&) override { EndDrag(true); }
-        void OnPointerCanceled(PointerArgs const&) override { EndDrag(true); }
+        void OnPointerCaptureLost(PointerArgs const&) override;
+        void OnPointerCanceled(PointerArgs const&) override;
         Peer OnCreateAutomationPeer() override;
     private:
-        bool horizontal() { return DragOrientation() == Xaml::Controls::Orientation::Horizontal; }
+        bool horizontal();
         double coordinate(PointerArgs const&);
         double start{}, total{};
         uint32_t pointer{};

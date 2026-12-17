@@ -325,47 +325,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         catch (...) { return to_hresult(); }
     };
 
-    casting::CastingSource Image::GetAsCastingSource()
-    {
-        tracking.check_thread();
-        if (!sharing)
-        {
-            auto session = std::make_shared<Sharing::Session>();
-            session->image = get_weak();
-            session->queue = DispatcherQueue();
-            session->source = make_self<Sharing::Controller>(session).as<casting::CastingSource>();
-            sharing = std::make_shared<Sharing>();
-            sharing->session = std::move(session);
-            share_frame();
-        }
-        return sharing->session->source;
-    }
-
-    void Image::share_frame()
-    {
-        if (auto state = sharing)
-        {
-            // An off-tree image may finish decoding without another layout pass.
-            auto bitmap = Source().try_as<Media::Imaging::BitmapImage>();
-            if (state->observed.get() != bitmap)
-            {
-                state->opened.revoke();
-                state->observed = bitmap;
-                if (bitmap)
-                {
-                    state->opened = bitmap.ImageOpened(auto_revoke, [weak = get_weak()](auto const&, auto const&)
-                    {
-                        if (auto owner = weak.get()) owner->share_frame();
-                    });
-                }
-            }
-            auto session = state->session;
-            try { session->publish(frame()); }
-            catch (hresult_error const&)
-            {
-                // A disconnected renderer must not break local image layout.
-                get_self<Sharing::Controller>(session->source)->EventNotify(MF_SHARING_ENGINE_EVENT_ERROR, 0, 0);
-            }
-        }
-    }
+#define WINUI_XAML_FROM_IMAGECASTING
+#include "xaml/Microsoft.UI.Xaml.Controls/Image/Image.cpp"
+#undef WINUI_XAML_FROM_IMAGECASTING
 }

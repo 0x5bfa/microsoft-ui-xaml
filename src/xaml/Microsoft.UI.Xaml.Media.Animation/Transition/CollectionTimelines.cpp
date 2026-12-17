@@ -186,36 +186,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation::transiti
 
 namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
-    void Transition::recycled(Xaml::UIElement const& container)
-    {
-        if (!container) return;
-        if (!transitions::recycleTick)
-            transitions::recycleTick = Media::implementation::CompositionTarget::Rendered([](auto const&, auto const&)
-            {
-                Media::implementation::CompositionTarget::Rendered(transitions::recycleTick);
-                transitions::recycleTick = {};
-                transitions::reused.clear();
-            });
-        transitions::reused.emplace_back(container);
-    }
-
-    void Transition::items_reordered(Controls::ItemsControl const& owner, uint32_t count)
-    {
-        // ReplaceAll emits Reset. Restore the more specific operation before
-        // this pass is measured so the item copies take the reorder path.
-        transitions::changed(owner, transitions::Change::Reset);
-        for (auto& batch : transitions::batches)
-            if (batch.tick && batch.owner.get() == owner)
-            {
-                auto& change = batch.change;
-                change.reset = change.adding = change.deleting = false;
-                change.reordered = true;
-                change.multiple = count > 1;
-            }
-    }
-
-    void Transition::items_changed(Controls::ItemsControl const& owner, transitions::Change change)
-    {
-        transitions::changed(owner, change);
-    }
+#define WINUI_XAML_FROM_COLLECTIONTIMELINES
+#include "xaml/Microsoft.UI.Xaml.Media.Animation/Transition/Transition.cpp"
+#undef WINUI_XAML_FROM_COLLECTIONTIMELINES
 }

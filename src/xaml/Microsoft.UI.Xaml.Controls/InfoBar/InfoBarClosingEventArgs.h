@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct InfoBarClosingEventArgs : InfoBarClosingEventArgsT<InfoBarClosingEventArgs>
     {
-        explicit InfoBarClosingEventArgs(InfoBarCloseReason reason) : m_reason(reason) {}
-        InfoBarCloseReason Reason() const noexcept { return m_reason; }
-        bool Cancel() const noexcept { return m_cancel; }
-        void Cancel(bool value) noexcept { m_cancel = value; }
+        explicit InfoBarClosingEventArgs(InfoBarCloseReason reason);
+        InfoBarCloseReason Reason() const noexcept;
+        bool Cancel() const noexcept;
+        void Cancel(bool value) noexcept;
 
     private:
         InfoBarCloseReason const m_reason;

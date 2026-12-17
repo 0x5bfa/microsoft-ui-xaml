@@ -10,10 +10,6 @@ namespace winrt::Microsoft::UI::Xaml::Automation::implementation
     struct AutomationAnnotation : generated::AutomationAnnotationT<AutomationAnnotation>
     {
         AutomationAnnotation() = default;
-        explicit AutomationAnnotation(Automation::AnnotationType type, Xaml::UIElement const& element = nullptr)
-        {
-            Type(type);
-            if (element) Element(element);
-        }
+        explicit AutomationAnnotation(Automation::AnnotationType type, Xaml::UIElement const& element = nullptr);
     };
 }

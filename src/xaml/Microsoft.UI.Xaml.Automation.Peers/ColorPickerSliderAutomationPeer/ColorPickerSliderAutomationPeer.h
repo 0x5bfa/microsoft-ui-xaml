@@ -13,10 +13,10 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     {
         using Slider = Controls::Primitives::ColorPickerSlider;
         using Color = winrt::Windows::UI::Color;
-        explicit ColorPickerSliderAutomationPeer(Slider const& value) { owner = value; }
+        explicit ColorPickerSliderAutomationPeer(Slider const& value);
 
         Object GetPatternCore(Pattern const& pattern) override;
-        bool IsReadOnly() override { return !IsEnabledCore(); }
+        bool IsReadOnly() override;
         hstring Value();
         using SliderAutomationPeer::SetValue;
         void SetValue(hstring const&);

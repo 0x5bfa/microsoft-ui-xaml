@@ -23,7 +23,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         using View = winrt::Windows::ApplicationModel::Core::CoreApplicationView;
         using Core = winrt::Windows::UI::Core::CoreWindow;
         using Controller = UI::Dispatching::DispatcherQueueController;
-        explicit FrameworkView(std::shared_ptr<ViewApplication> value = {}) : application(std::move(value)) {}
+        explicit FrameworkView(std::shared_ptr<ViewApplication> value = {});
         ~FrameworkView();
         void Initialize(View const&);
         void SetWindow(Core const&);

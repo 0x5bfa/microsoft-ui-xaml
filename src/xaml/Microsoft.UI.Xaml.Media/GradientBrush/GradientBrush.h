@@ -9,14 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct GradientBrush : generated::GradientBrushT<GradientBrush>
     {
-        static Media::BrushMappingMode DefaultMappingMode() { return Media::BrushMappingMode::RelativeToBoundingBox; }
-        static Media::ColorInterpolationMode DefaultColorInterpolationMode() { return Media::ColorInterpolationMode::SRgbLinearInterpolation; }
-        Object initial(Property const& key) override
-        {
-            if (&key != &GradientStopsDescriptor) return Brush::initial(key);
-            if (!stops.get()) stops.set(Media::GradientStopCollection());
-            return stops.get();
-        }
+        static Media::BrushMappingMode DefaultMappingMode();
+        static Media::ColorInterpolationMode DefaultColorInterpolationMode();
+        Object initial(Property const& key) override;
         mux::runtime::tracker_ref<Media::GradientStopCollection> stops{ tracking };
     };
 }

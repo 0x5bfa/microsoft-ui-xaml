@@ -73,23 +73,9 @@ namespace mux::runtime
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    Controls::Control Flyout::CreatePresenter()
-    {
-        Controls::FlyoutPresenter view;
-        if (auto style = FlyoutPresenterStyle()) view.Style(style);
-        view.Content(Content());
-        return view;
-    }
-
-    void Flyout::replaced(Property const& property, Object const& old, Object const& next)
-    {
-        Primitives::implementation::FlyoutBase::replaced(property, old, next);
-        if (auto view = presenter.get().try_as<Controls::FlyoutPresenter>())
-        {
-            if (&property == &ContentDescriptor) view.Content(Content());
-            if (&property == &FlyoutPresenterStyleDescriptor) view.Style(FlyoutPresenterStyle());
-        }
-    }
+#define WINUI_XAML_FLYOUTBASE
+#include "xaml/Microsoft.UI.Xaml.Controls/Flyout/Flyout.cpp"
+#undef WINUI_XAML_FLYOUTBASE
 }
 
 namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
@@ -232,4 +218,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         dismissed();
         if (wasOpen) raise<Handler>(L"Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase.Closed", sender, Object{ nullptr });
     }
+
+    bool FlyoutBase::DefaultAllowFocusOnInteraction() { return true; }
+
+    Xaml::XamlRoot FlyoutBase::XamlRoot() { return root.get(); }
+
+    void FlyoutBase::XamlRoot(Xaml::XamlRoot const& value) { root = value; }
+
+    bool FlyoutBase::DefaultShouldConstrainToRootBounds() { return true; }
+
+    bool FlyoutBase::IsConstrainedToRootBounds() { return ShouldConstrainToRootBounds(); }
+
+    void FlyoutBase::Hide() { close(false); }
+
+    void FlyoutBase::dismissed() {}
+
+    bool FlyoutBase::confirm() { return false; }
 }

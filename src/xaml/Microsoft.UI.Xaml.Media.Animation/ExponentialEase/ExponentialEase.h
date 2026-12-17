@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct ExponentialEase : generated::ExponentialEaseT<ExponentialEase>
     {
-        static double DefaultExponent() { return 2; }
-        double curve(double t) override { return exponential(t, Exponent()); }
+        static double DefaultExponent();
+        double curve(double t) override;
     };
 }

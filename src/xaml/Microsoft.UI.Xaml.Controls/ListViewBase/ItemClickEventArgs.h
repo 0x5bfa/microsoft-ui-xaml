@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ItemClickEventArgs : ItemClickEventArgsT<ItemClickEventArgs, Xaml::implementation::RoutedEventArgs>
     {
-        IInspectable ClickedItem() { return clicked.get(); }
+        IInspectable ClickedItem();
         mux::runtime::tracker_ref<IInspectable> clicked{ tracking };
     };
 }

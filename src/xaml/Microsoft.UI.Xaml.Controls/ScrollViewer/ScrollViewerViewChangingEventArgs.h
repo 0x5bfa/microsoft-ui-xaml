@@ -10,10 +10,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct ScrollViewerViewChangingEventArgs : ScrollViewerViewChangingEventArgsT<ScrollViewerViewChangingEventArgs>
     {
         ScrollViewerViewChangingEventArgs(Controls::ScrollViewerView const& step,
-            Controls::ScrollViewerView const& target, bool inertia) : next(step), finalView(target), inertial(inertia) {}
-        Controls::ScrollViewerView NextView() { return next; }
-        Controls::ScrollViewerView FinalView() { return finalView; }
-        bool IsInertial() { return inertial; }
+            Controls::ScrollViewerView const& target, bool inertia);
+        Controls::ScrollViewerView NextView();
+        Controls::ScrollViewerView FinalView();
+        bool IsInertial();
 
     private:
         Controls::ScrollViewerView next, finalView;

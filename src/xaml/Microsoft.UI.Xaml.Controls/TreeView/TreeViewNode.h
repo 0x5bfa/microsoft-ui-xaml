@@ -91,12 +91,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         enum class Update { Structure, Reset, Expansion, Content, Glyph };
         enum class Selection { None, Partial, Full };
 
-        weak_ref<TreeViewNode> get_weak() { return public_weak<TreeViewNode>(); }
-        hstring GetRuntimeClassName() const override { return L"Microsoft.UI.Xaml.Controls.TreeViewNode"; }
-        static int32_t DefaultDepth() { return -1; }
+        weak_ref<TreeViewNode> get_weak();
+        hstring GetRuntimeClassName() const override;
+        static int32_t DefaultDepth();
         Vector Children();
-        Node Parent() { return parent.get(); }
-        bool HasUnrealizedChildren() const { return unrealized; }
+        Node Parent();
+        bool HasUnrealizedChildren() const;
         void HasUnrealizedChildren(bool);
         void replaced(Property const&, Object const&, Object const&) override;
         void items_source(Object const&);
@@ -104,9 +104,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         std::function<void(Node const&, Update)> onChange;
 
         mux::runtime::TypeName Type();
-        Data::ICustomProperty GetCustomProperty(hstring const&) { return nullptr; }
-        Data::ICustomProperty GetIndexedProperty(hstring const&, mux::runtime::TypeName const&) { return nullptr; }
-        hstring GetStringRepresentation() { return ToString(); }
+        Data::ICustomProperty GetCustomProperty(hstring const&);
+        Data::ICustomProperty GetIndexedProperty(hstring const&, mux::runtime::TypeName const&);
+        hstring GetStringRepresentation();
         hstring ToString();
     private:
         void changed_tree(Update);

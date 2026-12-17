@@ -12,6 +12,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Peer OnCreateAutomationPeer() override;
         void invoke() override;
         void replaced(Property const&, Object const&, Object const&) override;
-        std::optional<bool> check_state() override { return IsChecked(); }
+        std::optional<bool> check_state() override;
     };
 }

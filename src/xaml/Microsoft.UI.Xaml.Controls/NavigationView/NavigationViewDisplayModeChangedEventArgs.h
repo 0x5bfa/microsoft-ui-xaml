@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct NavigationViewDisplayModeChangedEventArgs : NavigationViewDisplayModeChangedEventArgsT<NavigationViewDisplayModeChangedEventArgs>
     {
-        explicit NavigationViewDisplayModeChangedEventArgs(NavigationViewDisplayMode mode) : m_mode(mode) {}
-        NavigationViewDisplayMode DisplayMode() const noexcept { return m_mode; }
+        explicit NavigationViewDisplayModeChangedEventArgs(NavigationViewDisplayMode mode);
+        NavigationViewDisplayMode DisplayMode() const noexcept;
         NavigationViewDisplayMode const m_mode;
     };
 }

@@ -23,13 +23,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         void OnPointerPressed(Input::PointerRoutedEventArgs const&) override;
         void OnPointerReleased(Input::PointerRoutedEventArgs const&) override;
         void OnPointerCaptureLost(Input::PointerRoutedEventArgs const&) override;
-        void OnPointerCanceled(Input::PointerRoutedEventArgs const& e) override { OnPointerCaptureLost(e); }
+        void OnPointerCanceled(Input::PointerRoutedEventArgs const& e) override;
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
         void OnKeyUp(Input::KeyRoutedEventArgs const&) override;
         void OnLostFocus(Xaml::RoutedEventArgs const&) override;
         void pressed(bool);
         void invoke() override;
-        virtual void clicked() {}
+        virtual void clicked();
         std::optional<event_token> command_token;
         weak_ref<Input::ICommand> subscribed;
         uint64_t commandRevision{};

@@ -25,26 +25,26 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         ~ItemsView();
         static constexpr int32_t DefaultCurrentItemIndex() { return -1; }
         static constexpr Mode DefaultSelectionMode() { return Mode::Single; }
-        View SelectedItems() { return model().SelectedItems(); }
-        void Select(int32_t index) { model().Select(index); }
-        void Deselect(int32_t index) { model().Deselect(index); }
+        View SelectedItems();
+        void Select(int32_t index);
+        void Deselect(int32_t index);
         bool IsSelected(int32_t);
-        void SelectAll() { model().SelectAllFlat(); }
-        void DeselectAll() { model().ClearSelection(); }
+        void SelectAll();
+        void DeselectAll();
         void InvertSelection();
         bool TryGetItemIndex(double, double, int32_t&);
         void StartBringItemIntoView(int32_t, Xaml::BringIntoViewOptions const&);
         Peer OnCreateAutomationPeer() override;
         Visual default_content() override;
-        Xaml::Thickness inset() override { return {}; }
+        Xaml::Thickness inset() override;
         void OnApplyTemplate() override;
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
         void replaced(Property const&, Object const&, Object const&) override;
         void changing_root(bool) override;
         Size ArrangeOverride(Size const&) override;
-        Model model() { return selection.get(); }
-        Repeater repeater() { return items.get(); }
-        Point reference() const { return navigationPoint; }
+        Model model();
+        Repeater repeater();
+        Point reference() const;
     private:
         struct Subscription
         {

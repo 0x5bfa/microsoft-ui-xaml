@@ -71,6 +71,9 @@
     <ClCompile Include="Microsoft.UI.Xaml\DependencyProperty\Property.cpp" />
     <WinUIFactoryUnit Include="0;1;2;3;4;5;6;7" />
     <ClCompile Include="@(WinUIFactoryUnit->'$(WinUICandidate)mux\WinUI.factories.%(Identity).g.cpp')" />
+    <!-- Shared translation units include guarded sections of each type's .cpp
+         in the original namespace and helper scope. Only the unguarded section
+         of the type's .cpp is compiled directly or by a generated factory unit. -->
     <ClCompile Include="Microsoft.UI.Xaml\FrameworkElement\Values.cpp" />
     <ClCompile Include="Microsoft.UI.Xaml\UIElement\UIElementLayout.cpp" />
     <ClCompile Include="Microsoft.UI.Xaml.Controls\Grid\LayoutControls.cpp" />

@@ -76,4 +76,12 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         auto source = drag();
         return source ? source.GetGrabbedItems() : com_array<Provider>{};
     }
+
+    TabViewItemAutomationPeer::TabViewItemAutomationPeer(Controls::TabViewItem const& value) : Base(value) {}
+
+    hstring TabViewItemAutomationPeer::GetClassNameCore() { return L"Microsoft.UI.Xaml.Controls.TabViewItem"; }
+
+    TabViewItemAutomationPeer::Type TabViewItemAutomationPeer::GetAutomationControlTypeCore() { return Type::TabItem; }
+
+    void TabViewItemAutomationPeer::AddToSelection() { Select(); }
 }

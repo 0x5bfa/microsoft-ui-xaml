@@ -9,9 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct NumberBoxValueChangedEventArgs : NumberBoxValueChangedEventArgsT<NumberBoxValueChangedEventArgs>
     {
-        NumberBoxValueChangedEventArgs(double oldValue, double newValue) : previous(oldValue), current(newValue) {}
-        double OldValue() const { return previous; }
-        double NewValue() const { return current; }
+        NumberBoxValueChangedEventArgs(double oldValue, double newValue);
+        double OldValue() const;
+        double NewValue() const;
     private:
         double const previous, current;
     };

@@ -11,8 +11,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     struct ExceptionRoutedEventArgs : ExceptionRoutedEventArgsT<ExceptionRoutedEventArgs, Xaml::implementation::RoutedEventArgs>
     {
         ExceptionRoutedEventArgs() = default;
-        explicit ExceptionRoutedEventArgs(hstring const& value) : message(value) {}
-        hstring ErrorMessage() const { return message; }
+        explicit ExceptionRoutedEventArgs(hstring const& value);
+        hstring ErrorMessage() const;
         hstring message;
     };
 }

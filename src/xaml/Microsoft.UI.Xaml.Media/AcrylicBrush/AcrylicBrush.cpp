@@ -252,4 +252,20 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         }
         Brush::changed(key);
     }
+
+    AcrylicBrush::~AcrylicBrush() { cancel_transition(); }
+
+    winrt::Windows::UI::Color AcrylicBrush::DefaultTintColor() { return { 204, 255, 255, 255 }; }
+
+    void AcrylicBrush::CoerceToZeroOneRange(double& value) { value = std::clamp(value, 0., 1.); }
+
+    void AcrylicBrush::CoerceToZeroOneRange_Nullable(winrt::Windows::Foundation::IReference<double>& value)
+    {
+        if (value && (value.Value() < 0 || value.Value() > 1))
+            value = std::clamp(value.Value(), 0., 1.);
+    }
+
+    double AcrylicBrush::DefaultTintOpacity() { return 1.; }
+
+    winrt::Windows::Foundation::TimeSpan AcrylicBrush::DefaultTintTransitionDuration() { return std::chrono::milliseconds(500); }
 }

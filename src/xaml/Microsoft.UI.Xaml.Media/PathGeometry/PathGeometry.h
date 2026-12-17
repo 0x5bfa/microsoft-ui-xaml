@@ -9,12 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct PathGeometry : generated::PathGeometryT<PathGeometry>
     {
-        Object initial(Property const& key) override
-        {
-            if (&key != &FiguresDescriptor) return Geometry::initial(key);
-            if (!list.get()) list.set(Media::PathFigureCollection());
-            return list.get();
-        }
+        Object initial(Property const& key) override;
 
         mux::runtime::tracker_ref<Media::PathFigureCollection> list{ tracking };
     };

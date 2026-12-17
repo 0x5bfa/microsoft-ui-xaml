@@ -9,9 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct GridViewHeaderItem : generated::GridViewHeaderItemT<GridViewHeaderItem>
     {
-        Peer OnCreateAutomationPeer() override
-        {
-            return Automation::Peers::GridViewHeaderItemAutomationPeer(self().as<Controls::GridViewHeaderItem>());
-        }
+        Peer OnCreateAutomationPeer() override;
     };
 }

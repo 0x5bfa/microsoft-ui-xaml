@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
     struct RenderedEventArgs : RenderedEventArgsT<RenderedEventArgs>
     {
         using Span = winrt::Windows::Foundation::TimeSpan;
-        explicit RenderedEventArgs(Span time) : value(time) {}
-        Span FrameDuration() { return value; }
+        explicit RenderedEventArgs(Span time);
+        Span FrameDuration();
         Span value;
     };
 }

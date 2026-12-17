@@ -56,66 +56,24 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
         for (auto const& value : values) get_self<TextElement>(value.template as<Element>())->parent = parent;
     }
 
-    void InlineCollection::attach(Target const& parent) { attach_children(*this, parent); }
-    void BlockCollection::attach(Target const& parent) { attach_children(*this, parent); }
+#define WINUI_XAML_TEXTCONTENT
+#include "xaml/Microsoft.UI.Xaml.Documents/InlineCollection/InlineCollection.cpp"
+#undef WINUI_XAML_TEXTCONTENT
+#define WINUI_XAML_TEXTCONTENT
+#include "xaml/Microsoft.UI.Xaml.Documents/BlockCollection/BlockCollection.cpp"
+#undef WINUI_XAML_TEXTCONTENT
 
-    Documents::InlineCollection Span::Inlines()
-    {
-        if (!inlines.get())
-        {
-            auto list = make_self<InlineCollection>();
-            list->attach(self());
-            inlines.set(list.as<Documents::InlineCollection>());
-        }
-        return inlines.get();
-    }
+#define WINUI_XAML_TEXTCONTENT
+#include "xaml/Microsoft.UI.Xaml.Documents/Span/Span.cpp"
+#undef WINUI_XAML_TEXTCONTENT
 
-    void Span::Inlines(Documents::InlineCollection const& list)
-    {
-        auto old = inlines.get();
-        if (old == list) return;
-        if (list) get_self<InlineCollection>(list)->attach(self());
-        if (old) get_self<InlineCollection>(old)->attach(nullptr);
-        inlines.set(list);
-        invalidate();
-    }
+#define WINUI_XAML_TEXTCONTENT
+#include "xaml/Microsoft.UI.Xaml.Documents/Paragraph/Paragraph.cpp"
+#undef WINUI_XAML_TEXTCONTENT
 
-    Documents::InlineCollection Paragraph::Inlines()
-    {
-        if (!inlines.get())
-        {
-            auto list = make_self<InlineCollection>();
-            list->attach(self());
-            inlines.set(list.as<Documents::InlineCollection>());
-        }
-        return inlines.get();
-    }
-
-    Xaml::FrameworkElement TextElement::host()
-    {
-        auto value = parent.get();
-        while (auto ancestor = value.try_as<Element>()) value = get_self<TextElement>(ancestor)->parent.get();
-        return value.try_as<Xaml::FrameworkElement>();
-    }
-
-    void TextElement::invalidate() { invalidate_parent(parent.get()); }
-
-    Xaml::XamlRoot TextElement::XamlRoot()
-    {
-        auto owner = host();
-        return owner ? owner.XamlRoot() : root.get();
-    }
-
-    TextElement::Object TextElement::FindName(hstring const& key)
-    {
-        if (auto owner = host()) return owner.FindName(key);
-        return name == key ? self() : nullptr;
-    }
-
-    TextElement::Pointer TextElement::ElementStart() { return make<TextPointer>(self(), host(), first, Direction::Forward); }
-    TextElement::Pointer TextElement::ContentStart() { return make<TextPointer>(self(), host(), first + 1, Direction::Forward); }
-    TextElement::Pointer TextElement::ContentEnd() { return make<TextPointer>(self(), host(), std::max(first + 1, last - 1), Direction::Backward); }
-    TextElement::Pointer TextElement::ElementEnd() { return make<TextPointer>(self(), host(), last, Direction::Backward); }
+#define WINUI_XAML_TEXTCONTENT
+#include "xaml/Microsoft.UI.Xaml.Documents/TextElement/TextElement.cpp"
+#undef WINUI_XAML_TEXTCONTENT
 }
 
 namespace mux::runtime

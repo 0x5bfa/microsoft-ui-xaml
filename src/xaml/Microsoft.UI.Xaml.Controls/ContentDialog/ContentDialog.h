@@ -19,9 +19,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Modifiers = mux::runtime::Modifiers;
 
         ContentDialog();
-        static bool DefaultIsPrimaryButtonEnabled() { return true; }
-        static bool DefaultIsSecondaryButtonEnabled() { return true; }
-        Operation ShowAsync() { return ShowAsync(Placement::Popup); }
+        static bool DefaultIsPrimaryButtonEnabled();
+        static bool DefaultIsSecondaryButtonEnabled();
+        Operation ShowAsync();
         Operation ShowAsync(Placement);
         void Hide();
         void changing_root(bool) override;
@@ -31,12 +31,12 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void update_state(bool) override;
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
-        Xaml::Thickness inset() override { return {}; }
+        Xaml::Thickness inset() override;
         void paint(Surface&, Rect const&, double) override;
         Peer OnCreateAutomationPeer() override;
-        bool showing() const { return visible; }
-        bool is_in_place() const { return inPlace; }
-        bool is_closing() const { return closing; }
+        bool showing() const;
+        bool is_in_place() const;
+        bool is_closing() const;
         hstring automation_name();
 
     private:

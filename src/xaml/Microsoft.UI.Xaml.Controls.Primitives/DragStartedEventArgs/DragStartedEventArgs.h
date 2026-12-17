@@ -10,10 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct DragStartedEventArgs : DragStartedEventArgsT<DragStartedEventArgs, Xaml::implementation::RoutedEventArgs>
     {
-        DragStartedEventArgs(double x, double y) :
-            m_x(x), m_y(y) {}
-        double HorizontalOffset() const { return m_x; }
-        double VerticalOffset() const { return m_y; }
+        DragStartedEventArgs(double x, double y);
+        double HorizontalOffset() const;
+        double VerticalOffset() const;
 
     private:
         double m_x, m_y;

@@ -594,6 +594,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         return Automation::Peers::RatingControlAutomationPeer(self().as<Controls::RatingControl>());
     }
+
+    int32_t RatingControl::DefaultInitialSetValue() { return 1; }
+
+    bool RatingControl::DefaultIsClearEnabled() { return true; }
+
+    int32_t RatingControl::DefaultMaxRating() { return 5; }
+
+    double RatingControl::DefaultValue() { return -1; }
+
+    double RatingControl::DefaultPlaceholderValue() { return -1; }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
@@ -601,23 +611,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     using Controls::implementation::bar_resource;
     namespace formatting = winrt::Windows::Globalization::NumberFormatting;
 
-    hstring RatingControlAutomationPeer::GetLocalizedControlTypeCore()
-    {
-        return bar_resource(L"RatingLocalizedControlType", L"Rating Slider");
-    }
-
-    AutomationPeer::Object RatingControlAutomationPeer::GetPatternCore(Pattern const& pattern)
-    {
-        if (pattern == Pattern::Value) return get_strong().as<Automation::Provider::IValueProvider>();
-        if (pattern == Pattern::RangeValue) return get_strong().as<Automation::Provider::IRangeValueProvider>();
-        return FrameworkElementAutomationPeer::GetPatternCore(pattern);
-    }
-
-    void RatingControlAutomationPeer::SetValue(hstring const& value)
-    {
-        formatting::DecimalFormatter formatter;
-        if (auto parsed = formatter.ParseDouble(value)) SetValue(parsed.Value());
-    }
+#define WINUI_XAML_RATINGCONTROL
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/RatingControlAutomationPeer/RatingControlAutomationPeer.cpp"
+#undef WINUI_XAML_RATINGCONTROL
 
     RatingControlAutomationPeer::RatingValue::operator hstring() const
     {

@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     struct WindowCreatedEventArgs : mux::runtime::Tracked<WindowCreatedEventArgs,
         WindowCreatedEventArgsT<WindowCreatedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        explicit WindowCreatedEventArgs(Xaml::Window const& value) { window.set(value); }
-        Xaml::Window Window() const { return window.get(); }
+        explicit WindowCreatedEventArgs(Xaml::Window const& value);
+        Xaml::Window Window() const;
 
     private:
         mux::runtime::tracker_ref<Xaml::Window> window{ tracking };

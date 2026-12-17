@@ -12,10 +12,10 @@ namespace winrt::Microsoft::UI::Xaml::Navigation::implementation
     {
         using Transition = Media::Animation::NavigationTransitionInfo;
 
-        bool IsNavigationStackEnabled() { tracking.check_thread(); return enabled; }
-        void IsNavigationStackEnabled(bool value) { tracking.check_thread(); enabled = value; }
-        Transition TransitionInfoOverride() { tracking.check_thread(); return transition.get(); }
-        void TransitionInfoOverride(Transition const& value) { tracking.check_thread(); transition.set(value); }
+        bool IsNavigationStackEnabled();
+        void IsNavigationStackEnabled(bool value);
+        Transition TransitionInfoOverride();
+        void TransitionInfoOverride(Transition const& value);
 
     private:
         bool enabled{};

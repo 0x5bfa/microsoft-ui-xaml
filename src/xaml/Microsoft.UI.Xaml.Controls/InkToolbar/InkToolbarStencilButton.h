@@ -10,13 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct InkToolbarStencilButton : generated::InkToolbarStencilButtonT<InkToolbarStencilButton>
     {
-        static bool DefaultIsRulerItemVisible() { return true; }
-        static bool DefaultIsProtractorItemVisible() { return true; }
-        InkToolbarStencilButton()
-        {
-            SetMenuKind(Controls::InkToolbarMenuKind::Stencil);
-            initialize(DefaultStyleKeyDescriptor, box_value(hstring(name_of<Controls::InkToolbarStencilButton>())));
-        }
+        static bool DefaultIsRulerItemVisible();
+        static bool DefaultIsProtractorItemVisible();
+        InkToolbarStencilButton();
 
         // NOTE: Ruler / Protractor / SelectedStencil / IsRulerItemVisible / IsProtractorItemVisible are generated
         // DEPENDENCY PROPERTIES (inherited from InkToolbarStencilButtonProperties). The container sets Ruler/
@@ -32,7 +28,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void SetL3StencilItemCheck(Controls::InkToolbarStencilKind stencilKind, bool check);
         void SetAllStencilItemsCheck(bool check);
         unsigned NumberOfStencils();
-        bool HasL3() override { return NumberOfStencils() > 1 && InkToolbarMenuButton::HasL3(); }
+        bool HasL3() override;
         bool IsAnyStencilSelected();
         void PrepareFlyout();
         void UpdateIcon(Controls::InkToolbarStencilKind kind);

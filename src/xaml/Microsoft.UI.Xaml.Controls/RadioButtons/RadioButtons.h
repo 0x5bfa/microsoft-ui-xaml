@@ -14,9 +14,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         ~RadioButtons();
         void enable_test_hooks(bool);
         struct Metrics { int32_t rows{ -1 }, columns{ -1 }, larger{ -1 }; };
-        Metrics metrics() const { return m_metrics; }
-        static int32_t DefaultMaxColumns() { return 1; }
-        static int32_t DefaultSelectedIndex() { return -1; }
+        Metrics metrics() const;
+        static int32_t DefaultMaxColumns();
+        static int32_t DefaultSelectedIndex();
         Visual ContainerFromIndex(int32_t);
         Peer OnCreateAutomationPeer() override;
         Visual default_content() override;

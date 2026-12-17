@@ -10,8 +10,8 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
     struct LayoutsTestHooksLinedFlowLayoutInvalidatedEventArgs : LayoutsTestHooksLinedFlowLayoutInvalidatedEventArgsT<LayoutsTestHooksLinedFlowLayoutInvalidatedEventArgs>
     {
         using Trigger = Controls::LinedFlowLayoutInvalidationTrigger;
-        explicit LayoutsTestHooksLinedFlowLayoutInvalidatedEventArgs(Trigger value) : trigger(value) {}
-        Trigger InvalidationTrigger() { return trigger; }
+        explicit LayoutsTestHooksLinedFlowLayoutInvalidatedEventArgs(Trigger value);
+        Trigger InvalidationTrigger();
         Trigger trigger;
     };
 }

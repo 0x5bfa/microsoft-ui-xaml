@@ -38,4 +38,19 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
                 if (auto name = Automation::AutomationProperties::GetName(parent); !name.empty()) return name;
         return FrameworkElementAutomationPeer::GetNameCore();
     }
+
+    FlyoutPresenterAutomationPeer::FlyoutPresenterAutomationPeer(Controls::FlyoutPresenter const& value)
+    {
+        if (!value) throw hresult_invalid_argument();
+        owner = value;
+    }
+
+    FlyoutPresenterAutomationPeer::Type FlyoutPresenterAutomationPeer::GetAutomationControlTypeCore() { return Type::Pane; }
+
+    hstring FlyoutPresenterAutomationPeer::GetClassNameCore() { return L"Flyout"; }
+
+    FlyoutPresenterAutomationPeer::Object FlyoutPresenterAutomationPeer::GetPatternCore(Pattern const& pattern)
+    {
+        return pattern == Pattern::Invoke ? get_strong().as<Object>() : FrameworkElementAutomationPeer::GetPatternCore(pattern);
+    }
 }

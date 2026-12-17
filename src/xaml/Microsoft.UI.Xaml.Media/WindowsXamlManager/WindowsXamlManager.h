@@ -21,10 +21,10 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
         static Manager InitializeForCurrentThread();
         static Manager GetForCurrentThread();
         static WindowsXamlManager& current();
-        event_token XamlShutdownCompletedOnThread(Handler const& value) { return completed.add(value); }
-        void XamlShutdownCompletedOnThread(event_token const& token) noexcept { completed.remove(token); }
+        event_token XamlShutdownCompletedOnThread(Handler const& value);
+        void XamlShutdownCompletedOnThread(event_token const& token) noexcept;
         // The dispatcher owns the apartment lifetime, including the interval between islands.
-        void Close() { if (!shuttingDown) verify(); }
+        void Close();
         void verify();
         void shutdown(Shutdown const&);
         UI::Composition::Compositor compositor{ nullptr };

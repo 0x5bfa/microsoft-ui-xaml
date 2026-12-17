@@ -9,17 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct PathIconSource : generated::PathIconSourceT<PathIconSource>
     {
-        Controls::IconElement CreateIconElementCore() override
-        {
-            Controls::PathIcon icon;
-            icon.Data(Data());
-            return icon;
-        }
+        Controls::IconElement CreateIconElementCore() override;
 
-        Identifier GetIconElementPropertyCore(Identifier const& key) override
-        {
-            if (key == DataProperty()) return Controls::PathIcon::DataProperty();
-            return IconSource::GetIconElementPropertyCore(key);
-        }
+        Identifier GetIconElementPropertyCore(Identifier const& key) override;
     };
 }

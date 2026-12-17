@@ -8,13 +8,9 @@
 
 namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
-    GeometryCollection::GeometryCollection()
-    {
-        validate = [this](auto const&, auto const& next)
-        {
-            mux::runtime::validate_group<Media::GeometryGroup, Media::GeometryCollection>(next, get_strong().as<Media::GeometryCollection>(), nullptr);
-        };
-    }
+#define WINUI_XAML_GEOMETRYGROUP
+#include "xaml/Microsoft.UI.Xaml.Media/GeometryCollection/GeometryCollection.cpp"
+#undef WINUI_XAML_GEOMETRYGROUP
 
     void GeometryGroup::replacing(Property const& key, Object const& old, Object const& next)
     {
@@ -26,5 +22,12 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
             for (auto const& child : values) pending.push_back(child);
             mux::runtime::validate_group<Media::GeometryGroup, Media::GeometryCollection>(std::move(pending), nullptr, get_strong().as<Media::GeometryGroup>());
         }
+    }
+
+    GeometryGroup::Object GeometryGroup::initial(Property const& key)
+    {
+        if (&key != &ChildrenDescriptor) return Geometry::initial(key);
+        if (!list.get()) list.set(Media::GeometryCollection());
+        return list.get();
     }
 }

@@ -10,13 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     struct AppBarButtonAutomationPeer : AppBarButtonAutomationPeerT<AppBarButtonAutomationPeer, ButtonAutomationPeer>
     {
         using PeerBase = AppBarButtonAutomationPeerT<AppBarButtonAutomationPeer, ButtonAutomationPeer>;
-        explicit AppBarButtonAutomationPeer(Controls::AppBarButton const& value) : PeerBase(value) {}
-        hstring GetClassNameCore() override { return L"AppBarButton"; }
-        Type GetAutomationControlTypeCore() override
-        {
-            auto type = FrameworkElementAutomationPeer::GetAutomationControlTypeCore();
-            return type == Type::Custom ? Type::Button : type;
-        }
+        explicit AppBarButtonAutomationPeer(Controls::AppBarButton const& value);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
         hstring GetNameCore() override;
         hstring GetLocalizedControlTypeCore() override;
         hstring GetAcceleratorKeyCore() override;

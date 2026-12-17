@@ -18,13 +18,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void UninitializeForContext(const Controls::VirtualizingLayoutContext& context);
         void OnLineArranged(int startIndex, int countInLine, double lineSize, const Controls::VirtualizingLayoutContext& context);
 
-        FlowLayoutAlgorithm& FlowAlgorithm() { return m_flowAlgorithm; }
-        double TotalLineSize() const { return m_totalLineSize; }
-        int TotalLinesMeasured() const { return m_totalLinesMeasured; }
-        double TotalItemsPerLine() const { return m_totalItemsPerLine; }
+        FlowLayoutAlgorithm& FlowAlgorithm();
+        double TotalLineSize() const;
+        int TotalLinesMeasured() const;
+        double TotalItemsPerLine() const;
 
-        winrt::Windows::Foundation::Size SpecialElementDesiredSize() const { return m_specialElementDesiredSize; }
-        void SpecialElementDesiredSize(winrt::Windows::Foundation::Size value) { m_specialElementDesiredSize = value; }
+        winrt::Windows::Foundation::Size SpecialElementDesiredSize() const;
+        void SpecialElementDesiredSize(winrt::Windows::Foundation::Size value);
 
     private:
         FlowLayoutAlgorithm m_flowAlgorithm{ tracking };

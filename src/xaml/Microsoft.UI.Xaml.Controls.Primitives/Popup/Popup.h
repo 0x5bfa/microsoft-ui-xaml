@@ -15,21 +15,21 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         using Link = UI::Content::ContentExternalBackdropLink;
         Popup();
         Object initial(Property const&) override;
-        static bool DefaultShouldConstrainToRootBounds() { return true; }
+        static bool DefaultShouldConstrainToRootBounds();
         bool IsConstrainedToRootBounds();
-        Mode ActualPlacement() { tracking.check_thread(); return actual; }
+        Mode ActualPlacement();
         void replacing(Property const&, Object const&, Object const&) override;
         void replaced(Property const&, Object const&, Object const&) override;
         void changing_root(bool) override;
         void prepare() override;
-        Size ArrangeOverride(Size const&) override { return {}; }
+        Size ArrangeOverride(Size const&) override;
         Peer OnCreateAutomationPeer() override;
 
         // The child lives in the popup layer. Including it in children() would
         // also paint it in the declaring panel, subject to that panel's clip.
         void present(Surface&, Size);
         void dismiss();
-        bool modal() const { return !!dialog.get(); }
+        bool modal() const;
         weak_ref<Controls::ContentDialog> dialog;
         std::function<bool(mux::runtime::Key, mux::runtime::Modifiers)> dialogKey;
         std::function<void()> onDismissed;

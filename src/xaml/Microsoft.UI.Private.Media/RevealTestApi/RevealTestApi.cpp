@@ -77,4 +77,12 @@ namespace winrt::Microsoft::UI::Private::Media::implementation
     {
         return implementation_of<RevealHoverLight>(value)->pointerOver;
     }
+
+    RevealTestApi::Theme RevealTestApi::TargetTheme() { return theme; }
+
+    void RevealTestApi::TargetTheme(Theme const& value) { theme = value; }
+
+    Media::RevealBorderLight RevealTestApi::GetAsRevealBorderLight(Light const& value) { return value.as<Media::RevealBorderLight>(); }
+
+    Media::RevealHoverLight RevealTestApi::GetAsRevealHoverLight(Light const& value) { return value.as<Media::RevealHoverLight>(); }
 }

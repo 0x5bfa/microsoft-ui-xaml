@@ -441,15 +441,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         return Automation::Peers::PagerControlAutomationPeer(self().as<Controls::PagerControl>());
     }
+
+    bool PagerControl::DefaultButtonPanelAlwaysShowFirstLastPageIndex() { return true; }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    com_array<AutomationPeer::Provider> PagerControlAutomationPeer::GetSelection()
-    {
-        if (auto pager = Owner().try_as<Controls::PagerControl>())
-            if (auto item = get_self<Controls::implementation::PagerControl>(pager)->GetSelectedItem())
-                if (auto current = CreatePeerForElement(item)) return { ProviderFromPeer(current) };
-        return {};
-    }
+#define WINUI_XAML_PAGERCONTROL
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/PagerControlAutomationPeer/PagerControlAutomationPeer.cpp"
+#undef WINUI_XAML_PAGERCONTROL
 }

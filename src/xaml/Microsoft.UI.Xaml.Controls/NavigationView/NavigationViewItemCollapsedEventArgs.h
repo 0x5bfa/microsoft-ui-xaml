@@ -12,19 +12,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             NavigationViewItemCollapsedEventArgsT<NavigationViewItemCollapsedEventArgs,
                 ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        NavigationViewItemCollapsedEventArgs(Controls::NavigationView const& view, Controls::NavigationViewItemBase const& value)
-        {
-            owner.set(view);
-            container.set(value);
-        }
+        NavigationViewItemCollapsedEventArgs(Controls::NavigationView const& view, Controls::NavigationViewItemBase const& value);
 
-        Controls::NavigationViewItemBase CollapsedItemContainer() { return container.get(); }
-        IInspectable CollapsedItem()
-        {
-            if (auto value = item.get()) return value;
-            if (auto view = owner.get()) item.set(view.MenuItemFromContainer(container.get()));
-            return item.get();
-        }
+        Controls::NavigationViewItemBase CollapsedItemContainer();
+        IInspectable CollapsedItem();
 
     private:
         mux::runtime::tracker_ref<Controls::NavigationView> owner{ tracking };

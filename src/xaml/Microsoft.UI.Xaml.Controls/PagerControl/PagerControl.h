@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct PagerControl : generated::PagerControlT<PagerControl>
     {
         PagerControl();
-        static bool DefaultButtonPanelAlwaysShowFirstLastPageIndex() { return true; }
+        static bool DefaultButtonPanelAlwaysShowFirstLastPageIndex();
         Visual default_content() override;
         void OnApplyTemplate() override;
         Peer OnCreateAutomationPeer() override;

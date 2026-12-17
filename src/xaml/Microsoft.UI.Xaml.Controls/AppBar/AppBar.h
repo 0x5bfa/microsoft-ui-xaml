@@ -31,10 +31,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 
     protected:
         Controls::Grid make_row(bool commands);
-        virtual bool hosted_in_flyout() { return false; }
-        virtual bool uses_content_height() { return false; }
-        virtual float expansion_height() { return contentHeight; }
-        virtual void toggle_expansion() { IsOpen(!IsOpen()); }
+        virtual bool hosted_in_flyout();
+        virtual bool uses_content_height();
+        virtual float expansion_height();
+        virtual void toggle_expansion();
         bool opens_up();
         bool contains(Visual const&);
         float compactHeight{ 48 }, minimalHeight{ 24 }, contentHeight{};

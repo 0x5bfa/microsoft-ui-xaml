@@ -13,8 +13,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Value = winrt::Windows::Foundation::TimeSpan;
         using Reference = winrt::Windows::Foundation::IReference<Value>;
         static hstring DefaultClockIdentifier();
-        static int32_t DefaultMinuteIncrement() { return 1; }
-        static Value DefaultTime() { return Value{ -1 }; }
+        static int32_t DefaultMinuteIncrement();
+        static Value DefaultTime();
         void loaded(bool, bool) override;
         Visual default_content() override;
         void OnApplyTemplate() override;

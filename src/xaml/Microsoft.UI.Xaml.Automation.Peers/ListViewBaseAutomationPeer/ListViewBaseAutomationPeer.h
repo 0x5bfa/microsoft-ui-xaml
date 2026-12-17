@@ -10,12 +10,12 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     struct ListViewBaseAutomationPeer : generated::ListViewBaseAutomationPeerT<ListViewBaseAutomationPeer>
     {
         ListViewBaseAutomationPeer() = default;
-        explicit ListViewBaseAutomationPeer(Controls::ListViewBase const& value) { owner = value; }
+        explicit ListViewBaseAutomationPeer(Controls::ListViewBase const& value);
         Object GetPatternCore(Pattern const&) override;
         collections::IVector<Peer> GetChildrenCore() override;
         Peers::ItemAutomationPeer OnCreateItemAutomationPeer(Object const&) override;
         bool IsOffscreenCore() override;
         hstring DropEffect();
-        com_array<hstring> DropEffects() { return { DropEffect() }; }
+        com_array<hstring> DropEffects();
     };
 }

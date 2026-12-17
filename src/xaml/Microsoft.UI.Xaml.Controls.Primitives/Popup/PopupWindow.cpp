@@ -95,37 +95,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
         }
     };
 
-    bool Popup::IsConstrainedToRootBounds()
-    {
-        return ShouldConstrainToRootBounds() || !host() || !host()->composition || !XamlRoot().ContentIsland();
-    }
-
-    Container Popup::window_parent(Rect bounds)
-    {
-        auto root = XamlRoot();
-        auto site = window;
-        if (!site)
-        {
-            site = std::make_shared<PopupWindow>();
-            site->connect(root, host()->composition.Compositor());
-            if (!openPopup || XamlRoot() != root) return nullptr;
-            window = site;
-        }
-        if (bounds.Width <= 0 || bounds.Height <= 0)
-        {
-            site->bridge.Hide();
-            return nullptr;
-        }
-        auto converter = root.CoordinateConverter();
-        auto screen = converter.ConvertLocalToScreen(bounds);
-        screen.Width = std::max(1, screen.Width);
-        screen.Height = std::max(1, screen.Height);
-        auto position = converter.ConvertScreenToLocal(winrt::Windows::Graphics::PointInt32{ screen.X, screen.Y });
-        *site->offset = position;
-        site->content.Offset({ -position.X, -position.Y, 0 });
-        site->content.Size({ bounds.Width, bounds.Height });
-        site->bridge.MoveAndResize(screen);
-        if (window == site && !site->bridge.IsVisible()) site->bridge.Show();
-        return site->content;
-    }
+#define WINUI_XAML_FROM_POPUPWINDOW
+#include "xaml/Microsoft.UI.Xaml.Controls.Primitives/Popup/Popup.cpp"
+#undef WINUI_XAML_FROM_POPUPWINDOW
 }

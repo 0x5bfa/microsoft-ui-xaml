@@ -12,10 +12,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         Peer OnCreateAutomationPeer() override;
         using Position = Documents::TextPointer;
-        Controls::RichTextBlock ContentSource() { return source.get(); }
+        Controls::RichTextBlock ContentSource();
         Position ContentStart();
         Position ContentEnd();
-        double BaselineOffset() { return body.get() ? body.get().BaselineOffset() : 0; }
+        double BaselineOffset();
         Position GetPositionFromPoint(winrt::Windows::Foundation::Point const&);
         void connect_source(Controls::RichTextBlock const&, uint32_t offset, uint32_t revision);
         void replacing(Property const&, Object const&, Object const&) override;

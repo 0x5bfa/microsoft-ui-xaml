@@ -13,24 +13,21 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct TeachingTip : generated::TeachingTipT<TeachingTip>
     {
         TeachingTip();
-        static bool DefaultShouldConstrainToRootBounds() { return true; }
+        static bool DefaultShouldConstrainToRootBounds();
         Visual default_content() override;
-        Xaml::Thickness inset() override { return {}; }
+        Xaml::Thickness inset() override;
         void paint(Surface&, Rect const&, double) override;
         Peer OnCreateAutomationPeer() override;
         void OnApplyTemplate() override;
         void OnContentChanged(Object const&, Object const&) override;
         void replaced(Property const&, Object const&, Object const&) override;
         void loaded(bool, bool) override;
-        bool IsIdle() const noexcept { return !m_animating && !m_closing; }
+        bool IsIdle() const noexcept;
 
     private:
         using Hooks = UI::Private::Controls::implementation::TeachingTipTestHooks;
         friend Hooks;
-        void Notify(event<Hooks::Handler>& handler)
-        {
-            if (handler) handler(self().as<Controls::TeachingTip>(), nullptr);
-        }
+        void Notify(event<Hooks::Handler>& handler);
         void UpdateIdle();
         void UpdateShadow();
         static void UpdateElevation(Visual const&, float);
@@ -66,10 +63,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         bool UpdateTail();
         void UpdateDefaultTail();
         void UpdateSizeBasedTemplateSettings();
-        static void TrySetCenterPoint(Visual const& element, Vector const& center)
-        {
-            if (element) element.CenterPoint(center);
-        }
+        static void TrySetCenterPoint(Visual const& element, Vector const& center);
         Mode GetFlowDirectionAdjustedPlacement(Mode const&);
         std::tuple<Mode, bool> DetermineEffectivePlacement();
         std::tuple<Mode, bool> DetermineEffectivePlacementTargeted(double, double);
@@ -123,8 +117,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         double MinimumTipEdgeToTailCenter();
 
         Xaml::CornerRadius GetTeachingTipCornerRadius();
-        double TopLeftCornerRadius() { return GetTeachingTipCornerRadius().TopLeft; }
-        double TopRightCornerRadius() { return GetTeachingTipCornerRadius().TopRight; }
+        double TopLeftCornerRadius();
+        double TopRightCornerRadius();
 
         static bool constexpr IsPlacementTop(TeachingTipPlacementMode placement) {
             return placement == TeachingTipPlacementMode::Top ||
@@ -148,18 +142,18 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         }
 
         // These values are shifted by one because this is the 1px highlight that sits adjacent to the tip border.
-        inline Xaml::Thickness BottomPlacementTopRightHighlightMargin(double width, double height) { return { (width / 2) + (TailShortSideLength() - 1.0), 0, (TopRightCornerRadius() - 1.0), 0 }; }
-        inline Xaml::Thickness BottomRightPlacementTopRightHighlightMargin(double width, double height) { return { MinimumTipEdgeToTailEdgeMargin() + TailLongSideLength() - 1.0, 0, (TopRightCornerRadius() - 1.0), 0 }; }
-        inline Xaml::Thickness BottomLeftPlacementTopRightHighlightMargin(double width, double height) { return { width - (MinimumTipEdgeToTailEdgeMargin() + 1.0), 0, (TopRightCornerRadius() - 1.0), 0 }; }
+        Xaml::Thickness BottomPlacementTopRightHighlightMargin(double width, double height);
+        Xaml::Thickness BottomRightPlacementTopRightHighlightMargin(double width, double height);
+        Xaml::Thickness BottomLeftPlacementTopRightHighlightMargin(double width, double height);
         static inline Xaml::Thickness constexpr OtherPlacementTopRightHighlightMargin(double width, double height) { return { 0, 0, 0, 0 }; }
 
-        inline Xaml::Thickness BottomPlacementTopLeftHighlightMargin(double width, double height) { return { (TopLeftCornerRadius() - 1.0), 0, (width / 2) + (TailShortSideLength() - 1.0), 0 }; }
-        inline Xaml::Thickness BottomRightPlacementTopLeftHighlightMargin(double width, double height) { return { (TopLeftCornerRadius() - 1.0), 0, width - (MinimumTipEdgeToTailEdgeMargin() + 1.0), 0 }; }
-        inline Xaml::Thickness BottomLeftPlacementTopLeftHighlightMargin(double width, double height) { return { (TopLeftCornerRadius() - 1.0), 0, MinimumTipEdgeToTailEdgeMargin() + TailLongSideLength() - 1.0, 0 }; }
-        inline Xaml::Thickness TopEdgePlacementTopLeftHighlightMargin(double width, double height) { return { (TopLeftCornerRadius() - 1.0), 1, (TopRightCornerRadius() - 1.0), 0 }; }
+        Xaml::Thickness BottomPlacementTopLeftHighlightMargin(double width, double height);
+        Xaml::Thickness BottomRightPlacementTopLeftHighlightMargin(double width, double height);
+        Xaml::Thickness BottomLeftPlacementTopLeftHighlightMargin(double width, double height);
+        Xaml::Thickness TopEdgePlacementTopLeftHighlightMargin(double width, double height);
         // Shifted by one since the tail edge's border is not accounted for automatically.
-        inline Xaml::Thickness LeftEdgePlacementTopLeftHighlightMargin(double width, double height) { return { (TopLeftCornerRadius() - 1.0), 1, (TopRightCornerRadius() - 2.0), 0 }; }
-        inline Xaml::Thickness RightEdgePlacementTopLeftHighlightMargin(double width, double height) { return { (TopLeftCornerRadius() - 2.0), 1, (TopRightCornerRadius() - 1.0), 0 }; }
+        Xaml::Thickness LeftEdgePlacementTopLeftHighlightMargin(double width, double height);
+        Xaml::Thickness RightEdgePlacementTopLeftHighlightMargin(double width, double height);
 
         static inline double constexpr UntargetedTipFarPlacementOffset(float farWindowCoordinateInCoreWindowSpace, double tipSize, double offset) { return farWindowCoordinateInCoreWindowSpace - (tipSize + s_untargetedTipWindowEdgeMargin + offset); }
         static inline double constexpr UntargetedTipCenterPlacementOffset(float nearWindowCoordinateInCoreWindowSpace, float farWindowCoordinateInCoreWindowSpace, double tipSize, double nearOffset, double farOffset) { return ((static_cast<double>(nearWindowCoordinateInCoreWindowSpace) + static_cast<double>(farWindowCoordinateInCoreWindowSpace)) / 2)  - (tipSize / 2) + nearOffset - farOffset; }

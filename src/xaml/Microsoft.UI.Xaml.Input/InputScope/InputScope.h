@@ -11,11 +11,7 @@ namespace winrt::Microsoft::UI::Xaml::Input::implementation
     struct InputScope : generated::InputScopeT<InputScope>
     {
         using List = winrt::Windows::Foundation::Collections::IVector<Input::InputScopeName>;
-        List Names()
-        {
-            if (!names.get()) names.set(make<mux::runtime::ObjectVector<Input::InputScopeName>>());
-            return names.get();
-        }
+        List Names();
         mux::runtime::tracker_ref<List> names{ tracking };
     };
 }

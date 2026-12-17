@@ -2,6 +2,158 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_CALENDARSELECTION)
+    CalendarView::CalendarView()
+    {
+        initialize(SelectedDatesDescriptor, make<SelectedDatesVector>(get_weak()));
+        initialize(TemplateSettingsDescriptor, make<Primitives::implementation::CalendarViewTemplateSettings>());
+    }
+
+    bool CalendarView::same_day(Date left, Date right)
+    {
+        if (left == right) return true;
+        auto value = picking::calendar(L"GregorianCalendar");
+        return day_key(value, left) == day_key(value, right);
+    }
+
+    CalendarView::Day CalendarView::day_item(Date date)
+    {
+        if (DisplayMode() == Mode::Month)
+            for (auto const& cell : cells)
+                if (same_day(cell.date, date)) return cell.control.get().try_as<Day>();
+        return nullptr;
+    }
+
+    bool CalendarView::selected(Date date)
+    {
+        uint32_t index{};
+        return SelectedDates().IndexOf(date, index);
+    }
+
+    void CalendarView::validate_selection(Dates const& dates)
+    {
+        auto mode = SelectionMode();
+        if (mode == CalendarViewSelectionMode::None || (mode == CalendarViewSelectionMode::Single && dates.size() > 1))
+            throw hresult_error(E_FAIL, L"The current selection mode does not allow more dates.");
+        for (auto date : dates)
+            if (auto item = day_item(date); item && item.IsBlackout())
+                throw hresult_error(E_FAIL, L"A blackout date cannot be selected.");
+    }
+
+    void CalendarView::blackout(Date date)
+    {
+        auto selection = SelectedDates();
+        if (!selection.Size()) return;
+        Dates next;
+        for (auto value : selection) if (!same_day(value, date)) next.push_back(value);
+        if (next.size() != selection.Size()) selection.ReplaceAll(next);
+    }
+
+    void CalendarView::selection_changed(Dates const& before, Dates const& after)
+    {
+        auto value = picking::calendar(L"GregorianCalendar");
+        std::map<int, Date> prior, current;
+        for (auto date : before) prior.try_emplace(day_key(value, date), date);
+        for (auto date : after) current.try_emplace(day_key(value, date), date);
+        Dates added, removed;
+        for (auto [day, date] : current) if (!prior.contains(day)) added.push_back(date);
+        for (auto [day, date] : prior) if (!current.contains(day)) removed.push_back(date);
+        if (added.empty() && removed.empty()) return;
+        refresh_items();
+        auto args = make<CalendarViewSelectedDatesChangedEventArgs>(added, removed);
+        raise<winrt::Windows::Foundation::TypedEventHandler<Controls::CalendarView, Controls::CalendarViewSelectedDatesChangedEventArgs>>(
+            L"Microsoft.UI.Xaml.Controls.CalendarView.SelectedDatesChanged", self().as<Controls::CalendarView>(), args);
+        selection_automation(added, removed);
+    }
+
+    void CalendarView::activate(Date date, Xaml::FocusState focus)
+    {
+        if (!IsEnabled()) return;
+        Xaml::implementation::ElementSoundPlayer::request(Xaml::ElementSoundKind::Invoke, self());
+        if (DisplayMode() != Mode::Month)
+        {
+            auto previous = picking::calendar(CalendarIdentifier());
+            previous.SetDateTime(display);
+            auto target = picking::calendar(CalendarIdentifier());
+            target.SetDateTime(date);
+            if (DisplayMode() == Mode::Decade)
+            {
+                int month = previous.Month();
+                if (target.FirstMonthInThisYear() <= target.LastMonthInThisYear())
+                    month = std::clamp(month, target.FirstMonthInThisYear(), target.LastMonthInThisYear());
+                target.Month(month);
+            }
+            target.Day(std::clamp(previous.Day(), target.FirstDayInThisMonth(), target.LastDayInThisMonth()));
+            display = target.GetDateTime();
+            zoom(-1);
+            if (focus == Xaml::FocusState::Keyboard) focus_date(display);
+            return;
+        }
+        if (SelectionMode() == CalendarViewSelectionMode::None) return;
+        if (auto item = day_item(date); item && item.IsBlackout()) return;
+        display = date;
+        if (selected(date)) blackout(date);
+        else if (SelectionMode() == CalendarViewSelectionMode::Single) SelectedDates().ReplaceAll({ date });
+        else SelectedDates().Append(date);
+    }
+#elif defined(WINUI_XAML_FROM_CALENDARVIEWPEERS_1)
+    CalendarView::Peer CalendarView::OnCreateAutomationPeer()
+    {
+        return make_self<Automation::Peers::implementation::CalendarViewAutomationPeer>(self().as<Controls::CalendarView>()).as<Peer>();
+    }
+#elif defined(WINUI_XAML_FROM_CALENDARVIEWPEERS_2)
+    void CalendarView::install_item_peer(Xaml::FrameworkElement const& element, bool header)
+    {
+        using namespace Automation::Peers::implementation;
+        if (header)
+            node(element).peer.set(make_self<FrameworkElementAutomationPeer>(element).as<Peer>());
+        else
+            node(element).peer.set(make_self<CalendarViewItemAutomationPeer>(element, self().as<Controls::CalendarView>()).as<Peer>());
+    }
+
+    CalendarView::Peer CalendarView::row_header(Date date)
+    {
+        if (DisplayMode() == Mode::Decade) return nullptr;
+        auto name = formatted(date, DisplayMode() == Mode::Month ? L"month.full year" : L"year");
+        // The same month/year should have one provider even across adjacent rows.
+        if (auto current = currentHeader.get(); current && current.GetName() == name) return current;
+        if (auto previous = previousHeader.get(); previous && previous.GetName() == name) return previous;
+        auto header = make_self<Automation::Peers::implementation::CalendarViewHeaderAutomationPeer>(
+            self().as<Controls::CalendarView>(), name).as<Peer>();
+        previousHeader.set(currentHeader.get());
+        currentHeader.set(header);
+        return header;
+    }
+
+    void CalendarView::install_scroll_peer(Controls::ScrollViewer const& viewer)
+    {
+        node(viewer).peer.set(make_self<Automation::Peers::implementation::CalendarScrollViewerAutomationPeer>(
+            viewer, self().as<Controls::CalendarView>()).as<Peer>());
+    }
+
+    void CalendarView::selection_automation(Dates const& added, Dates const& removed)
+    {
+        using Event = Automation::Peers::AutomationEvents;
+        using PeerFactory = Automation::Peers::FrameworkElementAutomationPeer;
+        if (!peer.get() && !Peer::ListenerExists(Event::SelectionPatternOnInvalidated) &&
+            !Peer::ListenerExists(Event::SelectionItemPatternOnElementSelected) &&
+            !Peer::ListenerExists(Event::SelectionItemPatternOnElementAddedToSelection) &&
+            !Peer::ListenerExists(Event::SelectionItemPatternOnElementRemovedFromSelection)) return;
+        bool single = added.size() == 1 && SelectedDates().Size() == 1;
+        if (!single && added.size() + removed.size() > 20)
+        {
+            PeerFactory::CreatePeerForElement(self()).RaiseAutomationEvent(Event::SelectionPatternOnInvalidated);
+            return;
+        }
+        for (auto date : added)
+            if (auto item = day_item(date)) PeerFactory::CreatePeerForElement(item).RaiseAutomationEvent(single ?
+                Event::SelectionItemPatternOnElementSelected : Event::SelectionItemPatternOnElementAddedToSelection);
+        for (auto date : removed)
+            if (auto item = day_item(date))
+                PeerFactory::CreatePeerForElement(item).RaiseAutomationEvent(Event::SelectionItemPatternOnElementRemovedFromSelection);
+    }
+#else
 #include "xaml/Microsoft.UI.Xaml.Controls/CalendarView/CalendarView.h"
 #include "xaml/Microsoft.UI.Xaml.Controls.Primitives/CalendarPanel/CalendarPanel.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/CalendarView/CalendarViewDayItem.h"
@@ -804,4 +956,43 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             args.Handled(true);
         }
     }
+
+    hstring CalendarView::DefaultCalendarIdentifier() { return L"GregorianCalendar"; }
+
+    bool CalendarView::DefaultIsTodayHighlighted() { return true; }
+
+    bool CalendarView::DefaultIsOutOfScopeEnabled() { return true; }
+
+    int32_t CalendarView::DefaultNumberOfWeeksInView() { return 6; }
+
+    Controls::CalendarViewSelectionMode CalendarView::DefaultSelectionMode() { return Controls::CalendarViewSelectionMode::Single; }
+
+    double CalendarView::DefaultDayItemFontSize() { return 14; }
+
+    double CalendarView::DefaultMonthYearItemFontSize() { return 14; }
+
+    double CalendarView::DefaultFirstOfMonthLabelFontSize() { return 10; }
+
+    double CalendarView::DefaultFirstOfYearDecadeLabelFontSize() { return 10; }
+
+    CalendarView::FontWeightValue CalendarView::DefaultDayItemFontWeight() { return { 400 }; }
+
+    CalendarView::FontWeightValue CalendarView::DefaultMonthYearItemFontWeight() { return { 400 }; }
+
+    CalendarView::FontWeightValue CalendarView::DefaultFirstOfMonthLabelFontWeight() { return { 400 }; }
+
+    CalendarView::FontWeightValue CalendarView::DefaultFirstOfYearDecadeLabelFontWeight() { return { 400 }; }
+
+    CalendarView::FontWeightValue CalendarView::DefaultTodayFontWeight() { return { 600 }; }
+
+    Xaml::HorizontalAlignment CalendarView::DefaultHorizontalDayItemAlignment() { return Xaml::HorizontalAlignment::Center; }
+
+    Xaml::VerticalAlignment CalendarView::DefaultVerticalDayItemAlignment() { return Xaml::VerticalAlignment::Center; }
+
+    Xaml::HorizontalAlignment CalendarView::DefaultHorizontalFirstOfMonthLabelAlignment() { return Xaml::HorizontalAlignment::Center; }
+
+    Xaml::Thickness CalendarView::DefaultCalendarItemBorderThickness() { return { 2, 2, 2, 2 }; }
+
+    Controls::ScrollViewer CalendarView::active_viewer() { return viewers[int(DisplayMode())].get(); }
 }
+#endif

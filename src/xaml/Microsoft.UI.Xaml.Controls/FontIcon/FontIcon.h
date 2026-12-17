@@ -9,10 +9,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct FontIcon : generated::FontIconT<FontIcon>
     {
-        static Media::FontFamily DefaultFontFamily() { return Media::FontFamily(L"Segoe Fluent Icons"); }
-        static double DefaultFontSize() { return 20; }
-        static winrt::Windows::UI::Text::FontWeight DefaultFontWeight() { return { 400 }; }
-        static bool DefaultIsTextScaleFactorEnabled() { return true; }
+        static Media::FontFamily DefaultFontFamily();
+        static double DefaultFontSize();
+        static winrt::Windows::UI::Text::FontWeight DefaultFontWeight();
+        static bool DefaultIsTextScaleFactorEnabled();
         void prepare() override;
 
     };

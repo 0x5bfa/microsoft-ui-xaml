@@ -12,6 +12,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
         GradientStopCollectionT<GradientStopCollection, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         event<delegate<>> edited;
-        GradientStopCollection() { changed = [this](auto const&, auto const&) { edited(); }; }
+        GradientStopCollection();
     };
 }

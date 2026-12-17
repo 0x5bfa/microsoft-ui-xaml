@@ -12,20 +12,15 @@ namespace winrt::Microsoft::UI::Private::Media::implementation
     {
         using Brush = UI::Xaml::Media::AcrylicBrush;
         using Implementation = UI::Xaml::Media::implementation::AcrylicBrush;
-        Brush AcrylicBrush() { return target.get(); }
-        void AcrylicBrush(Brush const& value) { target.set(value); }
-        bool IsUsingAcrylicBrush() { return brush()->usingAcrylic; }
-        UI::Composition::CompositionBrush CompositionBrush() { return brush()->CompositionBrush(); }
-        UI::Composition::CompositionBrush NoiseBrush() { return brush()->noise.get(); }
-        void ForceCreateAcrylicBrush(bool crossFade) { brush()->create(crossFade, true); }
+        Brush AcrylicBrush();
+        void AcrylicBrush(Brush const& value);
+        bool IsUsingAcrylicBrush();
+        UI::Composition::CompositionBrush CompositionBrush();
+        UI::Composition::CompositionBrush NoiseBrush();
+        void ForceCreateAcrylicBrush(bool crossFade);
 
     private:
         mux::runtime::tracker_ref<Brush> target{ tracking };
-        Implementation* brush()
-        {
-            auto value = target.get();
-            if (!value) throw hresult_illegal_method_call();
-            return get_self<Implementation>(value);
-        }
+        Implementation* brush();
     };
 }

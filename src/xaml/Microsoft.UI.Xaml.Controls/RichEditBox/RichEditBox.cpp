@@ -2,6 +2,449 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_RICHEDITBOXAUTOMATIONPEER)
+    RichEditBox::Peer RichEditBox::OnCreateAutomationPeer()
+    {
+        return Automation::Peers::RichEditBoxAutomationPeer(self().as<Controls::RichEditBox>());
+    }
+#elif defined(WINUI_XAML_FROM_RICHDOCUMENT)
+    RichEditBox::DocumentType RichEditBox::Document()
+    {
+        tracking.check_thread();
+        if (!document)
+        {
+            document = std::make_shared<DocumentHost>();
+            try
+            {
+                document->site->owner = get_weak();
+                configure_document();
+                document->start();
+                configure_document(&ClipboardCopyFormatDescriptor);
+                configure_document(&InputScopeDescriptor);
+                document->site->ready = true;
+            }
+            catch (...) { document.reset(); throw; }
+        }
+        return document->services.as<DocumentType>();
+    }
+
+    void RichEditBox::configure_document(Property const* key)
+    {
+        auto current = document;
+        if (!current) return;
+        auto& site = *current->site;
+        auto services = current->services;
+        site.window = host() ? host()->window : nullptr;
+        auto size = input.get();
+        auto width = LONG(std::max(1., size ? size.ActualWidth() : ActualWidth()));
+        auto height = LONG(std::max(1., size ? size.ActualHeight() : ActualHeight()));
+        DWORD flags{};
+        if (site.bounds.right != width || site.bounds.bottom != height)
+        {
+            site.bounds = { 0, 0, width, height };
+            flags |= TXTBIT_CLIENTRECTCHANGE;
+        }
+        if (!key || key == &TextWrappingDescriptor || key == &AcceptsReturnDescriptor || key == &IsReadOnlyDescriptor)
+        {
+            bool wrap = TextWrapping() == Xaml::TextWrapping::Wrap;
+            auto old = site.bits;
+            site.bits = TXTBIT_RICHTEXT | TXTBIT_D2DDWRITE | TXTBIT_D2DSUBPIXELLINES | TXTBIT_SAVESELECTION |
+                TXTBIT_DISABLEDRAG | (wrap ? TXTBIT_WORDWRAP : 0) | (AcceptsReturn() || wrap ? TXTBIT_MULTILINE : 0) |
+                (IsReadOnly() ? TXTBIT_READONLY : 0);
+            flags |= old ^ site.bits;
+        }
+        if (!key || key == &MaxLengthDescriptor)
+        {
+            site.limit = MaxLength() ? DWORD(MaxLength()) : INFINITE;
+            flags |= TXTBIT_MAXLENGTHCHANGE;
+        }
+        if (!key || key == &FontSizeDescriptor || key == &FontFamilyDescriptor || key == &FontWeightDescriptor ||
+            key == &FontStyleDescriptor || key == &ForegroundDescriptor)
+        {
+            auto& font = site.font;
+            font = {};
+            font.cbSize = sizeof(font);
+            font.dwMask = CFM_FACE | CFM_SIZE | CFM_COLOR | CFM_CHARSET | CFM_BOLD | CFM_ITALIC | CFM_WEIGHT;
+            font.yHeight = LONG(std::round((FontSize() > 0 ? FontSize() : 14.) * 15));
+            auto family = FontFamily();
+            auto name = family ? family.Source() : hstring{};
+            wcsncpy_s(font.szFaceName, name.empty() || name == L"XamlAutoFontFamily" ? L"Segoe UI" : name.c_str(), _TRUNCATE);
+            font.bCharSet = DEFAULT_CHARSET;
+            font.wWeight = FontWeight().Weight;
+            if (font.wWeight >= 700) font.dwEffects |= CFE_BOLD;
+            if (FontStyle() != winrt::Windows::UI::Text::FontStyle::Normal) font.dwEffects |= CFE_ITALIC;
+            if (auto brush = Foreground().try_as<Media::SolidColorBrush>())
+            {
+                auto color = brush.Color();
+                font.crTextColor = RGB(color.R, color.G, color.B);
+            }
+            else font.dwEffects |= CFE_AUTOCOLOR;
+            flags |= TXTBIT_CHARFORMATCHANGE;
+        }
+        if (!key || key == &TextAlignmentDescriptor || key == &FlowDirectionDescriptor)
+        {
+            auto& paragraph = site.paragraph;
+            paragraph = {};
+            paragraph.cbSize = sizeof(paragraph);
+            paragraph.dwMask = PFM_ALIGNMENT | PFM_RTLPARA;
+            paragraph.wAlignment = TextAlignment() == Xaml::TextAlignment::Center ? PFA_CENTER :
+                TextAlignment() == Xaml::TextAlignment::Right ? PFA_RIGHT :
+                TextAlignment() == Xaml::TextAlignment::Justify ? PFA_JUSTIFY : PFA_LEFT;
+            if (FlowDirection() == Xaml::FlowDirection::RightToLeft) paragraph.wEffects = PFE_RTLPARA;
+            flags |= TXTBIT_PARAFORMATCHANGE;
+        }
+        if (services && flags)
+            check_hresult(services->OnTxPropertyBitsChange(flags, (site.bits & flags) |
+                (flags & (TXTBIT_CHARFORMATCHANGE | TXTBIT_PARAFORMATCHANGE | TXTBIT_MAXLENGTHCHANGE | TXTBIT_CLIENTRECTCHANGE))));
+        if (services && key == &ClipboardCopyFormatDescriptor)
+        {
+            auto options = current->send(EM_GETLANGOPTIONS);
+            current->send(EM_SETLANGOPTIONS, 0, ClipboardCopyFormat() == RichEditClipboardFormat::PlainText ?
+                options | copyPlainText : options & ~copyPlainText);
+        }
+        if (services && key == &InputScopeDescriptor)
+        {
+            std::vector<::InputScope> scopes;
+            if (auto scope = InputScope())
+                if (auto names = scope.Names())
+                    for (auto const& name : names) scopes.push_back(static_cast<::InputScope>(name.NameValue()));
+            bool url = !scopes.empty() && scopes.front() == IS_URL;
+            current->send(EM_AUTOURLDETECT, url ? disableAutoFormat | AURL_ENABLEURL | AURL_ENABLEEAURLS : 0);
+            current->send(setInputScopes, scopes.size(), reinterpret_cast<LPARAM>(scopes.data()));
+        }
+    }
+
+    bool RichEditBox::clipboard(uint32_t message)
+    {
+        auto sender = self().as<Controls::RichEditBox>();
+        if (message == WM_PASTE)
+        {
+            auto args = make<TextControlPasteEventArgs>();
+            raise<Controls::TextControlPasteEventHandler>(L"Microsoft.UI.Xaml.Controls.RichEditBox.Paste", sender, args);
+            return args.Handled();
+        }
+        if (message == WM_CUT)
+        {
+            auto args = make<TextControlCuttingToClipboardEventArgs>();
+            raise<winrt::Windows::Foundation::TypedEventHandler<Controls::RichEditBox, Controls::TextControlCuttingToClipboardEventArgs>>(
+                L"Microsoft.UI.Xaml.Controls.RichEditBox.CuttingToClipboard", sender, args);
+            return args.Handled();
+        }
+        auto args = make<TextControlCopyingToClipboardEventArgs>();
+        raise<winrt::Windows::Foundation::TypedEventHandler<Controls::RichEditBox, Controls::TextControlCopyingToClipboardEventArgs>>(
+            L"Microsoft.UI.Xaml.Controls.RichEditBox.CopyingToClipboard", sender, args);
+        return args.Handled();
+    }
+#elif defined(WINUI_XAML_FROM_RICHEDITVIEW)
+    RichEditBox::Visual RichEditBox::default_content()
+    {
+        Controls::TextBox face;
+        face.Name(L"RichEditInput");
+        auto root = text_entry::layout(face);
+        stack = root;
+        update(TextWrappingDescriptor, Source::Inherited, box_value(Xaml::TextWrapping::Wrap));
+        if (ReadLocalValue(ContextFlyoutProperty()) == Xaml::DependencyProperty::UnsetValue() && !ContextFlyout())
+            update(ContextFlyoutDescriptor, Source::Inherited, Controls::TextCommandBarFlyout{});
+        if (ReadLocalValue(SelectionFlyoutProperty()) == Xaml::DependencyProperty::UnsetValue() && !SelectionFlyout())
+        {
+            Controls::TextCommandBarFlyout flyout;
+            flyout.ShowMode(Primitives::FlyoutShowMode::Transient);
+            update(SelectionFlyoutDescriptor, Source::Inherited, flyout);
+        }
+        return root;
+    }
+
+    void RichEditBox::detach()
+    {
+        textChange.revoke();
+        compositionStarted.revoke();
+        compositionChanged.revoke();
+        compositionEnded.revoke();
+        candidate.revoke();
+        context.revoke();
+        copy.revoke();
+        cut.revoke();
+        paste.revoke();
+        if (auto old = input.get()) get_self<TextBox>(old)->richInput.reset();
+        input = {};
+        if (auto viewer = scroller.get()) viewer.Content(nullptr);
+        scroller = {};
+        runs.clear();
+        compositionLength = 0;
+        if (std::exchange(grouping, false)) Document().EndUndoGroup();
+    }
+
+    void RichEditBox::attach(Controls::TextBox const& view)
+    {
+        input = view;
+        view.IsTabStop(false);
+        Automation::AutomationProperties::SetAccessibilityView(view, Automation::Peers::AccessibilityView::Raw);
+        auto weak = get_weak();
+        auto sink = std::make_shared<TextBox::RichInput>();
+        sink->owner = self().as<Controls::RichEditBox>();
+        sink->replace = [weak](int32_t first, int32_t count, std::wstring_view value)
+        {
+            if (auto owner = weak.get()) owner->replace(first, count, value);
+        };
+        sink->select = [weak](int32_t anchor, int32_t caret)
+        {
+            auto owner = weak.get();
+            return owner && owner->select(anchor, caret);
+        };
+        sink->format = [weak](Controls::TextBlock const& block)
+        {
+            if (auto owner = weak.get()) owner->format(block);
+        };
+        get_self<TextBox>(view)->richInput = std::move(sink);
+
+        textChange = view.TextChanging(auto_revoke, [weak](Controls::TextBox const& sender, auto const&)
+        {
+            if (auto owner = weak.get()) owner->composing(sender.Text());
+        });
+        compositionStarted = view.TextCompositionStarted(auto_revoke, [weak](auto const&, Controls::TextCompositionStartedEventArgs const& args)
+        {
+            if (auto owner = weak.get())
+            {
+                if (!owner->grouping)
+                {
+                    owner->Document().BeginUndoGroup();
+                    owner->grouping = true;
+                }
+                owner->compositionStart = args.StartIndex();
+                owner->compositionLength = args.Length();
+                owner->raise<RichHandler<Controls::TextCompositionStartedEventArgs>>(
+                    L"Microsoft.UI.Xaml.Controls.RichEditBox.TextCompositionStarted", owner->self().as<Controls::RichEditBox>(), args);
+            }
+        });
+        compositionChanged = view.TextCompositionChanged(auto_revoke, [weak](auto const&, Controls::TextCompositionChangedEventArgs const& args)
+        {
+            if (auto owner = weak.get())
+            {
+                owner->compositionStart = args.StartIndex();
+                owner->compositionLength = args.Length();
+                owner->raise<RichHandler<Controls::TextCompositionChangedEventArgs>>(
+                    L"Microsoft.UI.Xaml.Controls.RichEditBox.TextCompositionChanged", owner->self().as<Controls::RichEditBox>(), args);
+            }
+        });
+        compositionEnded = view.TextCompositionEnded(auto_revoke, [weak](auto const&, Controls::TextCompositionEndedEventArgs const& args)
+        {
+            if (auto owner = weak.get())
+            {
+                if (std::exchange(owner->grouping, false)) owner->Document().EndUndoGroup();
+                owner->compositionStart = args.StartIndex();
+                owner->compositionLength = args.Length();
+                owner->sync_text();
+                owner->raise<RichHandler<Controls::TextCompositionEndedEventArgs>>(
+                    L"Microsoft.UI.Xaml.Controls.RichEditBox.TextCompositionEnded", owner->self().as<Controls::RichEditBox>(), args);
+            }
+        });
+        candidate = view.CandidateWindowBoundsChanged(auto_revoke, [weak](auto const&, Controls::CandidateWindowBoundsChangedEventArgs const& args)
+        {
+            if (auto owner = weak.get())
+                owner->raise<RichHandler<Controls::CandidateWindowBoundsChangedEventArgs>>(
+                    L"Microsoft.UI.Xaml.Controls.RichEditBox.CandidateWindowBoundsChanged", owner->self().as<Controls::RichEditBox>(), args);
+        });
+        context = view.ContextMenuOpening(auto_revoke, [weak](auto const&, Controls::ContextMenuEventArgs const& args)
+        {
+            if (auto owner = weak.get()) owner->menu(args);
+        });
+        // RichEdit raises its own cancelable clipboard notifications. Consume
+        // the inner plain-text operation so the RTF and image formats survive.
+        copy = view.CopyingToClipboard(auto_revoke, [weak](auto const&, Controls::TextControlCopyingToClipboardEventArgs const& args)
+        {
+            args.Handled(true);
+            if (auto owner = weak.get()) owner->Document().Selection().Copy();
+        });
+        cut = view.CuttingToClipboard(auto_revoke, [weak](auto const&, Controls::TextControlCuttingToClipboardEventArgs const& args)
+        {
+            args.Handled(true);
+            if (auto owner = weak.get(); owner && !owner->IsReadOnly()) owner->Document().Selection().Cut();
+        });
+        paste = view.Paste(auto_revoke, [weak](auto const&, Controls::TextControlPasteEventArgs const& args)
+        {
+            args.Handled(true);
+            if (auto owner = weak.get(); owner && !owner->IsReadOnly())
+                if (auto selection = owner->Document().Selection(); selection.CanPaste(0)) selection.Paste(0);
+        });
+    }
+
+    void RichEditBox::menu(Controls::ContextMenuEventArgs const& args)
+    {
+        args.Handled(true);
+        auto source = self();
+        auto point = input.get().TransformToVisual(source).TransformPoint({ float(args.CursorLeft()), float(args.CursorTop()) });
+        auto routed = make<ContextMenuEventArgs>(source, point.X, point.Y);
+        raise<Controls::ContextMenuOpeningEventHandler>(L"Microsoft.UI.Xaml.Controls.RichEditBox.ContextMenuOpening", source, routed);
+        if (!routed.Handled())
+            if (auto flyout = ContextFlyout())
+            {
+                Primitives::FlyoutShowOptions options;
+                options.Position(point);
+                flyout.ShowAt(source, options);
+            }
+    }
+
+    void RichEditBox::OnApplyTemplate()
+    {
+        detach();
+        auto view = GetTemplateChild(L"RichEditInput").try_as<Controls::TextBox>();
+        auto viewer = GetTemplateChild(L"ContentElement").try_as<Controls::ScrollViewer>();
+        if (!view && viewer)
+        {
+            view = Controls::TextBox{};
+            view.Name(L"RichEditInput");
+            view.BorderThickness({});
+            view.Padding({});
+            view.Background(Media::SolidColorBrush({ 0, 0, 0, 0 }));
+            scroller = viewer;
+        }
+        if (!view) return;
+        attach(view);
+        sync_properties();
+        sync_text();
+        if (scroller.get()) viewer.Content(view);
+        update_state(false);
+    }
+
+    Controls::TextBox RichEditBox::editor()
+    {
+        if (!applied) ApplyTemplate();
+        return input.get();
+    }
+
+    void RichEditBox::hint()
+    {
+        auto view = input.get();
+        if (!view) return;
+        if (auto label = GetTemplateChild(L"PlaceholderTextContentPresenter").try_as<Controls::TextBlock>())
+        {
+            label.Text(PlaceholderText());
+            label.Visibility(view.Text().empty() ? Xaml::Visibility::Visible : Xaml::Visibility::Collapsed);
+        }
+        else view.PlaceholderText(PlaceholderText());
+    }
+
+    void RichEditBox::sync_properties()
+    {
+        auto view = input.get();
+        if (!view) return;
+        text_entry::labels(*this, Header(), HeaderTemplate(), Description());
+        text_entry::editor_style(*this, view);
+        view.IsReadOnly(IsReadOnly());
+        view.MaxLength(MaxLength());
+        view.AcceptsReturn(AcceptsReturn());
+        view.CharacterCasing(CharacterCasing());
+        view.TextWrapping(TextWrapping());
+        view.TextAlignment(TextAlignment());
+        view.TextReadingOrder(TextReadingOrder());
+        view.SelectionHighlightColor(SelectionHighlightColor());
+        view.SelectionHighlightColorWhenNotFocused(SelectionHighlightColorWhenNotFocused());
+        view.InputScope(InputScope());
+        view.IsColorFontEnabled(IsColorFontEnabled());
+        view.IsSpellCheckEnabled(IsSpellCheckEnabled());
+        view.IsTextPredictionEnabled(IsTextPredictionEnabled());
+        view.PreventKeyboardDisplayOnProgrammaticFocus(PreventKeyboardDisplayOnProgrammaticFocus());
+        view.DesiredCandidateWindowAlignment(DesiredCandidateWindowAlignment());
+        view.SelectionFlyout(SelectionFlyout());
+        hint();
+#ifdef MUX_PRERELEASE
+        if (auto root = stack.get())
+            root.Orientation(HeaderPlacement() == Controls::ControlHeaderPlacement::Left ?
+                Controls::Orientation::Horizontal : Controls::Orientation::Vertical);
+#endif
+    }
+
+    void RichEditBox::format(Controls::TextBlock const& block)
+    {
+        using Decorations = winrt::Windows::UI::Text::TextDecorations;
+        using Effect = UI::Text::FormatEffect;
+        auto doc = Document();
+        auto text = plain_text();
+        mux::runtime::TextContent content;
+        // Run boundaries are not editable characters. Preserve the one-to-one
+        // mapping between TOM, IME and DirectWrite UTF-16 offsets.
+        content.append(std::wstring_view(text));
+        decltype(runs) styles;
+        auto highlights = block.TextHighlighters();
+        highlights.Clear();
+        for (int32_t at = 0, end = int32_t(text.size()); at < end;)
+        {
+            auto range = doc.GetRange(at, at + 1);
+            range.Expand(UI::Text::TextRangeUnit::CharacterFormat);
+            auto next = std::clamp(range.EndPosition(), at + 1, end);
+            auto font = range.CharacterFormat();
+            Documents::Run run;
+            if (auto family = font.Name(); !family.empty()) run.FontFamily(Media::FontFamily(family));
+            if (auto size = font.Size(); size > 0) run.FontSize(size * 96. / 72.);
+            if (auto weight = font.Weight(); weight > 0 && weight <= 999) run.FontWeight({ uint16_t(weight) });
+            else if (font.Bold() == Effect::On) run.FontWeight({ 700 });
+            if (font.Italic() == Effect::On) run.FontStyle(winrt::Windows::UI::Text::FontStyle::Italic);
+            if (int(font.FontStretch()) > 0) run.FontStretch(font.FontStretch());
+            auto decorations = Decorations::None;
+            auto line = font.Underline();
+            if (line != UI::Text::UnderlineType::None && line != UI::Text::UnderlineType::Undefined)
+                decorations |= Decorations::Underline;
+            if (font.Strikethrough() == Effect::On) decorations |= Decorations::Strikethrough;
+            run.TextDecorations(decorations);
+            if (auto ink = font.ForegroundColor(); ink.A) run.Foreground(Media::SolidColorBrush(ink));
+            if (auto paper = font.BackgroundColor(); paper.A)
+            {
+                Documents::TextHighlighter mark;
+                mark.Background(Media::SolidColorBrush(paper));
+                mark.Ranges().Append({ at, next - at });
+                highlights.Append(mark);
+            }
+            auto style = std::make_unique<mux::runtime::tracker_ref<Documents::Run>>(tracking);
+            style->set(run);
+            styles.push_back(std::move(style));
+            content.sections.push_back({ make_weak(run.as<Documents::TextElement>()), { uint32_t(at), uint32_t(next - at) } });
+            at = next;
+        }
+        runs = std::move(styles);
+        get_self<TextBlock>(block)->display(std::move(content));
+    }
+
+    RichEditBox::Size RichEditBox::ArrangeOverride(Size const& size)
+    {
+        auto result = Control::ArrangeOverride(size);
+        configure_document(&WidthDescriptor);
+        return result;
+    }
+
+    void RichEditBox::OnGotFocus(Xaml::RoutedEventArgs const& args)
+    {
+        focused = true;
+        if (args.OriginalSource() == self())
+            if (auto view = editor()) view.Focus(FocusState());
+        update_state(true);
+    }
+
+    void RichEditBox::OnLostFocus(Xaml::RoutedEventArgs const& args)
+    {
+        if (text_entry::focus_moved_within(*this, args)) return;
+        focused = false;
+        update_state(true);
+    }
+
+    void RichEditBox::changing_root(bool live)
+    {
+        if (!live) focused = pointerOver = false;
+        Control::changing_root(live);
+        configure_document(&WidthDescriptor);
+    }
+
+    void RichEditBox::OnPointerEntered(PointerArgs const&) { pointerOver = true; update_state(true); }
+    void RichEditBox::OnPointerExited(PointerArgs const&) { pointerOver = false; update_state(true); }
+    void RichEditBox::update_state(bool transitions)
+    {
+        if (!Template()) return;
+        go_to_state(!IsEnabled() ? L"Disabled" : focused ? L"Focused" : pointerOver ? L"PointerOver" : L"Normal", transitions);
+#ifdef MUX_PRERELEASE
+        go_to_state(HeaderPlacement() == Controls::ControlHeaderPlacement::Left ? L"LeftHeader" : L"TopHeader", transitions);
+#endif
+    }
+#else
 #include "xaml/Microsoft.UI.Xaml.Controls/RichEditBox/RichEditBox.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/RichEditBox/RichEditBoxSelectionChangingEventArgs.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/RichEditBox/RichEditBoxTextChangingEventArgs.h"
@@ -24,6 +467,103 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             args->original.set(sender);
             return args.as<Xaml::RoutedEventArgs>();
         }
+
+        using Alternatives = winrt::Windows::Foundation::IAsyncOperation<RichEditBox::Strings>;
+        using AsyncStatus = winrt::Windows::Foundation::AsyncStatus;
+
+        Alternatives candidates(hstring const& value)
+        {
+            using namespace winrt::Windows::Data::Text;
+            auto language = winrt::Windows::Globalization::Language::CurrentInputMethodLanguageTag();
+            TextPredictionGenerator prediction(language);
+            auto resolved = prediction.ResolvedLanguage();
+            // Simplified Chinese prefers conversion, even if a predictor exists.
+            if (resolved == L"und" || LANGIDFROMLCID(LocaleNameToLCID(resolved.c_str(), 0)) ==
+                MAKELANGID(LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED))
+            {
+                TextConversionGenerator conversion(language);
+                if (conversion.ResolvedLanguage() == L"und" || conversion.LanguageAvailableButNotInstalled()) return nullptr;
+                return conversion.GetCandidatesAsync(value);
+            }
+            if (prediction.LanguageAvailableButNotInstalled()) return nullptr;
+            return prediction.GetCandidatesAsync(value);
+        }
+
+        Alternatives contextual_alternatives(hstring text, uint32_t first, uint32_t count)
+        {
+            auto result = single_threaded_vector<hstring>();
+            if (count && text.size() <= 500 && first <= text.size() && count <= text.size() - first)
+            {
+                std::wstring_view value{ text };
+                if (auto request = candidates(hstring(value.substr(first, count))))
+                {
+                    RichEditBox::Strings options{ nullptr };
+                    try { options = co_await request; }
+                    catch (hresult_error const&) { co_return result.GetView(); }
+                    auto prefix = hstring(value.substr(0, first));
+                    auto suffix = hstring(value.substr(first + count));
+                    for (auto const& option : options) result.Append(prefix + option + suffix);
+                }
+            }
+            co_return result.GetView();
+        }
+
+        // The public operation has a unique ID and rejects access after Close.
+        // Neither the async request nor its completion retains the control.
+        struct AlternativesOperation : implements<AlternativesOperation, Alternatives, winrt::Windows::Foundation::IAsyncInfo>
+        {
+            using Completion = winrt::Windows::Foundation::AsyncOperationCompletedHandler<RichEditBox::Strings>;
+            explicit AlternativesOperation(Alternatives const& request) : operation(request) {}
+
+            hstring GetRuntimeClassName() const { return hstring(name_of<Alternatives>()); }
+            uint32_t Id() const { check_open(); return id; }
+            AsyncStatus Status() const { check_open(); return operation.Status(); }
+            hresult ErrorCode() const { check_open(); return operation.ErrorCode(); }
+            RichEditBox::Strings GetResults() { check_open(); return operation.GetResults(); }
+            void Cancel() { check_open(); operation.Cancel(); }
+            void Close()
+            {
+                if (operation.Status() == AsyncStatus::Started) throw hresult_illegal_method_call();
+                closed = true;
+            }
+
+            Completion Completed()
+            {
+                slim_lock_guard guard(lock);
+                check_open();
+                return completion;
+            }
+
+            void Completed(Completion const& handler)
+            {
+                {
+                    slim_lock_guard guard(lock);
+                    check_open();
+                    if (assigned) throw hresult_illegal_delegate_assignment();
+                    completion = handler;
+                    assigned = true;
+                }
+                operation.Completed([self = get_strong()](auto const&, AsyncStatus status)
+                {
+                    Completion callback{ nullptr };
+                    {
+                        slim_lock_guard guard(self->lock);
+                        callback = std::exchange(self->completion, nullptr);
+                    }
+                    if (callback) callback(self.as<Alternatives>(), status);
+                });
+            }
+
+        private:
+            void check_open() const { if (closed) throw hresult_illegal_method_call(); }
+            inline static std::atomic<uint32_t> nextId{};
+            uint32_t const id{ ++nextId };
+            Alternatives const operation;
+            slim_mutex lock;
+            Completion completion{ nullptr };
+            bool assigned{};
+            std::atomic_bool closed{};
+        };
     }
 
     RichEditBox::Object RichEditBox::initial(Property const& property)
@@ -199,106 +739,6 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         return menu;
     }
 
-    namespace
-    {
-        using Alternatives = winrt::Windows::Foundation::IAsyncOperation<RichEditBox::Strings>;
-        using AsyncStatus = winrt::Windows::Foundation::AsyncStatus;
-
-        Alternatives candidates(hstring const& value)
-        {
-            using namespace winrt::Windows::Data::Text;
-            auto language = winrt::Windows::Globalization::Language::CurrentInputMethodLanguageTag();
-            TextPredictionGenerator prediction(language);
-            auto resolved = prediction.ResolvedLanguage();
-            // Simplified Chinese prefers conversion, even if a predictor exists.
-            if (resolved == L"und" || LANGIDFROMLCID(LocaleNameToLCID(resolved.c_str(), 0)) ==
-                MAKELANGID(LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED))
-            {
-                TextConversionGenerator conversion(language);
-                if (conversion.ResolvedLanguage() == L"und" || conversion.LanguageAvailableButNotInstalled()) return nullptr;
-                return conversion.GetCandidatesAsync(value);
-            }
-            if (prediction.LanguageAvailableButNotInstalled()) return nullptr;
-            return prediction.GetCandidatesAsync(value);
-        }
-
-        Alternatives contextual_alternatives(hstring text, uint32_t first, uint32_t count)
-        {
-            auto result = single_threaded_vector<hstring>();
-            if (count && text.size() <= 500 && first <= text.size() && count <= text.size() - first)
-            {
-                std::wstring_view value{ text };
-                if (auto request = candidates(hstring(value.substr(first, count))))
-                {
-                    RichEditBox::Strings options{ nullptr };
-                    try { options = co_await request; }
-                    catch (hresult_error const&) { co_return result.GetView(); }
-                    auto prefix = hstring(value.substr(0, first));
-                    auto suffix = hstring(value.substr(first + count));
-                    for (auto const& option : options) result.Append(prefix + option + suffix);
-                }
-            }
-            co_return result.GetView();
-        }
-
-        // The public operation has a unique ID and rejects access after Close.
-        // Neither the async request nor its completion retains the control.
-        struct AlternativesOperation : implements<AlternativesOperation, Alternatives, winrt::Windows::Foundation::IAsyncInfo>
-        {
-            using Completion = winrt::Windows::Foundation::AsyncOperationCompletedHandler<RichEditBox::Strings>;
-            explicit AlternativesOperation(Alternatives const& request) : operation(request) {}
-
-            hstring GetRuntimeClassName() const { return hstring(name_of<Alternatives>()); }
-            uint32_t Id() const { check_open(); return id; }
-            AsyncStatus Status() const { check_open(); return operation.Status(); }
-            hresult ErrorCode() const { check_open(); return operation.ErrorCode(); }
-            RichEditBox::Strings GetResults() { check_open(); return operation.GetResults(); }
-            void Cancel() { check_open(); operation.Cancel(); }
-            void Close()
-            {
-                if (operation.Status() == AsyncStatus::Started) throw hresult_illegal_method_call();
-                closed = true;
-            }
-
-            Completion Completed()
-            {
-                slim_lock_guard guard(lock);
-                check_open();
-                return completion;
-            }
-
-            void Completed(Completion const& handler)
-            {
-                {
-                    slim_lock_guard guard(lock);
-                    check_open();
-                    if (assigned) throw hresult_illegal_delegate_assignment();
-                    completion = handler;
-                    assigned = true;
-                }
-                operation.Completed([self = get_strong()](auto const&, AsyncStatus status)
-                {
-                    Completion callback{ nullptr };
-                    {
-                        slim_lock_guard guard(self->lock);
-                        callback = std::exchange(self->completion, nullptr);
-                    }
-                    if (callback) callback(self.as<Alternatives>(), status);
-                });
-            }
-
-        private:
-            void check_open() const { if (closed) throw hresult_illegal_method_call(); }
-            inline static std::atomic<uint32_t> nextId{};
-            uint32_t const id{ ++nextId };
-            Alternatives const operation;
-            slim_mutex lock;
-            Completion completion{ nullptr };
-            bool assigned{};
-            std::atomic_bool closed{};
-        };
-    }
-
     winrt::Windows::Foundation::IAsyncOperation<RichEditBox::Strings> RichEditBox::GetLinguisticAlternativesAsync()
     {
         tracking.check_thread();
@@ -378,4 +818,23 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         else return;
         args.Handled(true);
     }
+
+    bool RichEditBox::DefaultAcceptsReturn() { return true; }
+
+    bool RichEditBox::DefaultIsSpellCheckEnabled() { return true; }
+
+    bool RichEditBox::DefaultIsTextPredictionEnabled() { return true; }
+
+    bool RichEditBox::DefaultIsColorFontEnabled() { return true; }
+
+    Xaml::TextAlignment RichEditBox::DefaultTextAlignment() { return Xaml::TextAlignment::Left; }
+
+    Xaml::TextAlignment RichEditBox::DefaultHorizontalTextAlignment() { return Xaml::TextAlignment::Left; }
+
+    Xaml::TextWrapping RichEditBox::DefaultTextWrapping() { return Xaml::TextWrapping::NoWrap; }
+
+    Xaml::TextReadingOrder RichEditBox::DefaultTextReadingOrder() { return Xaml::TextReadingOrder::DetectFromContent; }
+
+    RichEditBox::DocumentType RichEditBox::TextDocument() { return Document(); }
 }
+#endif

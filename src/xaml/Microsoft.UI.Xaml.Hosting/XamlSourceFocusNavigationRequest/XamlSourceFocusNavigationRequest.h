@@ -11,14 +11,10 @@ namespace winrt::Microsoft::UI::Xaml::Hosting::implementation
     {
         using Direction = Hosting::XamlSourceFocusNavigationReason;
         using Rect = winrt::Windows::Foundation::Rect;
-        XamlSourceFocusNavigationRequest(Direction reason, Rect const& hint = {}, guid const& id = {}) :
-            reason(reason), hint(hint), id(id)
-        {
-            if (id == guid{}) check_hresult(CoCreateGuid(reinterpret_cast<GUID*>(&this->id)));
-        }
-        Direction Reason() { return reason; }
-        Rect HintRect() { return hint; }
-        guid CorrelationId() { return id; }
+        XamlSourceFocusNavigationRequest(Direction reason, Rect const& hint = {}, guid const& id = {});
+        Direction Reason();
+        Rect HintRect();
+        guid CorrelationId();
         Direction reason;
         Rect hint;
         guid id;

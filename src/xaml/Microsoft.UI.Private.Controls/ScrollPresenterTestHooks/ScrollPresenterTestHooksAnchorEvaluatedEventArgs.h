@@ -9,11 +9,10 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
 {
     struct ScrollPresenterTestHooksAnchorEvaluatedEventArgs : ScrollPresenterTestHooksAnchorEvaluatedEventArgsT<ScrollPresenterTestHooksAnchorEvaluatedEventArgs>
     {
-        ScrollPresenterTestHooksAnchorEvaluatedEventArgs(Xaml::UIElement const& value, double left, double top) :
-            anchor(value), x(left), y(top) {}
-        Xaml::UIElement AnchorElement() { return anchor.get(); }
-        double ViewportAnchorPointHorizontalOffset() { return x; }
-        double ViewportAnchorPointVerticalOffset() { return y; }
+        ScrollPresenterTestHooksAnchorEvaluatedEventArgs(Xaml::UIElement const& value, double left, double top);
+        Xaml::UIElement AnchorElement();
+        double ViewportAnchorPointHorizontalOffset();
+        double ViewportAnchorPointVerticalOffset();
 
     private:
         weak_ref<Xaml::UIElement> anchor;

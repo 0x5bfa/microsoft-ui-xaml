@@ -9,12 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct MediaTransportControlsAutomationPeer : generated::MediaTransportControlsAutomationPeerT<MediaTransportControlsAutomationPeer>
     {
-        explicit MediaTransportControlsAutomationPeer(Controls::MediaTransportControls const& value)
-        {
-            if (!value) throw hresult_invalid_argument();
-            owner = value;
-        }
-        hstring GetClassNameCore() override { return L"MediaTransportControls"; }
-        Type GetAutomationControlTypeCore() override { return Type::Custom; }
+        explicit MediaTransportControlsAutomationPeer(Controls::MediaTransportControls const& value);
+        hstring GetClassNameCore() override;
+        Type GetAutomationControlTypeCore() override;
     };
 }

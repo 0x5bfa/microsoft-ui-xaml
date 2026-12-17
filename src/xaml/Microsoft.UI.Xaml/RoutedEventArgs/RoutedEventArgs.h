@@ -9,7 +9,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
 {
     struct RoutedEventArgs : mux::runtime::Tracked<RoutedEventArgs, RoutedEventArgsT<RoutedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        IInspectable OriginalSource() { return original.get(); }
+        IInspectable OriginalSource();
         mux::runtime::tracker_ref<IInspectable> original{ tracking };
     };
 }

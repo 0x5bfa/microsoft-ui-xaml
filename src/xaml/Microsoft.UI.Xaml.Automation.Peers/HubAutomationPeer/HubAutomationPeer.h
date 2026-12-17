@@ -9,13 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct HubAutomationPeer : generated::HubAutomationPeerT<HubAutomationPeer>
     {
-        explicit HubAutomationPeer(Controls::Hub const& value)
-        {
-            if (!value) throw hresult_invalid_argument();
-            owner = value;
-        }
-        Type GetAutomationControlTypeCore() override { return Type::Group; }
-        hstring GetClassNameCore() override { return L"Hub"; }
+        explicit HubAutomationPeer(Controls::Hub const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
         hstring GetNameCore() override;
         collections::IVector<Peer> GetChildrenCore() override;
         Object GetPatternCore(Pattern const&) override;

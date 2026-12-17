@@ -45,24 +45,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
             }
         };
 
-        Snapshot<hub_collections::IIterator> First() { return { snapshot() }; }
-        Snapshot<hub_collections::IVectorView> GetView() { return { snapshot() }; }
-        bool IndexOf(IInspectable const& value, uint32_t& index) { return IndexOf(value.as<Section>(), index); }
-        void Append(IInspectable const& value) { Append(value.as<Section>()); }
-        void InsertAt(uint32_t index, IInspectable const& value) { InsertAt(index, value.as<Section>()); }
-        void SetAt(uint32_t index, IInspectable const& value) { SetAt(index, value.as<Section>()); }
-        uint32_t GetMany(uint32_t index, array_view<IInspectable> result)
-        {
-            uint32_t n{};
-            while (index < Size() && n < result.size()) result[n++] = GetAt(index++);
-            return n;
-        }
-        void ReplaceAll(array_view<IInspectable const> values)
-        {
-            List items;
-            items.reserve(values.size());
-            for (auto const& value : values) items.push_back(value.as<Section>());
-            HubCollectionBase::ReplaceAll(items);
-        }
+        Snapshot<hub_collections::IIterator> First();
+        Snapshot<hub_collections::IVectorView> GetView();
+        bool IndexOf(IInspectable const& value, uint32_t& index);
+        void Append(IInspectable const& value);
+        void InsertAt(uint32_t index, IInspectable const& value);
+        void SetAt(uint32_t index, IInspectable const& value);
+        uint32_t GetMany(uint32_t index, array_view<IInspectable> result);
+        void ReplaceAll(array_view<IInspectable const> values);
     };
 }

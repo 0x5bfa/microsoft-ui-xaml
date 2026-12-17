@@ -10,9 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct ProgressRing : generated::ProgressRingT<ProgressRing>
     {
         ProgressRing();
-        static bool DefaultIsActive() { return true; }
-        static bool DefaultIsIndeterminate() { return true; }
-        static double DefaultMaximum() { return 100.; }
+        static bool DefaultIsActive();
+        static bool DefaultIsIndeterminate();
+        static double DefaultMaximum();
         Visual default_content() override;
         Peer OnCreateAutomationPeer() override;
         void OnApplyTemplate() override;

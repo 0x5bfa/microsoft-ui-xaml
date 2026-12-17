@@ -24,19 +24,11 @@ namespace winrt::Microsoft::UI::Xaml::implementation
         std::function<Object(hstring const&)> resolve;
         using Triggers = winrt::Windows::Foundation::Collections::IVector<Xaml::StateTriggerBase>;
         using Timeline = Xaml::Media::Animation::Storyboard;
-        hstring Name() { return name; }
-        Timeline Storyboard() { return storyboard.get(); }
-        void Storyboard(Timeline const& value) { storyboard.set(value); }
-        Xaml::SetterBaseCollection Setters()
-        {
-            if (!setters.get()) setters.set(make<SetterBaseCollection>());
-            return setters.get();
-        }
-        Triggers StateTriggers()
-        {
-            if (!triggers.get()) triggers.set(make<mux::runtime::ObjectVector<Xaml::StateTriggerBase>>());
-            return triggers.get();
-        }
+        hstring Name();
+        Timeline Storyboard();
+        void Storyboard(Timeline const& value);
+        Xaml::SetterBaseCollection Setters();
+        Triggers StateTriggers();
         hstring name;
         mux::runtime::tracker_ref<Timeline> storyboard{ tracking };
         mux::runtime::tracker_ref<Xaml::SetterBaseCollection> setters{ tracking };

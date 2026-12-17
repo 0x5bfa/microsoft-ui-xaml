@@ -9,16 +9,12 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
     struct ItemsViewAutomationPeer : generated::ItemsViewAutomationPeerT<ItemsViewAutomationPeer>
     {
-        explicit ItemsViewAutomationPeer(Controls::ItemsView const& value)
-        {
-            if (!value) throw hresult_invalid_argument();
-            owner = value;
-        }
-        Type GetAutomationControlTypeCore() override { return Type::List; }
-        hstring GetClassNameCore() override { return L"Microsoft.UI.Xaml.Controls.ItemsView"; }
+        explicit ItemsViewAutomationPeer(Controls::ItemsView const& value);
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
         Object GetPatternCore(Pattern const&) override;
         bool CanSelectMultiple();
-        bool IsSelectionRequired() { return false; }
+        bool IsSelectionRequired();
         com_array<Provider> GetSelection();
     };
 }

@@ -11,8 +11,8 @@ namespace winrt::Microsoft::UI::Private::Controls::implementation
     struct ScrollPresenterTestHooksInteractionSourcesChangedEventArgs : ScrollPresenterTestHooksInteractionSourcesChangedEventArgsT<ScrollPresenterTestHooksInteractionSourcesChangedEventArgs>
     {
         using Sources = UI::Composition::Interactions::CompositionInteractionSourceCollection;
-        explicit ScrollPresenterTestHooksInteractionSourcesChangedEventArgs(Sources const& value) : sources(value) {}
-        Sources InteractionSources() { return sources; }
+        explicit ScrollPresenterTestHooksInteractionSourcesChangedEventArgs(Sources const& value);
+        Sources InteractionSources();
 
     private:
         Sources sources;

@@ -9,10 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct ThemeAnimationBase : generated::ThemeAnimationBaseT<ThemeAnimationBase>
     {
-        void CreateTimelinesInternal(bool, Animation::TimelineCollection const&)
-        {
-            // The protected base has no timeline generator. A composed subclass supplies it.
-            throw hresult_not_implemented();
-        }
+        void CreateTimelinesInternal(bool, Animation::TimelineCollection const&);
     };
 }

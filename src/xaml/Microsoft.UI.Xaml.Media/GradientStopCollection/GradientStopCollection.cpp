@@ -2,3 +2,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Media.GradientStopCollection.factory.g.inl"
+
+namespace winrt::Microsoft::UI::Xaml::Media::implementation
+{
+    GradientStopCollection::GradientStopCollection() { changed = [this](auto const&, auto const&) { edited(); }; }
+}

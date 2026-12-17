@@ -12,25 +12,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct SelectionChangedEventArgs : SelectionChangedEventArgsT<SelectionChangedEventArgs, Xaml::implementation::RoutedEventArgs>
     {
         using List = winrt::Windows::Foundation::Collections::IVector<IInspectable>;
-        SelectionChangedEventArgs(List const& removedItems, List const& addedItems)
-        {
-            if (!removedItems || !addedItems) throw hresult_invalid_argument();
-            removed.set(removedItems);
-            added.set(addedItems);
-        }
-        List RemovedItems() { return removed.get(); }
-        List AddedItems() { return added.get(); }
+        SelectionChangedEventArgs(List const& removedItems, List const& addedItems);
+        List RemovedItems();
+        List AddedItems();
 
-        static Controls::SelectionChangedEventArgs create(IInspectable const& sender, IInspectable const& old, IInspectable const& value)
-        {
-            auto from = make<mux::runtime::ObjectVector<IInspectable>>();
-            auto to = make<mux::runtime::ObjectVector<IInspectable>>();
-            if (old) from.Append(old);
-            if (value) to.Append(value);
-            auto args = make_self<SelectionChangedEventArgs>(from, to);
-            args->original.set(sender);
-            return args.as<Controls::SelectionChangedEventArgs>();
-        }
+        static Controls::SelectionChangedEventArgs create(IInspectable const& sender, IInspectable const& old, IInspectable const& value);
     private:
         mux::runtime::tracker_ref<List> removed{ tracking }, added{ tracking };
     };

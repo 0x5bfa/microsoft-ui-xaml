@@ -11,25 +11,9 @@
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    TextBox::Peer TextBox::OnCreateAutomationPeer()
-    {
-        if (protectedInput) return nullptr;
-        return Automation::Peers::TextBoxAutomationPeer(self().as<Controls::TextBox>());
-    }
-
-    void TextBox::scroll_range(int32_t position, bool top)
-    {
-        if (auto viewer = scroller.get())
-        {
-            auto r = character(position, false);
-            auto offset = viewer.TransformToVisual(self()).TransformPoint({});
-            auto y = viewer.VerticalOffset() + r.Y - offset.Y;
-            if (!top) y += r.Height - viewer.ViewportHeight();
-            auto x = viewer.HorizontalOffset() + r.X - offset.X;
-            viewer.ChangeView(std::clamp(viewer.HorizontalOffset(), x - std::max(0., viewer.ViewportWidth() - 1), x),
-                y, nullptr, true);
-        }
-    }
+#define WINUI_XAML_FROM_TEXTBOXAUTOMATIONPEER
+#include "xaml/Microsoft.UI.Xaml.Controls/TextBox/TextBox.cpp"
+#undef WINUI_XAML_FROM_TEXTBOXAUTOMATIONPEER
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
@@ -513,4 +497,16 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 
     TextBoxAutomationPeer::Range TextBoxAutomationPeer::GetActiveComposition() { return composition(false); }
     TextBoxAutomationPeer::Range TextBoxAutomationPeer::GetConversionTarget() { return composition(true); }
+
+    TextBoxAutomationPeer::TextBoxAutomationPeer(Controls::TextBox const& value)
+    {
+        if (!value) throw hresult_invalid_argument();
+        owner = value;
+    }
+
+    hstring TextBoxAutomationPeer::GetClassNameCore() { return L"TextBox"; }
+
+    TextBoxAutomationPeer::Type TextBoxAutomationPeer::GetAutomationControlTypeCore() { return Type::Edit; }
+
+    Automation::SupportedTextSelection TextBoxAutomationPeer::SupportedTextSelection() { return Automation::SupportedTextSelection::Single; }
 }

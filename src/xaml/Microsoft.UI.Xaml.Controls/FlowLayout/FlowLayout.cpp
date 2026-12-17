@@ -427,4 +427,37 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         SetIndexBasedLayoutOrientation(orientation == Controls::Orientation::Horizontal ?
             Controls::IndexBasedLayoutOrientation::LeftToRight : Controls::IndexBasedLayoutOrientation::TopToBottom);
     }
+
+    Controls::Orientation FlowLayout::DefaultOrientation() { return Controls::Orientation::Horizontal; }
+
+    void FlowLayout::Algorithm_SetRealizedRange(int first, int last)
+    {
+        firstRealized = first;
+        lastRealized = last;
+    }
+
+    winrt::com_ptr<FlowLayoutState> FlowLayout::GetAsFlowState(
+            const winrt::Windows::Foundation::IInspectable& state)
+    {
+        if (!state) return nullptr;
+        return winrt::get_self<FlowLayoutState>(state.as<Controls::FlowLayoutState>())->get_strong();
+    }
+
+    void FlowLayout::InvalidateLayout()
+    {
+        InvalidateMeasure();
+    }
+
+    FlowLayoutAlgorithm& FlowLayout::GetFlowAlgorithm(
+            const Controls::VirtualizingLayoutContext& context)
+    {
+        return GetAsFlowState(context.LayoutState())->FlowAlgorithm();
+    }
+
+    bool FlowLayout::DoesRealizationWindowOverlapExtent(
+            const winrt::Windows::Foundation::Rect& realizationWindow,
+            const winrt::Windows::Foundation::Rect& extent)
+    {
+        return MajorEnd(realizationWindow) >= MajorStart(extent) && MajorStart(realizationWindow) <= MajorEnd(extent);
+    }
 }

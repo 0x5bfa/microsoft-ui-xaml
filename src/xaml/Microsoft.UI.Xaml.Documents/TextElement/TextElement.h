@@ -11,23 +11,23 @@ namespace winrt::Microsoft::UI::Xaml::Documents::implementation
     {
         using Pointer = Documents::TextPointer;
         using Target = Xaml::DependencyObject;
-        hstring Name() { return name; }
+        hstring Name();
         Object FindName(hstring const& key);
         Xaml::XamlRoot XamlRoot();
-        void XamlRoot(Xaml::XamlRoot const& value) { root = value; }
+        void XamlRoot(Xaml::XamlRoot const& value);
         Pointer ContentStart();
         Pointer ContentEnd();
         Pointer ElementStart();
         Pointer ElementEnd();
-        virtual void OnDisconnectVisualChildren() {}
-        static double DefaultFontSize() { return 14; }
-        static winrt::Windows::UI::Text::FontWeight DefaultFontWeight() { return { 400 }; }
-        static auto DefaultFontStretch() { return winrt::Windows::UI::Text::FontStretch::Normal; }
-        static bool DefaultAllowFocusOnInteraction() { return true; }
-        static bool DefaultIsTextScaleFactorEnabled() { return true; }
-        void changed(Property const&) override { invalidate(); }
+        virtual void OnDisconnectVisualChildren();
+        static double DefaultFontSize();
+        static winrt::Windows::UI::Text::FontWeight DefaultFontWeight();
+        static winrt::Windows::UI::Text::FontStretch DefaultFontStretch();
+        static bool DefaultAllowFocusOnInteraction();
+        static bool DefaultIsTextScaleFactorEnabled();
+        void changed(Property const&) override;
         void invalidate();
-        Target self() { return get_strong().as<Target>(); }
+        Target self();
         Xaml::FrameworkElement host();
         hstring name;
         weak_ref<Target> parent;

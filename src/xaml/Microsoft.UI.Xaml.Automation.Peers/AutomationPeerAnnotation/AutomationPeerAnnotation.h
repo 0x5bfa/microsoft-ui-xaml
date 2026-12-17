@@ -10,10 +10,6 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     struct AutomationPeerAnnotation : generated::AutomationPeerAnnotationT<AutomationPeerAnnotation>
     {
         AutomationPeerAnnotation() = default;
-        explicit AutomationPeerAnnotation(Automation::AnnotationType type, Peers::AutomationPeer const& peer = nullptr)
-        {
-            Type(type);
-            if (peer) Peer(peer);
-        }
+        explicit AutomationPeerAnnotation(Automation::AnnotationType type, Peers::AutomationPeer const& peer = nullptr);
     };
 }

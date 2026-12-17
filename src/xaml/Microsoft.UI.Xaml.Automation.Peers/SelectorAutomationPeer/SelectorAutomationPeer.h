@@ -10,11 +10,11 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     struct SelectorAutomationPeer : generated::SelectorAutomationPeerT<SelectorAutomationPeer>
     {
         SelectorAutomationPeer() = default;
-        explicit SelectorAutomationPeer(Controls::Primitives::Selector const& value) { owner = value; }
+        explicit SelectorAutomationPeer(Controls::Primitives::Selector const& value);
         Object GetPatternCore(Pattern const&) override;
         Peers::ItemAutomationPeer OnCreateItemAutomationPeer(Object const&) override;
         bool CanSelectMultiple();
-        virtual bool IsSelectionRequired() { return false; }
+        virtual bool IsSelectionRequired();
         com_array<Provider> GetSelection();
         void selection_events(Controls::SelectionChangedEventArgs const&);
     };

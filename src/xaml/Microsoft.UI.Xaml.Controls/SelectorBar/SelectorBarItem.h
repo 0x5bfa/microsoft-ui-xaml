@@ -10,7 +10,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct SelectorBarItem : generated::SelectorBarItemT<SelectorBarItem>
     {
         Visual default_content() override;
-        Xaml::Thickness inset() override { return {}; }
+        Xaml::Thickness inset() override;
         Peer OnCreateAutomationPeer() override;
         void OnApplyTemplate() override;
         void replaced(Property const&, Object const&, Object const&) override;

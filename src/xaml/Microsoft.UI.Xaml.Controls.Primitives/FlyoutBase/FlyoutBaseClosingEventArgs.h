@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 {
     struct FlyoutBaseClosingEventArgs : FlyoutBaseClosingEventArgsT<FlyoutBaseClosingEventArgs>
     {
-        bool Cancel() const { return cancel; }
-        void Cancel(bool value) { cancel = value; }
+        bool Cancel() const;
+        void Cancel(bool value);
     private:
         bool cancel{};
     };

@@ -25,7 +25,7 @@ namespace winrt::Microsoft::UI::Xaml::Internal::implementation
             Holder const& transform, bool horizontal, bool inverted);
         void SetAuxiliaryDependencyPropertyHolder(Holder const& value);
         void Apply();
-        void PrepareForCurveUpdate() { Remove(); }
+        void PrepareForCurveUpdate();
         void Remove();
         void UpdateDependencyProperties();
 

@@ -10,9 +10,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
     struct DesktopAcrylicBackdrop : generated::DesktopAcrylicBackdropT<DesktopAcrylicBackdrop>
     {
     private:
-        Controller create_controller() override
-        {
-            return UI::Composition::SystemBackdrops::DesktopAcrylicController().as<Controller>();
-        }
+        Controller create_controller() override;
     };
 }

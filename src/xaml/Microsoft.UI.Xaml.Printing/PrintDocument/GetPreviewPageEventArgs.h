@@ -11,13 +11,9 @@ namespace winrt::Microsoft::UI::Xaml::Printing::implementation
         GetPreviewPageEventArgsT<GetPreviewPageEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         GetPreviewPageEventArgs() = default;
-        explicit GetPreviewPageEventArgs(int32_t page) : m_page(page) {}
+        explicit GetPreviewPageEventArgs(int32_t page);
 
-        int32_t PageNumber()
-        {
-            tracking.check_thread();
-            return m_page;
-        }
+        int32_t PageNumber();
 
     private:
         int32_t m_page{};

@@ -10,9 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct ColorChangedEventArgs : ColorChangedEventArgsT<ColorChangedEventArgs>
     {
         using Color = winrt::Windows::UI::Color;
-        ColorChangedEventArgs(Color before, Color after) : oldColor(before), newColor(after) {}
-        Color OldColor() const { return oldColor; }
-        Color NewColor() const { return newColor; }
+        ColorChangedEventArgs(Color before, Color after);
+        Color OldColor() const;
+        Color NewColor() const;
 
     private:
         Color const oldColor, newColor;

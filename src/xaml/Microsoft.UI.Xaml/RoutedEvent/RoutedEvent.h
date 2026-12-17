@@ -11,7 +11,7 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     struct RoutedEvent : RoutedEventT<RoutedEvent>
     {
         using Add = event_token (*)(DependencyObject&, std::wstring_view, mux::runtime::Object const&, bool);
-        RoutedEvent(std::wstring_view value, Add callback) : name(value), add(callback) {}
+        RoutedEvent(std::wstring_view value, Add callback);
         static Xaml::RoutedEvent get(std::wstring_view, Add);
         Add add;
         std::wstring_view name;

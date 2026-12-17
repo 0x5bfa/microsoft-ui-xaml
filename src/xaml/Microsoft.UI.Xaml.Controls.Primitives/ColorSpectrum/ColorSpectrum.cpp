@@ -828,4 +828,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Primitives::implementation
 
         return 0.2126 * rg + 0.7152 * gg + 0.0722 * bg <= 0.5;
     }
+
+    ColorSpectrum::Argb ColorSpectrum::DefaultColor() { return { 255, 255, 255, 255 }; }
+
+    ColorSpectrum::Hsva ColorSpectrum::DefaultHsvColor() { return { 0, 0, 1, 1 }; }
+
+    int ColorSpectrum::DefaultMaxHue() { return 359; }
+
+    int ColorSpectrum::DefaultMaxSaturation() { return 100; }
+
+    int ColorSpectrum::DefaultMaxValue() { return 100; }
+
+    ColorSpectrumComponents ColorSpectrum::DefaultComponents() { return ColorSpectrumComponents::HueSaturation; }
 }

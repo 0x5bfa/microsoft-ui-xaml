@@ -11,16 +11,16 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         ScrollingBringingIntoViewEventArgsT<ScrollingBringingIntoViewEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
         ScrollingBringingIntoViewEventArgs(int32_t correlation, Xaml::BringIntoViewRequestedEventArgs const& args,
-            double horizontal, double vertical) : id(correlation), x(horizontal), y(vertical) { request.set(args); }
+            double horizontal, double vertical);
 
-        int32_t CorrelationId() { return id; }
-        Xaml::BringIntoViewRequestedEventArgs RequestEventArgs() { return request.get(); }
-        double TargetHorizontalOffset() { return x; }
-        double TargetVerticalOffset() { return y; }
-        ScrollingSnapPointsMode SnapPointsMode() { return mode; }
-        void SnapPointsMode(ScrollingSnapPointsMode value) { mode = value; }
-        bool Cancel() { return cancel; }
-        void Cancel(bool value) { cancel = value; }
+        int32_t CorrelationId();
+        Xaml::BringIntoViewRequestedEventArgs RequestEventArgs();
+        double TargetHorizontalOffset();
+        double TargetVerticalOffset();
+        ScrollingSnapPointsMode SnapPointsMode();
+        void SnapPointsMode(ScrollingSnapPointsMode value);
+        bool Cancel();
+        void Cancel(bool value);
 
     private:
         int32_t id;

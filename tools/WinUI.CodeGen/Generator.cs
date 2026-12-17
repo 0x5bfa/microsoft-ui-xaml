@@ -22,7 +22,6 @@ internal sealed partial class Generator(GenerationInput input)
     private readonly Dictionary<string, RuntimeClass> classes = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> files = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<string> pending = [];
-    private readonly StringBuilder automationIdentifiers = new();
     private readonly SortedDictionary<ushort, string> typeNamesById = [];
     private readonly HashSet<string> enums = new(StringComparer.Ordinal);
     private readonly SortedDictionary<string, (string Name, uint Value)[]> enumMembers = new(StringComparer.Ordinal);
@@ -542,6 +541,7 @@ internal sealed partial class Generator(GenerationInput input)
             Regex.Match(name, @"^(\w+)Pattern(\d*)Identifiers$") is { Success: true } pattern)
         {
             string prefix = pattern.Groups[1].Value + pattern.Groups[2].Value;
+            var automationIdentifiers = new StringBuilder();
             foreach (var method in methods.ToArray())
             {
                 if (name == "ScrollPatternIdentifiers" && method.Declaration == "static double NoScroll()")
@@ -578,6 +578,15 @@ internal sealed partial class Generator(GenerationInput input)
                 methods.Remove(method);
             }
             automationIdentifiers.AppendLine($"template struct generated::{name}T<{name}>;");
+            files.Add($"{stem}.automation.g.inl", $$"""
+                #include <uiautomation.h>
+                #include "xaml/Microsoft.UI.Xaml.Automation/AutomationProperty/AutomationProperty.h"
+
+                namespace {{model.Namespace}}::implementation
+                {
+                    {{automationIdentifiers}}
+                }
+                """);
         }
         if (automatic)
         {
@@ -801,11 +810,6 @@ internal sealed partial class Generator(GenerationInput input)
             }
             """;
         files.Add("WinUI.types.g.h", code);
-        var patternHeaders = input.Components.Where(c => c.Implemented is ["@auto"] &&
-            c.Name.EndsWith("Identifiers", StringComparison.Ordinal)).OrderBy(c => c.Name, StringComparer.Ordinal);
-        files.Add("WinUI.automation.g.inl",
-            string.Concat(patternHeaders.Select(c => $"#include \"{c.Header}\"\n")) +
-            "namespace winrt::Microsoft::UI::Xaml::Automation::implementation\n{\n" + automationIdentifiers + "}\n");
         // XBF consumes projected constructors and members only. Do not include
         // implementation headers or maintain a second list of namespaces.
         var namespaces = emitted.Select(name => name[..name.LastIndexOf('.')])
@@ -887,7 +891,9 @@ internal sealed partial class Generator(GenerationInput input)
             {
                 if (name == Path.GetFileName(name) && !files.ContainsKey(name) &&
                     (name.EndsWith(".mux.g.h", StringComparison.Ordinal) ||
-                        name.EndsWith(".factory.g.inl", StringComparison.Ordinal) || name == "WinUI.factories.txt"))
+                        name.EndsWith(".factory.g.inl", StringComparison.Ordinal) ||
+                        name.EndsWith(".automation.g.inl", StringComparison.Ordinal) ||
+                        name is "WinUI.factories.txt" or "WinUI.automation.g.inl"))
                     File.Delete(Path.Combine(input.Output, name));
             }
         }

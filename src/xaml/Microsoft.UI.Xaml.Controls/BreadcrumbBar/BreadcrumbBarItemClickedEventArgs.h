@@ -10,9 +10,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct BreadcrumbBarItemClickedEventArgs : mux::runtime::Tracked<BreadcrumbBarItemClickedEventArgs,
         BreadcrumbBarItemClickedEventArgsT<BreadcrumbBarItemClickedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        BreadcrumbBarItemClickedEventArgs(IInspectable const& item, int32_t index) : m_index(index) { m_item.set(item); }
-        IInspectable Item() const { return m_item.get(); }
-        int32_t Index() const noexcept { return m_index; }
+        BreadcrumbBarItemClickedEventArgs(IInspectable const& item, int32_t index);
+        IInspectable Item() const;
+        int32_t Index() const noexcept;
 
     private:
         mux::runtime::tracker_ref<IInspectable> m_item{ tracking };

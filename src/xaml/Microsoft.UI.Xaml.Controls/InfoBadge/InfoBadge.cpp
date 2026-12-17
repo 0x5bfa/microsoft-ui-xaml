@@ -110,4 +110,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (!Template())
             if (auto grid = visual.get().try_as<Controls::Grid>()) grid.CornerRadius(corners);
     }
+
+    int32_t InfoBadge::DefaultValue() { return -1; }
+
+    Xaml::Thickness InfoBadge::inset() { return {}; }
+
+    void InfoBadge::paint(Surface& surface, Rect const& area, double opacity)
+    {
+        if (!visual.get()) Control::paint(surface, area, opacity);
+    }
 }

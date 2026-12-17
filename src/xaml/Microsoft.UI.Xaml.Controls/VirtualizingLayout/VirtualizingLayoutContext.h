@@ -12,27 +12,24 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         using Rect = winrt::Windows::Foundation::Rect;
         using Point = winrt::Windows::Foundation::Point;
         using Options = Controls::ElementRealizationOptions;
-        int32_t ItemCount() { return overridable().ItemCountCore(); }
-        Object GetItemAt(int32_t index) { return overridable().GetItemAtCore(index); }
-        Rect RealizationRect() { return overridable().RealizationRectCore(); }
-        Rect VisibleRect() { return overridable().VisibleRectCore(); }
-        Xaml::UIElement GetOrCreateElementAt(int32_t index, Options options = Options::None)
-        {
-            return overridable().GetOrCreateElementAtCore(index, options);
-        }
-        void RecycleElement(Xaml::UIElement const& value) { overridable().RecycleElementCore(value); }
-        int32_t RecommendedAnchorIndex() { return overridable().RecommendedAnchorIndexCore(); }
-        Point LayoutOrigin() { return overridable().LayoutOriginCore(); }
-        void LayoutOrigin(Point const& value) { overridable().LayoutOriginCore(value); }
+        int32_t ItemCount();
+        Object GetItemAt(int32_t index);
+        Rect RealizationRect();
+        Rect VisibleRect();
+        Xaml::UIElement GetOrCreateElementAt(int32_t index, Options options = Options::None);
+        void RecycleElement(Xaml::UIElement const& value);
+        int32_t RecommendedAnchorIndex();
+        Point LayoutOrigin();
+        void LayoutOrigin(Point const& value);
         virtual int32_t ItemCountCore();
         virtual Object GetItemAtCore(int32_t index);
-        virtual Rect RealizationRectCore() { return realization; }
-        virtual Rect VisibleRectCore() { return viewport; }
+        virtual Rect RealizationRectCore();
+        virtual Rect VisibleRectCore();
         virtual Xaml::UIElement GetOrCreateElementAtCore(int32_t index, Options options);
         virtual void RecycleElementCore(Xaml::UIElement const& value);
-        virtual int32_t RecommendedAnchorIndexCore() { return anchor; }
-        virtual Point LayoutOriginCore() { return origin; }
-        virtual void LayoutOriginCore(Point const& value) { origin = value; }
+        virtual int32_t RecommendedAnchorIndexCore();
+        virtual Point LayoutOriginCore();
+        virtual void LayoutOriginCore(Point const& value);
         Rect realization{ 0, 0, INFINITY, INFINITY }, viewport{ 0, 0, INFINITY, INFINITY };
         Point origin{};
         int32_t anchor{ -1 };

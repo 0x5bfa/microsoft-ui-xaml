@@ -2,6 +2,13 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 #include "Runtime.h"
+
+#if defined(WINUI_XAML_FROM_PIVOTPEERS)
+    Pivot::Peer Pivot::OnCreateAutomationPeer()
+    {
+        return Automation::Peers::PivotAutomationPeer(self().as<Controls::Pivot>());
+    }
+#else
 #include "xaml/Microsoft.UI.Xaml.Controls/ContentControl/ContentControl.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/ItemsControl/ItemsControl.h"
 #include "xaml/Microsoft.UI.Xaml.Controls/Pivot/Pivot.h"
@@ -11,13 +18,9 @@
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    void PivotItem::replaced(Property const& key, Object const& old, Object const& value)
-    {
-        ContentControl::replaced(key, old, value);
-        if (&key == &HeaderDescriptor)
-            if (auto owner = ItemsControl::GetItemsOwner(self()).try_as<Controls::Pivot>())
-                get_self<Pivot>(owner)->update_headers();
-    }
+#define WINUI_XAML_PIVOT
+#include "xaml/Microsoft.UI.Xaml.Controls/Pivot/PivotItem.cpp"
+#undef WINUI_XAML_PIVOT
 
     void Pivot::notify(std::wstring_view name, Controls::PivotItem const& page)
     {
@@ -188,4 +191,13 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         select(index);
         args.Handled(true);
     }
+
+    bool Pivot::DefaultIsHeaderItemsCarouselEnabled() { return true; }
+
+    int32_t Pivot::DefaultSelectedIndex() { return -1; }
+
+    bool Pivot::IsItemItsOwnContainerOverride(Object const& item) { return !!item.try_as<Controls::PivotItem>(); }
+
+    Pivot::Container Pivot::GetContainerForItemOverride() { return Controls::PivotItem{}; }
 }
+#endif

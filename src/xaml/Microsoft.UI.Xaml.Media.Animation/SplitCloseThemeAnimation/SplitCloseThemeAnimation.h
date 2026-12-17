@@ -9,6 +9,6 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
 {
     struct SplitCloseThemeAnimation : generated::SplitCloseThemeAnimationT<SplitCloseThemeAnimation>
     {
-        double natural() override { return 0.333; }
+        double natural() override;
     };
 }

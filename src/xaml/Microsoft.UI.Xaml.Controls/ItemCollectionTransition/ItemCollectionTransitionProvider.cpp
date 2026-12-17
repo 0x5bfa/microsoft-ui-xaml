@@ -9,19 +9,13 @@
 
 namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
-    Controls::ItemCollectionTransitionProgress ItemCollectionTransition::Start()
-    {
-        if (!progress.get())
-            progress.set(make<ItemCollectionTransitionProgress>(get_strong().as<Controls::ItemCollectionTransition>()));
-        return progress.get();
-    }
+#define WINUI_XAML_ITEMCOLLECTIONTRANSITIONPROVIDER
+#include "xaml/Microsoft.UI.Xaml.Controls/ItemCollectionTransition/ItemCollectionTransition.cpp"
+#undef WINUI_XAML_ITEMCOLLECTIONTRANSITIONPROVIDER
 
-    void ItemCollectionTransitionProgress::Complete()
-    {
-        if (auto value = Transition())
-            if (auto owner = get_self<ItemCollectionTransition>(value)->provider.get())
-                get_self<ItemCollectionTransitionProvider>(owner)->notify(value);
-    }
+#define WINUI_XAML_ITEMCOLLECTIONTRANSITIONPROVIDER
+#include "xaml/Microsoft.UI.Xaml.Controls/ItemCollectionTransition/ItemCollectionTransitionProgress.cpp"
+#undef WINUI_XAML_ITEMCOLLECTIONTRANSITIONPROVIDER
 
     ItemCollectionTransitionProvider::~ItemCollectionTransitionProvider()
     {
@@ -80,4 +74,14 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         inFlight.emplace(timer, std::move(batch));
         timer.Start();
     }
+
+    bool ItemCollectionTransitionProvider::ShouldAnimate(Transition const& value) { return overridable().ShouldAnimateCore(value); }
+
+    event_token ItemCollectionTransitionProvider::TransitionCompleted(Handler const& value) { return completed.add(value); }
+
+    void ItemCollectionTransitionProvider::TransitionCompleted(event_token const& token) noexcept { completed.remove(token); }
+
+    bool ItemCollectionTransitionProvider::ShouldAnimateCore(Transition const&) { throw hresult_error(E_NOTIMPL); }
+
+    void ItemCollectionTransitionProvider::StartTransitions(Transitions const&) { throw hresult_error(E_NOTIMPL); }
 }

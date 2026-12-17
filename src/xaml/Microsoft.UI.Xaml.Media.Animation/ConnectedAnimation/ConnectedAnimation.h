@@ -22,17 +22,17 @@ namespace winrt::Microsoft::UI::Xaml::Media::Animation::implementation
         using Point = winrt::Windows::Foundation::Point;
         using Vector = winrt::Windows::Foundation::Numerics::float3;
         explicit ConnectedAnimation(Element const&);
-        bool TryStart(Element const& destination) { return TryStart(destination, nullptr); }
+        bool TryStart(Element const& destination);
         bool TryStart(Element const&, List const&);
         void Cancel();
         void finish(bool completed);
         void SetAnimationComponent(Component, Custom const&);
-        bool IsScaleAnimationEnabled() { return scale; }
-        void IsScaleAnimationEnabled(bool value) { scale = value; }
-        Config Configuration() { return config.get(); }
-        void Configuration(Config const& value) { config.set(value); }
-        event_token Completed(Handler const& value) { return completed.add(value); }
-        void Completed(event_token const& token) noexcept { completed.remove(token); }
+        bool IsScaleAnimationEnabled();
+        void IsScaleAnimationEnabled(bool value);
+        Config Configuration();
+        void Configuration(Config const& value);
+        event_token Completed(Handler const& value);
+        void Completed(event_token const& token) noexcept;
         mux::runtime::CollectionEvent<Handler> completed{ tracking };
         mux::runtime::tracker_ref<Config> config{ tracking };
         weak_ref<Animation::ConnectedAnimationService> service;

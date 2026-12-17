@@ -20,8 +20,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnApplyTemplate() override;
         void replaced(Property const&, Object const&, Object const&) override;
         void RequestRefresh();
-        Provider InfoProvider() { return GetValue(InfoProviderProperty()).try_as<Provider>(); }
-        void InfoProvider(Provider const& value) { update(InfoProviderDescriptor, Source::Local, value); }
+        Provider InfoProvider();
+        void InfoProvider(Provider const& value);
         void SetInternalPullDirection(Direction const&);
 
     private:

@@ -9,13 +9,9 @@ namespace winrt::Microsoft::UI::Xaml::Controls::Tabular::implementation
 {
     struct TableViewRowAutomationPeer : generated::TableViewRowAutomationPeerT<TableViewRowAutomationPeer>
     {
-        explicit TableViewRowAutomationPeer(Tabular::TableViewRow const& value) { owner = value; }
-        Type GetAutomationControlTypeCore() override { return Type::DataItem; }
-        Object GetPatternCore(Pattern const& kind) override
-        {
-            if (kind == Pattern::SelectionItem) return get_strong().as<Automation::Provider::ISelectionItemProvider>();
-            return FrameworkElementAutomationPeer::GetPatternCore(kind);
-        }
+        explicit TableViewRowAutomationPeer(Tabular::TableViewRow const& value);
+        Type GetAutomationControlTypeCore() override;
+        Object GetPatternCore(Pattern const& kind) override;
         void Select();
         void AddToSelection();
         void RemoveFromSelection();

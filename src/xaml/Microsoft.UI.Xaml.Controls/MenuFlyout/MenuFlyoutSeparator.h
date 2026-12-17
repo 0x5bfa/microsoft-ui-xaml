@@ -9,12 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct MenuFlyoutSeparator : generated::MenuFlyoutSeparatorT<MenuFlyoutSeparator>
     {
-        Object initial(Property const& key) override
-        {
-            if (&key == &IsTabStopDescriptor || &key == &IsHitTestVisibleDescriptor) return box_value(false);
-            return MenuFlyoutItemBase::initial(key);
-        }
-        bool actionable() const override { return false; }
+        Object initial(Property const& key) override;
+        bool actionable() const override;
         Visual default_content() override;
     };
 }

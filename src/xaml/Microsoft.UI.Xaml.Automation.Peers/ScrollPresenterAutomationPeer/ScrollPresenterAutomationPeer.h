@@ -14,6 +14,6 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
             Automation::Provider::IScrollProvider>, Controls::Primitives::ScrollPresenter>
     {
         using ScrollProvider::ScrollProvider;
-        hstring GetClassNameCore() override { return L"ScrollPresenter"; }
+        hstring GetClassNameCore() override;
     };
 }

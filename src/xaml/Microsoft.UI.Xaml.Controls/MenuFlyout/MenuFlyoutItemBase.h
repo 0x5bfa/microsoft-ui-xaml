@@ -14,7 +14,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void OnPointerPressed(Input::PointerRoutedEventArgs const&) override;
         void OnPointerReleased(Input::PointerRoutedEventArgs const&) override;
         void OnPointerCaptureLost(Input::PointerRoutedEventArgs const&) override;
-        void OnPointerCanceled(Input::PointerRoutedEventArgs const& args) override { OnPointerCaptureLost(args); }
+        void OnPointerCanceled(Input::PointerRoutedEventArgs const& args) override;
         void OnKeyDown(Input::KeyRoutedEventArgs const&) override;
         void OnKeyUp(Input::KeyRoutedEventArgs const&) override;
         void OnGotFocus(Xaml::RoutedEventArgs const&) override;
@@ -24,11 +24,11 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         void paint(Surface&, Rect const&, double) override;
         Visual default_content() override;
         Controls::MenuFlyoutPresenter parent_presenter();
-        virtual bool actionable() const { return true; }
-        virtual bool expanded() { return false; }
-        virtual std::optional<bool> check_state() { return {}; }
-        virtual bool has_icon() { return false; }
-        virtual void hover(bool) {}
+        virtual bool actionable() const;
+        virtual bool expanded();
+        virtual std::optional<bool> check_state();
+        virtual bool has_icon();
+        virtual void hover(bool);
     protected:
         bool over{}, pressed{};
         mux::runtime::Key pressedKey{};

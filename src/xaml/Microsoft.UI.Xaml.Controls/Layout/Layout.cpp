@@ -65,4 +65,20 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (previous.Offset != offset && Hooks::onLayoutAnchorOffsetChanged)
             Hooks::onLayoutAnchorOffsetChanged(get_strong().as<Controls::Layout>(), nullptr);
     }
+
+    hstring Layout::LayoutId() const { return layoutId; }
+
+    void Layout::LayoutId(hstring const& value) { layoutId = value; }
+
+    Layout::Order Layout::IndexBasedLayoutOrientation() { return forcedOrder.value_or(order); }
+
+    void Layout::SetIndexBasedLayoutOrientation(Order value) { order = value; }
+
+    Controls::ItemCollectionTransitionProvider Layout::CreateDefaultItemTransitionProvider() { return nullptr; }
+
+    void Layout::changed(Property const& key)
+    {
+        DependencyObject::changed(key);
+        InvalidateMeasure();
+    }
 }

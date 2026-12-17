@@ -12,7 +12,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         ToggleSplitButton();
         Peer OnCreateAutomationPeer() override;
         void primary_click() override;
-        bool checked() override { return IsChecked(); }
+        bool checked() override;
         void replaced(Property const&, Object const&, Object const&) override;
     };
 }

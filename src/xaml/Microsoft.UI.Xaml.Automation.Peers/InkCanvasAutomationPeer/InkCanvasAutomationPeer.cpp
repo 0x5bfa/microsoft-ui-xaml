@@ -43,4 +43,10 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
         auto bounds = GetBoundingRectangleCore();
         return bounds.Width <= 0 || bounds.Height <= 0;
     }
+
+    InkCanvasAutomationPeer::InkCanvasAutomationPeer(Controls::InkCanvas const& value) { owner = value; }
+
+    hstring InkCanvasAutomationPeer::GetClassNameCore() { return hstring(name_of<Controls::InkCanvas>()); }
+
+    InkCanvasAutomationPeer::Type InkCanvasAutomationPeer::GetAutomationControlTypeCore() { return Type::Pane; }
 }

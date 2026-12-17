@@ -416,15 +416,23 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (delta) step(delta > 0 ? SmallChange() : -SmallChange());
         args.Handled(true);
     }
+
+    double NumberBox::DefaultMinimum() { return -std::numeric_limits<double>::max(); }
+
+    double NumberBox::DefaultMaximum() { return std::numeric_limits<double>::max(); }
+
+    double NumberBox::DefaultValue() { return std::numeric_limits<double>::quiet_NaN(); }
+
+    double NumberBox::DefaultSmallChange() { return 1; }
+
+    double NumberBox::DefaultLargeChange() { return 10; }
+
+    Xaml::TextAlignment NumberBox::DefaultTextAlignment() { return Xaml::TextAlignment::Left; }
 }
 
 namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
 {
-    hstring NumberBoxAutomationPeer::GetNameCore()
-    {
-        auto name = FrameworkElementAutomationPeer::GetNameCore();
-        if (auto box = Owner().try_as<Controls::NumberBox>(); box && name.empty())
-            name = mux::runtime::item_text(box.Header());
-        return name;
-    }
+#define WINUI_XAML_NUMBERBOX
+#include "xaml/Microsoft.UI.Xaml.Automation.Peers/NumberBoxAutomationPeer/NumberBoxAutomationPeer.cpp"
+#undef WINUI_XAML_NUMBERBOX
 }

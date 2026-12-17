@@ -294,4 +294,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         if (auto child = Pane()) child.Arrange({ right ? size.Width - pane : 0, 0, pane, size.Height });
         return size;
     }
+
+    double SplitView::DefaultOpenPaneLength() { return 320; }
+
+    double SplitView::DefaultCompactPaneLength() { return 48; }
 }

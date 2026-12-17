@@ -9,8 +9,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
 {
     struct ContentDialogClosedEventArgs : ContentDialogClosedEventArgsT<ContentDialogClosedEventArgs>
     {
-        explicit ContentDialogClosedEventArgs(ContentDialogResult value) : result(value) {}
-        ContentDialogResult Result() const { return result; }
+        explicit ContentDialogClosedEventArgs(ContentDialogResult value);
+        ContentDialogResult Result() const;
 
     private:
         ContentDialogResult const result;

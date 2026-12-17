@@ -12,8 +12,8 @@ namespace winrt::Microsoft::UI::Xaml::implementation
     {
         using Manager = winrt::Microsoft::Windows::ApplicationModel::Resources::IResourceManager;
         static Manager request();
-        Manager CustomResourceManager() { return manager.get(); }
-        void CustomResourceManager(Manager const& value) { manager.set(value); }
+        Manager CustomResourceManager();
+        void CustomResourceManager(Manager const& value);
     private:
         mux::runtime::tracker_ref<Manager> manager{ tracking };
     };

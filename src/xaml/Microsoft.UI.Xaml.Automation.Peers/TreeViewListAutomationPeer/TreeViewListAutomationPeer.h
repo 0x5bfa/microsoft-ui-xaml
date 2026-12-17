@@ -11,13 +11,10 @@ namespace winrt::Microsoft::UI::Xaml::Automation::Peers::implementation
     struct TreeViewListAutomationPeer : TreeViewListAutomationPeerT<TreeViewListAutomationPeer, ListViewAutomationPeer>
     {
         using Base = TreeViewListAutomationPeerT<TreeViewListAutomationPeer, ListViewAutomationPeer>;
-        explicit TreeViewListAutomationPeer(Controls::TreeViewList const& value) : Base(value) {}
+        explicit TreeViewListAutomationPeer(Controls::TreeViewList const& value);
         Object GetPatternCore(Pattern const&) override;
-        Type GetAutomationControlTypeCore() override { return Type::Tree; }
-        hstring GetClassNameCore() override { return L"TreeViewList"; }
-        Peers::ItemAutomationPeer OnCreateItemAutomationPeer(Object const& item) override
-        {
-            return Peers::TreeViewItemDataAutomationPeer(item, get_strong().as<Peers::TreeViewListAutomationPeer>());
-        }
+        Type GetAutomationControlTypeCore() override;
+        hstring GetClassNameCore() override;
+        Peers::ItemAutomationPeer OnCreateItemAutomationPeer(Object const& item) override;
     };
 }

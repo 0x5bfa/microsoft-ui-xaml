@@ -16,8 +16,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     {
         InkToolbar();
         Visual default_content() override;
-        void OnApplyTemplate() override { m_childrenDirty = true; }
-        static Controls::Orientation DefaultOrientation() { return Controls::Orientation::Horizontal; }
+        void OnApplyTemplate() override;
+        static Controls::Orientation DefaultOrientation();
         ~InkToolbar();
 
         // IFrameworkElementOverrides / IUIElementOverrides
@@ -50,8 +50,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         static Controls::InkToolbarStencilKind InkPresenterStencilKindToInkToolbarStencilKind(winrt::Windows::UI::Input::Inking::InkPresenterStencilKind kind);
 
         // ---- Pen L3 (PenConfigurationControl) callbacks ----
-        void OnPenL3ColorPickerGotFocus() { m_widthFocused = false; }
-        void OnPenL3StrokeWidthGotFocus() { m_widthFocused = true; }
+        void OnPenL3ColorPickerGotFocus();
+        void OnPenL3StrokeWidthGotFocus();
         void DismissL3(Controls::InkToolbarPenConfigurationControl const& penL3);
 
         // ---- Eraser / Stencil L3 item click callbacks ----
@@ -83,12 +83,7 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     private:
         friend class InkButtonManager;
         using TrackedChild = std::unique_ptr<::mux::runtime::tracker_ref<Xaml::UIElement>>;
-        TrackedChild TrackChild(Xaml::UIElement const& value)
-        {
-            auto ref = std::make_unique<::mux::runtime::tracker_ref<Xaml::UIElement>>(tracking);
-            ref->set(value);
-            return ref;
-        }
+        TrackedChild TrackChild(Xaml::UIElement const& value);
 
         // Children observation.
         void OnChildrenChanged(winrt::Windows::Foundation::Collections::IObservableVector<Xaml::DependencyObject> const& sender, winrt::Windows::Foundation::Collections::IVectorChangedEventArgs const& args);

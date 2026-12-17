@@ -16,8 +16,8 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
         Visuals children() override;
         Size MeasureOverride(Size const&) override;
         Size ArrangeOverride(Size const&) override;
-        bool AreHorizontalSnapPointsRegular() { return regular(Axis::Horizontal); }
-        bool AreVerticalSnapPointsRegular() { return regular(Axis::Vertical); }
+        bool AreHorizontalSnapPointsRegular();
+        bool AreVerticalSnapPointsRegular();
         Points GetIrregularSnapPoints(Axis, Alignment);
         float GetRegularSnapPoints(Axis, Alignment, float& offset);
         Axis orientation();

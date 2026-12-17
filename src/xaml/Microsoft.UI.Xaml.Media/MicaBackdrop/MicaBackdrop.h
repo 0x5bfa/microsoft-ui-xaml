@@ -9,23 +9,11 @@ namespace winrt::Microsoft::UI::Xaml::Media::implementation
 {
     struct MicaBackdrop : generated::MicaBackdropT<MicaBackdrop>
     {
-        static UI::Composition::SystemBackdrops::MicaKind DefaultKind()
-        {
-            return UI::Composition::SystemBackdrops::MicaKind::Base;
-        }
+        static UI::Composition::SystemBackdrops::MicaKind DefaultKind();
 
-        void replaced(Property const& property, Object const& oldValue, Object const& value) override
-        {
-            SystemBackdrop::replaced(property, oldValue, value);
-            if (&property == &KindDescriptor) update_kind(Kind());
-        }
+        void replaced(Property const& property, Object const& oldValue, Object const& value) override;
 
     private:
-        Controller create_controller() override
-        {
-            UI::Composition::SystemBackdrops::MicaController controller;
-            controller.Kind(Kind());
-            return controller.as<Controller>();
-        }
+        Controller create_controller() override;
     };
 }

@@ -10,10 +10,10 @@ namespace winrt::Microsoft::UI::Xaml::Controls::implementation
     struct TreeViewItemInvokedEventArgs : mux::runtime::Tracked<TreeViewItemInvokedEventArgs,
         TreeViewItemInvokedEventArgsT<TreeViewItemInvokedEventArgs, ::IReferenceTracker, ::ITrackerOwner, ::IWeakReferenceSource>>
     {
-        explicit TreeViewItemInvokedEventArgs(IInspectable const& value) { item.set(value); }
-        IInspectable InvokedItem() { return item.get(); }
-        bool Handled() const { return handled; }
-        void Handled(bool value) { handled = value; }
+        explicit TreeViewItemInvokedEventArgs(IInspectable const& value);
+        IInspectable InvokedItem();
+        bool Handled() const;
+        void Handled(bool value);
     private:
         mux::runtime::tracker_ref<IInspectable> item{ tracking };
         bool handled{};
