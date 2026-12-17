@@ -1,5 +1,14 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ControlHeaderPlacement.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.Orientation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.Primitives.SliderSnapsTo.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.Primitives.TickPlacement.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Data.IValueConverter.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/controls/RangeBase/RangeBase.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

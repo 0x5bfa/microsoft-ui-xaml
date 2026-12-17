@@ -1,3 +1,11 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/data/Binding/Binding.idl";
+import "src/data/Binding/BindingExpressionBase/BindingExpressionBase.idl";
+
+namespace Microsoft.UI.Xaml.Data
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass BindingExpression
@@ -7,3 +15,4 @@
         Microsoft.UI.Xaml.Data.Binding ParentBinding{ get; };
         void UpdateSource();
     };
+}

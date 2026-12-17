@@ -1,0 +1,22 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Automation.WindowInteractionState.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Automation.WindowVisualState.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Automation.Provider
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    interface IWindowProvider
+    {
+        Boolean IsModal{ get; };
+        Boolean IsTopmost{ get; };
+        Boolean Maximizable{ get; };
+        Boolean Minimizable{ get; };
+        Microsoft.UI.Xaml.Automation.WindowInteractionState InteractionState{ get; };
+        Microsoft.UI.Xaml.Automation.WindowVisualState VisualState{ get; };
+        void Close();
+        void SetVisualState(Microsoft.UI.Xaml.Automation.WindowVisualState state);
+        Boolean WaitForInputIdle(Int32 milliseconds);
+    };
+}

@@ -1,4 +1,11 @@
-namespace MU_PRIVATE_CONTROLS_NAMESPACE
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Private.Controls
 {
 
 // Drives a column header reorder drag without pointer input, so API tests are deterministic. The parameters are

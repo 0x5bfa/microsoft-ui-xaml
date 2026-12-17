@@ -1,3 +1,11 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/input/InputScopeName/InputScopeName.idl";
+
+namespace Microsoft.UI.Xaml.Input
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass InputScope
@@ -6,3 +14,4 @@
         InputScope();
         Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.Input.InputScopeName> Names{ get; };
     };
+}

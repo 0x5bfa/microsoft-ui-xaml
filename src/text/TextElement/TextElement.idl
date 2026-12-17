@@ -1,3 +1,20 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "windows.ui.text.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.KeyTipPlacementMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/XamlRoot/XamlRoot.idl";
+import "src/input/AccessKeyDisplayDismissedEventArgs/AccessKeyDisplayDismissedEventArgs.idl";
+import "src/input/AccessKeyDisplayRequestedEventArgs/AccessKeyDisplayRequestedEventArgs.idl";
+import "src/input/AccessKeyInvokedEventArgs/AccessKeyInvokedEventArgs.idl";
+import "src/media/Brush/Brush.idl";
+import "src/media/FontFamily/FontFamily.idl";
+import "src/text/TextPointer/TextPointer.idl";
+
+namespace Microsoft.UI.Xaml.Documents
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [constructor_name("Microsoft.UI.Xaml.Documents.ITextElementFactory")]
@@ -52,3 +69,4 @@
         static Microsoft.UI.Xaml.DependencyProperty KeyTipVerticalOffsetProperty{ get; };
         overridable void OnDisconnectVisualChildren();
     };
+}

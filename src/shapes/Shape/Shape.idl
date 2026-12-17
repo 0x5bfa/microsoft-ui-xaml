@@ -1,3 +1,17 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "microsoft.ui.composition.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Media.PenLineCap.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Media.PenLineJoin.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Media.Stretch.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/Collections/DoubleCollection/DoubleCollection.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/FrameworkElement/FrameworkElement.idl";
+import "src/media/Brush/Brush.idl";
+import "src/media/Transform/Transform.idl";
+
+namespace Microsoft.UI.Xaml.Shapes
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [constructor_name("Microsoft.UI.Xaml.Shapes.IShapeFactory")]
@@ -30,3 +44,4 @@
         static Microsoft.UI.Xaml.DependencyProperty StrokeDashArrayProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty StretchProperty{ get; };
     };
+}

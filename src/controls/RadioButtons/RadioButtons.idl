@@ -1,6 +1,13 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.SelectionChangedEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/Control/Control.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/RadioButtons/RadioButtonsAutomationPeer/RadioButtonsAutomationPeer.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/UIElement/UIElement.idl";
 
 #include "../MuxcIdlMacros.h"
 
@@ -48,6 +55,6 @@ unsealed runtimeclass RadioButtons : Microsoft.UI.Xaml.Controls.Control
 namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
-#include "RadioButtonsAutomationPeer/RadioButtonsAutomationPeer.idl"
+// WinMD include "RadioButtonsAutomationPeer/RadioButtonsAutomationPeer.idl"
 
 }

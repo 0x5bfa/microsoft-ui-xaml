@@ -1,4 +1,14 @@
-namespace MU_XAP_NAMESPACE
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Automation.Provider.IInvokeProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/automation/peers/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/SplitButton/ToggleSplitButtonAutomationPeer/ToggleSplitButtonAutomationPeer.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
 [MUX_PUBLIC]
@@ -10,6 +20,6 @@ Microsoft.UI.Xaml.Automation.Provider.IInvokeProvider
     SplitButtonAutomationPeer(MU_XC_NAMESPACE.SplitButton owner);
 }
 
-#include "../ToggleSplitButtonAutomationPeer/ToggleSplitButtonAutomationPeer.idl"
+// WinMD include "../ToggleSplitButtonAutomationPeer/ToggleSplitButtonAutomationPeer.idl"
 
 }

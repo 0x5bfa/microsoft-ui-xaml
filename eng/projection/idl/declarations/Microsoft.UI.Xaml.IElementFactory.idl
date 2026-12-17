@@ -1,0 +1,16 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/controls/ElementFactory/ElementFactoryGetArgs/ElementFactoryGetArgs.idl";
+import "src/controls/ElementFactory/ElementFactoryRecycleArgs/ElementFactoryRecycleArgs.idl";
+import "src/framework/UIElement/UIElement.idl";
+
+namespace Microsoft.UI.Xaml
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    interface IElementFactory
+    {
+        Microsoft.UI.Xaml.UIElement GetElement(Microsoft.UI.Xaml.ElementFactoryGetArgs args);
+        void RecycleElement(Microsoft.UI.Xaml.ElementFactoryRecycleArgs args);
+    };
+}

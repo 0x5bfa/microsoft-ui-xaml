@@ -1,0 +1,7 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+
+namespace Microsoft.UI.Xaml
+{
+    [contractversion(12)]
+    apicontract XamlContract{};
+}

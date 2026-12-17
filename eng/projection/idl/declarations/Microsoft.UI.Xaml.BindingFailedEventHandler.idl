@@ -1,0 +1,11 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/data/Binding/BindingFailedEventArgs/BindingFailedEventArgs.idl";
+
+namespace Microsoft.UI.Xaml
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    delegate void BindingFailedEventHandler(Object sender, Microsoft.UI.Xaml.BindingFailedEventArgs e);
+}

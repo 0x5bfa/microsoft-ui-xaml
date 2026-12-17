@@ -1,3 +1,9 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.ui.xaml.interop.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Navigation
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass NavigationFailedEventArgs
@@ -6,3 +12,4 @@
         Boolean Handled;
         Windows.UI.Xaml.Interop.TypeName SourcePageType{ get; };
     };
+}

@@ -1,3 +1,8 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Hosting
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
     [webhosthidden]
     runtimeclass XamlSourceFocusNavigationResult
@@ -5,3 +10,4 @@
         [method_name("CreateInstance")] XamlSourceFocusNavigationResult(Boolean focusMoved);
         Boolean WasFocusMoved{ get; };
     };
+}

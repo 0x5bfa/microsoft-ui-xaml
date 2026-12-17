@@ -1,0 +1,21 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Markup.IXamlType.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Markup
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    interface IXamlMember
+    {
+        Boolean IsAttachable{ get; };
+        Boolean IsDependencyProperty{ get; };
+        Boolean IsReadOnly{ get; };
+        String Name{ get; };
+        Microsoft.UI.Xaml.Markup.IXamlType TargetType{ get; };
+        Microsoft.UI.Xaml.Markup.IXamlType Type{ get; };
+        Object GetValue(Object instance);
+        void SetValue(Object instance, Object value);
+    };
+}

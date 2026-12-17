@@ -1,0 +1,21 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Settings
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 11)]
+    [webhosthidden]
+    enum XamlChangeId
+    {
+        _Reserved,
+        IconNoGridOptimization = 61276805,
+        OptimizeApplyStyles = 61697456,
+        DefaultStyleOptimizations = 60995620,
+        DeferContextFlyoutInit = 61098986,
+        [feature(Feature_ExperimentalApi)]
+        [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
+        GamepadKeyRouting = 63117108,
+        [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
+        CollectionMoveNotifications = 1503,
+    };
+}

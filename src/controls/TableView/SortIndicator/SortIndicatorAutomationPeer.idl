@@ -1,5 +1,12 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/automation/peers/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../MuxcIdlMacros.h"
+
 // Peer lives in the same private namespace as its owner, so it too stays out of shipped WinMDs.
-namespace MU_PRIVATE_CONTROLS_NAMESPACE
+namespace Microsoft.UI.Private.Controls
 {
 
 [MUX_INTERNAL]

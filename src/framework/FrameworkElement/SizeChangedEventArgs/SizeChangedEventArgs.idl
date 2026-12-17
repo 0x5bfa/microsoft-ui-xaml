@@ -1,3 +1,10 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/RoutedEvent/RoutedEventArgs/RoutedEventArgs.idl";
+
+namespace Microsoft.UI.Xaml
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass SizeChangedEventArgs
@@ -6,3 +13,4 @@
         Windows.Foundation.Size PreviousSize{ get; };
         Windows.Foundation.Size NewSize{ get; };
     };
+}

@@ -1,3 +1,19 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "microsoft.ui.composition.idl";
+import "microsoft.ui.dispatching.idl";
+import "microsoft.ui.windowing.idl";
+import "windows.foundation.idl";
+import "windows.ui.core.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/UIElement/UIElement.idl";
+import "src/framework/Window/WindowActivatedEventArgs/WindowActivatedEventArgs.idl";
+import "src/framework/Window/WindowEventArgs/WindowEventArgs.idl";
+import "src/framework/Window/WindowSizeChangedEventArgs/WindowSizeChangedEventArgs.idl";
+import "src/framework/Window/WindowVisibilityChangedEventArgs/WindowVisibilityChangedEventArgs.idl";
+import "src/media/SystemBackdrop/SystemBackdrop.idl";
+
+namespace Microsoft.UI.Xaml
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [contentproperty("Content")]
@@ -44,3 +60,4 @@
             String PlacementId;
         }
     };
+}

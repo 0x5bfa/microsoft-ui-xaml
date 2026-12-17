@@ -1,4 +1,27 @@
-namespace MU_XCP_NAMESPACE
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "microsoft.ui.composition.idl";
+import "windows.foundation.idl";
+import "windows.foundation.numerics.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.Orientation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/ScrollPresenter/RepeatedScrollSnapPoint/RepeatedScrollSnapPoint.idl";
+import "src/controls/ScrollPresenter/RepeatedZoomSnapPoint/RepeatedZoomSnapPoint.idl";
+import "src/controls/ScrollPresenter/ScrollControllerAddScrollVelocityRequestedEventArgs/ScrollControllerAddScrollVelocityRequestedEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollControllerPanRequestedEventArgs/ScrollControllerPanRequestedEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollControllerScrollByRequestedEventArgs/ScrollControllerScrollByRequestedEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollControllerScrollToRequestedEventArgs/ScrollControllerScrollToRequestedEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollPresenter.idl";
+import "src/controls/ScrollPresenter/ScrollSnapPoint/ScrollSnapPoint.idl";
+import "src/controls/ScrollPresenter/ScrollSnapPointBase/ScrollSnapPointBase.idl";
+import "src/controls/ScrollPresenter/SnapPointBase/SnapPointBase.idl";
+import "src/controls/ScrollPresenter/ZoomSnapPoint/ZoomSnapPoint.idl";
+import "src/controls/ScrollPresenter/ZoomSnapPointBase/ZoomSnapPointBase.idl";
+import "src/framework/UIElement/UIElement.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls.Primitives
 {
 
 #ifdef ApplicableRangeType
@@ -20,27 +43,27 @@ enum ScrollSnapPointsAlignment
     Far = 2,
 };
 
-#include "SnapPointBase/SnapPointBase.idl"
+// WinMD include "SnapPointBase/SnapPointBase.idl"
 
-#include "ScrollSnapPointBase/ScrollSnapPointBase.idl"
+// WinMD include "ScrollSnapPointBase/ScrollSnapPointBase.idl"
 
-#include "ScrollSnapPoint/ScrollSnapPoint.idl"
+// WinMD include "ScrollSnapPoint/ScrollSnapPoint.idl"
 
-#include "RepeatedScrollSnapPoint/RepeatedScrollSnapPoint.idl"
+// WinMD include "RepeatedScrollSnapPoint/RepeatedScrollSnapPoint.idl"
 
-#include "ZoomSnapPointBase/ZoomSnapPointBase.idl"
+// WinMD include "ZoomSnapPointBase/ZoomSnapPointBase.idl"
 
-#include "ZoomSnapPoint/ZoomSnapPoint.idl"
+// WinMD include "ZoomSnapPoint/ZoomSnapPoint.idl"
 
-#include "RepeatedZoomSnapPoint/RepeatedZoomSnapPoint.idl"
+// WinMD include "RepeatedZoomSnapPoint/RepeatedZoomSnapPoint.idl"
 
-#include "ScrollControllerScrollToRequestedEventArgs/ScrollControllerScrollToRequestedEventArgs.idl"
+// WinMD include "ScrollControllerScrollToRequestedEventArgs/ScrollControllerScrollToRequestedEventArgs.idl"
 
-#include "ScrollControllerScrollByRequestedEventArgs/ScrollControllerScrollByRequestedEventArgs.idl"
+// WinMD include "ScrollControllerScrollByRequestedEventArgs/ScrollControllerScrollByRequestedEventArgs.idl"
 
-#include "ScrollControllerAddScrollVelocityRequestedEventArgs/ScrollControllerAddScrollVelocityRequestedEventArgs.idl"
+// WinMD include "ScrollControllerAddScrollVelocityRequestedEventArgs/ScrollControllerAddScrollVelocityRequestedEventArgs.idl"
 
-#include "ScrollControllerPanRequestedEventArgs/ScrollControllerPanRequestedEventArgs.idl"
+// WinMD include "ScrollControllerPanRequestedEventArgs/ScrollControllerPanRequestedEventArgs.idl"
 
 [MUX_PUBLIC_V5]
 [webhosthidden]
@@ -83,6 +106,6 @@ interface IScrollController
     event Windows.Foundation.TypedEventHandler<IScrollController, ScrollControllerAddScrollVelocityRequestedEventArgs> AddScrollVelocityRequested;
 }
 
-#include "ScrollPresenter.idl"
+// WinMD include "ScrollPresenter.idl"
 
 }

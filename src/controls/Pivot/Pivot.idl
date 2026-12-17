@@ -1,7 +1,14 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.PivotHeaderFocusVisualPlacement.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.PivotSlideInAnimationGroup.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.SelectionChangedEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
 import "src/controls/ItemsControl/ItemsControl.idl";
 import "src/controls/Pivot/PivotItemEventArgs.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/FrameworkElement/FrameworkElement.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

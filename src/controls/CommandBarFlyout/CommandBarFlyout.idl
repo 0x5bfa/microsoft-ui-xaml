@@ -1,6 +1,8 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls2.idl";
-import "src/controls/CommandBarFlyout/TextCommandBarFlyout.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ICommandBarElement.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/Flyout/FlyoutBase/FlyoutBase.idl";
 import "src/controls/MuxcIdlSupport.idl";
 
 #include "../MuxcIdlMacros.h"

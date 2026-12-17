@@ -1,0 +1,16 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Input
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [uuid(e5af3542-ca67-4081-995b-709dd13792df)]
+    [webhosthidden]
+    interface ICommand
+    {
+        event Windows.Foundation.EventHandler<Object> CanExecuteChanged;
+        Boolean CanExecute(Object parameter);
+        void Execute(Object parameter);
+    };
+}

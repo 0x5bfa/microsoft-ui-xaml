@@ -1,3 +1,13 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls.Primitives
+{
 [MUX_PUBLIC]
 [webhosthidden]
 [MUX_PROPERTY_NEEDS_DP_FIELD]
@@ -25,3 +35,4 @@ runtimeclass CommandBarFlyoutCommandBarTemplateSettings
     Windows.Foundation.Rect ContentClipRect { get; };
     Windows.Foundation.Rect OverflowContentClipRect{ get; };
 };
+}

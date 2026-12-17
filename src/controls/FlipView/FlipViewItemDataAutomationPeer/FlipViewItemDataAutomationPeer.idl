@@ -1,3 +1,12 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Automation.Provider.IScrollItemProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/controls/FlipView/FlipViewAutomationPeer/FlipViewAutomationPeer.idl";
+import "src/controls/Selector/SelectorItemAutomationPeer/SelectorItemAutomationPeer.idl";
+
+namespace Microsoft.UI.Xaml.Automation.Peers
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -8,3 +17,4 @@
     {
         [method_name("CreateInstanceWithParentAndItem")] FlipViewItemDataAutomationPeer(Object item, Microsoft.UI.Xaml.Automation.Peers.FlipViewAutomationPeer parent);
     };
+}

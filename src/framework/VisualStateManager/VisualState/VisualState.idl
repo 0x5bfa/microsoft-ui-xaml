@@ -1,3 +1,13 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/framework/StateTrigger/StateTriggerBase/StateTriggerBase.idl";
+import "src/framework/Style/SetterBaseCollection/SetterBaseCollection.idl";
+import "src/media/animation/Storyboard/Storyboard.idl";
+
+namespace Microsoft.UI.Xaml
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [contentproperty("Storyboard")]
@@ -10,3 +20,4 @@
         Microsoft.UI.Xaml.SetterBaseCollection Setters{ get; };
         Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.StateTriggerBase> StateTriggers{ get; };
     };
+}

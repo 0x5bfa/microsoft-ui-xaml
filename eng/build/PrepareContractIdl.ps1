@@ -11,13 +11,13 @@ $legacyRoot = Join-Path $repositoryRoot 'eng/projection/idl'
 $controlsRoot = Join-Path $repositoryRoot 'src/controls'
 $supportPath = Join-Path $controlsRoot 'MuxcIdlSupport.idl'
 $sources = @{}
-$controlNamespaces = @{}
+$sourceNamespaces = @{}
 $fragments = @{}
 $byteOrderMarks = @{}
 $namespaceAliases = @{}
 
 $imports = [regex]::new('(?m)^[ \t]*import[ \t]+"[^"\r\n]+";[ \t]*\r?\n')
-$supportInclude = [regex]::new('(?m)^[ \t]*#include[ \t]+"[^"\r\n]*MuxcIdlMacros\.h"[ \t]*\r?\n')
+$supportInclude = [regex]::new('(?m)^[ \t]*#include[ \t]+"[^"\r\n]*(?:MuxcIdlMacros\.h|WinUI\.Authoring\.idl)"[ \t]*\r?\n')
 $outerNamespace = [regex]::new('(?s)\Anamespace\s+(?<name>[\w.]+)\s*\{\r?\n(?<body>.*)\r?\n\}\s*\z')
 $includePattern = '^[ \t]*(?:#[ \t]*include|//[ \t]*WinMD include)[ \t]+["<](?<include>[^"\r\n>]+)[">]'
 $importPattern = '^[ \t]*import[ \t]+"(?<import>[^"\r\n]+)";'
@@ -52,17 +52,17 @@ foreach ($alias in [regex]::Matches([IO.File]::ReadAllText($supportPath), '(?m)^
     $namespaceAliases[$alias.Groups[1].Value] = $alias.Groups[2].Value
 }
 
-# Controls sources own their namespace and imports. The aggregate already provides
+# Type IDL sources own their namespace and imports. The aggregate already provides
 # their import context and keeps its original declaration and include order.
 $standaloneMarker = "// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation."
 $prepared = @{}
 foreach ($file in $sources.Keys) {
     $text = [IO.File]::ReadAllText($file)
-    if ($text.StartsWith($standaloneMarker, [StringComparison]::Ordinal) -and $imports.IsMatch($text)) {
+    if ($text.StartsWith($standaloneMarker, [StringComparison]::Ordinal)) {
         $text = $supportInclude.Replace($imports.Replace($text.Substring($standaloneMarker.Length), ''), '').TrimStart()
         $envelope = $outerNamespace.Match($text.TrimEnd())
         if ($envelope.Success) {
-            $controlNamespaces[$file] = $envelope.Groups['name'].Value
+            $sourceNamespaces[$file] = $envelope.Groups['name'].Value
         }
     }
     $prepared[$file] = $text
@@ -99,9 +99,9 @@ foreach ($file in $sources.Keys) {
                         break
                     }
                 }
-                if ($enclosing -and $controlNamespaces.ContainsKey($dependency)) {
-                    if ($controlNamespaces[$dependency] -cne $enclosing) {
-                        throw "$file includes $dependency inside namespace $enclosing, but it declares $($controlNamespaces[$dependency])."
+                if ($enclosing -and $sourceNamespaces.ContainsKey($dependency)) {
+                    if ($sourceNamespaces[$dependency] -cne $enclosing) {
+                        throw "$file includes $dependency inside namespace $enclosing, but it declares $($sourceNamespaces[$dependency])."
                     }
                     $target = Get-FragmentPath $dependency
                     $fragments[$dependency] = $true
@@ -128,7 +128,7 @@ foreach ($file in $fragments.Keys) {
     $text = [IO.File]::ReadAllText($sources[$file])
     $envelope = $outerNamespace.Match($text.Trim())
     if (!$envelope.Success) {
-        throw "Cannot extract declarations in $($controlNamespaces[$file]) from $file."
+        throw "Cannot extract declarations in $($sourceNamespaces[$file]) from $file."
     }
     Write-Idl (Get-FragmentPath $file) ($envelope.Groups['body'].Value + "`r`n") $byteOrderMarks[$file]
 }

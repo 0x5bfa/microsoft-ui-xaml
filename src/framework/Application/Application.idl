@@ -1,3 +1,26 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.applicationmodel.activation.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.ApplicationHighContrastAdjustment.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.ApplicationInitializationCallback.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.ApplicationRequiresPointerMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.ApplicationTheme.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.Primitives.ComponentResourceLocation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.DispatcherShutdownMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.EnteredBackgroundEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.FocusVisualKind.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.LeavingBackgroundEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.SuspendingEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.UnhandledExceptionEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/core/diagnostics/DebugSettings/DebugSettings.idl";
+import "src/framework/Application/LaunchActivatedEventArgs/LaunchActivatedEventArgs.idl";
+import "src/framework/ResourceDictionary/ResourceDictionary.idl";
+import "src/framework/ResourceLoader/ResourceManagerRequestedEventArgs/ResourceManagerRequestedEventArgs.idl";
+import "src/framework/Window/WindowCreatedEventArgs/WindowCreatedEventArgs.idl";
+
+namespace Microsoft.UI.Xaml
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass Application
@@ -47,3 +70,4 @@
             overridable void OnWindowCreated(Microsoft.UI.Xaml.WindowCreatedEventArgs args);
         }
     };
+}

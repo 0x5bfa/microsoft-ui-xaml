@@ -1,3 +1,11 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.ElementSoundKind.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.ElementSoundPlayerState.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.ElementSpatialAudioMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -8,3 +16,4 @@
         static Microsoft.UI.Xaml.ElementSpatialAudioMode SpatialAudioMode;
         static void Play(Microsoft.UI.Xaml.ElementSoundKind sound);
     };
+}

@@ -1,4 +1,13 @@
-namespace MU_XAP_NAMESPACE
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/automation/peers/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/NavigationView/NavigationViewAutomationPeer/NavigationViewAutomationPeer.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
 [MUX_PUBLIC]
@@ -9,7 +18,7 @@ unsealed runtimeclass NavigationViewItemAutomationPeer : Microsoft.UI.Xaml.Autom
 }
 
 
-#include "../NavigationViewAutomationPeer/NavigationViewAutomationPeer.idl"
+// WinMD include "../NavigationViewAutomationPeer/NavigationViewAutomationPeer.idl"
 
 
 }

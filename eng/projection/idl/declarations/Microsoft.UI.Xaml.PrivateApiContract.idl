@@ -1,0 +1,8 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+
+namespace Microsoft.UI.Xaml
+{
+    [internal]
+    [contractversion(1)]
+    apicontract PrivateApiContract{};
+}

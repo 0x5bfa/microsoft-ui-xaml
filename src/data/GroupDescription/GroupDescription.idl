@@ -1,3 +1,14 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Data.CollectionViewComparer.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Data.INotifyPropertyChanged.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/data/PropertyChangedEventArgs/PropertyChangedEventArgs.idl";
+import "src/data/SortDescription/SortDescription.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+
+namespace Microsoft.UI.Xaml.Data
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
     [feature(Feature_ExperimentalApi)]
     [webhosthidden]
@@ -18,3 +29,4 @@
         overridable Object GroupNameFromItemCore(Object item, Int32 level, String culture);
         overridable Boolean NamesMatchCore(Object groupName, Object itemName);
     };
+}

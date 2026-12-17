@@ -1,0 +1,16 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/Application/Application.idl";
+
+namespace Microsoft.UI.Xaml
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [flags]
+    [webhosthidden]
+    enum ElementHighContrastAdjustment
+    {
+        None,
+        Application = 0x80000000,
+        Auto = 0xFFFFFFFF,
+    };
+}

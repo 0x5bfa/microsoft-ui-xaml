@@ -1,3 +1,9 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.PrivateApiContract.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+
+namespace Microsoft.UI.Xaml.Input
+{
     [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
     [webhosthidden]
     runtimeclass FocusedElementRemovedEventArgs
@@ -5,3 +11,4 @@
         Microsoft.UI.Xaml.DependencyObject OldFocusedElement{ get; };
         Microsoft.UI.Xaml.DependencyObject NewFocusedElement;
     };
+}

@@ -1,4 +1,14 @@
-namespace MU_XAP_NAMESPACE
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/automation/peers/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.idl";
+import "src/controls/InkToolbar/InkToolbarFlyoutItemAutomationPeer/InkToolbarFlyoutItemAutomationPeer.idl";
+import "src/controls/InkToolbar/InkToolbarMenuButtonAutomationPeer/InkToolbarMenuButtonAutomationPeer.idl";
+import "src/controls/InkToolbar/InkToolbarToolButtonAutomationPeer/InkToolbarToolButtonAutomationPeer.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Automation.Peers
 {
     [MUX_PREVIEW]
     unsealed runtimeclass InkToolbarAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer
@@ -6,9 +16,9 @@ namespace MU_XAP_NAMESPACE
         InkToolbarAutomationPeer(MU_XC_NAMESPACE.InkToolbar owner);
     }
 
-#include "../InkToolbarToolButtonAutomationPeer/InkToolbarToolButtonAutomationPeer.idl"
+// WinMD include "../InkToolbarToolButtonAutomationPeer/InkToolbarToolButtonAutomationPeer.idl"
 
-#include "../InkToolbarMenuButtonAutomationPeer/InkToolbarMenuButtonAutomationPeer.idl"
+// WinMD include "../InkToolbarMenuButtonAutomationPeer/InkToolbarMenuButtonAutomationPeer.idl"
 
-#include "../InkToolbarFlyoutItemAutomationPeer/InkToolbarFlyoutItemAutomationPeer.idl"
+// WinMD include "../InkToolbarFlyoutItemAutomationPeer/InkToolbarFlyoutItemAutomationPeer.idl"
 }

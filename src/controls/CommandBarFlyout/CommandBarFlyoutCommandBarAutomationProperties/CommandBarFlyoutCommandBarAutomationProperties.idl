@@ -1,3 +1,13 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Automation.Peers.AutomationControlType.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/UIElement/UIElement.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls.Primitives
+{
 runtimeclass CommandBarFlyoutCommandBarAutomationProperties
 {
     [MUX_DEFAULT_VALUE("winrt::AutomationControlType::Custom")]
@@ -5,4 +15,5 @@ runtimeclass CommandBarFlyoutCommandBarAutomationProperties
     static Microsoft.UI.Xaml.DependencyProperty ControlTypeProperty{ get; };
     static Microsoft.UI.Xaml.Automation.Peers.AutomationControlType GetControlType(Microsoft.UI.Xaml.UIElement element);
     static void SetControlType(Microsoft.UI.Xaml.UIElement element, Microsoft.UI.Xaml.Automation.Peers.AutomationControlType value);
+}
 }

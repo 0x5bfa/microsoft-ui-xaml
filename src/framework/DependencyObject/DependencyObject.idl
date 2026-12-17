@@ -1,3 +1,13 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "microsoft.ui.dispatching.idl";
+import "windows.foundation.idl";
+import "windows.ui.core.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.DependencyPropertyChangedCallback.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+
+namespace Microsoft.UI.Xaml
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [constructor_name("Microsoft.UI.Xaml.IDependencyObjectFactory")]
@@ -15,3 +25,4 @@
         Windows.UI.Core.CoreDispatcher Dispatcher{ get; };
         Microsoft.UI.Dispatching.DispatcherQueue DispatcherQueue{ get; };
     };
+}

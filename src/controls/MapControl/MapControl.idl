@@ -1,12 +1,13 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "windows.devices.geolocation.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/Control/Control.idl";
 import "src/controls/MapControl/MapControlMapServiceErrorOccurredEventArgs.idl";
 import "src/controls/MapControl/MapElementClickEventArgs.idl";
-import "src/controls/MapControl/MapElementsLayer.idl";
-import "src/controls/MapControl/MapElement/MapElement.idl";
-import "src/controls/MapControl/MapIcon/MapIcon.idl";
 import "src/controls/MapControl/MapLayer/MapLayer.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
 
 #include "../MuxcIdlMacros.h"
 

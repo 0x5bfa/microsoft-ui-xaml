@@ -1,4 +1,37 @@
-namespace MU_XC_NAMESPACE
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/Control/Control.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/Selector/SelectionChangedEventArgs.idl";
+import "src/controls/TableView/TableViewAutomationPeer/TableViewAutomationPeer.idl";
+import "src/controls/TableView/TableViewCellAutomationPeer/TableViewCellAutomationPeer.idl";
+import "src/controls/TableView/TableViewCellsPanel/TableViewCellsPanel.idl";
+import "src/controls/TableView/TableViewColumn/TableViewColumn.idl";
+import "src/controls/TableView/TableViewColumnHeader/TableViewColumnHeader.idl";
+import "src/controls/TableView/TableViewColumnHeaderAutomationPeer/TableViewColumnHeaderAutomationPeer.idl";
+import "src/controls/TableView/TableViewColumnReorderedEventArgs.idl";
+import "src/controls/TableView/TableViewGroupCollapsedEventArgs.idl";
+import "src/controls/TableView/TableViewGroupExpandingEventArgs.idl";
+import "src/controls/TableView/TableViewGroupHeader/TableViewGroupHeader.idl";
+import "src/controls/TableView/TableViewGroupHeaderAutomationPeer/TableViewGroupHeaderAutomationPeer.idl";
+import "src/controls/TableView/TableViewGroupInfo/TableViewGroupInfo.idl";
+import "src/controls/TableView/TableViewRow/TableViewRow.idl";
+import "src/controls/TableView/TableViewRowAutomationPeer/TableViewRowAutomationPeer.idl";
+import "src/controls/TableView/TableViewRowTemplateSelector/TableViewRowTemplateSelector.idl";
+import "src/controls/TableView/TableViewSortedEventArgs.idl";
+import "src/controls/TableView/TableViewSortingEventArgs.idl";
+import "src/controls/TableView/TableViewTemplateColumn/TableViewTemplateColumn.idl";
+import "src/controls/TableView/TabularShaping/SortDirection.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/Style/Style.idl";
+import "src/framework/UIElement/BringIntoViewOptions/BringIntoViewOptions.idl";
+import "src/media/Brush/Brush.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
 {
 
 [MUX_PREVIEW]
@@ -63,31 +96,31 @@ interface ITableViewSortComparer
     Int32 Compare(Object left, Object right);
 };
 
-#include "TableViewColumn/TableViewColumn.idl"
+// WinMD include "TableViewColumn/TableViewColumn.idl"
 
-#include "TableViewTemplateColumn/TableViewTemplateColumn.idl"
+// WinMD include "TableViewTemplateColumn/TableViewTemplateColumn.idl"
 
-#include "TableViewSortingEventArgs.idl"
+// WinMD include "TableViewSortingEventArgs.idl"
 
-#include "TableViewSortedEventArgs.idl"
+// WinMD include "TableViewSortedEventArgs.idl"
 
-#include "TableViewColumnReorderedEventArgs.idl"
+// WinMD include "TableViewColumnReorderedEventArgs.idl"
 
-#include "TableViewGroupExpandingEventArgs.idl"
+// WinMD include "TableViewGroupExpandingEventArgs.idl"
 
-#include "TableViewGroupCollapsedEventArgs.idl"
+// WinMD include "TableViewGroupCollapsedEventArgs.idl"
 
-#include "TableViewCellsPanel/TableViewCellsPanel.idl"
+// WinMD include "TableViewCellsPanel/TableViewCellsPanel.idl"
 
-#include "TableViewColumnHeader/TableViewColumnHeader.idl"
+// WinMD include "TableViewColumnHeader/TableViewColumnHeader.idl"
 
-#include "TableViewRow/TableViewRow.idl"
+// WinMD include "TableViewRow/TableViewRow.idl"
 
-#include "TableViewRowTemplateSelector/TableViewRowTemplateSelector.idl"
+// WinMD include "TableViewRowTemplateSelector/TableViewRowTemplateSelector.idl"
 
-#include "TableViewGroupInfo/TableViewGroupInfo.idl"
+// WinMD include "TableViewGroupInfo/TableViewGroupInfo.idl"
 
-#include "TableViewGroupHeader/TableViewGroupHeader.idl"
+// WinMD include "TableViewGroupHeader/TableViewGroupHeader.idl"
 
 [MUX_PREVIEW]
 [webhosthidden]
@@ -195,14 +228,14 @@ unsealed runtimeclass TableView : Microsoft.UI.Xaml.Controls.Control
     static Microsoft.UI.Xaml.DependencyProperty CanUserReorderColumnsProperty { get; };
 }
 
-#include "TableViewAutomationPeer/TableViewAutomationPeer.idl"
+// WinMD include "TableViewAutomationPeer/TableViewAutomationPeer.idl"
 
-#include "TableViewCellAutomationPeer/TableViewCellAutomationPeer.idl"
+// WinMD include "TableViewCellAutomationPeer/TableViewCellAutomationPeer.idl"
 
-#include "TableViewColumnHeaderAutomationPeer/TableViewColumnHeaderAutomationPeer.idl"
+// WinMD include "TableViewColumnHeaderAutomationPeer/TableViewColumnHeaderAutomationPeer.idl"
 
-#include "TableViewRowAutomationPeer/TableViewRowAutomationPeer.idl"
+// WinMD include "TableViewRowAutomationPeer/TableViewRowAutomationPeer.idl"
 
-#include "TableViewGroupHeaderAutomationPeer/TableViewGroupHeaderAutomationPeer.idl"
+// WinMD include "TableViewGroupHeaderAutomationPeer/TableViewGroupHeaderAutomationPeer.idl"
 
 }

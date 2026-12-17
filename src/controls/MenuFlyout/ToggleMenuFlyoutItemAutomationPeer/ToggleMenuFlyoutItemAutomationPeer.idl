@@ -1,3 +1,11 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Automation.Provider.IToggleProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/automation/peers/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.idl";
+import "src/controls/MenuFlyout/ToggleMenuFlyoutItem.idl";
+
+namespace Microsoft.UI.Xaml.Automation.Peers
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -8,3 +16,4 @@
     {
         [method_name("CreateInstanceWithOwner")] ToggleMenuFlyoutItemAutomationPeer(Microsoft.UI.Xaml.Controls.ToggleMenuFlyoutItem owner);
     };
+}

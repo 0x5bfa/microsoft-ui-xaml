@@ -1,3 +1,71 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "microsoft.ui.composition.idl";
+import "microsoft.ui.input.idl";
+import "windows.applicationmodel.datatransfer.idl";
+import "windows.foundation.idl";
+import "windows.foundation.numerics.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.DragEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.ElementHighContrastAdjustment.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.FocusState.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.DoubleTappedEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.HoldingEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.KeyboardAcceleratorPlacementMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.KeyboardNavigationMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.KeyEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.KeyTipPlacementMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.ManipulationCompletedEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.ManipulationDeltaEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.ManipulationInertiaStartingEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.ManipulationModes.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.ManipulationStartedEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.ManipulationStartingEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.PointerEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.RightTappedEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.TappedEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.XYFocusKeyboardNavigationMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.XYFocusNavigationStrategy.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Media.ElementCompositeMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.RoutedEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Visibility.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/automation/peers/AutomationPeer/AutomationPeer.idl";
+import "src/controls/Flyout/FlyoutBase/FlyoutBase.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/RoutedEvent/RoutedEvent.idl";
+import "src/framework/RoutedEvent/RoutedEventArgs/RoutedEventArgs.idl";
+import "src/framework/UIElement/BringIntoViewOptions/BringIntoViewOptions.idl";
+import "src/framework/UIElement/BringIntoViewRequestedEventArgs/BringIntoViewRequestedEventArgs.idl";
+import "src/framework/XamlRoot/XamlRoot.idl";
+import "src/input/AccessKeyDisplayDismissedEventArgs/AccessKeyDisplayDismissedEventArgs.idl";
+import "src/input/AccessKeyDisplayRequestedEventArgs/AccessKeyDisplayRequestedEventArgs.idl";
+import "src/input/AccessKeyInvokedEventArgs/AccessKeyInvokedEventArgs.idl";
+import "src/input/CharacterReceivedRoutedEventArgs/CharacterReceivedRoutedEventArgs.idl";
+import "src/input/ContextRequestedEventArgs/ContextRequestedEventArgs.idl";
+import "src/input/DragDrop/DragStartingEventArgs/DragStartingEventArgs.idl";
+import "src/input/DragDrop/DropCompletedEventArgs/DropCompletedEventArgs.idl";
+import "src/input/GettingFocusEventArgs/GettingFocusEventArgs.idl";
+import "src/input/InteractionBase/InteractionBase.idl";
+import "src/input/KeyboardAccelerator/KeyboardAccelerator.idl";
+import "src/input/KeyboardAcceleratorInvokedEventArgs/KeyboardAcceleratorInvokedEventArgs.idl";
+import "src/input/LosingFocusEventArgs/LosingFocusEventArgs.idl";
+import "src/input/NoFocusCandidateFoundEventArgs/NoFocusCandidateFoundEventArgs.idl";
+import "src/input/Pointer/Pointer.idl";
+import "src/input/ProcessKeyboardAcceleratorEventArgs/ProcessKeyboardAcceleratorEventArgs.idl";
+import "src/media/animation/ScalarTransition/ScalarTransition.idl";
+import "src/media/animation/TransitionCollection/TransitionCollection.idl";
+import "src/media/animation/Vector3Transition/Vector3Transition.idl";
+import "src/media/CacheMode/CacheMode.idl";
+import "src/media/GeneralTransform/GeneralTransform.idl";
+import "src/media/Projection/Projection.idl";
+import "src/media/RectangleGeometry/RectangleGeometry.idl";
+import "src/media/Shadow/Shadow.idl";
+import "src/media/Transform/Transform.idl";
+import "src/media/transforms/Transform3D/Transform3D.idl";
+import "src/media/XamlLight/XamlLight.idl";
+
+namespace Microsoft.UI.Xaml
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [constructor_name("Microsoft.UI.Xaml.IUIElementFactory")]
@@ -253,3 +321,4 @@
             event Windows.Foundation.EventHandler<Object> Hidden;
         }
     };
+}

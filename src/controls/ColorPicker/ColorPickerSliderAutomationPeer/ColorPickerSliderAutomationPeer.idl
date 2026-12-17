@@ -1,4 +1,11 @@
-namespace MU_XAP_NAMESPACE
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/Slider/SliderAutomationPeer/SliderAutomationPeer.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
 [MUX_PUBLIC]

@@ -1,6 +1,17 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/ToggleButton/ToggleButtonAutomationPeer/ToggleButtonAutomationPeer.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Automation.Peers
+{
     [MUX_PREVIEW]
     unsealed runtimeclass InkToolbarMenuButtonAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.ToggleButtonAutomationPeer,
         Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider
     {
         InkToolbarMenuButtonAutomationPeer(MU_XC_NAMESPACE.InkToolbarMenuButton owner);
     }
+}

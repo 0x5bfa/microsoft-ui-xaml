@@ -1,3 +1,14 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Automation.Provider.IToggleProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/automation/peers/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Automation.Peers
+{
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass ToggleSplitButtonAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer,
@@ -5,4 +16,5 @@ Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider,
 Microsoft.UI.Xaml.Automation.Provider.IToggleProvider
 {
     ToggleSplitButtonAutomationPeer(MU_XC_NAMESPACE.ToggleSplitButton owner);
+}
 }

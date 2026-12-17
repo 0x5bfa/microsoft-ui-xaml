@@ -1,7 +1,11 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
-import "src/controls/WebView2/CoreWebView2InitializedEventArgs.idl";
+import "windows.foundation.idl";
+import "windows.ui.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/WebView2/CoreWebView2InitializedEventArgs.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/FrameworkElement/FrameworkElement.idl";
 
 #include "../MuxcIdlMacros.h"
 

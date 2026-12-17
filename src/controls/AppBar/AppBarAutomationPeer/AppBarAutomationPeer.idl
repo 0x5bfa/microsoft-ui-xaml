@@ -1,3 +1,13 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Automation.Provider.IToggleProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Automation.Provider.IWindowProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/automation/peers/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.idl";
+import "src/controls/AppBar/AppBar.idl";
+
+namespace Microsoft.UI.Xaml.Automation.Peers
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -12,3 +22,4 @@
     {
         [method_name("CreateInstanceWithOwner")] AppBarAutomationPeer(Microsoft.UI.Xaml.Controls.AppBar owner);
     };
+}

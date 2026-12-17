@@ -1,3 +1,9 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.Primitives.GeneratorPosition.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Controls.Primitives
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -5,3 +11,4 @@
     {
         static Microsoft.UI.Xaml.Controls.Primitives.GeneratorPosition FromIndexAndOffset(Int32 index, Int32 offset);
     };
+}

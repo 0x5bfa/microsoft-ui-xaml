@@ -1,3 +1,12 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "windows.storage.streams.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Markup.IXamlMetadataProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Markup.XamlBinaryWriterErrorInformation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Markup
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -5,3 +14,4 @@
     {
         static Microsoft.UI.Xaml.Markup.XamlBinaryWriterErrorInformation Write(Windows.Foundation.Collections.IVector<Windows.Storage.Streams.IRandomAccessStream> inputStreams, Windows.Foundation.Collections.IVector<Windows.Storage.Streams.IRandomAccessStream> outputStreams, Microsoft.UI.Xaml.Markup.IXamlMetadataProvider xamlMetadataProvider);
     };
+}

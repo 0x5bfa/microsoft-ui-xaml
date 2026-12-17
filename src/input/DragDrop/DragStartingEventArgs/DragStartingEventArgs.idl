@@ -1,3 +1,14 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.applicationmodel.datatransfer.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/RoutedEvent/RoutedEventArgs/RoutedEventArgs.idl";
+import "src/framework/UIElement/UIElement.idl";
+import "src/input/DragDrop/DragOperationDeferral/DragOperationDeferral.idl";
+import "src/input/DragDrop/DragUI/DragUI.idl";
+
+namespace Microsoft.UI.Xaml
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass DragStartingEventArgs
@@ -10,3 +21,4 @@
         Microsoft.UI.Xaml.DragOperationDeferral GetDeferral();
         Windows.Foundation.Point GetPosition(Microsoft.UI.Xaml.UIElement relativeTo);
     };
+}

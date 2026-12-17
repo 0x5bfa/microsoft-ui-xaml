@@ -1,3 +1,22 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.LightDismissOverlayMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.Primitives.FlyoutPlacementMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.Primitives.FlyoutShowMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.ElementSoundMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/controls/Control/Control.idl";
+import "src/controls/Flyout/FlyoutBase/FlyoutBaseClosingEventArgs.idl";
+import "src/controls/Flyout/FlyoutShowOptions/FlyoutShowOptions.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/FrameworkElement/FrameworkElement.idl";
+import "src/framework/XamlRoot/XamlRoot.idl";
+import "src/input/ProcessKeyboardAcceleratorEventArgs/ProcessKeyboardAcceleratorEventArgs.idl";
+import "src/media/SystemBackdrop/SystemBackdrop.idl";
+
+namespace Microsoft.UI.Xaml.Controls.Primitives
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [constructor_name("Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBaseFactory")]
@@ -52,3 +71,4 @@
             static Microsoft.UI.Xaml.DependencyProperty SystemBackdropProperty{ get; };
         }
     };
+}

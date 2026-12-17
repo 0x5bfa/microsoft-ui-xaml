@@ -1,17 +1,26 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls2.idl";
-import "src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.SelectionChangedEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.DragEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.ICommand.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/Control/Control.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/TabView/TabViewAutomationPeer/TabViewAutomationPeer.idl";
 import "src/controls/TabView/TabViewExternalTornOutTabsDroppedEventArgs.idl";
 import "src/controls/TabView/TabViewExternalTornOutTabsDroppingEventArgs.idl";
-import "src/controls/TabView/TabViewItem.idl";
+import "src/controls/TabView/TabViewItemAutomationPeer/TabViewItemAutomationPeer.idl";
+import "src/controls/TabView/TabViewListView/TabViewListView.idl";
 import "src/controls/TabView/TabViewTabCloseRequestedEventArgs.idl";
 import "src/controls/TabView/TabViewTabDragCompletedEventArgs.idl";
 import "src/controls/TabView/TabViewTabDragStartingEventArgs.idl";
 import "src/controls/TabView/TabViewTabDroppedOutsideEventArgs.idl";
 import "src/controls/TabView/TabViewTabTearOutRequestedEventArgs.idl";
 import "src/controls/TabView/TabViewTabTearOutWindowRequestedEventArgs.idl";
-import "src/controls/TabView/TabViewItemTemplateSettings/TabViewItemTemplateSettings.idl";
-import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
 
 #include "../MuxcIdlMacros.h"
 
@@ -166,16 +175,15 @@ unsealed runtimeclass TabView : Microsoft.UI.Xaml.Controls.Control
 namespace Microsoft.UI.Xaml.Controls.Primitives
 {
 
-#include "TabViewListView/TabViewListView.idl"
+// WinMD include "TabViewListView/TabViewListView.idl"
 
 }
 
 namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
-#include "TabViewAutomationPeer/TabViewAutomationPeer.idl"
+// WinMD include "TabViewAutomationPeer/TabViewAutomationPeer.idl"
 
-#include "TabViewItemAutomationPeer/TabViewItemAutomationPeer.idl"
+// WinMD include "TabViewItemAutomationPeer/TabViewItemAutomationPeer.idl"
 
 }
-

@@ -1,7 +1,12 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ListPickerFlyoutSelectionMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
 import "src/controls/ListPickerFlyout/ItemsPickedEventArgs.idl";
+import "src/controls/PickerFlyout/PickerFlyoutBase/PickerFlyoutBase.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/FrameworkElement/FrameworkElement.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

@@ -1,0 +1,25 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Interop.IBindableIterable.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Interop.IBindableVectorView.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Interop
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [uuid(393de7de-6fd0-4c0d-bb71-47244a113e93)]
+    [webhosthidden]
+    interface IBindableVector requires Microsoft.UI.Xaml.Interop.IBindableIterable
+    {
+        Object GetAt(UInt32 index);
+        UInt32 Size{ get; };
+        Microsoft.UI.Xaml.Interop.IBindableVectorView GetView();
+        [return_name("returnValue")] Boolean IndexOf(Object value, out UInt32 index);
+        void SetAt(UInt32 index, Object value);
+        void InsertAt(UInt32 index, Object value);
+        void RemoveAt(UInt32 index);
+        void Append(Object value);
+        void RemoveAtEnd();
+        void Clear();
+    };
+}

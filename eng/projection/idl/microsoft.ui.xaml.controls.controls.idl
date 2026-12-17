@@ -47,352 +47,96 @@ import "windows.ui.xaml.interop.idl";
 namespace Microsoft.UI.Xaml.Documents
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum LogicalDirection
-    {
-        Backward,
-        Forward,
-    };
+#include "declarations/Microsoft.UI.Xaml.Documents.LogicalDirection.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum UnderlineStyle
-    {
-        None,
-        Single,
-    };
+#include "declarations/Microsoft.UI.Xaml.Documents.UnderlineStyle.idl"
 }
 namespace Microsoft.UI.Xaml.Controls
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum CandidateWindowAlignment
-    {
-        Default,
-        BottomEdge,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.CandidateWindowAlignment.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum CharacterCasing
-    {
-        Normal,
-        Lower,
-        Upper,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.CharacterCasing.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ClickMode
-    {
-        Release,
-        Press,
-        Hover,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.ClickMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ComboBoxSelectionChangedTrigger
-    {
-        Committed,
-        Always,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.ComboBoxSelectionChangedTrigger.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [flags]
-    [webhosthidden]
-    enum DisabledFormattingAccelerators
-    {
-        None,
-        Bold = 0x1,
-        Italic = 0x2,
-        Underline = 0x4,
-        All = 0xFFFFFFFF,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.DisabledFormattingAccelerators.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum IncrementalLoadingTrigger
-    {
-        None,
-        Edge,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.IncrementalLoadingTrigger.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ItemsUpdatingScrollMode
-    {
-        KeepItemsInView,
-        KeepScrollOffset,
-        KeepLastItemInView,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.ItemsUpdatingScrollMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ListViewReorderMode
-    {
-        Disabled,
-        Enabled,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.ListViewReorderMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ListViewSelectionMode
-    {
-        None,
-        Single,
-        Multiple,
-        Extended,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.ListViewSelectionMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum Orientation
-    {
-        Vertical,
-        Horizontal,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.Orientation.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum PanelScrollingDirection
-    {
-        None,
-        Forward,
-        Backward,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.PanelScrollingDirection.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum PasswordRevealMode
-    {
-        Peek,
-        Hidden,
-        Visible,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.PasswordRevealMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum RichEditClipboardFormat
-    {
-        AllFormats,
-        PlainText,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.RichEditClipboardFormat.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ScrollBarVisibility
-    {
-        Disabled,
-        Auto,
-        Hidden,
-        Visible,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.ScrollBarVisibility.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ScrollIntoViewAlignment
-    {
-        Default,
-        Leading,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.ScrollIntoViewAlignment.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ScrollMode
-    {
-        Disabled,
-        Enabled,
-        Auto,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.ScrollMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum SelectionMode
-    {
-        Single,
-        Multiple,
-        Extended,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.SelectionMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum SnapPointsType
-    {
-        None,
-        Optional,
-        Mandatory,
-        OptionalSingle,
-        MandatorySingle,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.SnapPointsType.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum StretchDirection
-    {
-        UpOnly,
-        DownOnly,
-        Both,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.StretchDirection.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum VirtualizationMode
-    {
-        Standard,
-        Recycling,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.VirtualizationMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ZoomMode
-    {
-        Disabled,
-        Enabled,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.ZoomMode.idl"
 }
 namespace Microsoft.UI.Xaml.Controls.Primitives
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum GeneratorDirection
-    {
-        Forward,
-        Backward,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.GeneratorDirection.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum GroupHeaderPlacement
-    {
-        Top,
-        Left,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.GroupHeaderPlacement.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum PlacementMode
-    {
-        Bottom = 2,
-        Left = 9,
-        Mouse = 7,
-        Right = 4,
-        Top = 10,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.PlacementMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ScrollEventType
-    {
-        SmallDecrement,
-        SmallIncrement,
-        LargeDecrement,
-        LargeIncrement,
-        ThumbPosition,
-        ThumbTrack,
-        First,
-        Last,
-        EndScroll,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.ScrollEventType.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ScrollingIndicatorMode
-    {
-        None,
-        TouchIndicator,
-        MouseIndicator,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.ScrollingIndicatorMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum SliderSnapsTo
-    {
-        StepValues,
-        Ticks,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.SliderSnapsTo.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum SnapPointsAlignment
-    {
-        Near,
-        Center,
-        Far,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.SnapPointsAlignment.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum TickPlacement
-    {
-        None,
-        TopLeft,
-        BottomRight,
-        Outside,
-        Inline,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.TickPlacement.idl"
 }
 namespace Microsoft.UI.Xaml.Printing
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum PreviewPageCountType
-    {
-        Final,
-        Intermediate,
-    };
+#include "declarations/Microsoft.UI.Xaml.Printing.PreviewPageCountType.idl"
 }
 namespace Microsoft.UI.Xaml.Navigation
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum NavigationCacheMode
-    {
-        Disabled,
-        Required,
-        Enabled,
-    };
+#include "declarations/Microsoft.UI.Xaml.Navigation.NavigationCacheMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum NavigationMode
-    {
-        New,
-        Back,
-        Forward,
-        Refresh,
-    };
+#include "declarations/Microsoft.UI.Xaml.Navigation.NavigationMode.idl"
 }
 namespace Microsoft.UI.Xaml.Interop
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum NotifyCollectionChangedAction
-    {
-        Add,
-        Remove,
-        Replace,
-        Move,
-        Reset,
-    };
+#include "declarations/Microsoft.UI.Xaml.Interop.NotifyCollectionChangedAction.idl"
 }
 
 namespace Microsoft.UI.Xaml.Documents
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    struct TextRange
-    {
-        Int32 StartIndex;
-        Int32 Length;
-    };
+#include "declarations/Microsoft.UI.Xaml.Documents.TextRange.idl"
 }
 
 namespace Microsoft.UI.Xaml
@@ -455,10 +199,7 @@ namespace Microsoft.UI.Xaml
 namespace Microsoft.UI.Xaml
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
-    [feature(Feature_ExperimentalApi)]
-    [webhosthidden]
-    delegate Microsoft.UI.Xaml.UIElement DataTemplateElementFactory();
+#include "declarations/Microsoft.UI.Xaml.DataTemplateElementFactory.idl"
 
 }
 namespace Microsoft.UI.Xaml.Controls
@@ -472,101 +213,59 @@ namespace Microsoft.UI.Xaml.Controls
         String Name;
     };
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void CleanUpVirtualizedItemEventHandler(Object sender, Microsoft.UI.Xaml.Controls.CleanUpVirtualizedItemEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.CleanUpVirtualizedItemEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void ContextMenuOpeningEventHandler(Object sender, Microsoft.UI.Xaml.Controls.ContextMenuEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.ContextMenuOpeningEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void DragItemsStartingEventHandler(Object sender, Microsoft.UI.Xaml.Controls.DragItemsStartingEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.DragItemsStartingEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void ItemClickEventHandler(Object sender, Microsoft.UI.Xaml.Controls.ItemClickEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.ItemClickEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void SelectionChangedEventHandler(Object sender, Microsoft.UI.Xaml.Controls.SelectionChangedEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.SelectionChangedEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void SemanticZoomViewChangedEventHandler(Object sender, Microsoft.UI.Xaml.Controls.SemanticZoomViewChangedEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.SemanticZoomViewChangedEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void TextChangedEventHandler(Object sender, Microsoft.UI.Xaml.Controls.TextChangedEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.TextChangedEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void TextControlPasteEventHandler(Object sender, Microsoft.UI.Xaml.Controls.TextControlPasteEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.TextControlPasteEventHandler.idl"
 
 }
 namespace Microsoft.UI.Xaml.Controls.Primitives
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void DragCompletedEventHandler(Object sender, Microsoft.UI.Xaml.Controls.Primitives.DragCompletedEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.DragCompletedEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void DragDeltaEventHandler(Object sender, Microsoft.UI.Xaml.Controls.Primitives.DragDeltaEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.DragDeltaEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void DragStartedEventHandler(Object sender, Microsoft.UI.Xaml.Controls.Primitives.DragStartedEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.DragStartedEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void ItemsChangedEventHandler(Object sender, Microsoft.UI.Xaml.Controls.Primitives.ItemsChangedEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.ItemsChangedEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void RangeBaseValueChangedEventHandler(Object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void ScrollEventHandler(Object sender, Microsoft.UI.Xaml.Controls.Primitives.ScrollEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.ScrollEventHandler.idl"
 
 }
 namespace Microsoft.UI.Xaml.Printing
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void AddPagesEventHandler(Object sender, Microsoft.UI.Xaml.Printing.AddPagesEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Printing.AddPagesEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void GetPreviewPageEventHandler(Object sender, Microsoft.UI.Xaml.Printing.GetPreviewPageEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Printing.GetPreviewPageEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void PaginateEventHandler(Object sender, Microsoft.UI.Xaml.Printing.PaginateEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Printing.PaginateEventHandler.idl"
 
 }
 namespace Microsoft.UI.Xaml.Navigation
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void NavigatedEventHandler(Object sender, Microsoft.UI.Xaml.Navigation.NavigationEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Navigation.NavigatedEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void NavigatingCancelEventHandler(Object sender, Microsoft.UI.Xaml.Navigation.NavigatingCancelEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Navigation.NavigatingCancelEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void NavigationFailedEventHandler(Object sender, Microsoft.UI.Xaml.Navigation.NavigationFailedEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Navigation.NavigationFailedEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void NavigationStoppedEventHandler(Object sender, Microsoft.UI.Xaml.Navigation.NavigationEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Navigation.NavigationStoppedEventHandler.idl"
 
 }
 namespace Microsoft.UI.Xaml.Interop
@@ -577,22 +276,13 @@ namespace Microsoft.UI.Xaml.Interop
     [webhosthidden]
     delegate void BindableVectorChangedEventHandler(Microsoft.UI.Xaml.Interop.IBindableObservableVector vector, Object e);
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void NotifyCollectionChangedEventHandler(Object sender, Microsoft.UI.Xaml.Interop.NotifyCollectionChangedEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Interop.NotifyCollectionChangedEventHandler.idl"
 
 }
 
 namespace Microsoft.UI.Xaml
 {
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    interface IDataTemplateExtension 
-    {
-        void ResetTemplate();
-        Boolean ProcessBinding(UInt32 phase);
-        Int32 ProcessBindings(Microsoft.UI.Xaml.Controls.ContainerContentChangingEventArgs arg);
-    };
+#include "declarations/Microsoft.UI.Xaml.IDataTemplateExtension.idl"
 
 #include "../../../src/framework/DataTemplate/DataTemplate.idl"
 
@@ -641,54 +331,15 @@ namespace Microsoft.UI.Xaml.Documents
 }
 namespace Microsoft.UI.Xaml.Controls
 {
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    interface IInsertionPanel 
-    {
-        void GetInsertionIndexes(Windows.Foundation.Point position, out Int32 first, out Int32 second);
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.IInsertionPanel.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    interface IItemContainerMapping 
-    {
-        Object ItemFromContainer(Microsoft.UI.Xaml.DependencyObject container);
-        Microsoft.UI.Xaml.DependencyObject ContainerFromItem(Object item);
-        Int32 IndexFromContainer(Microsoft.UI.Xaml.DependencyObject container);
-        Microsoft.UI.Xaml.DependencyObject ContainerFromIndex(Int32 index);
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.IItemContainerMapping.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    interface INavigate 
-    {
-        Boolean Navigate(Windows.UI.Xaml.Interop.TypeName sourcePageType);
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.INavigate.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    interface IScrollAnchorProvider 
-    {
-        Microsoft.UI.Xaml.UIElement CurrentAnchor{ get; };
-        void RegisterAnchorCandidate(Microsoft.UI.Xaml.UIElement element);
-        void UnregisterAnchorCandidate(Microsoft.UI.Xaml.UIElement element);
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.IScrollAnchorProvider.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    interface ISemanticZoomInformation 
-    {
-        Microsoft.UI.Xaml.Controls.SemanticZoom SemanticZoomOwner;
-        Boolean IsActiveView;
-        Boolean IsZoomedInView;
-        void InitializeViewChange();
-        void CompleteViewChange();
-        void MakeVisible(Microsoft.UI.Xaml.Controls.SemanticZoomLocation item);
-        void StartViewChangeFrom(Microsoft.UI.Xaml.Controls.SemanticZoomLocation source, Microsoft.UI.Xaml.Controls.SemanticZoomLocation destination);
-        void StartViewChangeTo(Microsoft.UI.Xaml.Controls.SemanticZoomLocation source, Microsoft.UI.Xaml.Controls.SemanticZoomLocation destination);
-        void CompleteViewChangeFrom(Microsoft.UI.Xaml.Controls.SemanticZoomLocation source, Microsoft.UI.Xaml.Controls.SemanticZoomLocation destination);
-        void CompleteViewChangeTo(Microsoft.UI.Xaml.Controls.SemanticZoomLocation source, Microsoft.UI.Xaml.Controls.SemanticZoomLocation destination);
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.ISemanticZoomInformation.idl"
 
 #include "../../../src/controls/TextBox/CandidateWindowBoundsChangedEventArgs.idl"
 
@@ -849,17 +500,7 @@ namespace Microsoft.UI.Xaml.Controls
 }
 namespace Microsoft.UI.Xaml.Controls.Primitives
 {
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    interface IScrollSnapPointsInfo
-    {
-        Boolean AreHorizontalSnapPointsRegular{ get; };
-        Boolean AreVerticalSnapPointsRegular{ get; };
-        event Windows.Foundation.EventHandler<Object> HorizontalSnapPointsChanged;
-        event Windows.Foundation.EventHandler<Object> VerticalSnapPointsChanged;
-        Windows.Foundation.Collections.IVectorView<Single> GetIrregularSnapPoints(Microsoft.UI.Xaml.Controls.Orientation orientation, Microsoft.UI.Xaml.Controls.Primitives.SnapPointsAlignment alignment);
-        [return_name("returnValue")] Single GetRegularSnapPoints(Microsoft.UI.Xaml.Controls.Orientation orientation, Microsoft.UI.Xaml.Controls.Primitives.SnapPointsAlignment alignment, out Single offset);
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.IScrollSnapPointsInfo.idl"
 
 #include "../../../src/controls/ItemsControl/ItemsChangedEventArgs/ItemsChangedEventArgs.idl"
 
@@ -1007,23 +648,9 @@ namespace Microsoft.UI.Xaml.Navigation
 }
 namespace Microsoft.UI.Xaml.Interop
 {
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [uuid(036d2c08-df29-41af-8aa2-d774be62ba6f)]
-    [webhosthidden]
-    interface IBindableIterable 
-    {
-        Microsoft.UI.Xaml.Interop.IBindableIterator First();
-    };
+#include "declarations/Microsoft.UI.Xaml.Interop.IBindableIterable.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [uuid(6a1d6c07-076d-49f2-8314-f52c9c9a8331)]
-    [webhosthidden]
-    interface IBindableIterator 
-    {
-        Object Current{ get; };
-        Boolean HasCurrent{ get; };
-        Boolean MoveNext();
-    };
+#include "declarations/Microsoft.UI.Xaml.Interop.IBindableIterator.idl"
 
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [uuid(fe1eb536-7e7f-4f90-ac9a-474984aae512)]
@@ -1033,39 +660,11 @@ namespace Microsoft.UI.Xaml.Interop
         event Microsoft.UI.Xaml.Interop.BindableVectorChangedEventHandler VectorChanged;
     };
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [uuid(393de7de-6fd0-4c0d-bb71-47244a113e93)]
-    [webhosthidden]
-    interface IBindableVector requires Microsoft.UI.Xaml.Interop.IBindableIterable
-    {
-        Object GetAt(UInt32 index);
-        UInt32 Size{ get; };
-        Microsoft.UI.Xaml.Interop.IBindableVectorView GetView();
-        [return_name("returnValue")] Boolean IndexOf(Object value, out UInt32 index);
-        void SetAt(UInt32 index, Object value);
-        void InsertAt(UInt32 index, Object value);
-        void RemoveAt(UInt32 index);
-        void Append(Object value);
-        void RemoveAtEnd();
-        void Clear();
-    };
+#include "declarations/Microsoft.UI.Xaml.Interop.IBindableVector.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [uuid(346dd6e7-976e-4bc3-815d-ece243bc0f33)]
-    [webhosthidden]
-    interface IBindableVectorView requires Microsoft.UI.Xaml.Interop.IBindableIterable
-    {
-        Object GetAt(UInt32 index);
-        UInt32 Size{ get; };
-        [return_name("returnValue")] Boolean IndexOf(Object value, out UInt32 index);
-    };
+#include "declarations/Microsoft.UI.Xaml.Interop.IBindableVectorView.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    interface INotifyCollectionChanged 
-    {
-        event Microsoft.UI.Xaml.Interop.NotifyCollectionChangedEventHandler CollectionChanged;
-    };
+#include "declarations/Microsoft.UI.Xaml.Interop.INotifyCollectionChanged.idl"
 
 #include "../../../src/data/NotifyCollectionChangedEventArgs/NotifyCollectionChangedEventArgs.idl"
 

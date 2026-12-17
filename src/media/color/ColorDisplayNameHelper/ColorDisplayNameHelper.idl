@@ -1,5 +1,12 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.ui.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.PrivateApiContract.idl";
+
+namespace Microsoft.UI.Xaml
+{
     [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
     runtimeclass ColorDisplayNameHelper
     {
         static String ToDisplayName(Windows.UI.Color color);
     };
+}

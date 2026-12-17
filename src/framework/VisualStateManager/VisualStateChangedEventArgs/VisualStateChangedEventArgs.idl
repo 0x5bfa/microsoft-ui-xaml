@@ -1,3 +1,10 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/controls/Control/Control.idl";
+import "src/framework/VisualStateManager/VisualState/VisualState.idl";
+
+namespace Microsoft.UI.Xaml
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass VisualStateChangedEventArgs
@@ -7,3 +14,4 @@
         Microsoft.UI.Xaml.VisualState NewState;
         Microsoft.UI.Xaml.Controls.Control Control;
     };
+}

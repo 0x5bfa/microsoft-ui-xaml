@@ -1,0 +1,29 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Data.CurrentChangingEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Data.LoadMoreItemsResult.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Data
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    interface ICollectionView requires Windows.Foundation.Collections.IObservableVector<Object>
+    {
+        Object CurrentItem{ get; };
+        Int32 CurrentPosition{ get; };
+        Boolean IsCurrentAfterLast{ get; };
+        Boolean IsCurrentBeforeFirst{ get; };
+        Windows.Foundation.Collections.IObservableVector<Object> CollectionGroups{ get; };
+        Boolean HasMoreItems{ get; };
+        event Windows.Foundation.EventHandler<Object> CurrentChanged;
+        event Microsoft.UI.Xaml.Data.CurrentChangingEventHandler CurrentChanging;
+        Boolean MoveCurrentTo(Object item);
+        Boolean MoveCurrentToPosition(Int32 index);
+        Boolean MoveCurrentToFirst();
+        Boolean MoveCurrentToLast();
+        Boolean MoveCurrentToNext();
+        Boolean MoveCurrentToPrevious();
+        Windows.Foundation.IAsyncOperation<Microsoft.UI.Xaml.Data.LoadMoreItemsResult> LoadMoreItemsAsync(UInt32 count);
+    };
+}

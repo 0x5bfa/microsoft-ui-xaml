@@ -46,30 +46,11 @@ namespace Windows.UI.Text
 namespace Microsoft.UI.Xaml
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [flags]
-    [webhosthidden]
-    enum ApplicationHighContrastAdjustment
-    {
-        None,
-        Auto = 0xFFFFFFFF,
-    };
+#include "declarations/Microsoft.UI.Xaml.ApplicationHighContrastAdjustment.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ApplicationRequiresPointerMode
-    {
-        Auto,
-        WhenRequested,
-    };
+#include "declarations/Microsoft.UI.Xaml.ApplicationRequiresPointerMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ApplicationTheme
-    {
-        Light,
-        Dark,
-    };
+#include "declarations/Microsoft.UI.Xaml.ApplicationTheme.idl"
 
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
@@ -117,256 +98,62 @@ namespace Microsoft.UI.Xaml
         CaretBidiModeAttribute,
     };
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ElementSoundPlayerState
-    {
-        Auto,
-        Off,
-        On,
-    };
+#include "declarations/Microsoft.UI.Xaml.ElementSoundPlayerState.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ElementSpatialAudioMode
-    {
-        Auto,
-        Off,
-        On,
-    };
+#include "declarations/Microsoft.UI.Xaml.ElementSpatialAudioMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum FontCapitals
-    {
-        Normal,
-        AllSmallCaps,
-        SmallCaps,
-        AllPetiteCaps,
-        PetiteCaps,
-        Unicase,
-        Titling,
-    };
+#include "declarations/Microsoft.UI.Xaml.FontCapitals.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum FontEastAsianLanguage
-    {
-        Normal,
-        HojoKanji,
-        Jis04,
-        Jis78,
-        Jis83,
-        Jis90,
-        NlcKanji,
-        Simplified,
-        Traditional,
-        TraditionalNames,
-    };
+#include "declarations/Microsoft.UI.Xaml.FontEastAsianLanguage.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum FontEastAsianWidths
-    {
-        Normal,
-        Full,
-        Half,
-        Proportional,
-        Quarter,
-        Third,
-    };
+#include "declarations/Microsoft.UI.Xaml.FontEastAsianWidths.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum FontFraction
-    {
-        Normal,
-        Stacked,
-        Slashed,
-    };
+#include "declarations/Microsoft.UI.Xaml.FontFraction.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum FontNumeralAlignment
-    {
-        Normal,
-        Proportional,
-        Tabular,
-    };
+#include "declarations/Microsoft.UI.Xaml.FontNumeralAlignment.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum FontNumeralStyle
-    {
-        Normal,
-        Lining,
-        OldStyle,
-    };
+#include "declarations/Microsoft.UI.Xaml.FontNumeralStyle.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum FontVariants
-    {
-        Normal,
-        Superscript,
-        Subscript,
-        Ordinal,
-        Inferior,
-        Ruby,
-    };
+#include "declarations/Microsoft.UI.Xaml.FontVariants.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum GridUnitType
-    {
-        Auto,
-        Pixel,
-        Star,
-    };
+#include "declarations/Microsoft.UI.Xaml.GridUnitType.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 6)]
-    [webhosthidden]
-    enum LayoutCycleDebugBreakLevel
-    {
-        None,
-        Low,
-        High,
-    };
+#include "declarations/Microsoft.UI.Xaml.LayoutCycleDebugBreakLevel.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 6)]
-    [webhosthidden]
-    enum LayoutCycleTracingLevel
-    {
-        None,
-        Low,
-        High,
-    };
+#include "declarations/Microsoft.UI.Xaml.LayoutCycleTracingLevel.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum LineStackingStrategy
-    {
-        MaxHeight,
-        BlockLineHeight,
-        BaselineToBaseline,
-    };
+#include "declarations/Microsoft.UI.Xaml.LineStackingStrategy.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum OpticalMarginAlignment
-    {
-        None,
-        TrimSideBearings,
-    };
+#include "declarations/Microsoft.UI.Xaml.OpticalMarginAlignment.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum TextAlignment
-    {
-        Center,
-        Left,
-        Start = 1,
-        Right,
-        End = 2,
-        Justify,
-        DetectFromContent,
-    };
+#include "declarations/Microsoft.UI.Xaml.TextAlignment.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum TextLineBounds
-    {
-        Full,
-        TrimToCapHeight,
-        TrimToBaseline,
-        Tight,
-    };
+#include "declarations/Microsoft.UI.Xaml.TextLineBounds.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum TextReadingOrder
-    {
-        [deprecated("Consider using UseFlowDirection, which is an improved version of Default. For more info, see MSDN.", deprecate, Microsoft.UI.Xaml.WinUIContract, 1)]
-        Default,
-        UseFlowDirection = 0,
-        DetectFromContent,
-    };
+#include "declarations/Microsoft.UI.Xaml.TextReadingOrder.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum TextTrimming
-    {
-        None,
-        CharacterEllipsis,
-        WordEllipsis,
-        Clip,
-    };
+#include "declarations/Microsoft.UI.Xaml.TextTrimming.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum TextWrapping
-    {
-        NoWrap = 1,
-        Wrap,
-        WrapWholeWords,
-    };
+#include "declarations/Microsoft.UI.Xaml.TextWrapping.idl"
 }
 namespace Microsoft.UI.Xaml.Media
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum AlignmentX
-    {
-        Left,
-        Center,
-        Right,
-    };
+#include "declarations/Microsoft.UI.Xaml.Media.AlignmentX.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum AlignmentY
-    {
-        Top,
-        Center,
-        Bottom,
-    };
+#include "declarations/Microsoft.UI.Xaml.Media.AlignmentY.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum LoadedImageSourceLoadStatus
-    {
-        Success,
-        NetworkError,
-        InvalidFormat,
-        Other,
-    };
+#include "declarations/Microsoft.UI.Xaml.Media.LoadedImageSourceLoadStatus.idl"
 }
 namespace Microsoft.UI.Xaml.Media.Animation
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ConnectedAnimationComponent
-    {
-        OffsetX,
-        OffsetY,
-        CrossFade,
-        Scale,
-    };
+#include "declarations/Microsoft.UI.Xaml.Media.Animation.ConnectedAnimationComponent.idl"
 }
 namespace Microsoft.UI.Xaml.Media.Imaging
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum SvgImageSourceLoadStatus
-    {
-        Success,
-        NetworkError,
-        InvalidFormat,
-        Other,
-    };
+#include "declarations/Microsoft.UI.Xaml.Media.Imaging.SvgImageSourceLoadStatus.idl"
 }
 namespace Microsoft.UI.Xaml.Automation
 {
@@ -494,96 +281,33 @@ namespace Microsoft.UI.Xaml.Automation
 namespace Microsoft.UI.Xaml.Data
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
-    [feature(Feature_ExperimentalApi)]
-    [webhosthidden]
-    enum CollectionViewSortDirection
-    {
-        Ascending,
-        Descending,
-    };
+#include "declarations/Microsoft.UI.Xaml.Data.CollectionViewSortDirection.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
-    [feature(Feature_ExperimentalApi)]
-    [webhosthidden]
-    enum CollectionViewStringComparison
-    {
-        CurrentCulture,
-        CurrentCultureIgnoreCase,
-        InvariantCulture,
-        InvariantCultureIgnoreCase,
-        Ordinal,
-        OrdinalIgnoreCase,
-    };
+#include "declarations/Microsoft.UI.Xaml.Data.CollectionViewStringComparison.idl"
 }
 namespace Microsoft.UI.Xaml.Hosting
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
-    [webhosthidden]
-    enum XamlSourceFocusNavigationReason
-    {
-        Programmatic,
-        Restore,
-        First = 3,
-        Last,
-        Left = 7,
-        Up,
-        Right,
-        Down,
-    };
+#include "declarations/Microsoft.UI.Xaml.Hosting.XamlSourceFocusNavigationReason.idl"
 }
 namespace Microsoft.UI.Xaml.Settings
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 11)]
-    [webhosthidden]
-    enum XamlChangeId
-    {
-        _Reserved,
-        IconNoGridOptimization = 61276805,
-        OptimizeApplyStyles = 61697456,
-        DefaultStyleOptimizations = 60995620,
-        DeferContextFlyoutInit = 61098986,
-        [feature(Feature_ExperimentalApi)]
-        [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
-        GamepadKeyRouting = 63117108,
-        [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
-        CollectionMoveNotifications = 1503,
-    };
+#include "declarations/Microsoft.UI.Xaml.Settings.XamlChangeId.idl"
 }
 
 namespace Microsoft.UI.Xaml
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    struct GridLength
-    {
-        Double Value;
-        Microsoft.UI.Xaml.GridUnitType GridUnitType;
-    };
+#include "declarations/Microsoft.UI.Xaml.GridLength.idl"
 #include "../../../src/framework/Layout/GridLengthHelper/GridLengthHelper.idl"
 }
 namespace Microsoft.UI.Xaml.Markup
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    struct XamlBinaryWriterErrorInformation
-    {
-        UInt32 InputStreamIndex;
-        UInt32 LineNumber;
-        UInt32 LinePosition;
-    };
+#include "declarations/Microsoft.UI.Xaml.Markup.XamlBinaryWriterErrorInformation.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    struct XmlnsDefinition
-    {
-        String XmlNamespace;
-        String Namespace;
-    };
+#include "declarations/Microsoft.UI.Xaml.Markup.XmlnsDefinition.idl"
 }
 
 namespace Microsoft.UI.Xaml
@@ -658,28 +382,20 @@ namespace Microsoft.UI.Xaml
         String GroupName;
     };
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void BindingFailedEventHandler(Object sender, Microsoft.UI.Xaml.BindingFailedEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.BindingFailedEventHandler.idl"
 
 }
 namespace Microsoft.UI.Xaml.Data
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
-    [feature(Feature_ExperimentalApi)]
-    [webhosthidden]
-    delegate Int32 CollectionViewComparer(Object x, Object y);
+#include "declarations/Microsoft.UI.Xaml.Data.CollectionViewComparer.idl"
 
     [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
     [feature(Feature_ExperimentalApi)]
     [webhosthidden]
     delegate Boolean CollectionViewFilter(Object item);
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
-    [feature(Feature_ExperimentalApi)]
-    [webhosthidden]
-    delegate void FilterEventHandler(Object sender, Microsoft.UI.Xaml.Data.FilterEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Data.FilterEventHandler.idl"
 
 }
 namespace Microsoft.UI.Xaml.Markup
@@ -704,12 +420,7 @@ namespace Microsoft.UI.Xaml.Markup
 
 namespace Microsoft.UI.Xaml
 {
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    interface IXamlServiceProvider 
-    {
-        Object GetService(Windows.UI.Xaml.Interop.TypeName type);
-    };
+#include "declarations/Microsoft.UI.Xaml.IXamlServiceProvider.idl"
 
 #include "../../../src/data/Binding/BindingFailedEventArgs/BindingFailedEventArgs.idl"
 
@@ -940,26 +651,7 @@ namespace Microsoft.UI.Xaml.Automation.Provider
 }
 namespace Microsoft.UI.Xaml.Data
 {
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    interface ICollectionView requires Windows.Foundation.Collections.IObservableVector<Object>
-    {
-        Object CurrentItem{ get; };
-        Int32 CurrentPosition{ get; };
-        Boolean IsCurrentAfterLast{ get; };
-        Boolean IsCurrentBeforeFirst{ get; };
-        Windows.Foundation.Collections.IObservableVector<Object> CollectionGroups{ get; };
-        Boolean HasMoreItems{ get; };
-        event Windows.Foundation.EventHandler<Object> CurrentChanged;
-        event Microsoft.UI.Xaml.Data.CurrentChangingEventHandler CurrentChanging;
-        Boolean MoveCurrentTo(Object item);
-        Boolean MoveCurrentToPosition(Int32 index);
-        Boolean MoveCurrentToFirst();
-        Boolean MoveCurrentToLast();
-        Boolean MoveCurrentToNext();
-        Boolean MoveCurrentToPrevious();
-        Windows.Foundation.IAsyncOperation<Microsoft.UI.Xaml.Data.LoadMoreItemsResult> LoadMoreItemsAsync(UInt32 count);
-    };
+#include "declarations/Microsoft.UI.Xaml.Data.ICollectionView.idl"
 
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
@@ -1060,13 +752,7 @@ namespace Microsoft.UI.Xaml.Markup
         Microsoft.UI.Xaml.Markup.IComponentConnector GetBindingConnector(Int32 connectionId, Object target);
     };
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    interface IDataTemplateComponent 
-    {
-        void Recycle();
-        void ProcessBindings(Object item, Int32 itemIndex, Int32 phase, out Int32 nextPhase);
-    };
+#include "declarations/Microsoft.UI.Xaml.Markup.IDataTemplateComponent.idl"
 
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
@@ -1104,53 +790,11 @@ namespace Microsoft.UI.Xaml.Markup
         Boolean Evaluate(String argument);
     };
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    interface IXamlMember 
-    {
-        Boolean IsAttachable{ get; };
-        Boolean IsDependencyProperty{ get; };
-        Boolean IsReadOnly{ get; };
-        String Name{ get; };
-        Microsoft.UI.Xaml.Markup.IXamlType TargetType{ get; };
-        Microsoft.UI.Xaml.Markup.IXamlType Type{ get; };
-        Object GetValue(Object instance);
-        void SetValue(Object instance, Object value);
-    };
+#include "declarations/Microsoft.UI.Xaml.Markup.IXamlMember.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    interface IXamlMetadataProvider 
-    {
-        [method_name("GetXamlType"), default_overload] Microsoft.UI.Xaml.Markup.IXamlType GetXamlType(Windows.UI.Xaml.Interop.TypeName type);
-        [method_name("GetXamlTypeByFullName")] Microsoft.UI.Xaml.Markup.IXamlType GetXamlType(String fullName);
-        Microsoft.UI.Xaml.Markup.XmlnsDefinition[] GetXmlnsDefinitions();
-    };
+#include "declarations/Microsoft.UI.Xaml.Markup.IXamlMetadataProvider.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    interface IXamlType 
-    {
-        Microsoft.UI.Xaml.Markup.IXamlType BaseType{ get; };
-        Microsoft.UI.Xaml.Markup.IXamlMember ContentProperty{ get; };
-        String FullName{ get; };
-        Boolean IsArray{ get; };
-        Boolean IsCollection{ get; };
-        Boolean IsConstructible{ get; };
-        Boolean IsDictionary{ get; };
-        Boolean IsMarkupExtension{ get; };
-        Boolean IsBindable{ get; };
-        Microsoft.UI.Xaml.Markup.IXamlType ItemType{ get; };
-        Microsoft.UI.Xaml.Markup.IXamlType KeyType{ get; };
-        Microsoft.UI.Xaml.Markup.IXamlType BoxedType{ get; };
-        Windows.UI.Xaml.Interop.TypeName UnderlyingType{ get; };
-        Object ActivateInstance();
-        Object CreateFromString(String value);
-        Microsoft.UI.Xaml.Markup.IXamlMember GetMember(String name);
-        void AddToVector(Object instance, Object value);
-        void AddToMap(Object instance, Object key, Object value);
-        void RunInitializer();
-    };
+#include "declarations/Microsoft.UI.Xaml.Markup.IXamlType.idl"
 
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]

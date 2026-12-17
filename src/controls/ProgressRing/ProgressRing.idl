@@ -1,8 +1,11 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
 import "src/controls/AnimatedVisualPlayer/AnimatedVisualPlayer.idl";
-import "src/controls/ProgressRing/ProgressRingTemplateSettings/ProgressRingTemplateSettings.idl";
+import "src/controls/Control/Control.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/ProgressRing/ProgressRingAutomationPeer/ProgressRingAutomationPeer.idl";
+import "src/controls/ProgressRing/ProgressRingTemplateSettings/ProgressRingTemplateSettings.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
 
 #include "../MuxcIdlMacros.h"
 
@@ -68,6 +71,6 @@ unsealed runtimeclass ProgressRing : Microsoft.UI.Xaml.Controls.Control
 namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
-#include "ProgressRingAutomationPeer/ProgressRingAutomationPeer.idl"
+// WinMD include "ProgressRingAutomationPeer/ProgressRingAutomationPeer.idl"
 
 }

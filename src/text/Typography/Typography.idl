@@ -1,3 +1,17 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.FontCapitals.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.FontEastAsianLanguage.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.FontEastAsianWidths.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.FontFraction.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.FontNumeralAlignment.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.FontNumeralStyle.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.FontVariants.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+
+namespace Microsoft.UI.Xaml.Documents
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -133,3 +147,4 @@
         static Microsoft.UI.Xaml.FontVariants GetVariants(Microsoft.UI.Xaml.DependencyObject element);
         static void SetVariants(Microsoft.UI.Xaml.DependencyObject element, Microsoft.UI.Xaml.FontVariants value);
     };
+}

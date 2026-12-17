@@ -1,3 +1,12 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls.Primitives
+{
 [MUX_PUBLIC]
 [webhosthidden]
 [default_interface]
@@ -17,4 +26,5 @@ unsealed runtimeclass ColumnMajorUniformToLargestGridLayout : MU_XC_NAMESPACE.No
     [MUX_PROPERTY_CHANGED_CALLBACK(TRUE)]
     Double RowSpacing{ get; set; };
     static Microsoft.UI.Xaml.DependencyProperty RowSpacingProperty{ get; };
+}
 }

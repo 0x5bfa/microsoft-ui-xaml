@@ -1,0 +1,12 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/data/CollectionViewSource/FilterEventArgs.idl";
+
+namespace Microsoft.UI.Xaml.Data
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
+    [feature(Feature_ExperimentalApi)]
+    [webhosthidden]
+    delegate void FilterEventHandler(Object sender, Microsoft.UI.Xaml.Data.FilterEventArgs e);
+}

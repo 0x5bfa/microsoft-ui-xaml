@@ -1,3 +1,10 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/media/Transform/Transform.idl";
+
+namespace Microsoft.UI.Xaml.Media
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass TranslateTransform
@@ -11,3 +18,4 @@
         [conditionallyindependentlyanimatable]
         static Microsoft.UI.Xaml.DependencyProperty YProperty{ get; };
     };
+}

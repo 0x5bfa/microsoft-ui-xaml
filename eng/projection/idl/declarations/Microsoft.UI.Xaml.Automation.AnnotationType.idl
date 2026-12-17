@@ -1,0 +1,34 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Automation
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    enum AnnotationType
+    {
+        Unknown = 60000,
+        SpellingError,
+        GrammarError,
+        Comment,
+        FormulaError,
+        TrackChanges,
+        Header,
+        Footer,
+        Highlighted,
+        Endnote,
+        Footnote,
+        InsertionChange,
+        DeletionChange,
+        MoveChange,
+        FormatChange,
+        UnsyncedChange,
+        EditingLockedChange,
+        ExternalChange,
+        ConflictingChange,
+        Author,
+        AdvancedProofingIssue,
+        DataValidationError,
+        CircularReferenceError,
+    };
+}

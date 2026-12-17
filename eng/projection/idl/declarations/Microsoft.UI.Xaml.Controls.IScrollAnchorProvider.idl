@@ -1,0 +1,15 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/UIElement/UIElement.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    interface IScrollAnchorProvider
+    {
+        Microsoft.UI.Xaml.UIElement CurrentAnchor{ get; };
+        void RegisterAnchorCandidate(Microsoft.UI.Xaml.UIElement element);
+        void UnregisterAnchorCandidate(Microsoft.UI.Xaml.UIElement element);
+    };
+}

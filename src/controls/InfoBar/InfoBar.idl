@@ -1,12 +1,20 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
-import "src/controls/IconElement/IconElement.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.ICommand.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/Button/ButtonBase/ButtonBase.idl";
+import "src/controls/Control/Control.idl";
 import "src/controls/IconSource/IconSource.idl";
+import "src/controls/InfoBar/InfoBarAutomationPeer/InfoBarAutomationPeer.idl";
 import "src/controls/InfoBar/InfoBarClosedEventArgs.idl";
 import "src/controls/InfoBar/InfoBarClosingEventArgs.idl";
 import "src/controls/InfoBar/InfoBarOpenedEventArgs/InfoBarOpenedEventArgs.idl";
+import "src/controls/InfoBar/InfoBarPanel/InfoBarPanel.idl";
 import "src/controls/InfoBar/InfoBarTemplateSettings/InfoBarTemplateSettings.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/Style/Style.idl";
 
 #include "../MuxcIdlMacros.h"
 
@@ -113,7 +121,7 @@ unsealed runtimeclass InfoBar : Microsoft.UI.Xaml.Controls.Control
 namespace Microsoft.UI.Xaml.Controls.Primitives
 {
 
-#include "InfoBarPanel/InfoBarPanel.idl"
+// WinMD include "InfoBarPanel/InfoBarPanel.idl"
 
 }
 
@@ -121,7 +129,6 @@ namespace Microsoft.UI.Xaml.Controls.Primitives
 namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
-#include "InfoBarAutomationPeer/InfoBarAutomationPeer.idl"
+// WinMD include "InfoBarAutomationPeer/InfoBarAutomationPeer.idl"
 
 }
-

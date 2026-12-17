@@ -1,12 +1,18 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.IElementFactory.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/Control/Control.idl";
 import "src/controls/ItemCollectionTransition/ItemCollectionTransitionProvider.idl";
-import "src/controls/ItemsRepeater/ItemsRepeater.idl";
+import "src/controls/ItemsView/ItemsViewAutomationPeer/ItemsViewAutomationPeer.idl";
 import "src/controls/ItemsView/ItemsViewItemInvokedEventArgs.idl";
 import "src/controls/ItemsView/ItemsViewSelectionChangedEventArgs/ItemsViewSelectionChangedEventArgs.idl";
 import "src/controls/Layout/Layout.idl";
-import "src/controls/ScrollView/ScrollView.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/ScrollPresenter/ScrollPresenterPrimitives.idl";
+import "src/controls/ScrollView/ScrollView.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/UIElement/BringIntoViewOptions/BringIntoViewOptions.idl";
 
 #include "../MuxcIdlMacros.h"
 
@@ -79,6 +85,6 @@ unsealed runtimeclass ItemsView : Microsoft.UI.Xaml.Controls.Control
 namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
-#include "ItemsViewAutomationPeer/ItemsViewAutomationPeer.idl"
+// WinMD include "ItemsViewAutomationPeer/ItemsViewAutomationPeer.idl"
 
 }

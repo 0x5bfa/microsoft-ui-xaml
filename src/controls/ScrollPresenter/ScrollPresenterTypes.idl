@@ -1,4 +1,20 @@
-namespace MU_XC_NAMESPACE
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/ScrollPresenter/ScrollingAnchorRequestedEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollingBringingIntoViewEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollingScrollAnimationStartingEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollingScrollCompletedEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollingScrollOptions.idl";
+import "src/controls/ScrollPresenter/ScrollingScrollStartingEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollingZoomAnimationStartingEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollingZoomCompletedEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollingZoomOptions.idl";
+import "src/controls/ScrollPresenter/ScrollingZoomStartingEventArgs.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
 {
 
 [MUX_PUBLIC_V5]
@@ -86,24 +102,24 @@ enum ScrollingSnapPointsMode
     Ignore = 1,
 };
 
-#include "ScrollingScrollOptions.idl"
+// WinMD include "ScrollingScrollOptions.idl"
 
-#include "ScrollingZoomOptions.idl"
+// WinMD include "ScrollingZoomOptions.idl"
 
-#include "ScrollingScrollAnimationStartingEventArgs.idl"
+// WinMD include "ScrollingScrollAnimationStartingEventArgs.idl"
 
-#include "ScrollingZoomAnimationStartingEventArgs.idl"
+// WinMD include "ScrollingZoomAnimationStartingEventArgs.idl"
 
-#include "ScrollingScrollCompletedEventArgs.idl"
+// WinMD include "ScrollingScrollCompletedEventArgs.idl"
 
-#include "ScrollingZoomCompletedEventArgs.idl"
+// WinMD include "ScrollingZoomCompletedEventArgs.idl"
 
-#include "ScrollingBringingIntoViewEventArgs.idl"
+// WinMD include "ScrollingBringingIntoViewEventArgs.idl"
 
-#include "ScrollingAnchorRequestedEventArgs.idl"
+// WinMD include "ScrollingAnchorRequestedEventArgs.idl"
 
-#include "ScrollingScrollStartingEventArgs.idl"
+// WinMD include "ScrollingScrollStartingEventArgs.idl"
 
-#include "ScrollingZoomStartingEventArgs.idl"
+// WinMD include "ScrollingZoomStartingEventArgs.idl"
 
 }

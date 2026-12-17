@@ -1,0 +1,15 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/automation/providers/IRawElementProviderSimple/IRawElementProviderSimple.idl";
+
+namespace Microsoft.UI.Xaml.Automation.Provider
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    interface IGridProvider
+    {
+        Int32 ColumnCount{ get; };
+        Int32 RowCount{ get; };
+        Microsoft.UI.Xaml.Automation.Provider.IRawElementProviderSimple GetItem(Int32 row, Int32 column);
+    };
+}

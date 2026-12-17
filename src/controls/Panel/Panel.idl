@@ -1,5 +1,13 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.CornerRadius.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Thickness.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/FrameworkElement/FrameworkElement.idl";
+import "src/framework/UIElementCollection/UIElementCollection.idl";
+import "src/media/animation/BrushTransition/BrushTransition.idl";
+import "src/media/animation/TransitionCollection/TransitionCollection.idl";
+import "src/media/Brush/Brush.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

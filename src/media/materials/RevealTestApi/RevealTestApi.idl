@@ -1,4 +1,16 @@
-﻿namespace MU_PRIVATE_MEDIA_NAMESPACE
+﻿// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "microsoft.ui.composition.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.ApplicationTheme.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/media/materials/RevealBorderLight/RevealBorderLight.idl";
+import "src/media/materials/RevealHoverLight/RevealHoverLight.idl";
+import "src/media/XamlLight/XamlLight.idl";
+
+#include "../../../controls/MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Private.Media
 {
 
 [MUX_INTERNAL]

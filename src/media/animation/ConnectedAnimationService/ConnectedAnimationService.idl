@@ -1,3 +1,12 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "microsoft.ui.composition.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/UIElement/UIElement.idl";
+import "src/media/animation/ConnectedAnimation/ConnectedAnimation.idl";
+
+namespace Microsoft.UI.Xaml.Media.Animation
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass ConnectedAnimationService
@@ -8,3 +17,4 @@
         Microsoft.UI.Xaml.Media.Animation.ConnectedAnimation GetAnimation(String key);
         static Microsoft.UI.Xaml.Media.Animation.ConnectedAnimationService GetForCurrentView();
     };
+}

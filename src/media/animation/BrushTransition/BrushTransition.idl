@@ -1,3 +1,9 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass BrushTransition
@@ -5,3 +11,4 @@
         [method_name("CreateInstance")] BrushTransition();
         Windows.Foundation.TimeSpan Duration;
     };
+}

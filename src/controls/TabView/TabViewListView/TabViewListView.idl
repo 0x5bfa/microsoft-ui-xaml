@@ -1,6 +1,16 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/ListView/ListView.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls.Primitives
+{
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass TabViewListView : Microsoft.UI.Xaml.Controls.ListView
 {
     TabViewListView();
+}
 }

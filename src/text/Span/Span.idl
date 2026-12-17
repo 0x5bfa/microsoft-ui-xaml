@@ -1,3 +1,10 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/text/Inline/Inline.idl";
+import "src/text/InlineCollection/InlineCollection.idl";
+
+namespace Microsoft.UI.Xaml.Documents
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [contentproperty("Inlines")]
@@ -7,3 +14,4 @@
         [method_name("CreateInstance")] Span();
         Microsoft.UI.Xaml.Documents.InlineCollection Inlines;
     };
+}

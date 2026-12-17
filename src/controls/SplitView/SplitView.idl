@@ -1,7 +1,15 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.LightDismissOverlayMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.SplitViewDisplayMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.SplitViewPanePlacement.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/controls/Control/Control.idl";
 import "src/controls/SplitView/SplitViewPaneClosingEventArgs.idl";
 import "src/controls/SplitView/SplitViewTemplateSettings.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/UIElement/UIElement.idl";
+import "src/media/Brush/Brush.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

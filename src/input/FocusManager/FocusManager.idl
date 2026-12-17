@@ -1,3 +1,20 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.FocusState.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.FocusNavigationDirection.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/framework/UIElement/UIElement.idl";
+import "src/framework/XamlRoot/XamlRoot.idl";
+import "src/input/FindNextElementOptions/FindNextElementOptions.idl";
+import "src/input/FocusManagerGotFocusEventArgs/FocusManagerGotFocusEventArgs.idl";
+import "src/input/FocusManagerLostFocusEventArgs/FocusManagerLostFocusEventArgs.idl";
+import "src/input/FocusMovementResult/FocusMovementResult.idl";
+import "src/input/GettingFocusEventArgs/GettingFocusEventArgs.idl";
+import "src/input/LosingFocusEventArgs/LosingFocusEventArgs.idl";
+
+namespace Microsoft.UI.Xaml.Input
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -22,3 +39,4 @@
         static Object GetFocusedElement();
         [method_name("GetFocusedElementWithRoot")] static Object GetFocusedElement(Microsoft.UI.Xaml.XamlRoot xamlRoot);
     };
+}

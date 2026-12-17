@@ -36,9 +36,7 @@ import "windows.ui.xaml.interop.idl";
 
 namespace Microsoft.UI.Xaml
 {
-    [internal]
-    [contractversion(1)]
-    apicontract PrivateApiContract{};
+#include "declarations/Microsoft.UI.Xaml.PrivateApiContract.idl"
 }
 
 namespace Microsoft.UI.Xaml
@@ -87,17 +85,7 @@ namespace Microsoft.UI.Xaml.Media.Animation
 namespace Microsoft.UI.Xaml.Input
 {
 
-    [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
-    [webhosthidden]
-    enum LastInputDeviceType
-    {
-        None,
-        Mouse,
-        Touch,
-        Pen,
-        Keyboard,
-        GamepadOrRemote,
-    };
+#include "declarations/Microsoft.UI.Xaml.Input.LastInputDeviceType.idl"
 }
 namespace Microsoft.UI.Xaml.Controls
 {
@@ -120,34 +108,11 @@ namespace Microsoft.UI.Xaml.Controls
         SearchForwards,
     };
 
-    [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
-    [feature(Feature_InputValidation)]
-    [webhosthidden]
-    enum InputValidationErrorEventAction
-    {
-        Added,
-        Removed,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.InputValidationErrorEventAction.idl"
 
-    [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
-    [feature(Feature_InputValidation)]
-    [webhosthidden]
-    enum InputValidationKind
-    {
-        Auto,
-        Compact,
-        Inline,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.InputValidationKind.idl"
 
-    [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
-    [feature(Feature_InputValidation)]
-    [webhosthidden]
-    enum InputValidationMode
-    {
-        Auto,
-        Default,
-        Disabled,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.InputValidationMode.idl"
 
     [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
     [webhosthidden]
@@ -471,20 +436,7 @@ namespace Microsoft.UI.Xaml.Controls
         void SetNavigationTransitionInfoOverride(Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo infoOverride);
     };
 
-    [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
-    [feature(Feature_InputValidation)]
-    [webhosthidden]
-    interface IInputValidationControl 
-    {
-        Windows.Foundation.Collections.IObservableVector<Microsoft.UI.Xaml.Controls.InputValidationError> ValidationErrors{ get; };
-        Boolean HasValidationErrors{ get; };
-        Microsoft.UI.Xaml.Controls.InputValidationContext ValidationContext;
-        Microsoft.UI.Xaml.DataTemplate ErrorTemplate;
-        Microsoft.UI.Xaml.Controls.InputValidationMode InputValidationMode;
-        Microsoft.UI.Xaml.Controls.InputValidationKind InputValidationKind;
-        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.IInputValidationControl,Microsoft.UI.Xaml.Controls.HasValidationErrorsChangedEventArgs> HasValidationErrorsChanged;
-        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.IInputValidationControl,Microsoft.UI.Xaml.Controls.InputValidationErrorEventArgs> ValidationError;
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.IInputValidationControl.idl"
 
     [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
     [feature(Feature_InputValidation)]

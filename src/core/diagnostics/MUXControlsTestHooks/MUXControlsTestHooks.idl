@@ -1,7 +1,15 @@
-namespace MU_PRIVATE_CONTROLS_NAMESPACE
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/core/diagnostics/MUXControlsTestHooks/MUXControlsTestHooksLoggingMessageEventArgs.idl";
+
+#include "../../../controls/MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Private.Controls
 {
 
-#include "MUXControlsTestHooksLoggingMessageEventArgs.idl"
+// WinMD include "MUXControlsTestHooksLoggingMessageEventArgs.idl"
 
 [MUX_INTERNAL]
 [webhosthidden]

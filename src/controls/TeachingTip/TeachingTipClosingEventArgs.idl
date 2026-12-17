@@ -1,7 +1,8 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
-import "src/controls/TeachingTip/TeachingTip.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/TeachingTip/TeachingTip.idl";
 
 #include "../MuxcIdlMacros.h"
 

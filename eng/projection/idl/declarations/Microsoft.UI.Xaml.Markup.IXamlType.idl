@@ -1,0 +1,33 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "windows.ui.xaml.interop.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Markup.IXamlMember.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Markup
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    interface IXamlType
+    {
+        Microsoft.UI.Xaml.Markup.IXamlType BaseType{ get; };
+        Microsoft.UI.Xaml.Markup.IXamlMember ContentProperty{ get; };
+        String FullName{ get; };
+        Boolean IsArray{ get; };
+        Boolean IsCollection{ get; };
+        Boolean IsConstructible{ get; };
+        Boolean IsDictionary{ get; };
+        Boolean IsMarkupExtension{ get; };
+        Boolean IsBindable{ get; };
+        Microsoft.UI.Xaml.Markup.IXamlType ItemType{ get; };
+        Microsoft.UI.Xaml.Markup.IXamlType KeyType{ get; };
+        Microsoft.UI.Xaml.Markup.IXamlType BoxedType{ get; };
+        Windows.UI.Xaml.Interop.TypeName UnderlyingType{ get; };
+        Object ActivateInstance();
+        Object CreateFromString(String value);
+        Microsoft.UI.Xaml.Markup.IXamlMember GetMember(String name);
+        void AddToVector(Object instance, Object value);
+        void AddToMap(Object instance, Object key, Object value);
+        void RunInitializer();
+    };
+}

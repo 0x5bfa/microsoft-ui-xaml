@@ -1,3 +1,13 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.LineStackingStrategy.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.TextAlignment.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Thickness.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/text/TextElement/TextElement.idl";
+
+namespace Microsoft.UI.Xaml.Documents
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [constructor_name("Microsoft.UI.Xaml.Documents.IBlockFactory")]
@@ -16,3 +26,4 @@
         static Microsoft.UI.Xaml.DependencyProperty LineStackingStrategyProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty MarginProperty{ get; };
     };
+}

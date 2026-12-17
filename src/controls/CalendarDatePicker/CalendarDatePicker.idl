@@ -1,7 +1,16 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "windows.foundation.idl";
+import "windows.globalization.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.CalendarViewDayItemChangingEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.CalendarViewDisplayMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ControlHeaderPlacement.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.LightDismissOverlayMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
 import "src/controls/CalendarDatePicker/CalendarDatePickerDateChangedEventArgs.idl";
+import "src/controls/Control/Control.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/Style/Style.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

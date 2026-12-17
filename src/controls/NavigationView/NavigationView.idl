@@ -1,24 +1,24 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
 import "src/controls/AutoSuggestBox/AutoSuggestBox.idl";
 import "src/controls/ContentControl/ContentControl.idl";
-import "src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl";
-import "src/controls/IconElement/IconElement.idl";
-import "src/controls/InfoBadge/InfoBadge.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/NavigationView/NavigationViewBackRequestedEventArgs/NavigationViewBackRequestedEventArgs.idl";
 import "src/controls/NavigationView/NavigationViewDisplayModeChangedEventArgs.idl";
-import "src/controls/NavigationView/NavigationViewItem.idl";
 import "src/controls/NavigationView/NavigationViewItemCollapsedEventArgs.idl";
 import "src/controls/NavigationView/NavigationViewItemExpandingEventArgs.idl";
-import "src/controls/NavigationView/NavigationViewItemHeader.idl";
 import "src/controls/NavigationView/NavigationViewItemInvokedEventArgs.idl";
 import "src/controls/NavigationView/NavigationViewPaneClosingEventArgs.idl";
 import "src/controls/NavigationView/NavigationViewSelectionChangedEventArgs.idl";
-import "src/controls/NavigationView/NavigationViewBackRequestedEventArgs/NavigationViewBackRequestedEventArgs.idl";
-import "src/controls/NavigationView/NavigationViewItemBase/NavigationViewItemBase.idl";
-import "src/controls/NavigationView/NavigationViewItemSeparator/NavigationViewItemSeparator.idl";
 import "src/controls/NavigationView/NavigationViewTemplateSettings/NavigationViewTemplateSettings.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/Style/Style.idl";
 import "src/framework/Style/StyleSelector/StyleSelector.idl";
-import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/UIElement/UIElement.idl";
 
 #include "../MuxcIdlMacros.h"
 

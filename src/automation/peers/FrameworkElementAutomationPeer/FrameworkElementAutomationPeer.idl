@@ -1,3 +1,11 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/automation/peers/AutomationPeer/AutomationPeer.idl";
+import "src/framework/FrameworkElement/FrameworkElement.idl";
+import "src/framework/UIElement/UIElement.idl";
+
+namespace Microsoft.UI.Xaml.Automation.Peers
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass FrameworkElementAutomationPeer
@@ -8,3 +16,4 @@
         static Microsoft.UI.Xaml.Automation.Peers.AutomationPeer FromElement(Microsoft.UI.Xaml.UIElement element);
         static Microsoft.UI.Xaml.Automation.Peers.AutomationPeer CreatePeerForElement(Microsoft.UI.Xaml.UIElement element);
     };
+}

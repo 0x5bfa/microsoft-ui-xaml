@@ -1,13 +1,21 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
-import "src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.IItemContainerMapping.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/controls/Control/Control.idl";
 import "src/controls/ItemCollection/ItemCollection.idl";
 import "src/controls/ItemsControl/GroupStyle.idl";
 import "src/controls/ItemsControl/GroupStyleSelector.idl";
 import "src/controls/ItemsControl/ItemContainerGenerator.idl";
 import "src/controls/ItemsPanelTemplate/ItemsPanelTemplate.idl";
 import "src/controls/Panel/Panel.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/Style/Style.idl";
 import "src/framework/Style/StyleSelector/StyleSelector.idl";
+import "src/media/animation/TransitionCollection/TransitionCollection.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

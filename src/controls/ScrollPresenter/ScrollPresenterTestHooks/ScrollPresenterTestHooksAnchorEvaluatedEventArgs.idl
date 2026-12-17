@@ -1,3 +1,12 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/UIElement/UIElement.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Private.Controls
+{
 [MUX_INTERNAL]
 [webhosthidden]
 runtimeclass ScrollPresenterTestHooksAnchorEvaluatedEventArgs
@@ -5,4 +14,5 @@ runtimeclass ScrollPresenterTestHooksAnchorEvaluatedEventArgs
     Double ViewportAnchorPointHorizontalOffset { get; };
     Double ViewportAnchorPointVerticalOffset { get; };
     Microsoft.UI.Xaml.UIElement AnchorElement { get; };
+}
 }

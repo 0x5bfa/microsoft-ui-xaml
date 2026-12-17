@@ -1,39 +1,17 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
-import "src/controls/ElementFactory/ElementFactory.idl";
-import "src/controls/FlowLayout/FlowLayout.idl";
-import "src/controls/FlowLayout/FlowLayoutState.idl";
-import "src/controls/IndexPath/IndexPath.idl";
-import "src/controls/ItemCollectionTransition/ItemCollectionTransition.idl";
-import "src/controls/ItemCollectionTransition/ItemCollectionTransitionCompletedEventArgs.idl";
-import "src/controls/ItemCollectionTransition/ItemCollectionTransitionProgress.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
 import "src/controls/ItemCollectionTransition/ItemCollectionTransitionProvider.idl";
 import "src/controls/ItemsRepeater/ItemsRepeaterElementClearingEventArgs.idl";
 import "src/controls/ItemsRepeater/ItemsRepeaterElementIndexChangedEventArgs.idl";
 import "src/controls/ItemsRepeater/ItemsRepeaterElementPreparedEventArgs.idl";
-import "src/controls/ItemsRepeater/ItemsRepeaterScrollHost.idl";
 import "src/controls/ItemsSourceView/ItemsSourceView.idl";
 import "src/controls/Layout/Layout.idl";
-import "src/controls/Layout/LayoutContext.idl";
-import "src/controls/LinedFlowLayout/LinedFlowLayout.idl";
-import "src/controls/LinedFlowLayout/LinedFlowLayoutItemsInfoRequestedEventArgs.idl";
-import "src/controls/LinedFlowLayout/LinedFlowLayoutItemCollectionTransitionProvider/LinedFlowLayoutItemCollectionTransitionProvider.idl";
-import "src/controls/NonVirtualizingLayout/NonVirtualizingLayout.idl";
-import "src/controls/NonVirtualizingLayout/NonVirtualizingLayoutContext.idl";
-import "src/controls/RecyclePool/RecyclePool.idl";
-import "src/controls/RecyclePool/SelectTemplateEventArgs.idl";
-import "src/controls/RecyclingElementFactory/RecyclingElementFactory.idl";
-import "src/controls/ScrollViewer/ScrollViewer.idl";
-import "src/controls/SelectionModel/SelectionModel.idl";
-import "src/controls/SelectionModel/SelectionModelChildrenRequestedEventArgs.idl";
-import "src/controls/SelectionModel/SelectionModelSelectionChangedEventArgs/SelectionModelSelectionChangedEventArgs.idl";
-import "src/controls/StackLayout/StackLayout.idl";
-import "src/controls/StackLayout/StackLayoutState.idl";
-import "src/controls/UniformGridLayout/UniformGridLayout.idl";
-import "src/controls/UniformGridLayout/UniformGridLayoutState.idl";
-import "src/controls/VirtualizingLayout/VirtualizingLayout.idl";
-import "src/controls/VirtualizingLayout/VirtualizingLayoutContext.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/FrameworkElement/FrameworkElement.idl";
+import "src/framework/UIElement/UIElement.idl";
+import "src/media/Brush/Brush.idl";
 
 #include "../MuxcIdlMacros.h"
 

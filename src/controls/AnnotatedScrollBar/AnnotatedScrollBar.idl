@@ -1,9 +1,14 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.IElementFactory.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
 import "src/controls/AnnotatedScrollBar/AnnotatedScrollBarDetailLabelRequestedEventArgs.idl";
 import "src/controls/AnnotatedScrollBar/AnnotatedScrollBarLabel.idl";
 import "src/controls/AnnotatedScrollBar/AnnotatedScrollBarScrollingEventArgs.idl";
+import "src/controls/Control/Control.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/ScrollPresenter/ScrollPresenterPrimitives.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
 
 #include "../MuxcIdlMacros.h"
 

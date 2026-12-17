@@ -1,9 +1,20 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.IScrollAnchorProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.Primitives.SnapPointsAlignment.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ScrollBarVisibility.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ScrollMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.SnapPointsType.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ZoomMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Visibility.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
 import "src/controls/ContentControl/ContentControl.idl";
 import "src/controls/ItemsRepeater/AnchorRequestedEventArgs.idl";
 import "src/controls/ScrollViewer/ScrollViewerViewChangedEventArgs.idl";
 import "src/controls/ScrollViewer/ScrollViewerViewChangingEventArgs.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/UIElement/UIElement.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

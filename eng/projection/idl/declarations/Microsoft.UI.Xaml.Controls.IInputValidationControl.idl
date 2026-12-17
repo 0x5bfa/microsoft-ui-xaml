@@ -1,0 +1,28 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.InputValidationKind.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.InputValidationMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.PrivateApiContract.idl";
+import "src/controls/InputValidationContext/InputValidationContext.idl";
+import "src/controls/InputValidationError/HasValidationErrorsChangedEventArgs.idl";
+import "src/controls/InputValidationError/InputValidationError.idl";
+import "src/controls/InputValidationError/InputValidationErrorEventArgs.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
+    [feature(Feature_InputValidation)]
+    [webhosthidden]
+    interface IInputValidationControl
+    {
+        Windows.Foundation.Collections.IObservableVector<Microsoft.UI.Xaml.Controls.InputValidationError> ValidationErrors{ get; };
+        Boolean HasValidationErrors{ get; };
+        Microsoft.UI.Xaml.Controls.InputValidationContext ValidationContext;
+        Microsoft.UI.Xaml.DataTemplate ErrorTemplate;
+        Microsoft.UI.Xaml.Controls.InputValidationMode InputValidationMode;
+        Microsoft.UI.Xaml.Controls.InputValidationKind InputValidationKind;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.IInputValidationControl,Microsoft.UI.Xaml.Controls.HasValidationErrorsChangedEventArgs> HasValidationErrorsChanged;
+        event Windows.Foundation.TypedEventHandler<Microsoft.UI.Xaml.Controls.IInputValidationControl,Microsoft.UI.Xaml.Controls.InputValidationErrorEventArgs> ValidationError;
+    };
+}

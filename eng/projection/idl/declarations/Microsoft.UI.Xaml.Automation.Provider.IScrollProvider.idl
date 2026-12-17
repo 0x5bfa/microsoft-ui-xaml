@@ -1,0 +1,20 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Automation.ScrollAmount.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Automation.Provider
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    interface IScrollProvider
+    {
+        Boolean HorizontallyScrollable{ get; };
+        Double HorizontalScrollPercent{ get; };
+        Double HorizontalViewSize{ get; };
+        Boolean VerticallyScrollable{ get; };
+        Double VerticalScrollPercent{ get; };
+        Double VerticalViewSize{ get; };
+        void Scroll(Microsoft.UI.Xaml.Automation.ScrollAmount horizontalAmount, Microsoft.UI.Xaml.Automation.ScrollAmount verticalAmount);
+        void SetScrollPercent(Double horizontalPercent, Double verticalPercent);
+    };
+}

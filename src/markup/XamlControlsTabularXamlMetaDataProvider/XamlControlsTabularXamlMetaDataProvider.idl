@@ -1,3 +1,12 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Markup.IXamlMetadataProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../controls/MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.XamlTypeInfo
+{
     [webhosthidden]
     [default_interface]
     [MUX_PREVIEW]
@@ -11,3 +20,4 @@
 
         static void Initialize();
     }
+}

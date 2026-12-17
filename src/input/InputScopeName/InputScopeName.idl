@@ -1,3 +1,10 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.InputScopeNameValue.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+
+namespace Microsoft.UI.Xaml.Input
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [contentproperty("NameValue")]
@@ -8,3 +15,4 @@
         [method_name("CreateInstance")] InputScopeName(Microsoft.UI.Xaml.Input.InputScopeNameValue nameValue);
         Microsoft.UI.Xaml.Input.InputScopeNameValue NameValue;
     };
+}

@@ -1,9 +1,11 @@
 ﻿// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
 import "src/controls/ContentControl/ContentControl.idl";
+import "src/controls/MuxcIdlSupport.idl";
 import "src/controls/PullToRefresh/RefreshRequestedEventArgs.idl";
 import "src/controls/PullToRefresh/RefreshVisualizer.idl";
-import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
 
 #include "../MuxcIdlMacros.h"
 

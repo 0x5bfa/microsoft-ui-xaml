@@ -1,3 +1,10 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Interop.IBindableVector.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Interop.NotifyCollectionChangedAction.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Interop
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [interface_name("Microsoft.UI.Xaml.Interop.INotifyCollectionChangedEventArgs", da049ff2-d2e0-5fe8-8c7b-f87f26060b6f)]
     [constructor_name("Microsoft.UI.Xaml.Interop.INotifyCollectionChangedEventArgsFactory", 5108eba4-4892-5a20-8374-a96815e0fd27)]
@@ -11,3 +18,4 @@
         Int32 NewStartingIndex{ get; };
         Int32 OldStartingIndex{ get; };
     };
+}

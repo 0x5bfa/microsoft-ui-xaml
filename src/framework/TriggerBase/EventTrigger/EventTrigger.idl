@@ -1,3 +1,11 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/RoutedEvent/RoutedEvent.idl";
+import "src/framework/TriggerBase/TriggerActionCollection/TriggerActionCollection.idl";
+import "src/framework/TriggerBase/TriggerBase.idl";
+
+namespace Microsoft.UI.Xaml
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [contentproperty("Actions")]
@@ -8,3 +16,4 @@
         Microsoft.UI.Xaml.RoutedEvent RoutedEvent;
         Microsoft.UI.Xaml.TriggerActionCollection Actions{ get; };
     };
+}

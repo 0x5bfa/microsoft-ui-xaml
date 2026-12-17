@@ -1,3 +1,11 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "windows.graphics.imaging.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/media/ImageSource/ImageSource.idl";
+
+namespace Microsoft.UI.Xaml.Media.Imaging
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass SoftwareBitmapSource
@@ -8,3 +16,4 @@
         SoftwareBitmapSource();
         Windows.Foundation.IAsyncAction SetBitmapAsync(Windows.Graphics.Imaging.SoftwareBitmap softwareBitmap);
     };
+}

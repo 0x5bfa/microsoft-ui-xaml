@@ -1,7 +1,11 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes2.idl";
-import "src/controls/PersonPicture/PersonPictureTemplateSettings.idl";
+import "windows.applicationmodel.contacts.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/Control/Control.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/PersonPicture/PersonPictureTemplateSettings.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/media/ImageSource/ImageSource.idl";
 
 #include "../MuxcIdlMacros.h"
 

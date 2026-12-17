@@ -1,11 +1,14 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
 import "src/controls/ContentControl/ContentControl.idl";
-import "src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl";
 import "src/controls/Expander/ExpanderCollapsedEventArgs/ExpanderCollapsedEventArgs.idl";
 import "src/controls/Expander/ExpanderExpandingEventArgs/ExpanderExpandingEventArgs.idl";
 import "src/controls/Expander/ExpanderTemplateSettings/ExpanderTemplateSettings.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
 
 #include "../MuxcIdlMacros.h"
 

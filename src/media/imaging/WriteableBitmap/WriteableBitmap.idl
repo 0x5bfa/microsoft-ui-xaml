@@ -1,3 +1,10 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.storage.streams.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/media/imaging/BitmapSource/BitmapSource.idl";
+
+namespace Microsoft.UI.Xaml.Media.Imaging
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass WriteableBitmap
@@ -7,3 +14,4 @@
         Windows.Storage.Streams.IBuffer PixelBuffer{ get; };
         void Invalidate();
     };
+}

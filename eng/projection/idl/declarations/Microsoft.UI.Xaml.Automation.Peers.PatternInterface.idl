@@ -1,0 +1,46 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/Window/Window.idl";
+
+namespace Microsoft.UI.Xaml.Automation.Peers
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    enum PatternInterface
+    {
+        Invoke,
+        Selection,
+        Value,
+        RangeValue,
+        Scroll,
+        ScrollItem,
+        ExpandCollapse,
+        Grid,
+        GridItem,
+        MultipleView,
+        Window,
+        SelectionItem,
+        Dock,
+        Table,
+        TableItem,
+        Toggle,
+        Transform,
+        Text,
+        ItemContainer,
+        VirtualizedItem,
+        Text2,
+        TextChild,
+        TextRange,
+        Annotation,
+        Drag,
+        DropTarget,
+        ObjectModel,
+        Spreadsheet,
+        SpreadsheetItem,
+        Styles,
+        Transform2,
+        SynchronizedInput,
+        TextEdit,
+        CustomNavigation,
+    };
+}

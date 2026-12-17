@@ -1,3 +1,13 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.Orientation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.Primitives.ScrollEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.Primitives.ScrollingIndicatorMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/controls/RangeBase/RangeBase.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+
+namespace Microsoft.UI.Xaml.Controls.Primitives
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass ScrollBar
@@ -12,3 +22,4 @@
         static Microsoft.UI.Xaml.DependencyProperty ViewportSizeProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty IndicatorModeProperty{ get; };
     };
+}

@@ -1,3 +1,10 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/UIElement/UIElementWeakCollection/UIElementWeakCollection.idl";
+import "src/media/Shadow/Shadow.idl";
+
+namespace Microsoft.UI.Xaml.Media
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass ThemeShadow
@@ -6,3 +13,4 @@
         [method_name("CreateInstance")] ThemeShadow();
         Microsoft.UI.Xaml.UIElementWeakCollection Receivers{ get; };
     };
+}

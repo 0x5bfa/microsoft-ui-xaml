@@ -1,6 +1,13 @@
 ﻿// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "microsoft.ui.composition.idl";
+import "windows.foundation.idl";
+import "windows.foundation.numerics.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Media.Stretch.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/FrameworkElement/FrameworkElement.idl";
 
 #include "../MuxcIdlMacros.h"
 

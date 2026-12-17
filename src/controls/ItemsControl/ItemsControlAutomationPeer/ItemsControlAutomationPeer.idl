@@ -1,3 +1,13 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Automation.Provider.IItemContainerProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/automation/peers/FrameworkElementAutomationPeer/FrameworkElementAutomationPeer.idl";
+import "src/automation/peers/ItemAutomationPeer/ItemAutomationPeer.idl";
+import "src/controls/ItemsControl/ItemsControl.idl";
+
+namespace Microsoft.UI.Xaml.Automation.Peers
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass ItemsControlAutomationPeer
@@ -9,3 +19,4 @@
         Microsoft.UI.Xaml.Automation.Peers.ItemAutomationPeer CreateItemAutomationPeer(Object item);
         overridable Microsoft.UI.Xaml.Automation.Peers.ItemAutomationPeer OnCreateItemAutomationPeer(Object item);
     };
+}

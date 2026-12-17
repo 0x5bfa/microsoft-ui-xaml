@@ -1,7 +1,16 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Automation.Peers
+{
 [MUX_PUBLIC_V6]
 [webhosthidden]
 unsealed runtimeclass SelectorBarItemAutomationPeer : MU_XAP_NAMESPACE.ItemContainerAutomationPeer
 {
     [method_name("CreateInstanceWithOwner")]
     SelectorBarItemAutomationPeer(MU_XC_NAMESPACE.SelectorBarItem owner);
+}
 }

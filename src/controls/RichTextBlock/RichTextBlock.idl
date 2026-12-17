@@ -1,8 +1,28 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
-import "eng/projection/idl/microsoft.ui.xaml.coretypes2.idl";
+import "windows.foundation.idl";
+import "windows.ui.text.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ContextMenuOpeningEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.LineStackingStrategy.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.OpticalMarginAlignment.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.RoutedEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.TextAlignment.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.TextLineBounds.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.TextReadingOrder.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.TextTrimming.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.TextWrapping.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Thickness.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/controls/Flyout/FlyoutBase/FlyoutBase.idl";
 import "src/controls/RichTextBlock/RichTextBlockOverflow.idl";
 import "src/controls/TextBlock/IsTextTrimmedChangedEventArgs.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/FrameworkElement/FrameworkElement.idl";
+import "src/media/Brush/Brush.idl";
+import "src/media/FontFamily/FontFamily.idl";
+import "src/media/SolidColorBrush/SolidColorBrush.idl";
+import "src/text/BlockCollection/BlockCollection.idl";
+import "src/text/TextHighlighter/TextHighlighter.idl";
+import "src/text/TextPointer/TextPointer.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

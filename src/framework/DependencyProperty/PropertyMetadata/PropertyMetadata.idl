@@ -1,3 +1,11 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.CreateDefaultValueCallback.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.PropertyChangedCallback.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass PropertyMetadata
@@ -11,3 +19,4 @@
         [method_name("CreateWithFactory")] static Microsoft.UI.Xaml.PropertyMetadata Create(Microsoft.UI.Xaml.CreateDefaultValueCallback createDefaultValueCallback);
         [method_name("CreateWithFactoryAndCallback")] static Microsoft.UI.Xaml.PropertyMetadata Create(Microsoft.UI.Xaml.CreateDefaultValueCallback createDefaultValueCallback, Microsoft.UI.Xaml.PropertyChangedCallback propertyChangedCallback);
     };
+}

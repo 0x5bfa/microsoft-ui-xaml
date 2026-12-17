@@ -1,3 +1,15 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Data.IValueConverter.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/Layout/CornerRadiusFilterConverter/CornerRadiusFilterConverters.idl";
+
+#include "../../../controls/MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls.Primitives
+{
 [MUX_PUBLIC]
 [webhosthidden]
 [default_interface]
@@ -13,3 +25,4 @@ runtimeclass CornerRadiusFilterConverter : Microsoft.UI.Xaml.DependencyObject, M
     static Microsoft.UI.Xaml.DependencyProperty FilterProperty{ get; };
     static Microsoft.UI.Xaml.DependencyProperty ScaleProperty{ get; };
 };
+}

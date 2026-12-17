@@ -1,3 +1,13 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/ScrollPresenter/ScrollPresenterTypes.idl";
+import "src/framework/UIElement/BringIntoViewRequestedEventArgs/BringIntoViewRequestedEventArgs.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PUBLIC_V5]
 [webhosthidden]
 runtimeclass ScrollingBringingIntoViewEventArgs
@@ -8,4 +18,5 @@ runtimeclass ScrollingBringingIntoViewEventArgs
     Double TargetVerticalOffset { get; };
     Int32 CorrelationId { get; };
     Boolean Cancel { get; set; };
+}
 }

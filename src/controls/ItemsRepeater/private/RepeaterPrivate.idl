@@ -1,4 +1,11 @@
-﻿namespace MU_PRIVATE_CONTROLS_NAMESPACE
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/UIElement/UIElement.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Private.Controls
 {
 
 interface IRepeaterScrollingSurface;

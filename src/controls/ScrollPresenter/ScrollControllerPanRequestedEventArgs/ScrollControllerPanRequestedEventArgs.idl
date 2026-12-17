@@ -1,3 +1,12 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "microsoft.ui.input.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls.Primitives
+{
 [MUX_PUBLIC_V5]
 [webhosthidden]
 runtimeclass ScrollControllerPanRequestedEventArgs
@@ -6,4 +15,5 @@ runtimeclass ScrollControllerPanRequestedEventArgs
 
     Microsoft.UI.Input.PointerPoint PointerPoint { get; };
     Boolean Handled { get; set; };
+}
 }

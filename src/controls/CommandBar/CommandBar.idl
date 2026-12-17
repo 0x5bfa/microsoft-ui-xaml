@@ -1,7 +1,14 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.CommandBarDefaultLabelPosition.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.CommandBarOverflowButtonVisibility.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ICommandBarElement.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
 import "src/controls/AppBar/AppBar.idl";
+import "src/controls/CommandBar/CommandBarTemplateSettings/CommandBarTemplateSettings.idl";
 import "src/controls/CommandBar/DynamicOverflowItemsChangingEventArgs.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/Style/Style.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

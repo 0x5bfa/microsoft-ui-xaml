@@ -1,3 +1,12 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.PrivateApiContract.idl";
+import "src/controls/Panel/Panel.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/framework/UIElement/UIElement.idl";
+
+namespace Microsoft.UI.Xaml.Hosting
+{
     [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
     [webhosthidden]
     runtimeclass XamlIslandRoot
@@ -10,3 +19,4 @@
         Boolean TrySetFocus();
         static Microsoft.UI.Xaml.Hosting.XamlIslandRoot GetIslandFromElement(Microsoft.UI.Xaml.DependencyObject element);
     };
+}

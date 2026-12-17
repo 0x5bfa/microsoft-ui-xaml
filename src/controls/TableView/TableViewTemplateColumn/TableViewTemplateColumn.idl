@@ -1,3 +1,14 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/TableView/TableViewColumn/TableViewColumn.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PREVIEW]
 [webhosthidden]
 [MUX_PROPERTY_CHANGED_CALLBACK_METHODNAME("OnPropertyChanged")]
@@ -9,4 +20,5 @@ unsealed runtimeclass TableViewTemplateColumn : TableViewColumn
     Microsoft.UI.Xaml.DataTemplate CellTemplate { get; set; };
 
     static Microsoft.UI.Xaml.DependencyProperty CellTemplateProperty { get; };
+}
 }

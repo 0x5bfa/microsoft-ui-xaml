@@ -1,6 +1,17 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "windows.foundation.idl";
+import "windows.ui.xaml.interop.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.INavigate.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Navigation.NavigatedEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Navigation.NavigatingCancelEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Navigation.NavigationFailedEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Navigation.NavigationStoppedEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
 import "src/controls/ContentControl/ContentControl.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/Frame/FrameNavigationOptions/FrameNavigationOptions.idl";
+import "src/framework/Frame/PageStackEntry/PageStackEntry.idl";
+import "src/media/animation/NavigationTransitionInfo/NavigationTransitionInfo.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

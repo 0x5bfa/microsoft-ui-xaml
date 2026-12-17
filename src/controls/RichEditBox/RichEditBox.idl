@@ -1,5 +1,19 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.CandidateWindowAlignment.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.CharacterCasing.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ContextMenuOpeningEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ControlHeaderPlacement.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.DisabledFormattingAccelerators.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.RichEditClipboardFormat.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.TextControlPasteEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.RoutedEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.TextAlignment.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.TextReadingOrder.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.TextWrapping.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/controls/Control/Control.idl";
+import "src/controls/Flyout/FlyoutBase/FlyoutBase.idl";
 import "src/controls/RichEditBox/RichEditBoxSelectionChangingEventArgs.idl";
 import "src/controls/RichEditBox/RichEditBoxTextChangingEventArgs.idl";
 import "src/controls/TextBox/CandidateWindowBoundsChangedEventArgs.idl";
@@ -8,6 +22,10 @@ import "src/controls/TextBox/TextCompositionEndedEventArgs.idl";
 import "src/controls/TextBox/TextCompositionStartedEventArgs.idl";
 import "src/controls/TextBox/TextControlCopyingToClipboardEventArgs.idl";
 import "src/controls/TextBox/TextControlCuttingToClipboardEventArgs.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/input/InputScope/InputScope.idl";
+import "src/media/SolidColorBrush/SolidColorBrush.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

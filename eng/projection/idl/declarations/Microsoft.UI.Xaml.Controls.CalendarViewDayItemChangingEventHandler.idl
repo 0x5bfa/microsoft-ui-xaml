@@ -1,0 +1,11 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/controls/CalendarView/CalendarView.idl";
+import "src/controls/CalendarView/CalendarViewDayItemChangingEventArgs.idl";
+
+namespace Microsoft.UI.Xaml.Controls
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    delegate void CalendarViewDayItemChangingEventHandler(Microsoft.UI.Xaml.Controls.CalendarView sender, Microsoft.UI.Xaml.Controls.CalendarViewDayItemChangingEventArgs e);
+}

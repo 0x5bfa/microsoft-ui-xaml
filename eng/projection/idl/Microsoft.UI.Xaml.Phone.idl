@@ -36,43 +36,16 @@ import "windows.ui.xaml.interop.idl";
 namespace Microsoft.UI.Xaml.Media.Animation
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum SlideNavigationTransitionEffect
-    {
-        FromBottom,
-        FromLeft,
-        FromRight,
-    };
+#include "declarations/Microsoft.UI.Xaml.Media.Animation.SlideNavigationTransitionEffect.idl"
 }
 namespace Microsoft.UI.Xaml.Controls
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ListPickerFlyoutSelectionMode
-    {
-        Single,
-        Multiple,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.ListPickerFlyoutSelectionMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum PivotHeaderFocusVisualPlacement
-    {
-        ItemHeaders,
-        SelectedItemHeader,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.PivotHeaderFocusVisualPlacement.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum PivotSlideInAnimationGroup
-    {
-        Default,
-        GroupOne,
-        GroupTwo,
-        GroupThree,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.PivotSlideInAnimationGroup.idl"
 }
 
 

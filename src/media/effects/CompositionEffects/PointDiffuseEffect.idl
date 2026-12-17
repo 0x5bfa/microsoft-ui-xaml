@@ -1,4 +1,11 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.graphics.effects.idl";
+import "src/media/effects/CompositionEffects/microsoft.ui.private.composition.effects.idl";
+
+namespace Microsoft.UI.Private.Composition.Effects
+{
     runtimeclass PointDiffuseEffect
         : [default] IPointDiffuseEffect, Windows.Graphics.Effects.IGraphicsEffect
     {
     }
+}

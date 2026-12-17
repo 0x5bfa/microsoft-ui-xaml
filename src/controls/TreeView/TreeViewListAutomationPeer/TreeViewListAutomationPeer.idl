@@ -1,6 +1,16 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/ListView/ListViewAutomationPeer/ListViewAutomationPeer.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Automation.Peers
+{
 [MUX_PUBLIC]
 [webhosthidden]
 unsealed runtimeclass TreeViewListAutomationPeer : Microsoft.UI.Xaml.Automation.Peers.ListViewAutomationPeer
 {
     [method_name("CreateInstanceWithOwner")] TreeViewListAutomationPeer(MU_XC_NAMESPACE.TreeViewList owner);
+}
 }

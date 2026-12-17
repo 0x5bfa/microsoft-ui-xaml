@@ -1,0 +1,54 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Input
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    enum InputScopeNameValue
+    {
+        Default,
+        Url,
+        EmailSmtpAddress = 5,
+        PersonalFullName = 7,
+        CurrencyAmountAndSymbol = 20,
+        CurrencyAmount,
+        DateMonthNumber = 23,
+        DateDayNumber,
+        DateYear,
+        Digits = 28,
+        Number,
+        Password = 31,
+        TelephoneNumber,
+        TelephoneCountryCode,
+        TelephoneAreaCode,
+        TelephoneLocalNumber,
+        TimeHour = 37,
+        TimeMinutesOrSeconds,
+        NumberFullWidth,
+        AlphanumericHalfWidth,
+        AlphanumericFullWidth,
+        Hiragana = 44,
+        KatakanaHalfWidth,
+        KatakanaFullWidth,
+        Hanja,
+        HangulHalfWidth,
+        HangulFullWidth,
+        Search,
+        Formula,
+        SearchIncremental,
+        ChineseHalfWidth,
+        ChineseFullWidth,
+        NativeScript,
+        Text = 57,
+        Chat,
+        NameOrPhoneNumber,
+        EmailNameOrAddress,
+        Maps = 62,
+        NumericPassword,
+        NumericPin,
+        AlphanumericPin,
+        FormulaNumber = 67,
+        ChatWithoutEmoji,
+    };
+}

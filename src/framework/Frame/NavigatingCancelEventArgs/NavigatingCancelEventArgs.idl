@@ -1,3 +1,12 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "windows.ui.xaml.interop.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Navigation.NavigationMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/media/animation/NavigationTransitionInfo/NavigationTransitionInfo.idl";
+
+namespace Microsoft.UI.Xaml.Navigation
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass NavigatingCancelEventArgs
@@ -8,3 +17,4 @@
         Object Parameter{ get; };
         Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo NavigationTransitionInfo{ get; };
     };
+}

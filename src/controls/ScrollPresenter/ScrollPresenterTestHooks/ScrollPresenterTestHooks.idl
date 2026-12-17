@@ -1,4 +1,16 @@
-namespace MU_PRIVATE_CONTROLS_NAMESPACE
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "windows.foundation.numerics.idl";
+import "windows.ui.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/ScrollPresenter/ScrollPresenterTestHooks/ScrollPresenterTestHooksAnchorEvaluatedEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollPresenterTestHooks/ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollPresenterTestHooks/ScrollPresenterTestHooksInteractionSourcesChangedEventArgs.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Private.Controls
 {
 
 [MUX_INTERNAL]
@@ -10,11 +22,11 @@ enum ScrollPresenterViewChangeResult
     Ignored = 2,
 };
 
-#include "ScrollPresenterTestHooksAnchorEvaluatedEventArgs.idl"
+// WinMD include "ScrollPresenterTestHooksAnchorEvaluatedEventArgs.idl"
 
-#include "ScrollPresenterTestHooksInteractionSourcesChangedEventArgs.idl"
+// WinMD include "ScrollPresenterTestHooksInteractionSourcesChangedEventArgs.idl"
 
-#include "ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgs.idl"
+// WinMD include "ScrollPresenterTestHooksExpressionAnimationStatusChangedEventArgs.idl"
 
 [MUX_INTERNAL]
 [default_interface]

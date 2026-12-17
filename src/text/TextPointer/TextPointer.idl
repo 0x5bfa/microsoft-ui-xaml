@@ -1,3 +1,12 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Documents.LogicalDirection.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/framework/FrameworkElement/FrameworkElement.idl";
+
+namespace Microsoft.UI.Xaml.Documents
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass TextPointer
@@ -9,3 +18,4 @@
         Windows.Foundation.Rect GetCharacterRect(Microsoft.UI.Xaml.Documents.LogicalDirection direction);
         Microsoft.UI.Xaml.Documents.TextPointer GetPositionAtOffset(Int32 offset, Microsoft.UI.Xaml.Documents.LogicalDirection direction);
     };
+}

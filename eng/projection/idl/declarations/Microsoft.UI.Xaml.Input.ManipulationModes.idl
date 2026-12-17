@@ -1,0 +1,24 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Input
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [flags]
+    [webhosthidden]
+    enum ManipulationModes
+    {
+        None,
+        TranslateX = 0x1,
+        TranslateY = 0x2,
+        TranslateRailsX = 0x4,
+        TranslateRailsY = 0x8,
+        Rotate = 0x10,
+        Scale = 0x20,
+        TranslateInertia = 0x40,
+        RotateInertia = 0x80,
+        ScaleInertia = 0x100,
+        All = 0xFFFF,
+        System = 0x10000,
+    };
+}

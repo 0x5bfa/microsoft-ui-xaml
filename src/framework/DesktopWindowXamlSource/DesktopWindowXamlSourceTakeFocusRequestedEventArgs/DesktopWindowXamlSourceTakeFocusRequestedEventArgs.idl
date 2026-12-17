@@ -1,6 +1,13 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DesktopWindowXamlSource/XamlSourceFocusNavigationRequest/XamlSourceFocusNavigationRequest.idl";
+
+namespace Microsoft.UI.Xaml.Hosting
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
     [webhosthidden]
     runtimeclass DesktopWindowXamlSourceTakeFocusRequestedEventArgs
     {
         Microsoft.UI.Xaml.Hosting.XamlSourceFocusNavigationRequest Request{ get; };
     };
+}

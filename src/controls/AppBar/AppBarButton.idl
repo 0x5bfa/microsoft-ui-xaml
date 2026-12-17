@@ -1,7 +1,11 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.CommandBarLabelPosition.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ICommandBarElement.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/controls/AppBar/AppBarButtonTemplateSettings/AppBarButtonTemplateSettings.idl";
 import "src/controls/Button/Button.idl";
 import "src/controls/IconElement/IconElement.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

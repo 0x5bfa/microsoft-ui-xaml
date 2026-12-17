@@ -1,0 +1,27 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Media.Media3D
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    struct Matrix3D
+    {
+        Double M11;
+        Double M12;
+        Double M13;
+        Double M14;
+        Double M21;
+        Double M22;
+        Double M23;
+        Double M24;
+        Double M31;
+        Double M32;
+        Double M33;
+        Double M34;
+        Double OffsetX;
+        Double OffsetY;
+        Double OffsetZ;
+        Double M44;
+    };
+}

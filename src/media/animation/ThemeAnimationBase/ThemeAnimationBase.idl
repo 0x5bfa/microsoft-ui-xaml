@@ -1,3 +1,10 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.PrivateApiContract.idl";
+import "src/media/animation/Timeline/Timeline.idl";
+import "src/media/animation/TimelineCollection/TimelineCollection.idl";
+
+namespace Microsoft.UI.Xaml.Media.Animation
+{
     [contract(Microsoft.UI.Xaml.PrivateApiContract, 1)]
     [webhosthidden]
     [constructor_name("Microsoft.UI.Xaml.Media.Animation.IThemeAnimationBaseFactory")]
@@ -8,3 +15,4 @@
         [method_name("CreateInstance")] protected ThemeAnimationBase();
         overridable void CreateTimelinesInternal(Boolean onlyGenerateSteadyState, Microsoft.UI.Xaml.Media.Animation.TimelineCollection timelineCollection);
     };
+}

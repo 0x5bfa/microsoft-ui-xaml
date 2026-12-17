@@ -42,345 +42,40 @@ import "windows.ui.xaml.interop.idl";
 namespace Microsoft.UI.Xaml.Controls
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum AppBarClosedDisplayMode
-    {
-        Compact,
-        Minimal,
-        Hidden,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.AppBarClosedDisplayMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum AutoSuggestionBoxTextChangeReason
-    {
-        UserInput,
-        ProgrammaticChange,
-        SuggestionChosen,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.AutoSuggestionBoxTextChangeReason.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum CalendarViewDisplayMode
-    {
-        Month,
-        Year,
-        Decade,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.CalendarViewDisplayMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum CalendarViewSelectionMode
-    {
-        None,
-        Single,
-        Multiple,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.CalendarViewSelectionMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum CommandBarDefaultLabelPosition
-    {
-        Bottom,
-        Right,
-        Collapsed,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.CommandBarDefaultLabelPosition.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum CommandBarDynamicOverflowAction
-    {
-        AddingToOverflow,
-        RemovingFromOverflow,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.CommandBarDynamicOverflowAction.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum CommandBarLabelPosition
-    {
-        Default,
-        Collapsed,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.CommandBarLabelPosition.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum CommandBarOverflowButtonVisibility
-    {
-        Auto,
-        Visible,
-        Collapsed,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.CommandBarOverflowButtonVisibility.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ContentDialogButton
-    {
-        None,
-        Primary,
-        Secondary,
-        Close,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.ContentDialogButton.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ContentDialogPlacement
-    {
-        Popup,
-        InPlace,
-        [feature(Feature_ExperimentalApi)]
-        [contract(Microsoft.UI.Xaml.WinUIContract, 12)]
-        UnconstrainedPopup,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.ContentDialogPlacement.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ContentDialogResult
-    {
-        None,
-        Primary,
-        Secondary,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.ContentDialogResult.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum SplitViewDisplayMode
-    {
-        Overlay,
-        Inline,
-        CompactOverlay,
-        CompactInline,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.SplitViewDisplayMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum SplitViewPanePlacement
-    {
-        Left,
-        Right,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.SplitViewPanePlacement.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum Symbol
-    {
-        Previous = 57600,
-        Next,
-        Play,
-        Pause,
-        Edit,
-        Save,
-        Clear,
-        Delete,
-        Remove,
-        Add,
-        Cancel,
-        Accept,
-        More,
-        Redo,
-        Undo,
-        Home,
-        Up,
-        Forward,
-        Back,
-        Favorite,
-        Camera,
-        Setting,
-        Video,
-        Sync,
-        Download,
-        Mail,
-        Find,
-        Help,
-        Upload,
-        Emoji,
-        TwoPage,
-        LeaveChat,
-        MailForward,
-        Clock,
-        Send,
-        Crop,
-        RotateCamera,
-        People,
-        OpenPane,
-        ClosePane,
-        World,
-        Flag,
-        PreviewLink,
-        Globe,
-        Trim,
-        AttachCamera,
-        ZoomIn,
-        Bookmarks,
-        Document,
-        ProtectedDocument,
-        Page,
-        Bullets,
-        Comment,
-        MailFilled,
-        ContactInfo,
-        HangUp,
-        ViewAll,
-        MapPin,
-        Phone,
-        VideoChat,
-        Switch,
-        Contact,
-        Rename,
-        Pin = 57665,
-        MusicInfo,
-        Go,
-        Keyboard,
-        DockLeft,
-        DockRight,
-        DockBottom,
-        Remote,
-        Refresh,
-        Rotate,
-        Shuffle,
-        List,
-        Shop,
-        SelectAll,
-        Orientation,
-        Import,
-        ImportAll,
-        BrowsePhotos = 57685,
-        WebCam,
-        Pictures = 57688,
-        SaveLocal,
-        Caption,
-        Stop,
-        ShowResults,
-        Volume,
-        Repair,
-        Message,
-        Page2,
-        CalendarDay,
-        CalendarWeek,
-        Calendar,
-        Character,
-        MailReplyAll,
-        Read,
-        Link,
-        Account,
-        ShowBcc,
-        HideBcc,
-        Cut,
-        Attach,
-        Paste,
-        Filter,
-        Copy,
-        Emoji2,
-        Important,
-        MailReply,
-        SlideShow,
-        Sort,
-        Manage = 57720,
-        AllApps,
-        DisconnectDrive,
-        MapDrive,
-        NewWindow,
-        OpenWith,
-        ContactPresence = 57729,
-        Priority,
-        GoToToday = 57732,
-        Font,
-        FontColor,
-        Contact2,
-        Folder,
-        Audio,
-        Placeholder,
-        View,
-        SetLockScreen,
-        SetTile,
-        ClosedCaption = 57744,
-        StopSlideShow,
-        Permissions,
-        Highlight,
-        DisableUpdates,
-        UnFavorite,
-        UnPin,
-        OpenLocal,
-        Mute,
-        Italic,
-        Underline,
-        Bold,
-        MoveToFolder,
-        LikeDislike,
-        Dislike,
-        Like,
-        AlignRight,
-        AlignCenter,
-        AlignLeft,
-        Zoom,
-        ZoomOut,
-        OpenFile,
-        OtherUser,
-        Admin,
-        Street = 57795,
-        Map,
-        ClearSelection,
-        FontDecrease,
-        FontIncrease,
-        FontSize,
-        CellPhone,
-        ReShare,
-        Tag,
-        RepeatOne,
-        RepeatAll,
-        OutlineStar,
-        SolidStar,
-        Calculator,
-        Directions,
-        Target,
-        Library,
-        PhoneBook,
-        Memo,
-        Microphone,
-        PostUpdate,
-        BackToWindow,
-        FullScreen,
-        NewFolder,
-        CalendarReply,
-        UnSyncFolder = 57821,
-        ReportHacked,
-        SyncFolder,
-        BlockContact,
-        SwitchApps,
-        AddFriend,
-        TouchPointer,
-        GoToStart,
-        ZeroBars,
-        OneBar,
-        TwoBars,
-        ThreeBars,
-        FourBars,
-        Scan = 58004,
-        Preview,
-        GlobalNavigationButton = 59136,
-        Share = 59181,
-        Print = 59209,
-        XboxOneConsole = 59792,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.Symbol.idl"
 }
 namespace Microsoft.UI.Xaml.Controls.Primitives
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ListViewItemPresenterCheckMode
-    {
-        Inline,
-        Overlay,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.ListViewItemPresenterCheckMode.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    enum ListViewItemPresenterSelectionIndicatorMode
-    {
-        Inline,
-        Overlay,
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.Primitives.ListViewItemPresenterSelectionIndicatorMode.idl"
 }
 
 
@@ -437,25 +132,15 @@ namespace Microsoft.UI.Xaml
 namespace Microsoft.UI.Xaml.Controls
 {
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void CalendarViewDayItemChangingEventHandler(Microsoft.UI.Xaml.Controls.CalendarView sender, Microsoft.UI.Xaml.Controls.CalendarViewDayItemChangingEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.CalendarViewDayItemChangingEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void HubSectionHeaderClickEventHandler(Object sender, Microsoft.UI.Xaml.Controls.HubSectionHeaderClickEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.HubSectionHeaderClickEventHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate String ListViewItemToKeyHandler(Object item);
+#include "declarations/Microsoft.UI.Xaml.Controls.ListViewItemToKeyHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate Windows.Foundation.IAsyncOperation<Object> ListViewKeyToItemHandler(String key);
+#include "declarations/Microsoft.UI.Xaml.Controls.ListViewKeyToItemHandler.idl"
 
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    delegate void SectionsInViewChangedEventHandler(Object sender, Microsoft.UI.Xaml.Controls.SectionsInViewChangedEventArgs e);
+#include "declarations/Microsoft.UI.Xaml.Controls.SectionsInViewChangedEventHandler.idl"
 
 }
 
@@ -486,14 +171,7 @@ namespace Microsoft.UI.Xaml.Documents
 }
 namespace Microsoft.UI.Xaml.Controls
 {
-    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
-    [webhosthidden]
-    interface ICommandBarElement 
-    {
-        Boolean IsCompact;
-        Boolean IsInOverflow{ get; };
-        Int32 DynamicOverflowOrder;
-    };
+#include "declarations/Microsoft.UI.Xaml.Controls.ICommandBarElement.idl"
 
 #include "../../../src/controls/ItemsRepeater/AnchorRequestedEventArgs.idl"
 

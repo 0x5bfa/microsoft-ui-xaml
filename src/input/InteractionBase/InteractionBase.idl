@@ -1,3 +1,18 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/RoutedEvent/RoutedEvent.idl";
+import "src/framework/UIElement/UIElement.idl";
+import "src/input/DoubleTappedRoutedEventArgs/DoubleTappedRoutedEventArgs.idl";
+import "src/input/DragDrop/DragEventArgs/DragEventArgs.idl";
+import "src/input/HoldingRoutedEventArgs/HoldingRoutedEventArgs.idl";
+import "src/input/KeyRoutedEventArgs/KeyRoutedEventArgs.idl";
+import "src/input/PointerRoutedEventArgs/PointerRoutedEventArgs.idl";
+import "src/input/RightTappedRoutedEventArgs/RightTappedRoutedEventArgs.idl";
+import "src/input/TappedRoutedEventArgs/TappedRoutedEventArgs.idl";
+
+namespace Microsoft.UI.Xaml
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [feature(Feature_Xaml2018)]
     [webhosthidden]
@@ -26,3 +41,4 @@
         overridable void OnDragOver(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.DragEventArgs args);
         overridable void OnDrop(Microsoft.UI.Xaml.UIElement sender, Microsoft.UI.Xaml.DragEventArgs args);
     };
+}

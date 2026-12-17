@@ -1,16 +1,8 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
-import "src/controls/InkCanvas/CoreWetStrokeUpdateSource.idl";
-import "src/controls/InkCanvas/InkInputConfiguration.idl";
-import "src/controls/InkCanvas/InkInputProcessingConfiguration.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
 import "src/controls/InkCanvas/InkPresenter.idl";
-import "src/controls/InkCanvas/InkStrokeContainer.idl";
-import "src/controls/InkCanvas/InkStrokeInput.idl";
-import "src/controls/InkCanvas/InkStrokesCollectedEventArgs.idl";
-import "src/controls/InkCanvas/InkStrokesErasedEventArgs.idl";
-import "src/controls/InkCanvas/InkSynchronizer.idl";
-import "src/controls/InkCanvas/InkUnprocessedInput.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/FrameworkElement/FrameworkElement.idl";
 
 #include "../MuxcIdlMacros.h"
 

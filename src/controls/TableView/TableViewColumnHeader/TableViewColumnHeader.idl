@@ -1,6 +1,17 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/ContentControl/ContentControl.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/TableView/TableViewColumn/TableViewColumn.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PREVIEW]
 [webhosthidden]
 runtimeclass TableViewColumnHeader : Microsoft.UI.Xaml.Controls.ContentControl
 {
     TableViewColumn Column { get; };
+}
 }

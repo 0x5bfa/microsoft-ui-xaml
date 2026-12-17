@@ -1,6 +1,14 @@
-﻿// Framework-internal: the private namespace (not the MUX_INTERNAL attribute) is what keeps this
+﻿// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/Control/Control.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+// Framework-internal: the private namespace (not the MUX_INTERNAL attribute) is what keeps this
 // out of every shipped WinMD. Move to MU_XCP_NAMESPACE + MUX_PREVIEW only if it is ever exposed.
-namespace MU_PRIVATE_CONTROLS_NAMESPACE
+namespace Microsoft.UI.Private.Controls
 {
 
 // Numerically aligned with Microsoft.UI.Xaml.Data.SortDirection so the bridge is a trivial mapping.

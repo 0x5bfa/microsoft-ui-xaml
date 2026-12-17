@@ -1,7 +1,18 @@
-namespace MU_XCP_NAMESPACE
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/CommandBar/CommandBar.idl";
+import "src/controls/CommandBarFlyout/CommandBarFlyoutCommandBarAutomationProperties/CommandBarFlyoutCommandBarAutomationProperties.idl";
+import "src/controls/CommandBarFlyout/CommandBarFlyoutCommandBarTemplateSettings/CommandBarFlyoutCommandBarTemplateSettings.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/media/SystemBackdrop/SystemBackdrop.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls.Primitives
 {
 
-#include "../CommandBarFlyoutCommandBarTemplateSettings/CommandBarFlyoutCommandBarTemplateSettings.idl"
+// WinMD include "../CommandBarFlyoutCommandBarTemplateSettings/CommandBarFlyoutCommandBarTemplateSettings.idl"
 
 [MUX_PUBLIC]
 [webhosthidden]
@@ -24,6 +35,6 @@ unsealed runtimeclass CommandBarFlyoutCommandBar : Microsoft.UI.Xaml.Controls.Co
 [MUX_PUBLIC]
 [webhosthidden]
 static
-#include "../CommandBarFlyoutCommandBarAutomationProperties/CommandBarFlyoutCommandBarAutomationProperties.idl"
+// WinMD include "../CommandBarFlyoutCommandBarAutomationProperties/CommandBarFlyoutCommandBarAutomationProperties.idl"
 
 }

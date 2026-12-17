@@ -1,3 +1,13 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "microsoft.ui.composition.idl";
+import "windows.foundation.numerics.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PUBLIC_V5]
 [webhosthidden]
 runtimeclass ScrollingScrollAnimationStartingEventArgs
@@ -6,4 +16,5 @@ runtimeclass ScrollingScrollAnimationStartingEventArgs
     Windows.Foundation.Numerics.Vector2 StartPosition { get; };
     Windows.Foundation.Numerics.Vector2 EndPosition { get; };
     Int32 CorrelationId { get; };
+}
 }

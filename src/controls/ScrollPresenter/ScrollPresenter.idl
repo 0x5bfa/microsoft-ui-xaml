@@ -1,3 +1,22 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "microsoft.ui.composition.idl";
+import "windows.foundation.idl";
+import "windows.foundation.numerics.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.IScrollAnchorProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/ScrollPresenter/ScrollPresenterPrimitives.idl";
+import "src/controls/ScrollPresenter/ScrollSnapPointBase/ScrollSnapPointBase.idl";
+import "src/controls/ScrollPresenter/ZoomSnapPointBase/ZoomSnapPointBase.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/FrameworkElement/FrameworkElement.idl";
+import "src/framework/UIElement/UIElement.idl";
+import "src/media/Brush/Brush.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls.Primitives
+{
 [MUX_PUBLIC_V5]
 [webhosthidden]
 [contentproperty("Content")]
@@ -152,4 +171,5 @@ unsealed runtimeclass ScrollPresenter :
     {
         static Microsoft.UI.Xaml.DependencyProperty CanContentRenderOutsideBoundsProperty { get; };
     }
+}
 }

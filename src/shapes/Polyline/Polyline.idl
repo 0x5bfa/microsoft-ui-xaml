@@ -1,3 +1,12 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Media.FillRule.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/Collections/PointCollection/PointCollection.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/shapes/Shape/Shape.idl";
+
+namespace Microsoft.UI.Xaml.Shapes
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass Polyline
@@ -9,3 +18,4 @@
         static Microsoft.UI.Xaml.DependencyProperty FillRuleProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty PointsProperty{ get; };
     };
+}

@@ -1,4 +1,15 @@
-﻿namespace MU_PRIVATE_CONTROLS_NAMESPACE
+﻿// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "microsoft.ui.composition.interactions.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/PullToRefresh/private/RefreshVisualizerPrivate.idl";
+import "src/controls/ScrollViewer/ScrollViewer.idl";
+import "src/framework/UIElement/UIElement.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Private.Controls
 {
 
 [MUX_PREVIEW]

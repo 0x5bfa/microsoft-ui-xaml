@@ -1,3 +1,14 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Media.BrushMappingMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Media.ColorInterpolationMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Media.GradientSpreadMethod.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/media/Brush/Brush.idl";
+import "src/media/GradientStopCollection/GradientStopCollection.idl";
+
+namespace Microsoft.UI.Xaml.Media
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [contentproperty("GradientStops")]
@@ -15,3 +26,4 @@
         static Microsoft.UI.Xaml.DependencyProperty ColorInterpolationModeProperty{ get; };
         static Microsoft.UI.Xaml.DependencyProperty GradientStopsProperty{ get; };
     };
+}

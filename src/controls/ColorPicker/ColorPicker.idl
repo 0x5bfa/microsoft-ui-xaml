@@ -1,8 +1,13 @@
 ﻿// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "windows.foundation.idl";
+import "windows.ui.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.Orientation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
 import "src/controls/ColorPicker/ColorChangedEventArgs.idl";
 import "src/controls/ColorPicker/Common.idl";
+import "src/controls/Control/Control.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
 
 #include "../MuxcIdlMacros.h"
 

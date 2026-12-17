@@ -1,7 +1,18 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
-import "src/controls/NumberBox/NumberBoxValueChangedEventArgs.idl";
+import "windows.foundation.idl";
+import "windows.globalization.numberformatting.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.TextAlignment.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.TextReadingOrder.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/Control/Control.idl";
+import "src/controls/Flyout/FlyoutBase/FlyoutBase.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/NumberBox/NumberBoxAutomationPeer/NumberBoxAutomationPeer.idl";
+import "src/controls/NumberBox/NumberBoxValueChangedEventArgs.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/input/InputScope/InputScope.idl";
+import "src/media/SolidColorBrush/SolidColorBrush.idl";
 
 #include "../MuxcIdlMacros.h"
 
@@ -141,6 +152,6 @@ unsealed runtimeclass NumberBox : Microsoft.UI.Xaml.Controls.Control
 namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
-#include "NumberBoxAutomationPeer/NumberBoxAutomationPeer.idl"
+// WinMD include "NumberBoxAutomationPeer/NumberBoxAutomationPeer.idl"
 
 }

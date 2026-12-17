@@ -1,13 +1,19 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.ICommand.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Thickness.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
 import "src/controls/ContentControl/ContentControl.idl";
-import "src/controls/IconElement/IconElement.idl";
 import "src/controls/IconSource/IconSource.idl";
+import "src/controls/MuxcIdlSupport.idl";
 import "src/controls/TeachingTip/TeachingTipClosedEventArgs.idl";
 import "src/controls/TeachingTip/TeachingTipClosingEventArgs.idl";
 import "src/controls/TeachingTip/TeachingTipOpenedEventArgs/TeachingTipOpenedEventArgs.idl";
 import "src/controls/TeachingTip/TeachingTipTemplateSettings/TeachingTipTemplateSettings.idl";
-import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/FrameworkElement/FrameworkElement.idl";
+import "src/framework/Style/Style.idl";
+import "src/framework/UIElement/UIElement.idl";
 
 #include "../MuxcIdlMacros.h"
 

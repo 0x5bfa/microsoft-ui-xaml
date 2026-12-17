@@ -1,20 +1,22 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
-import "src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl";
-import "src/controls/ListView/ListView.idl";
-import "src/controls/ListView/ListViewItem.idl";
-import "src/framework/Style/StyleSelector/StyleSelector.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/Control/Control.idl";
+import "src/controls/MuxcIdlSupport.idl";
 import "src/controls/TreeView/TreeViewCollapsedEventArgs.idl";
 import "src/controls/TreeView/TreeViewDragItemsCompletedEventArgs.idl";
 import "src/controls/TreeView/TreeViewDragItemsStartingEventArgs.idl";
 import "src/controls/TreeView/TreeViewExpandingEventArgs.idl";
-import "src/controls/TreeView/TreeViewItem.idl";
 import "src/controls/TreeView/TreeViewItemInvokedEventArgs.idl";
-import "src/controls/TreeView/TreeViewList.idl";
 import "src/controls/TreeView/TreeViewNode.idl";
 import "src/controls/TreeView/TreeViewSelectionChangedEventArgs.idl";
-import "src/controls/TreeView/TreeViewItemTemplateSettings/TreeViewItemTemplateSettings.idl";
-import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/Style/Style.idl";
+import "src/framework/Style/StyleSelector/StyleSelector.idl";
+import "src/media/animation/TransitionCollection/TransitionCollection.idl";
 
 #include "../MuxcIdlMacros.h"
 

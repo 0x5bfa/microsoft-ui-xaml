@@ -1,3 +1,9 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.CornerRadius.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -6,3 +12,4 @@
         static Microsoft.UI.Xaml.CornerRadius FromRadii(Double topLeft, Double topRight, Double bottomRight, Double bottomLeft);
         static Microsoft.UI.Xaml.CornerRadius FromUniformRadius(Double uniformRadius);
     };
+}

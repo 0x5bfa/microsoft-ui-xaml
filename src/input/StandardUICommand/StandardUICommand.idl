@@ -1,3 +1,11 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.StandardUICommandKind.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/input/XamlUICommand/XamlUICommand.idl";
+
+namespace Microsoft.UI.Xaml.Input
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass StandardUICommand
@@ -8,3 +16,4 @@
         Microsoft.UI.Xaml.Input.StandardUICommandKind Kind;
         static Microsoft.UI.Xaml.DependencyProperty KindProperty{ get; };
     };
+}

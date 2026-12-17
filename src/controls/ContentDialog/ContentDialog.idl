@@ -1,11 +1,18 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ContentDialogButton.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ContentDialogPlacement.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ContentDialogResult.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.ICommand.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
 import "src/controls/ContentControl/ContentControl.idl";
 import "src/controls/ContentDialog/ContentDialogButtonClickEventArgs.idl";
 import "src/controls/ContentDialog/ContentDialogClosedEventArgs.idl";
 import "src/controls/ContentDialog/ContentDialogClosingEventArgs.idl";
 import "src/controls/ContentDialog/ContentDialogOpenedEventArgs/ContentDialogOpenedEventArgs.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/Style/Style.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

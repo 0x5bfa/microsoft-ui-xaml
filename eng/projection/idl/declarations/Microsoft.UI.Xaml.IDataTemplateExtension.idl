@@ -1,0 +1,15 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/controls/ListViewBase/ContainerContentChangingEventArgs.idl";
+
+namespace Microsoft.UI.Xaml
+{
+    [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
+    [webhosthidden]
+    interface IDataTemplateExtension
+    {
+        void ResetTemplate();
+        Boolean ProcessBinding(UInt32 phase);
+        Int32 ProcessBindings(Microsoft.UI.Xaml.Controls.ContainerContentChangingEventArgs arg);
+    };
+}

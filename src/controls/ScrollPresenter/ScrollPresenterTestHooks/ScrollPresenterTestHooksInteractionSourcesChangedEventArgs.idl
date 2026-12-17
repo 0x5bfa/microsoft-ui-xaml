@@ -1,6 +1,16 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "microsoft.ui.composition.interactions.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+
+#include "../../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Private.Controls
+{
 [MUX_INTERNAL]
 [webhosthidden]
 runtimeclass ScrollPresenterTestHooksInteractionSourcesChangedEventArgs
 {
     Microsoft.UI.Composition.Interactions.CompositionInteractionSourceCollection InteractionSources { get; };
+}
 }

@@ -1,3 +1,11 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/FrameworkElement/FrameworkElement.idl";
+import "src/framework/UIElement/UIElement.idl";
+
+namespace Microsoft.UI.Xaml.Controls.Primitives
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -7,3 +15,4 @@
         static Windows.Foundation.Rect GetLayoutSlot(Microsoft.UI.Xaml.FrameworkElement element);
         static Windows.Foundation.Size GetAvailableSize(Microsoft.UI.Xaml.UIElement element);
     };
+}

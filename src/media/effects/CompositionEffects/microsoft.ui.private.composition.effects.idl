@@ -1,3 +1,41 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "windows.foundation.numerics.idl";
+import "windows.graphics.effects.idl";
+import "windows.ui.idl";
+import "src/media/effects/CompositionEffects/AlphaMaskEffect.idl";
+import "src/media/effects/CompositionEffects/ArithmeticCompositeEffect.idl";
+import "src/media/effects/CompositionEffects/BlendEffect.idl";
+import "src/media/effects/CompositionEffects/BorderEffect.idl";
+import "src/media/effects/CompositionEffects/ColorMatrixEffect.idl";
+import "src/media/effects/CompositionEffects/ColorSourceEffect.idl";
+import "src/media/effects/CompositionEffects/CompositeStepEffect.idl";
+import "src/media/effects/CompositionEffects/ContrastEffect.idl";
+import "src/media/effects/CompositionEffects/CrossFadeEffect.idl";
+import "src/media/effects/CompositionEffects/DistantDiffuseEffect.idl";
+import "src/media/effects/CompositionEffects/DistantSpecularEffect.idl";
+import "src/media/effects/CompositionEffects/ExposureEffect.idl";
+import "src/media/effects/CompositionEffects/GammaTransferEffect.idl";
+import "src/media/effects/CompositionEffects/GaussianBlurEffect.idl";
+import "src/media/effects/CompositionEffects/GrayscaleEffect.idl";
+import "src/media/effects/CompositionEffects/HueRotationEffect.idl";
+import "src/media/effects/CompositionEffects/InvertEffect.idl";
+import "src/media/effects/CompositionEffects/LinearTransferEffect.idl";
+import "src/media/effects/CompositionEffects/LuminanceToAlphaEffect.idl";
+import "src/media/effects/CompositionEffects/OpacityEffect.idl";
+import "src/media/effects/CompositionEffects/PointDiffuseEffect.idl";
+import "src/media/effects/CompositionEffects/PointSpecularEffect.idl";
+import "src/media/effects/CompositionEffects/PosterizeEffect.idl";
+import "src/media/effects/CompositionEffects/PremultiplyEffect.idl";
+import "src/media/effects/CompositionEffects/SaturationEffect.idl";
+import "src/media/effects/CompositionEffects/SepiaEffect.idl";
+import "src/media/effects/CompositionEffects/SpotDiffuseEffect.idl";
+import "src/media/effects/CompositionEffects/SpotSpecularEffect.idl";
+import "src/media/effects/CompositionEffects/TemperatureAndTintEffect.idl";
+import "src/media/effects/CompositionEffects/TintEffect.idl";
+import "src/media/effects/CompositionEffects/Transform2DEffect.idl";
+import "src/media/effects/CompositionEffects/UnPremultiplyEffect.idl";
+
 // Copyright (c) Microsoft Corporation. All rights reserved.
 
 #define MUXCONTROLS_VERSION_PARAM 1.0
@@ -133,7 +171,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "AlphaMaskEffect.idl"
+// WinMD include "AlphaMaskEffect.idl"
     
     //----------------------------------------------------------------------------------------------
     
@@ -166,7 +204,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "ArithmeticCompositeEffect.idl"
+// WinMD include "ArithmeticCompositeEffect.idl"
     
     //----------------------------------------------------------------------------------------------
 
@@ -218,7 +256,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "BlendEffect.idl"
+// WinMD include "BlendEffect.idl"
 
     //----------------------------------------------------------------------------------------------
 
@@ -239,7 +277,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "BorderEffect.idl"
+// WinMD include "BorderEffect.idl"
 
     //----------------------------------------------------------------------------------------------
 
@@ -263,7 +301,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "ColorMatrixEffect.idl"
+// WinMD include "ColorMatrixEffect.idl"
 
     //----------------------------------------------------------------------------------------------
 
@@ -278,7 +316,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "ColorSourceEffect.idl"
+// WinMD include "ColorSourceEffect.idl"
 
     //----------------------------------------------------------------------------------------------
 
@@ -300,7 +338,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "CompositeStepEffect.idl"
+// WinMD include "CompositeStepEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -321,7 +359,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "ContrastEffect.idl"
+// WinMD include "ContrastEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -342,7 +380,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "CrossFadeEffect.idl"
+// WinMD include "CrossFadeEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -378,7 +416,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "DistantDiffuseEffect.idl"
+// WinMD include "DistantDiffuseEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -417,7 +455,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "DistantSpecularEffect.idl"
+// WinMD include "DistantSpecularEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -435,7 +473,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "ExposureEffect.idl"
+// WinMD include "ExposureEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -501,7 +539,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "GammaTransferEffect.idl"
+// WinMD include "GammaTransferEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -525,7 +563,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "GaussianBlurEffect.idl"
+// WinMD include "GaussianBlurEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -540,7 +578,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "GrayscaleEffect.idl"
+// WinMD include "GrayscaleEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -558,7 +596,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "HueRotationEffect.idl"
+// WinMD include "HueRotationEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -573,7 +611,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "InvertEffect.idl"
+// WinMD include "InvertEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -627,7 +665,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "LinearTransferEffect.idl"
+// WinMD include "LinearTransferEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -642,7 +680,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "LuminanceToAlphaEffect.idl"
+// WinMD include "LuminanceToAlphaEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -660,7 +698,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "OpacityEffect.idl"
+// WinMD include "OpacityEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -693,7 +731,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "PointDiffuseEffect.idl"
+// WinMD include "PointDiffuseEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -729,7 +767,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "PointSpecularEffect.idl"
+// WinMD include "PointSpecularEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -753,7 +791,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "PosterizeEffect.idl"
+// WinMD include "PosterizeEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -768,7 +806,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "PremultiplyEffect.idl"
+// WinMD include "PremultiplyEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -786,7 +824,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "SaturationEffect.idl"
+// WinMD include "SaturationEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -807,7 +845,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "SepiaEffect.idl"
+// WinMD include "SepiaEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -849,7 +887,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "SpotDiffuseEffect.idl"
+// WinMD include "SpotDiffuseEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -894,7 +932,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "SpotSpecularEffect.idl"
+// WinMD include "SpotSpecularEffect.idl"
     
     //----------------------------------------------------------------------------------------------
     
@@ -915,7 +953,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "TemperatureAndTintEffect.idl"
+// WinMD include "TemperatureAndTintEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -936,7 +974,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "TintEffect.idl"
+// WinMD include "TintEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -963,7 +1001,7 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "Transform2DEffect.idl"
+// WinMD include "Transform2DEffect.idl"
 
     //----------------------------------------------------------------------------------------------
     
@@ -978,5 +1016,5 @@ namespace Microsoft.UI.Private.Composition.Effects
     };
 
     EFFECT_RUNTIMECLASS_ATTRIBUTES_NOINTERNAL
-#include "UnPremultiplyEffect.idl"
+// WinMD include "UnPremultiplyEffect.idl"
 }

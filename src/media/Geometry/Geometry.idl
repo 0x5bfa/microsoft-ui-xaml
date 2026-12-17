@@ -1,3 +1,12 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/media/Transform/Transform.idl";
+
+namespace Microsoft.UI.Xaml.Media
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [constructor_name("Microsoft.UI.Xaml.Media.IGeometryFactory")]
@@ -11,3 +20,4 @@
         [conditionallyindependentlyanimatable]
         static Microsoft.UI.Xaml.DependencyProperty TransformProperty{ get; };
     };
+}

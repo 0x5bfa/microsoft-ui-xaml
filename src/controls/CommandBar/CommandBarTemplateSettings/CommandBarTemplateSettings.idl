@@ -1,3 +1,11 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Visibility.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+
+namespace Microsoft.UI.Xaml.Controls.Primitives
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     runtimeclass CommandBarTemplateSettings
@@ -16,3 +24,4 @@
         Double OverflowContentMinimalYTranslation{ get; };
         Double OverflowContentHiddenYTranslation{ get; };
     };
+}

@@ -1,3 +1,9 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/media/ImageSource/ImageSource.idl";
+
+namespace Microsoft.UI.Xaml.Media.Imaging
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -7,3 +13,4 @@
         [method_name("CreateInstanceWithDimensions")] SurfaceImageSource(Int32 pixelWidth, Int32 pixelHeight);
         [method_name("CreateInstanceWithDimensionsAndOpacity")] SurfaceImageSource(Int32 pixelWidth, Int32 pixelHeight, Boolean isOpaque);
     };
+}

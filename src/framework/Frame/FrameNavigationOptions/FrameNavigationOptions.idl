@@ -1,3 +1,9 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/media/animation/NavigationTransitionInfo/NavigationTransitionInfo.idl";
+
+namespace Microsoft.UI.Xaml.Navigation
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass FrameNavigationOptions
@@ -6,3 +12,4 @@
         Boolean IsNavigationStackEnabled;
         Microsoft.UI.Xaml.Media.Animation.NavigationTransitionInfo TransitionInfoOverride;
     };
+}

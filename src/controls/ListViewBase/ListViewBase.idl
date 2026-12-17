@@ -1,9 +1,24 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes2.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.DragItemsStartingEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.IncrementalLoadingTrigger.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ISemanticZoomInformation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ItemClickEventHandler.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ListViewReorderMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ListViewSelectionMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.ScrollIntoViewAlignment.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Data.LoadMoreItemsResult.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
 import "src/controls/ListViewBase/ChoosingGroupHeaderContainerEventArgs.idl";
 import "src/controls/ListViewBase/ChoosingItemContainerEventArgs.idl";
 import "src/controls/ListViewBase/ContainerContentChangingEventArgs.idl";
 import "src/controls/ListViewBase/DragItemsCompletedEventArgs.idl";
+import "src/controls/Selector/Selector.idl";
+import "src/data/ItemIndexRange/ItemIndexRange.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/media/animation/ConnectedAnimation/ConnectedAnimation.idl";
+import "src/media/animation/TransitionCollection/TransitionCollection.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

@@ -1,7 +1,10 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
-import "src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Data.INotifyPropertyChanged.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
 import "src/controls/ItemsPanelTemplate/ItemsPanelTemplate.idl";
+import "src/framework/DataTemplate/DataTemplate.idl";
+import "src/framework/DataTemplate/DataTemplateSelector/DataTemplateSelector.idl";
+import "src/framework/Style/Style.idl";
 import "src/framework/Style/StyleSelector/StyleSelector.idl";
 
 namespace Microsoft.UI.Xaml.Controls

@@ -1,25 +1,18 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "windows.foundation.idl";
+import "windows.ui.input.inking.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Controls.Orientation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/Control/Control.idl";
 import "src/controls/InkCanvas/InkCanvas.idl";
 import "src/controls/InkCanvas/InkPresenter.idl";
-import "src/controls/InkToolbar/InkToolbarBallpointPenButton.idl";
-import "src/controls/InkToolbar/InkToolbarCustomPen.idl";
-import "src/controls/InkToolbar/InkToolbarCustomPenButton.idl";
-import "src/controls/InkToolbar/InkToolbarCustomToggleButton.idl";
-import "src/controls/InkToolbar/InkToolbarCustomToolButton.idl";
-import "src/controls/InkToolbar/InkToolbarEraserButton.idl";
-import "src/controls/InkToolbar/InkToolbarFlyoutItem.idl";
-import "src/controls/InkToolbar/InkToolbarHighlighterButton.idl";
 import "src/controls/InkToolbar/InkToolbarIsStencilButtonCheckedChangedEventArgs.idl";
 import "src/controls/InkToolbar/InkToolbarMenuButton.idl";
-import "src/controls/InkToolbar/InkToolbarPenButton.idl";
-import "src/controls/InkToolbar/InkToolbarPenConfigurationControl.idl";
-import "src/controls/InkToolbar/InkToolbarPencilButton.idl";
-import "src/controls/InkToolbar/InkToolbarRulerButton.idl";
-import "src/controls/InkToolbar/InkToolbarStencilButton.idl";
 import "src/controls/InkToolbar/InkToolbarToggleButton.idl";
 import "src/controls/InkToolbar/InkToolbarToolButton.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DependencyObject/DependencyObjectCollection/DependencyObjectCollection.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
 
 #include "../MuxcIdlMacros.h"
 
@@ -158,5 +151,3 @@ namespace Microsoft.UI.Xaml.Controls
 // WinMD include "InkToolbarPencilButton.idl"
 
 }
-
-

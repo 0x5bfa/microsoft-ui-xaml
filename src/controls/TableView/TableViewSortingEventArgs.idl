@@ -1,3 +1,12 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/TableView/TabularShaping/SortDirection.idl";
+
+#include "../MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Controls
+{
 [MUX_PREVIEW]
 [webhosthidden]
 runtimeclass TableViewSortingEventArgs
@@ -5,4 +14,5 @@ runtimeclass TableViewSortingEventArgs
     MU_XC_NAMESPACE.TableViewColumn Column { get; };
     SortDirection Direction { get; };
     Boolean Cancel;
+}
 }

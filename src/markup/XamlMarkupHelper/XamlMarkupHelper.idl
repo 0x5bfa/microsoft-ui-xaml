@@ -1,3 +1,9 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/DependencyObject/DependencyObject.idl";
+
+namespace Microsoft.UI.Xaml.Markup
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -5,3 +11,4 @@
     {
         static void UnloadObject(Microsoft.UI.Xaml.DependencyObject element);
     };
+}

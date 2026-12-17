@@ -1,4 +1,17 @@
-namespace MU_XM_NAMESPACE
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "microsoft.ui.composition.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Media.BrushMappingMode.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Media.GradientSpreadMethod.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/MuxcIdlSupport.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/media/GradientStop/GradientStop.idl";
+import "src/media/XamlCompositionBrushBase/XamlCompositionBrushBase.idl";
+
+#include "../../../controls/MuxcIdlMacros.h"
+
+namespace Microsoft.UI.Xaml.Media
 {
 
 [MUX_PUBLIC]

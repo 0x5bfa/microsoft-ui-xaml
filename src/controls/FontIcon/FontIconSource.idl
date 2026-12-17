@@ -1,6 +1,9 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "windows.ui.text.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
 import "src/controls/IconSource/IconSource.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/media/FontFamily/FontFamily.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

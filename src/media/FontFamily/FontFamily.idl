@@ -1,3 +1,8 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Media
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     unsealed runtimeclass FontFamily
@@ -6,3 +11,4 @@
         String Source{ get; };
         static Microsoft.UI.Xaml.Media.FontFamily XamlAutoFontFamily{ get; };
     };
+}

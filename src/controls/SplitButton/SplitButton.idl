@@ -1,11 +1,12 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Input.ICommand.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
 import "src/controls/ContentControl/ContentControl.idl";
-import "src/controls/Flyout/Flyout.idl";
-import "src/controls/SplitButton/ToggleSplitButton.idl";
-import "src/controls/SplitButton/SplitButtonClickEventArgs/SplitButtonClickEventArgs.idl";
-import "src/controls/SplitButton/ToggleSplitButtonIsCheckedChangedEventArgs/ToggleSplitButtonIsCheckedChangedEventArgs.idl";
+import "src/controls/Flyout/FlyoutBase/FlyoutBase.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/SplitButton/SplitButtonClickEventArgs/SplitButtonClickEventArgs.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
 
 #include "../MuxcIdlMacros.h"
 

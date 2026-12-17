@@ -1,10 +1,12 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
-import "src/controls/IconElement/IconElement.idl";
-import "src/controls/ItemContainer/ItemContainer.idl";
-import "src/controls/SelectorBar/SelectorBarItem.idl";
-import "src/controls/SelectorBar/SelectorBarSelectionChangedEventArgs/SelectorBarSelectionChangedEventArgs.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/Control/Control.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/SelectorBar/SelectorBarItem.idl";
+import "src/controls/SelectorBar/SelectorBarItemAutomationPeer/SelectorBarItemAutomationPeer.idl";
+import "src/controls/SelectorBar/SelectorBarSelectionChangedEventArgs/SelectorBarSelectionChangedEventArgs.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
 
 #include "../MuxcIdlMacros.h"
 
@@ -38,6 +40,6 @@ unsealed runtimeclass SelectorBar : Microsoft.UI.Xaml.Controls.Control
 namespace Microsoft.UI.Xaml.Automation.Peers
 {
 
-#include "SelectorBarItemAutomationPeer/SelectorBarItemAutomationPeer.idl"
+// WinMD include "SelectorBarItemAutomationPeer/SelectorBarItemAutomationPeer.idl"
 
 }

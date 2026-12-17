@@ -1,3 +1,10 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/WindowsXamlManager/XamlShutdownCompletedOnThreadEventArgs/XamlShutdownCompletedOnThreadEventArgs.idl";
+
+namespace Microsoft.UI.Xaml.Hosting
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
     [webhosthidden]
     [default_interface]
@@ -13,3 +20,4 @@
             static Microsoft.UI.Xaml.Hosting.WindowsXamlManager GetForCurrentThread();
         }
     };
+}

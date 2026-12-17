@@ -1,3 +1,11 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "microsoft.ui.composition.idl";
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+import "src/framework/CompositionTarget/RenderedEventArgs/RenderedEventArgs.idl";
+
+namespace Microsoft.UI.Xaml.Media
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -8,3 +16,4 @@
         static event Windows.Foundation.EventHandler<Object> SurfaceContentsLost;
         static Microsoft.UI.Composition.Compositor GetCompositorForCurrentThread();
     };
+}

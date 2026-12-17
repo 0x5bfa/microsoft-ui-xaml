@@ -1,3 +1,10 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.IXamlServiceProvider.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Markup
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 1)]
     [webhosthidden]
     [default_interface]
@@ -7,3 +14,4 @@
         overridable Object ProvideValue();
         [method_name("ProvideValueWithIXamlServiceProvider")] overridable Object ProvideValue(Microsoft.UI.Xaml.IXamlServiceProvider serviceProvider);
     };
+}

@@ -1,6 +1,9 @@
 // Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.controls.controls.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
 import "src/controls/ItemsControl/ItemsControl.idl";
+import "src/controls/MenuFlyout/MenuFlyoutPresenterTemplateSettings/MenuFlyoutPresenterTemplateSettings.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/media/SystemBackdrop/SystemBackdrop.idl";
 
 namespace Microsoft.UI.Xaml.Controls
 {

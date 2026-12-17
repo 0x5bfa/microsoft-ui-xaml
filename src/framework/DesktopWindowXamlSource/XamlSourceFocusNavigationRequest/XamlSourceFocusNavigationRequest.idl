@@ -1,3 +1,10 @@
+// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
+import "windows.foundation.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Hosting.XamlSourceFocusNavigationReason.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.WinUIContract.idl";
+
+namespace Microsoft.UI.Xaml.Hosting
+{
     [contract(Microsoft.UI.Xaml.WinUIContract, 5)]
     [webhosthidden]
     runtimeclass XamlSourceFocusNavigationRequest
@@ -9,3 +16,4 @@
         Windows.Foundation.Rect HintRect{ get; };
         Guid CorrelationId{ get; };
     };
+}

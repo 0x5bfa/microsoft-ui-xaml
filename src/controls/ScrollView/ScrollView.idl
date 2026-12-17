@@ -1,6 +1,25 @@
 ﻿// Imports for this source are resolved by PrepareContractIdl.ps1 during aggregation.
-import "eng/projection/idl/microsoft.ui.xaml.coretypes.idl";
+import "microsoft.ui.composition.idl";
+import "windows.foundation.idl";
+import "windows.foundation.numerics.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.Visibility.idl";
+import "eng/projection/idl/declarations/Microsoft.UI.Xaml.XamlContract.idl";
+import "src/controls/Control/Control.idl";
 import "src/controls/MuxcIdlSupport.idl";
+import "src/controls/ScrollPresenter/ScrollingAnchorRequestedEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollingBringingIntoViewEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollingScrollAnimationStartingEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollingScrollCompletedEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollingScrollOptions.idl";
+import "src/controls/ScrollPresenter/ScrollingScrollStartingEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollingZoomAnimationStartingEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollingZoomCompletedEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollingZoomOptions.idl";
+import "src/controls/ScrollPresenter/ScrollingZoomStartingEventArgs.idl";
+import "src/controls/ScrollPresenter/ScrollPresenter.idl";
+import "src/controls/ScrollPresenter/ScrollPresenterTypes.idl";
+import "src/framework/DependencyProperty/DependencyProperty.idl";
+import "src/framework/UIElement/UIElement.idl";
 
 #include "../MuxcIdlMacros.h"
 
