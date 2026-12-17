@@ -10,6 +10,7 @@
 - [残り1,150行の明細](remaining-work-paths.csv) と [機能別集計](remaining-work-by-feature.csv)
 - [種別別・テスト対象外を反映した集計](repair-scope.csv) と [作業単位の修正履歴](repair-work-items.csv)
 - [既存証拠による一括判定](existing-evidence-batches.csv) と [テスト専用と判明した旧入力](repair-test-build-scope.csv)
+- [旧比較用作業ツリーの未コミット差分](legacy-comparison-worktrees.md)
 
 ## 元の監査と証拠
 
